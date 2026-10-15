@@ -83,3 +83,12 @@
 [21:30:21] deadline: skipping X_cool_permodel_2 and the rest
 [21:30:21] CAMPAIGN END
 [21:30:26] git: committed+pushed 'Energy campaign: end'
+[21:33:53] extend: --hours 6.2, display keeper (caffeinate -u pulses), soaked hot bench
+[21:33:53] campaign start/resume, done=['A1_cool_bench_1', 'A1_cool_bench_2', 'A1_cool_bench_3', 'A3_cool_permodel_1', 'A2_cool_tasks_r0', 'B_soak', 'C1_hot_bench_1', 'C2_hot_tasks_r0', 'X_cool_tasks_r1', 'X_hot_tasks_r1'], deadline 23:41
+[21:33:53] == X_cool_permodel_2
+[21:35:54] cooldown A3_cool_permodel_2/LFM2.5-2.6B-QAD-Q4_0: reached {'therm': 0.0, 'tmax': 48.77, 'tmean': 0.48, 'pstr': 2.79} after 121s
+[21:39:03] cooldown A3_cool_permodel_2/granite-4.0-h-micro-Q4_0: reached {'therm': 0.0, 'tmax': 49.4, 'tmean': 0.52, 'pstr': 2.62} after 121s
+[21:42:47] cooldown A3_cool_permodel_2/Qwen3.5-4B-Q4_K_M: reached {'therm': 0.0, 'tmax': 49.92, 'tmean': 0.54, 'pstr': 2.59} after 136s
+[21:47:25] cooldown A3_cool_permodel_2/gemma-4-E2B_q4_0-it: reached {'therm': 0.0, 'tmax': 49.49, 'tmean': 0.52, 'pstr': 2.86} after 182s
+[21:48:32] A3_cool_permodel_2: ok=True
+[21:48:32] PHASE DONE X_cool_permodel_2 ok=True

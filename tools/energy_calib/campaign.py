@@ -113,6 +113,15 @@ def bench_permodel(name, note):
     return ok
 
 
+def hot_bench_soaked(name, note):
+    """10 min LFM2.5 decode soak, then the full run_calib.sh with no cooldown (a genuinely heat-soaked bench)."""
+    out = os.path.join(CD, name)
+    os.makedirs(out, exist_ok=True)
+    log(f"{name}: 600 s pre-soak")
+    calib_run(f"python3 {HERE}/sustain.py {LFM} 600 {out}/presoak.jsonl tg", os.path.join(out, "presoak_energy.txt"))
+    return bench_run(name, note, False)
+
+
 def tasks_run(name, note, cool, repeats):
     """One results dir for the harness (attempts.jsonl) + one energy trace per model."""
     out = os.path.join(CD, name)
@@ -172,6 +181,13 @@ def main():
     json.dump(st, open(sp, "w"))
     deadline = st["t0"] + hours * 3600
     caf = subprocess.Popen(["caffeinate", "-dis", "-w", str(os.getpid())])  # keep display on (fixed backlight) + awake
+    # -d alone did NOT hold the display state (it toggled on/off, D-061); pulse "user active" to keep it on
+    import threading
+    def keep_display():
+        while True:
+            subprocess.run(["caffeinate", "-u", "-t", "2"], capture_output=True)
+            time.sleep(20)
+    threading.Thread(target=keep_display, daemon=True).start()
     log(f"campaign start/resume, done={st['done']}, deadline {time.strftime('%H:%M', time.localtime(deadline))}")
 
     steps = [
@@ -190,7 +206,7 @@ def main():
             (f"X_cool_tasks_r{k}", (lambda k=k: lambda: tasks_run("A2_cool_tasks", f"cool task suite repeat {k}", True, k + 1))()),
             (f"X_hot_tasks_r{k}", (lambda k=k: lambda: tasks_run("C2_hot_tasks", f"hot task suite repeat {k}", False, k + 1))()),
             (f"X_cool_permodel_{k+1}", (lambda k=k: lambda: bench_permodel(f"A3_cool_permodel_{k+1}", "cooldown before each model"))()),
-            (f"X_hot_bench_{k+1}", (lambda k=k: lambda: bench_run(f"C1_hot_bench_{k+1}", f"hot run {k+1}", False))()),
+            (f"X_hot_bench_{k+1}", (lambda k=k: lambda: hot_bench_soaked(f"C1_hot_bench_{k+1}", f"hot run {k+1} (after 10 min soak)"))()),
         ]
         k += 1
     est = {"bench": 20 * 60, "tasks": 45 * 60, "soak": 45 * 60}
