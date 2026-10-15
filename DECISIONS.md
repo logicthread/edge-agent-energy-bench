@@ -314,14 +314,18 @@ Prefill PSTR for LFM and Gemma is not repeatable (±11–13%): the windows are t
 
 Campaign `results/2026-10-15_ac_campaign/`: findings are in `notes.md`, tables and charts in `report.md`. Tools: `tools/energy_calib/campaign.py`, `sustain.py` and `campaign_report.py`. Traces now record epoch, macOS thermal state and SMC GPU/SoC temperatures (`tkeys.txt`). Harness rows record `t_start_epoch`/`t_end_epoch`.
 
-**D-057 · PROPOSED.** **Thermal state is an experimental variable, reported with every energy number.** On the fanless Air, throttled (thermal state 1) runs did identical work at −13% to −39% energy per task and +3% to +19% latency (40/40 identical cool/hot pairs).
+**D-057 · PROPOSED.** **Thermal state is an experimental variable, reported with every energy number.** On the fanless Air, throttled (thermal state 1) runs did identical work (80/80 identical cool/hot pairs) at 14–21% less total task energy (Granite 35%; display-corrected and display-off-only checks agree) and +3–8% median latency (Granite +27%). Sustained decode: ~−40% J/token at ~−30% tok/s. (The first write-up said −13% to −39% per task; that was inflated by a display on/off confound, see D-061.)
 - Results report the time fraction at thermal state ≥1 and the mean max die temperature.
 - Comparisons between models are made within one thermal condition.
 
-**D-058 · PROPOSED (refines D-054).** Charts use **cPSTR**: PSTR minus one common floor P0, the median idle PSTR of the cool runs (≈ 3.0 W at max brightness).
+**D-058 · PROPOSED (refines D-054).** Charts use **cPSTR**: PSTR minus a cool-idle floor that matches each sample's display state, P0_on ≈ 3.73 W or P0_off ≈ 2.89 W (D-061).
 - Subtracting each run's own idle (D-054 as written) hides the higher hot-idle leakage.
 - Raw PSTR and own-idle Δ are kept in the tables.
 
 **D-059 · PROPOSED.** Run benchmarks with a cooldown before each model (thermal state nominal, max sensor ≤ 50 °C), or in randomized order. In a fixed order, the 4th model (Gemma) ran at thermal state 1 after Qwen's ~100 °C decode, which biased its numbers.
 
 **D-060 · NOTE.** Under `calib run`, child-process console output spliced into TS lines (~11 per trace). The loader now rebuilds such lines, accepting a rebuilt line only if it has the full key set; gaps are filled with neighbour means. The campaign now sends harness output to `harness_console.log`.
+
+**D-061 · NOTE + PROPOSED.** The display toggled on and off during the unattended campaign even with `caffeinate -dis` held (IOReport `DISP` ≈ 0.12 W when on, ≈ 0.02 W when off; backlight ≈ 0.84 W at PSTR).
+- Energy is now corrected per sample by display state. The paired cool/hot result is also reported on display-off-only pairs.
+- Proposed for future runs: keep the display in one state on purpose (`caffeinate -u` pulses, or external-display/lid policy decided up front), and record DISP in every result.

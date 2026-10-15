@@ -29,8 +29,10 @@ This repo is the team's shared place for code, raw results, decisions and status
 Details, caveats and the plain-language interpretation are in each run's `summary.md`, section 3.
 
 ### AC campaign (2026-10-15): start with [`results/2026-10-15_ac_campaign/report.md`](results/2026-10-15_ac_campaign/report.md)
-- **Throttling saves energy.** On the fanless Air, heat-soaked (thermal state 1) runs did *identical* agent work (40/40 identical outputs) for 13–39% less energy per task, at 3–19% more latency. Sustained decode drops from ~58 to ~38–42 tok/s, but energy per token falls ~40%. Decode is memory-bound, so lower GPU clocks cost little speed.
-- **Accuracy vs. energy (cool, 10 tasks):** LFM2.5 7/10 at ~720 J per success; Qwen3.5 7/10 at ~830 J; Gemma 4 E2B 6/10 at ~1340 J; Granite 4/10 at ~352 J. The confidence intervals are wide.
+- **Throttling saves energy on sustained decode.** On the fanless Air, sustained decode drops from ~58 to ~38–42 tok/s while energy per token falls ~40%. Decode is memory-bound, so lower GPU clocks cost little speed.
+- **For agent tasks the effect is smaller.** Heat-soaked runs did *identical* work (80/80 identical outputs). Total task energy fell 14–21% (Granite 35%), concentrated in the long tasks; the median task barely changed. Latency rose 3–8% (Granite 27%).
+- **The display toggled during the unattended run** (≈ 0.84 W). Energy is corrected per sample, and a display-off-only check agrees.
+- **Accuracy vs. energy (cool):** LFM2.5 70% at ~670 J per success; Qwen3.5 70% at ~770 J; Gemma 4 E2B 60% at ~1240 J; Granite 40% at ~337 J. The confidence intervals are wide.
 - **Method:** run order matters on a fanless machine. Cool down per model (D-059).
 - Charts: `results/2026-10-15_ac_campaign/figs/`.
 

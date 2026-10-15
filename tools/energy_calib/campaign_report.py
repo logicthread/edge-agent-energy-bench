@@ -117,6 +117,28 @@ def sem(xs):
     return math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1) / len(xs))
 
 
+DISP_ON_W = 0.05  # IOReport DISP channel: ~0.11-0.13 W with the display on, ~0.01-0.02 W with it off
+
+
+def display_floors(d):
+    """Idle PSTR floors by display state, from the 8 s idle phase of every COOL trace in the campaign.
+    The display toggled on/off during the unattended campaign (caffeinate didn't hold it), costing ~1 W of
+    backlight; subtracting the floor that matches each sample's display state removes the display from all numbers."""
+    on, off = [], []
+    for f in glob.glob(os.path.join(d, "A[0-9]*", "*_energy.txt")):
+        js = A.load_json_lines(f, "JSON")
+        if not js or js[0]["phase"] != "idle" or js[0]["pstr_avg_w"] is None:
+            continue
+        i = js[0]
+        (on if i["joules"].get("DISP", 0) / i["secs"] > DISP_ON_W else off).append(i["pstr_avg_w"])
+    med = lambda v: sorted(v)[len(v) // 2] if v else NAN  # noqa: E731
+    return med(on), med(off), len(on), len(off)
+
+
+def floor_of(sample, P0):
+    return P0[0] if sample.get("DISP", 0) > DISP_ON_W else P0[1]
+
+
 def soak_chunks(d, P0, lag=2.7):
     """Per sustained-load decode chunk: (ms/token, mJ/token above P0), PSTR averaged over the chunk (lag-shifted)."""
     pts = []
@@ -128,10 +150,9 @@ def soak_chunks(d, P0, lag=2.7):
         for c in (json.loads(l) for l in open(jp)):
             if "avg_ts" not in c:
                 continue
-            p = [s["_pstr"] for s in ts if c["t_start_epoch"] + lag + 1 <= s["_epoch"] <= c["t_end_epoch"] + lag]
+            p = [s["_pstr"] - floor_of(s, P0) for s in ts if c["t_start_epoch"] + lag + 1 <= s["_epoch"] <= c["t_end_epoch"] + lag]
             if p:
-                pw = sum(p) / len(p)
-                pts.append((1e3 / c["avg_ts"], 1e3 * (pw - P0) / c["avg_ts"]))
+                pts.append((1e3 / c["avg_ts"], 1e3 * (sum(p) / len(p)) / c["avg_ts"]))
     return pts
 
 
@@ -207,10 +228,11 @@ def load_trace(path, chans):
     return {"disp_on": disp_on, "ts": ts, "n_filled": sum(1 for s in ts if s.get("_filled")), "idle_sum": idle_sum, "idle_pstr": idle_pstr, "idleW": idleW, "lag": lag}
 
 
-def integrate(tr, t0, t1, chans):
+def integrate(tr, t0, t1, chans, P0):
     E = {c: 0.0 for c in chans}
     Esum = Ep = dur = 0.0
-    tmax, therm = [], []
+    tmax, therm, dsp = [], [], []
+    Ef = 0.0
     def overlap(s, a, b):  # seconds of sample interval [epoch-dt, epoch] inside [a, b]
         return max(0.0, min(s["_epoch"], b) - max(s["_epoch"] - s["_dt"], a))
     for s in tr["ts"]:
@@ -226,17 +248,19 @@ def integrate(tr, t0, t1, chans):
         op = overlap(s, t0 + tr["lag"], t1 + tr["lag"])
         if op > 0 and s["_pstr"] is not None:
             Ep += s["_pstr"] * op
+            Ef += floor_of(s, P0) * op
+            dsp.append(s.get("DISP", 0) > DISP_ON_W)
     if dur == 0:
         return None
     span = t1 - t0
-    return {"span": span, "E_io": Esum, "dE_io": Esum - tr["idle_sum"] * dur, "E_pstr": Ep, "dE_pstr": Ep - tr["idle_pstr"] * span,
+    return {"cE_pstr": Ep - Ef, "disp_frac": sum(dsp) / len(dsp) if dsp else NAN, "span": span, "E_io": Esum, "dE_io": Esum - tr["idle_sum"] * dur, "E_pstr": Ep, "dE_pstr": Ep - tr["idle_pstr"] * span,
             "dE_dram": E.get("DRAM", 0) - tr["idleW"].get("DRAM", 0) * dur,
             "dE_gpu": E.get("GPU", 0) - tr["idleW"].get("GPU", 0) * dur,
             "tmax": sum(tmax) / len(tmax) if tmax else NAN, "cover_s": dur,
             "therm_frac": sum(t >= 1 for t in therm) / len(therm) if therm else NAN}
 
 
-def task_rows(d, chans):
+def task_rows(d, chans, P0):
     out = []
     for cond, sub in (("cool", "A2_cool_tasks"), ("hot", "C2_hot_tasks")):
         ap = os.path.join(d, sub, "attempts.jsonl")
@@ -255,10 +279,10 @@ def task_rows(d, chans):
             tr = traces[key]
             if tr is None:
                 continue
-            e = integrate(tr, r["t_start_epoch"], r["t_end_epoch"], chans)
+            e = integrate(tr, r["t_start_epoch"], r["t_end_epoch"], chans, P0)
             if e is None:
                 continue
-            out.append({"disp_on": tr["disp_on"], "idle_pstr": tr["idle_pstr"], "cond": cond, "hot": cond == "hot", "model": base, "task": r["task_id"], "difficulty": r["difficulty"],
+            out.append({"idle_pstr": tr["idle_pstr"], "cond": cond, "hot": cond == "hot", "model": base, "task": r["task_id"], "difficulty": r["difficulty"],
                         "repeat": r["repeat"], "success": bool(r["success"]), "failure": r["failure"], "wall_s": r["wall_s"],
                         "ctoks": r["completion_tokens"], "ptoks": r["prompt_tokens"], "steps": r["steps"], **e})
     return out
@@ -277,12 +301,17 @@ def main():
     # Common energy floor: median idle PSTR over cool bench traces (8 s idle before each command). Subtracting ONE floor
     # (instead of each trace's own idle) keeps the extra leakage of a hot chip in the hot numbers, while still removing
     # the display/system floor. Columns "c..." use it; "Δ" = own-idle; "raw" = no subtraction.
-    idles = sorted((r["J_pstr"] - r["dJ_pstr"]) * r["tps"] for r in rows if not r["hot"])
-    P0 = idles[len(idles) // 2] if idles else NAN
+    p_on, p_off, n_on, n_off = display_floors(d)
+    P0 = (p_on, p_off)
     for r in rows:
-        r["cJ_pstr"] = r["J_pstr"] - P0 / r["tps"]
-    md.append(f"**Common floor P0 = {P0:.2f} W** (median idle PSTR of {len(idles)} cool bench traces; display at max brightness). "
-              "Charts use energy above P0 (\"cPSTR\"). Tables also give raw and own-idle Δ.\n")
+        tp = os.path.join(d, r["run"], f"{r['m']}_{r['kind']}_energy.txt")
+        dv = sorted(x.get("DISP", 0) for x in A.load_json_lines(tp, "TS")) if os.path.exists(tp) else [0]
+        r["disp_on"] = dv[len(dv) // 2] > DISP_ON_W
+        r["cJ_pstr"] = r["J_pstr"] - (p_on if r["disp_on"] else p_off) / r["tps"]
+    md.append(f"**Energy floors (cPSTR):** display on P0_on = {p_on:.2f} W (n={n_on} cool idle phases), display off P0_off = {p_off:.2f} W "
+              f"(n={n_off}); backlight ≈ {p_on - p_off:.2f} W. The display toggled on/off during the unattended run despite caffeinate, so "
+              "every trace sample subtracts the floor matching its own display state (IOReport DISP > 0.05 W = on). cPSTR = system energy "
+              "above the cool-idle floor, display removed, hot-chip leakage kept. Tables also give raw PSTR and own-idle Δ.\n")
 
     # --- calibration repeatability
     if cals:
@@ -424,16 +453,8 @@ def main():
             ph = A.load_json_lines(os.path.join(folder, "calib.txt"), "JSON")
             chans = A.nonoverlap(ph[0]["joules"].keys())
             break
-    tr = task_rows(d, chans) if chans else []
-    # The display went off part-way through the campaign (~1 W less floor). Use the floor that matches each
-    # trace's display state: P0 (display on, from cool bench idles) or P0_off (median idle of cool display-off traces).
-    offs = sorted({(r["model"], r["repeat"]): r["idle_pstr"] for r in tr if r["cond"] == "cool" and not r["disp_on"]}.values())
-    P0_off = offs[len(offs) // 2] if offs else NAN
-    for r in tr:
-        r["cE_pstr"] = r["E_pstr"] - (P0 if r["disp_on"] else P0_off) * r["span"]
-    if offs:
-        md.append(f"**Display-off floor P0_off = {P0_off:.2f} W** (median idle of {len(offs)} cool display-off task traces). "
-                  "The display turned off at ~20:19 despite caffeinate; task rows from display-off traces use P0_off.\n")
+    tr = task_rows(d, chans, P0) if chans else []
+
     if tr:
         md.append("## Agent tasks: energy per task, energy per success\n")
         rep = {os.path.basename(k): v for k, v in A.REPAIRS.items() if "_tasks_" in k}
@@ -463,10 +484,10 @@ def main():
                           f"{js} | {a['lat']:.1f} | {1e3*a['Jtok']:.1f} mJ | {a['tmax']:.1f} | {100*a['therm']:.0f}% | {100*a['ci'][0]:.0f}–{100*a['ci'][1]:.0f}% |")
         md.append("")
         md.append("### Per attempt\n")
-        md.append("| cond | model | task | rep | display | success | wall s | E cPSTR J | E raw PSTR J | ΔE PSTR J (own idle) | ΔE IOReport J | out tokens | steps | Tmax °C |")
+        md.append("| cond | model | task | rep | display on (time %) | success | wall s | E cPSTR J | E raw PSTR J | ΔE PSTR J (own idle) | ΔE IOReport J | out tokens | steps | Tmax °C |")
         md.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for r in tr:
-            md.append(f"| {r['cond']} | {MODEL[r['model']][0]} | {r['task']} | {r['repeat']} | {'on' if r['disp_on'] else 'off'} | {'PASS' if r['success'] else 'FAIL'} | "
+            md.append(f"| {r['cond']} | {MODEL[r['model']][0]} | {r['task']} | {r['repeat']} | {100*r['disp_frac']:.0f}% | {'PASS' if r['success'] else 'FAIL'} | "
                       f"{r['wall_s']:.1f} | {r['cE_pstr']:.1f} | {r['E_pstr']:.1f} | {r['dE_pstr']:.1f} | {r['dE_io']:.1f} | {r['ctoks']} | {r['steps']} | {r['tmax']:.1f} |")
         md.append("")
 
@@ -597,6 +618,19 @@ def main():
                 er = sorted(h["cE_pstr"] / c["cE_pstr"] for c, h in ps); lr = sorted(h["wall_s"] / c["wall_s"] for c, h in ps)
                 md.append(f"| {MODEL[m][0]} | {len(ps)} | {er[len(er)//2]:.2f} | {lr[len(lr)//2]:.2f} | "
                           f"{sum(c['cE_pstr'] for c, _ in ps):.0f} → {sum(h['cE_pstr'] for _, h in ps):.0f} |")
+            off = [(c, h) for c, h in pairs if c["disp_frac"] < 0.05 and h["disp_frac"] < 0.05]
+            md.append(f"Robustness: only pairs with the display off on both sides ({len(off)} pairs), so no display correction is involved:\n")
+            md.append("| model | pairs | median energy ratio hot/cool | median latency ratio hot/cool | total energy cool → hot (J) | total ratio | total ratio, tasks with cool energy > median |")
+            md.append("|---|---|---|---|---|---|---|")
+            for m in MODEL:
+                ps = [(c, h) for c, h in off if c["model"] == m]
+                if ps:
+                    er = sorted(h["cE_pstr"] / c["cE_pstr"] for c, h in ps); lr = sorted(h["wall_s"] / c["wall_s"] for c, h in ps)
+                    tc, th = sum(c["cE_pstr"] for c, _ in ps), sum(h["cE_pstr"] for _, h in ps)
+                    medc = sorted(c["cE_pstr"] for c, _ in ps)[len(ps) // 2]
+                    big = [(c, h) for c, h in ps if c["cE_pstr"] > medc]
+                    br = sum(h["cE_pstr"] for _, h in big) / sum(c["cE_pstr"] for c, _ in big) if big else NAN
+                    md.append(f"| {MODEL[m][0]} | {len(ps)} | {er[len(er)//2]:.2f} | {lr[len(lr)//2]:.2f} | {tc:.0f} → {th:.0f} | {th/tc:.2f} | {br:.2f} |")
             md.append("")
 
         # agentic J/token vs bench decode J/token
