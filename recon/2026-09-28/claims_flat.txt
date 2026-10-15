@@ -1,0 +1,604 @@
+
+================= lfm_text
+[L1] partially_confirmed | impact=high p1=False
+   LiquidAI/LFM2.5-8B-A1B exists: sha 5dd22602c2e9f6a097b1de4c4efe0658b605015c, createdAt 2026-05-28, lastModified 2026-08-24, blog dated May 28, 2026. The card has an 'Improvements over LFM2-8B-A1B' table (BFCLv4 25.52 -> 48.50, Tau2 Telecom 13.60 -> 88.07). Liquid never says 'superseded'; the blog says it 'builds on' the Oct-2025 model, and LFM2-8B-A1B is still listed and maintained (lastModified 2026-08-05). Main differences: reasoning-only; new 128,000 vocab (bos 124894, eos 124900) instead of 65,536; 128K context; 38T training tokens. Same MoE skeleton: 24 layers, 32 experts, top-4, 2 dense layers.
+[L2] confirmed | impact=medium p1=False
+   The collection is LiquidAI/lfm25-695a8eaf38eec2b5748a4868 (lastUpdated 2026-08-04, 16 items). Items: LFM2.5-2.6B, -230M, -8B-A1B, -350M, -1.2B-Thinking, -1.2B-Instruct, -1.2B-JP-202606, -1.2B-JP, plus the GGUF repos for 2.6B, 230M, 8B-A1B, 350M, 1.2B-Thinking, 1.2B-JP, 1.2B-JP-202606 and 1.2B-Instruct. The collection contains no MLX and no Base repos. Base repos exist outside it: LFM2.5-230M-Base (2026-06-16), 350M-Base (2026-03-31), 1.2B-Base (2026-01-05), 2.6B-Base (2026-08-01), 8B-A1B-Base (2026-05-28). There is no 1.2B-Thinking-Base; both 1.2B-Instruct and 1.2B-Thinking have base_model LFM2.5-1.2B-Base. 230M is the newest small model (createdAt 2026-06-24). 2.6B is also new (createdAt 20
+[L3] confirmed | impact=high p1=True
+   All six have GGUF repos. Every repo ships Q4_0, Q4_K_M, Q5_K_M, Q6_K, Q8_0 and F16; all but LFM2-8B-A1B-GGUF also ship BF16. QAD-Q4_0 exists only for 230M, 350M, 1.2B-Instruct and 2.6B. Byte sizes: 230M Q4_0 149080928, QAD-Q4_0 149081056, Q4_K_M 153406304, Q5_K_M 171625312, Q6_K 190983008, Q8_0 246598496, BF16/F16 461884256. 350M Q4_0 219309792, QAD 219312832, Q4_K_M 229312224, Q5_K_M 260376288, Q6_K 293381856, Q8_0 379217632, BF16/F16 711485152. 1.2B-Instruct Q4_0 695751488, QAD 695755488, Q4_K_M 730895168, Q5_K_M 843354944, Q6_K 962843456, Q8_0 1246253888, BF16/F16 2343326528. 1.2B-Thinking Q4_0 695751680, Q4_K_M 730895360, Q5_K_M 843355136, Q6_K 962843648, Q8_0 1246254080, BF16/F16 234332
+[L4] confirmed | impact=high p1=True
+   230M, 350M, 1.2B-Instruct, 1.2B-Thinking and 8B-A1B each have MLX 4bit, 5bit, 6bit, 8bit and bf16. 2.6B has those plus mxfp4, mxfp8 and nvfp4, and a bundle repo LFM2.5-2.6B-MLX with all eight in subfolders. Quantization blocks: every int variant is mode affine, group_size 64, bits = N. In the 4-bit and 5-bit variants of 230M, 2.6B and 8B-A1B, model.embed_tokens is overridden to 6-bit affine gs64. The 1.2B-Instruct, 1.2B-Thinking and 350M variants have no overrides. In 8B-A1B-MLX-4bit the router feed_forward.gate.weight has no scales, so it stays bf16. 2.6B mxfp4 is gs32 with embed at mxfp8 gs32; nvfp4 is gs16 with embed at mxfp8 gs32; mxfp8 is gs32. Weight bytes, 1.2B-Instruct: 4bit 65854025
+[L5] confirmed | impact=medium p1=False
+   Q4_0 = 13,467,405,600 B (13.47 GB / 12.54 GiB). This is the smallest official GGUF. The smallest official MLX is 4bit at 13,415,177,506 B, which also exceeds 12 GB. There is no LFM2.5-24B, and no official quant below Q4_0.
+[L5-arch] confirmed | impact=low p1=False
+   config.json: num_hidden_layers 40; full_attention at indices [2,6,10,14,18,22,26,30,34,38]; the other 30 layers are conv. num_experts 64, num_experts_per_tok 4, num_dense_layers 2, moe_intermediate_size 1536, hidden 2048, 32 heads / 8 KV heads, vocab 65536, max_position_embeddings 128000 (card says 32,768 context). No shared experts; use_expert_bias true; embeddings tied (no lm_head tensor). Card: 2.3B active. In MLX 4-8bit repos the router gates are held at 8-bit (38 overrides).
+[L5-community] changed | impact=low p1=False
+   Actual range is 9.19–12.32 GB. bartowski/LiquidAI_LFM2-24B-A2B-GGUF (sha 183a45eb): IQ3_XXS 9390100384, IQ3_XS 9780662176, Q3_K_S 10348859296, IQ3_M 10836561824, Q3_K_M 10842591136, Q3_K_L 11279191968, Q3_K_XL 11311697824; also Q2_K 8320749472, IQ2_M 7738953632, IQ2_XXS 5746134944. mradermacher/LFM2-24B-A2B-i1-GGUF (sha fcfb7a47): i1-IQ3_XXS 9188938048, i1-IQ3_XS 9750516032, i1-IQ3_S 10319204672, i1-Q3_K_S 10319204672, i1-IQ3_M 10412790080, i1-Q3_K_M 11354935616, i1-Q3_K_L 12317528384. mradermacher static (sha 1dde7ce6): Q3_K_S 10319204416, Q3_K_M 11354935360. Under 10.8 GB: bartowski IQ3_XXS, IQ3_XS, Q3_K_S; mradermacher i1 IQ3_XXS, IQ3_XS, IQ3_S, Q3_K_S, IQ3_M. unsloth/LFM2-24B-A2B-GGUF do
+[L6] partially_confirmed | impact=medium p1=False
+   Part B's generative text roster is complete: no LFM3, no LFM2.5-24B, and no LFM2.5 tool nano. The only tool nano is LFM2-1.2B-Tool (Sep 2025, LFM2 format, card says greedy temperature=0). Part B does miss these 2026 text releases: QAD-Q4_0 GGUFs for 230M, 350M, 1.2B-Instruct and 2.6B (2026-08-19) with FP32 qad/ sources (2026-09-22); DSpark drafters for 1.2B-Instruct, 2.6B and 8B-A1B plus their -GGUF sidecars (2026-08-10/19); 2.6B-MLX mxfp4/mxfp8/nvfp4 (2026-08-06). Non-agent text models also appeared: LFM2.5-1.2B-JP-202606, LFM2-1.2B/2.6B-Longevity (aging-biology SFT), LFM2.5-Encoder-230M/350M and encoder nanos (Prompt-Router, Policy-Linter, Diffusion, Spellchecker, PII-Detector), LFM2.5-Emb
+[NEW-QAD] new | impact=high p1=True
+   QAD-Q4_0 GGUFs exist for LFM2.5-230M, 350M, 1.2B-Instruct and 2.6B, blog dated AUG 19, 2026. None for 1.2B-Thinking, 8B-A1B or any MLX. 1.2B-Instruct-QAD-Q4_0.gguf: 695755488 B, sha256 bb741ebb106d543e9de114b843a3d3d73d51c74b5801e69da2abde821a0cb3e1, GGUF general.finetune=QAD, file_type 2 (Q4_0). FP32 sources in qad/: 1.2B model.safetensors 4681379080 B (sha256 992954801538…), 2.6B 10788824456, 350M 1417952352, 230M 918787352. provenance.json: FP32 -> F16 GGUF -> Q4_0 at llama.cpp 74ade527 reproduces the release byte for byte. Blog: vs BF16, retains 97.4% (1.2B), 96.5% (350M), 97.1% (230M), 96.6% (2.6B); closes 65.5% of the PTQ-Q4_0 gap on 1.2B. The card warns other formats built from the FP
+[NEW-TEMPLATE-DRIFT] new | impact=high p1=True
+   There are three templates. (a) Main repo chat_template.jinja: 5487 chars, sha256 ba551d58…, fixed 2026-08-05 in 'Fix chat template: render assistant tool_calls (#20)'. It is byte-identical to the template embedded in QAD-Q4_0.gguf and qad/chat_template.jinja. (b) Q4_K_M and other PTQ GGUFs (uploaded 2026-01-04) embed a 1783-char template, sha256 f05bf4b9…, that ignores message.tool_calls, so OpenAI-style assistant tool_calls vanish from history. (c) MLX repos (4/5/6/8/bf16 and Thinking-MLX), sha256 3acb41f3…: template (b) plus a leading Jinja comment '{# <|tool_list_start|> detection hint for mlx_lm #}'. Per the HF API gguf field, the 1.2B-Thinking and 350M GGUFs also embed old templates. 2.
+[NEW-TOOLFORMAT] new | impact=high p1=True
+   Tools are JSON-serialised into the system turn as 'List of tools: [<json>, <json>]'. LFM2.5 does not use <|tool_list_start|>/<|tool_list_end|>; LFM2 and LFM2-1.2B-Tool do. Calls are pythonic: <|tool_call_start|>[fn(a='x', b=2)]<|tool_call_end|>, optionally followed by text, inside the assistant turn. The template renders strings with single quotes and nested objects as JSON, and raises an error if arguments are a JSON string. Results go back as <|im_start|>tool
+<content><|im_end|> with no <|tool_response_*|> wrapper in LFM2.5. Adding 'Output function calls as JSON' to the system prompt switches calls to JSON. Tokens (65k vocab): <|startoftext|>=1 (bos), <|im_start|>=6, <|im_end|>=7 (eos), <|
+[NEW-LLAMACPP-TOOLGRAMMAR] new | impact=high p1=True
+   llama.cpp v0.5.0 common/chat.cpp detects LFM2.5 when the template contains 'List of tools: [' and no '<|tool_list_start|>', then calls common_chat_params_init_lfm2. Per common/parsers/lfm2.cpp, include_grammar = has_tools && tool_choice != none, with lazy grammar triggered on <|tool_call_start|>. So passing tools to llama-server silently constrains tool-call syntax, while MLX does not. That is Part C's 'grammar-constrained decoding' ablation mixed into the baseline. Two further traps: the MLX template's hint comment defeats LFM2.5 detection (it contains <|tool_list_start|>), and is_lfm2_template needs both tool_list tokens. Action: for the baseline, render prompts yourself and use raw comple
+[NEW-MLXLM-TOOLPARSER] new | impact=medium p1=True
+   The latest PyPI release is mlx-lm 0.31.3 (2026-04-22; requires_python >=3.8). It has lfm2.py, lfm2_moe.py and tool_parsers/pythonic.py, but _infer_tool_parser returns 'pythonic' only if the template contains '<|tool_list_start|>'. Liquid's MLX repos inject a Jinja comment to trigger this. Swapping in the fixed repo template (which lacks that token) disables auto-parsing in 0.31.3. On main, commit 85788065 (2026-09-15, 'Fix LFM2.5 tool parser inference (#1260)') also matches <|tool_call_start|> and falls back to the vocab. It is unreleased; main HEAD is 3051e26b (2026-09-28). A pythonic-parser comma/quote fix, 6a220221 (2026-08-29), is also unreleased. Harness should do its own parsing.
+[NEW-SAMPLING] new | impact=high p1=True
+   Model cards: 1.2B-Instruct temp 0.1, top_k 50, rep_pen 1.05. 1.2B-Thinking temp 0.05, top_k 50, rep_pen 1.05. 230M and 350M temp 0.1, top_k 50, rep_pen 1.05. 2.6B temp 0.1, top_k 50, rep_pen 1.1. 8B-A1B temp 0.2, top_k 80, rep_pen 1.05. LFM2-24B-A2B temp 0.1, top_k 50, rep_pen 1.05. LFM2-8B-A1B temp 0.3, min_p 0.15, rep_pen 1.05. LFM2-1.2B-Tool: greedy, temperature=0. No LFM2.5 card recommends min_p. The 1.2B-Instruct MLX card adds top_p 0.1 and max_tokens 512, and its load() snippet names a nonexistent repo 'LiquidAI/LFM2.5-1.2B-Instruct-4bit'. generation_config.json carries sampling only for 230M, 2.6B and 8B-A1B; 1.2B-Instruct/Thinking and 350M have none, so runtimes will not auto-apply t
+[NEW-REASONING-ONLY] new | impact=high p1=False
+   The 2.6B card calls it 'a pure reasoning model that always thinks'. Its template ends the generation prompt with '<|im_start|>assistant\n<think>'. The 8B-A1B blog says it is 'a reasoning-only model'; its template does not force <think>, but the output contains CoT. Neither has a non-thinking mode, so both cost more tokens and joules per task and need <think> parsing and budget caps. 1.2B-Thinking uses the same template as Instruct (no forced <think>).
+[NEW-ARCH-1.2B] new | impact=medium p1=True
+   16 layers. Attention (GQA) at [2,5,8,10,12,14]; conv at [0,1,3,4,6,7,9,11,13,15], i.e. 10 conv. hidden 2048; 32 heads / 8 KV heads (head_dim 64). intermediate_size 12288 with block_auto_adjust_ff_dim, which gives effective FFN 8192 (GGUF lfm2.feed_forward_length=8192). conv_L_cache 3. vocab 65536. tie_embedding true (no lm_head tensor). max_position_embeddings 128000, but the card lists 32,768 context. rope_theta 1e6. 1,170,340,608 params. The Base and LFM2-1.2B-Tool configs are identical.
+[NEW-ARCH-OTHERS] new | impact=medium p1=False
+   230M: 14 layers, attention [2,4,6,8,10,12] (6), 8 conv; hidden 1024, 16 heads / 8 KV, ff 2560 (no auto-adjust), vocab 65536, tied, 128000 max_pos (card 32,768), 229,693,184 params. 350M: 16 layers, attention [2,5,8,10,12,14], 10 conv; hidden 1024, 16 heads / 8 KV, ff 6656 (auto-adjust), vocab 65536, tied, card 32,768, 354,483,968 params. 2.6B: 30 layers, attention [2,5,9,13,17,21,24,27] (8), 22 conv; hidden 2048, 32 heads / 8 KV, ff 10752, vocab 128000, tied, 131,072 context, rope_theta 1e7, 2,697,198,592 params. 8B-A1B: 24 layers, attention [2,6,10,14,18,21] (6), 18 conv; hidden 2048, 32 heads / 8 KV; dense layers 0-1 (num_dense_layers 2, ff 7168); layers 2-23 MoE with 32 routed experts, to
+[NEW-KV-DERIVED] new | impact=low p1=False
+   Computed from the configs as n_attn_layers × kv_heads(8) × head_dim(64) × 2 (K and V) × 2 bytes (FP16). 230M, 350M, 1.2B and 8B-A1B: 12,288 B/token, about 100.7 MB at 8K context. 2.6B: 16,384 B/token, about 134 MB at 8K. LFM2-24B: 20,480 B/token, about 168 MB at 8K. Conv state is negligible (L_cache 3). At 8K context, weights dominate the budget. Arithmetic only; measure peak footprint per Part C.
+[NEW-SIZE-SCREEN] new | impact=medium p1=False
+   230M, 350M, 1.2B-Instruct and 1.2B-Thinking: every official quant including BF16 is ≤3.6 GB (1.2B BF16 2.343 GB). 2.6B: every quant up to Q8_0 (2.875 GB) and MLX-8bit (2.866 GB) is ≤3.6 GB; BF16 (5.403 GB) is ≤7.2 GB. 8B-A1B: nothing ≤3.6 GB. ≤7.2 GB: MLX-4bit 4.834, Q4_0 4.845, Q4_K_M 5.156, MLX-5bit 5.860, Q5_K_M 6.030, MLX-6bit 6.885, Q6_K 6.960. ≤10.8 GB adds MLX-8bit 9.002 and Q8_0 9.010. BF16 16.947 exceeds all budgets. LFM2-24B-A2B: no official file ≤10.8 GB. Community files ≤10.8 GB are listed in L5-community; ≤7.2 GB: bartowski IQ2_XXS 5.746, IQ2_XS 6.622, IQ2_S 6.929; mradermacher i1 IQ1_S 4.839, IQ1_M 5.378, IQ2_XXS 6.276, IQ2_XS 6.996, IQ2_S 7.068. LFM2-8B-A1B GGUF: Q4_0 4.734 th
+[NEW-LICENSE] new | impact=low p1=False
+   All repos I checked declare license 'other' with license_name lfm1.0, i.e. 'LFM Open License v1.0' (Apache-style). Section 5: Commercial Use rights require that you not exceed the Threshold, defined as annual revenue of $10,000,000 or more. Qualified non-profits are exempt for non-commercial or research use. None of the repos are gated (gated=false). Research benchmarking is fine; commercial use above $10M revenue is not licensed. The QAD qad/ weights carry the same license.
+[NEW-DSPARK-TEXT] new | impact=medium p1=False
+   LFM2.5-1.2B-Instruct-DSpark has 295.7M params (safetensors total 295,725,953), not 327.7M. 2.6B-DSpark and 8B-A1B-DSpark have 327.7M (327,707,521). B1 also omits LFM2.5-8B-A1B-DSpark. All are 5 attention layers, block_size 9, BF16. GGUF sidecars: 1.2B F16 593886752, Q8_0 316669472, Q4_K_M 175848992; 2.6B and 8B-A1B F16 about 663.7M, Q8_0 about 356.5M, Q4_K_M about 199.7M. llama.cpp usage is '-md <sidecar> --spec-type draft-dspark' (present in v0.5.0 arg.cpp). There are no MLX text drafters. The Mac speedup (M4 Max, 1.2B, mean 2.54x) was measured with F16 target and drafter.
+[NEW-LLAMACPP-VERSION] new | impact=medium p1=True
+   llama.cpp now publishes semver releases alongside its bNNNNN build tags: v0.1.0 through v0.5.0. v0.5.0 was published 2026-09-23 as GitHub 'latest'. Its annotated tag points to commit 7fe450e19305b828c199d602c23a8337aaa1f03b, which is exactly the Homebrew stable revision. Nightly builds continue (b11235 on 2026-09-28). v0.5.0 is 1474 commits ahead of the QAD validation revision 74ade527 (2026-06-16). It includes the LFM2/LFM2.5 chat handler and the DSpark spec type.
+[NEW-COMMUNITY-REFS] new | impact=low p1=False
+   unsloth/LFM2.5-1.2B-Instruct-GGUF (sha b01cc872): UD-Q2..Q8_K_XL. UD-Q4_K_XL is 730895584 B, the same size as Q4_K_M. bartowski/LiquidAI_LFM2.5-1.2B-Instruct-GGUF (sha f340a9ed): imatrix quants IQ2_M 434132320 through Q8_0, plus imatrix.gguf 1161536. mlx-community/LFM2.5-1.2B-Instruct-OptiQ-4bit (sha b526e9aa): sensitivity-driven mixed-precision MLX, 859866886 B. mlx-community OptiQ-4bit also exists for 230M, 350M, 1.2B-Thinking, 2.6B and 8B-A1B. unsloth has GGUFs for 230M, 1.2B-Instruct, 1.2B-Thinking and 8B-A1B, but none for 350M or 2.6B.
+
+================= lfm_vl_dspark
+[V1] confirmed | impact=medium p1=False
+   Both exist, ungated, lfm1.0. 450M-GGUF (sha 1abed04b, lastMod 2026-08-24) has Q4_0 219,311,264 / Q4_K_M 229,313,568 / Q5_K_M 260,377,632 / Q6_K 293,383,200 / Q8_0 379,219,104 / F16 711,486,624 / BF16 711,486,496 / F32 1,420,324,000; mmproj F16 189,126,080 / BF16 190,305,664 / Q8_0 102,815,168 / F32 376,952,256. 1.6B-GGUF (sha 36fc16bc, lastMod 2026-08-24) has Q4_0 695,752,480 / Q4_K_M 730,896,256 / Q5_K_M 843,356,032 / Q6_K 962,844,544 / Q8_0 1,246,254,880 / F16=BF16 2,343,327,520; mmproj F16 853,993,856 / BF16 855,763,328 / Q8_0 583,109,888. MLX: 450M has official LiquidAI/LFM2.5-VL-450M-MLX-{4,5,6,8bit,bf16}. 1.6B has NO LiquidAI MLX repo; its card links mlx-community/LFM2.5-VL-1.6B-8bit (
+[V2] confirmed | impact=medium p1=False
+   LiquidAI/LFM2.5-VL-3B: createdAt 2026-08-11T22:54:10Z; blog dated AUG 12, 2026; sha 35a118d9, lastMod 2026-09-24 (commit 'Add link to DSpark drafter'); config updated 2026-08-31. 3,123,483,888 params BF16; backbone LFM2.5-2.6B-Base; 32,768 context; vocab 128,000. Official GGUF LiquidAI/LFM2.5-VL-3B-GGUF (sha 6f730e9a, re-uploaded 2026-08-31 'Update GGUFs'): Q4_0 1,593,894,944 / Q4_K_M 1,674,455,072 / Q5_K_M 1,939,744,800 / Q6_K 2,221,615,136 / Q8_0 2,874,779,680 / F16=BF16 5,403,158,560; mmproj F16 853,993,952 / BF16 855,763,424 / Q8_0 583,109,984. Official MLX repos 4bit / 5bit / 6bit / 8bit / bf16 (created 2026-08-10). The 8bit repo (sha 8ae3db88) is 3,718,720,809 bytes, affine, group size
+[V3] changed | impact=medium p1=False
+   1.2B-Instruct-DSpark: 295.7M params (safetensors.total 295,725,953), BF16, block_size 9, 5 full-attention layers, vocab 65,536, targets LFM2.5-1.2B-Instruct, file 591,458,386 bytes (sha 4876d048, lastMod 2026-08-20). 2.6B-DSpark: 327.7M (327,707,521), BF16, block 9, 5 layers, vocab 128,000 (sha 458cedab). The 327.7M figure applies to 2.6B and 8B-A1B only. Both drafters report model_type 'qwen3' with architecture Lfm2DSparkDraftModel, markov_rank 256 and the confidence head enabled.
+[V4] partially_confirmed | impact=medium p1=False
+   Blog dated SEP 24, 2026; HF repo created 2026-09-18 (probably private until release), lastMod 2026-09-24 (sha af77e930). 279.5M params (279,468,801, BF16), 4 attention layers, trained block size 9, vocab 128,000. The flags differ by runtime:
+- `--draft-model` and `--draft-block-size 8` are MLX-VLM flags (>=0.7.2, `--temperature 0` required).
+- llama.cpp needs the separate sidecar LiquidAI/LFM2.5-VL-3B-DSpark-GGUF (F16 only, 567,205,280 bytes) with `-md`/`-hfd`, `--spec-type draft-dspark`, `--spec-draft-n-max 8` (recommended on Apple), and the target plus mmproj from LFM2.5-VL-3B-GGUF.
+- SGLang >=v0.5.19: `--speculative-algorithm DSPARK --speculative-dspark-block-size 9`.
+The card says 'exact
+[V5] confirmed | impact=medium p1=False
+   This is stated for the VL-3B DSpark release. The text-DSpark blog and cards do not say it, though they measured FP16 GGUF on M4 Max and BF16 on H100. The text DSpark GGUF cards also ship Q8_0 and Q4_K_M drafters and say target quantization is independent of the draft file.
+[NEW-1] new | impact=low p1=False
+   DSpark (Cheng et al., DeepSeek/PKU, arXiv 2607.05147, 2026-07-06) is 'Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation'. A DFlash-style parallel block drafter reads target hidden states from selected target layers (dflash_config.target_layer_ids). It adds a low-rank (rank 256) Markov head that biases each block position's logits using the previous token, which reduces the acceptance decay seen in pure DFlash. A confidence head predicts per-position acceptance, which can be used to prune a block. The target verifies every proposal, so output is lossless under greedy decoding. Liquid's drafters are Qwen3-style attention-only (5 layers for text, 4 for VL-3B) and sha
+[NEW-2] new | impact=medium p1=False
+   Official GGUF sidecars exist for all four drafters.
+- LiquidAI/LFM2.5-1.2B-Instruct-DSpark-GGUF: F16 593,886,752 / Q8_0 316,669,472 / Q4_K_M 175,848,992.
+- LiquidAI/LFM2.5-2.6B-DSpark-GGUF: F16 663,691,776 / Q8_0 356,491,776 / Q4_K_M 199,680,512.
+- LiquidAI/LFM2.5-8B-A1B-DSpark-GGUF: F16 663,691,104 / Q8_0 356,491,104 / Q4_K_M 199,679,840.
+- LiquidAI/LFM2.5-VL-3B-DSpark-GGUF: F16 only, 567,205,280.
+The sidecars carry no embeddings or LM head, so each must be paired with its matching target GGUF. Liquid publishes no MLX-converted drafters; MLX-VLM loads the HF BF16 safetensors drafter directly. Community MLX conversions exist only for VL-3B (DJLougen/LFM2.5-VL-3B-DSpark-MLX-{bf16,8bit,4bit}, 
+[NEW-3] new | impact=high p1=False
+   Three PRs matter:
+- #25173 'spec: add DSpark speculative decoding' (wjinxu): merged 2026-07-28T11:43:28Z, merge commit 84075273c82f7681d43436b692073cbd4ab15fe9. First tag containing it: b10164 (2026-07-28); b10160-b10163 were never tagged. Generic DSpark, Qwen3 targets only.
+- #27383 'spec : support DSpark for LFM2 models' (tdakhran): merged 2026-08-20T14:36:58Z, commit 07822bddf80d73f1168e592c52e69caaff820f9c. Adds partial rollback of LFM2 recurrent state. First tag b10541; first semver release v0.2.0 (2026-08-21). A maintainer, answering issue #27528, said LFM2 DSpark needs 'at least v0.2.0 or b10541'.
+- #29339 'convert : allow vision target for DFlash/DSpark' (fixes double rope reordering
+[NEW-4] new | impact=high p1=True
+   llama.cpp now publishes semver releases: v0.2.0 (2026-08-21), v0.3.0 (08-25), v0.4.0 (09-04), v0.4.1 (09-14), v0.5.0 (2026-09-23). The bNNNN builds continue but are marked prerelease; the newest is b11235 (2026-09-28). The Homebrew stable formula is 0.5.0, from git tag v0.5.0, revision 7fe450e19305b828c199d602c23a8337aaa1f03b ('llama.cpp : bump version to 0.5.0 (#29333)', which is the b11146 commit). v0.5.0 includes #25173 and #27383. Its lfm2 graph captures t_layer_inp, the layer inputs the drafter reads, so LFM2 DSpark should run; not tested at runtime.
+[NEW-5] new | impact=high p1=False
+   Issue #25618 (open, 27 comments) reports that greedy output with draft-dspark or draft-mtp diverges from vanilla greedy when the target is quantized (Q4_K_M; also Q8_0 on Metal on an M1 Max). BF16 targets match. The cause is a batch-invariance difference: batched verify kernels do not compute exactly what single-token decode computes (on Metal, mul_mv vs mul_mv_ext). It still reproduces on v0.5.0 (report dated 2026-09-26). The harness should measure output equality per run, not assume it, and label llama.cpp DSpark results on quantized targets accordingly.
+[NEW-6] new | impact=medium p1=False
+   Neither runtime has a hard rule requiring a 16-bit target.
+- llama.cpp PR #25173 says the target may be quantized and advises keeping the draft BF16.
+- Liquid's text GGUF cards: draft Q8_0 costs -2% accept length and Q4_K_M -3%; 'sub-4-bit draft quants measurably hurt'; target quant is 'independent of this file'.
+- VL-3B drafter: only F16 GGUF, and all published numbers are 16-bit.
+- MLX-VLM: DSpark is greedy only (temperature=0). Its exact verify path is meant to match one-token decode for every supported weight format, including quantized ones.
+- Issue #27528 (resolved by upgrading to v0.2.0) shows a Q4_K_M target with an F16 draft running on Apple Silicon.
+[NEW-7] new | impact=high p1=False
+   mlx-lm does not support DSpark or DFlash. The main tree has no dspark/dflash code; GitHub search finds no DSpark issues or PRs; the only DFlash item is feature request #1135, still open. Its only speculative path is classic autoregressive `--draft-model` / `--num-draft-tokens`. The latest mlx-lm release is 0.31.3 (PyPI and GitHub, 2026-04-22), though the repo is still active. Text LFM2.5 DSpark on MLX is available through mlx-vlm instead:
+- PR #1980 (LFM2.5 DSpark) and PR #1987 (exact LFM2/LFM2-MoE verification) merged 2026-08-21; first in v0.6.16.
+- Usage: `mlx_vlm.generate --model LiquidAI/LFM2.5-2.6B --draft-model LiquidAI/LFM2.5-2.6B-DSpark --temperature 0`.
+- The 1.2B-Instruct pairing i
+[NEW-8] new | impact=medium p1=False
+   mlx-vlm latest is 0.7.3 (PyPI 2026-09-24, MIT, requires Python >=3.10); 0.7.2 came out 2026-09-21. v0.7.2 adds PR #2280 (lfm2_vl inherits the text LFM2 language model, enabling DSpark with byte-identical greedy output) and PR #2266 (fixes the LFM2-VL/LFM2.5-VL vision tower and preprocessing). A DSpark drafter is recognised from its markov_rank field and routed to the dflash path; `--draft-kind` choices are dflash, eagle3 and mtp.
+[NEW-9] new | impact=medium p1=False
+   MLX-VLM's `--draft-block-size` counts verify rows including the anchor. The default is 8 rows, i.e. 7 proposals, because 9 or 10 rows pad to 16 and run slower; the trained width is `--draft-block-size 10`. llama.cpp's `--spec-draft-n-max` is clamped to the trained block_size of 9. Liquid recommends n-max 8 on Apple for VL and uses n-max 10 (clamped to 9) for the text drafters. 'Block 8' is therefore not the same setting in the two runtimes; log draft_n and accepted counts per step to compare them.
+[NEW-10] new | impact=medium p1=False
+   Official drafters exist only for LFM2.5-1.2B-Instruct, LFM2.5-2.6B, LFM2.5-8B-A1B and LFM2.5-VL-3B. There are none for LFM2.5-VL-450M, VL-1.6B, 350M, 230M or 1.2B-Thinking. For 8B-A1B the card reports only a 1.18x mean speedup on M4 Max. llama.cpp issue #28614 (open) reports DSpark with the 8B-A1B MoE target crashing at graph_reserve (CPU backend, build 10853); dense models are unaffected. The tugot17/* repos are pre-release community experiments, not official.
+[NEW-11] new | impact=medium p1=False
+   Vision encoders:
+- 450M: SigLIP2 NaFlex shape-optimized 86M (siglip2_vision_model, 12 layers, hidden 768); 85,843,200 params counted.
+- 1.6B and 3B: SigLIP2 NaFlex shape-optimized 400M (27 layers, hidden 1152, intermediate 4304; the 3B config references google/siglip2-so400m-patch16-naflex); 412,649,712 params counted.
+The projector is a 2-layer MLP (linear_1, GELU, linear_2, with bias, no layernorm) applied after 2x2 pixel-unshuffle (downsample_factor 2):
+- 450M: 3072 -> 2048 -> 1024 (8,391,680 params).
+- 1.6B and 3B: 4608 -> 2048 -> 2048 (13,635,584 params).
+Patch size is 16, so a 512x512 tile gives 1024 patches and 256 tokens. The 1.6B and 3B mmproj GGUFs are nearly identical in size (abo
+[NEW-12] new | impact=high p1=False
+   HF processor_config.json is the same for all three models: Lfm2VlImageProcessorFast with min_image_tokens 64, max_image_tokens 256, do_image_splitting true, min_tiles 2, max_tiles 10, tile_size 512, use_thumbnail true, max_num_patches 1024, max_pixels_tolerance 2.0, downsample_factor 2. Resample is 2 (bilinear) for 450M/1.6B and 3 (bicubic) for 3B. All of these can be overridden per call in transformers.
+llama.cpp (present in v0.5.0 and master):
+- `--image-min-tokens N` / `--image-max-tokens N` (env LLAMA_ARG_IMAGE_MIN_TOKENS / MAX_TOKENS) and `--mtmd-batch-max-tokens`.
+- LFM2 defaults are hard-coded to 64/256.
+- Tiling constants are compile-time (min_tiles 2, max_tiles 10, tile 512, toleran
+[NEW-13] new | impact=medium p1=False
+   LiquidAI/LFM2.5-VL-3B-MLX-8bit's processor_config.json has image_processor_type Lfm2VlNumpyImageProcessor with do_image_splitting false and use_thumbnail false. The 450M-MLX preprocessor_config and mlx-community 1.6B-8bit have tiling on. mlx-vlm >=0.7.2 re-applies the official tiling defaults unless the user overrides them. MLX repos quantize only the LM (affine, group size 64); the 3B-8bit keeps 426.5M BF16 params (vision tower plus projector), whereas GGUF mmproj comes in F16, BF16 or Q8_0. The harness must pin the mlx-vlm version and log the effective tiling and vision precision to keep the llama.cpp vs MLX comparison fair.
+[NEW-14] new | impact=medium p1=False
+   - 450M and 1.6B: text temperature 0.1, min_p 0.15, repetition_penalty 1.05. Vision: max_image_tokens 256 with do_image_splitting on; min_image_tokens is 64 on the 1.6B card, but the 450M card says 32 while its processor_config says 64. The GGUF cards use `--temp 0.1 --min-p 0.15 --repeat-penalty 1.05`.
+- 3B: temperature 0.2, top_k 50, repetition_penalty 1.0 (generation_config.json: do_sample true); vision settings come from processor_config.json.
+- DSpark runs need temperature 0 on MLX-VLM.
+- 3B chat format is ChatML-like; tools use Pythonic calls between `<|tool_call_start|>` and `<|tool_call_end|>`.
+- The 1.6B-GGUF card example wrongly uses `-hf LiquidAI/LFM2.5-VL-3B-GGUF` (copy-paste erro
+[NEW-15] new | impact=low p1=False
+   Every repo inspected is ungated and public, with license 'other' / license_name lfm1.0, i.e. the LFM Open License v1.0. It is Apache-like, but commercial use is licensed only for entities below $10M annual revenue; qualified non-profits doing non-commercial or research work are exempt from that threshold. The VL-3B and DSpark GGUF LICENSE files have the same text (differences are whitespace only). Third-party MLX repos (mlx-community, DJLougen) carry the same lfm1.0 license tag.
+[NEW-16] new | impact=low p1=False
+   These are vendor numbers at 16-bit, greedy decoding.
+- VL-3B on M5 Max with MLX-VLM at block 8: decode 2.30-3.13x, end-to-end 1.56-2.62x.
+- VL-3B on M3 Ultra with llama.cpp at block 8: decode 1.57-2.14x.
+- Text drafters on M4 Max, Metal, FP16 GGUF: 1.2B-Instruct 2.54x mean (138 -> 350 tok/s), 2.6B 2.27x, 8B-A1B 1.18x.
+The VL drafter adds 8.9% to the deployed parameter count (blog). This host is a base M5 with 16 GB, so the vendor numbers do not transfer directly.
+
+================= gemma4
+[G1] confirmed | impact=high p1=False
+   Lineup is exactly E2B, E4B, 12B ('Unified', encoder-free), 26B A4B (MoE), 31B. Repos google/gemma-4-{E2B,E4B,12B,26B-A4B,31B}-it-qat-q4_0-gguf; each = 1 LLM gguf + 1 mmproj (mmproj included). Bytes: E2B gemma-4-E2B_q4_0-it.gguf 3,349,516,256 + gemma-4-E2B-it-mmproj.gguf 986,833,664; E4B gemma-4-E4B_q4_0-it.gguf 5,154,941,280 + gemma-4-E4B-it-mmproj.gguf 991,552,256; 12B gemma-4-12b-it-qat-q4_0.gguf 6,975,879,296 + mmproj-gemma-4-12b-it-qat-q4_0.gguf 175,115,616; 26B-A4B gemma-4-26B_q4_0-it.gguf 14,439,363,584 + gemma-4-26B-it-mmproj.gguf 1,194,828,160; 31B gemma-4-31B_q4_0-it.gguf 17,651,001,568 + gemma-4-31B-it-mmproj.gguf 1,200,726,368. Not pure Q4_0: token_embd and per_layer_token_embd ar
+[G2] confirmed | impact=medium p1=False
+   google/gemma-4-E2B-it-qat-q4_0-unquantized (1 safetensors, 10,208,852,878 B; 5,104,297,539 params), google/gemma-4-E4B-it-qat-q4_0-unquantized (15,882,477,468 B; 7,941,100,874), google/gemma-4-12B-it-qat-q4_0-unquantized (23,919,549,408 B; 11,959,730,224), google/gemma-4-26B-A4B-it-qat-q4_0-unquantized (2 shards, 51,612,009,916 B), google/gemma-4-31B-it-qat-q4_0-unquantized (2 shards, 62,546,338,248 B). Drafters: google/gemma-4-{E2B,E4B,12B,26B-A4B,31B}-it-qat-q4_0-unquantized-assistant. Also w4a16 compressed-tensors QAT: google/gemma-4-{E2B,E4B,12B,31B}-it-qat-w4a16-ct (no 26B).
+[G3] partially_confirmed | impact=medium p1=False
+   wNa8o8 exists for E2B and E4B only, but the official artifacts are HF safetensors, not .litertlm: google/gemma-4-E2B-it-qat-mobile-transformers (model.safetensors 2,458,111,846 B), google/gemma-4-E2B-it-qat-mobile-ct (2,671,733,574 B), google/gemma-4-E4B-it-qat-mobile-transformers (3,525,094,516 B), google/gemma-4-E4B-it-qat-mobile-ct (3,734,269,116 B). quantization_config quant_method='gemma': mixed 2/4/8-bit. E2B: lm_head/embed_tokens 2-bit, PLE 4-bit, MLP layers 0-14 4-bit, later MLP 2-bit, attention 4-bit, per-layer gates 8-bit, vision 8-bit. The 'Gemma 4 QAT Mobile' collection holds only these 4 repos. LiteRT files: litert-community/gemma-4-E2B-it-litert-lm: gemma-4-E2B-it.litertlm 2,58
+[G4] confirmed | impact=medium p1=False
+   Drafters are the '-assistant' repos: google/gemma-4-{E2B,E4B,12B,26B-A4B,31B}-it-assistant (BF16), with QAT versions google/gemma-4-*-it-qat-q4_0-unquantized-assistant. Arch Gemma4AssistantForCausalLM. E4B drafter: 4 layers, hidden 256, 78,779,908 params, 159,138,208 B. E2B: 77,993,476 params (157,565,344 B QAT). 12B: 422,856,964 params (845,719,296 B). 26B: 419,711,236. 31B: 469,518,596. llama.cpp shares the target's KV cache with the drafter. Google publishes no GGUF drafter. ggml-org publishes QAT-derived mtp-*-Q4_0.gguf files (see NEW-GGMLORG-QAT). Exact statement: 'the assistant model must also be a QAT checkpoint with the same precision'. Drafter memory counts toward the budget.
+[G5] partially_confirmed | impact=high p1=False
+   Repos exist: mlx-community/gemma-4-{E2B,E4B,12B}-it-qat-4bit (created 2026-06-05, also 5/6/8bit, bf16, mxfp4/8, nvfp4 variants). config.json quantization = {bits:4, group_size:64, mode:affine}. Correction: every MLP gate/up/down projection is overridden to 8-bit gs64 (105/126/144 overrides = 35/42/48 layers x 3), and vision/audio towers stay BF16 unquantized, so these are mixed 4/8-bit, not a 4-bit analogue of Q4_0. Sizes: E2B 4,329,240,325 B; E4B 6,798,307,742 B (MLP U32 3.30 GB, PLE 4-bit 1.41 GB + 0.18 GB scales/biases, audio 0.61 GB, vision 0.33 GB); 12B 10,987,772,430 B. The card declares no base_model or license. Lineage from QAT-unquantized is inferred from matching param counts (E4B 
+[G6] confirmed | impact=medium p1=False
+   Gemma 4 support arrived in LiteRT-LM v0.10.1 (2026-04-03). v0.11.0 (2026-05-07) notes: 'Gemma 4 Multi-token Prediction (MTP) Support'. The drafter ships inside the .litertlm: the README says re-download files fetched before May 5, 2026 to use speculative decoding, available on CPU and GPU on Mobile and Desktop. litert-community repos: gemma-4-{E2B,E4B,12B,26B-A4B,31B}-it-litert-lm. 12B .litertlm 6,883,278,368 B; 26B/31B are GPU/web only (15,786,524,672 / 19,217,989,632 B). Latest LiteRT-LM release is v0.17.1 (2026-09-16).
+[NEW-LICENSE-GATING] new | impact=medium p1=False
+   No Gemma 4 repo under google/ or litert-community is gated (API gated=false), so the user does not need to accept a license manually. cardData.license=apache-2.0, license_link https://ai.google.dev/gemma/docs/gemma_4_license (Apache 2.0). GGUF metadata general.license=apache-2.0. Note: Gemma 4 is not under the old Gemma Terms of Use license, though the Prohibited Use Policy page is still linked. Some mlx-community repos mislabel the license as 'gemma'.
+[NEW-ARCH] new | impact=medium p1=False
+   E2B: 2.3B effective, 5.1B with embeddings; 35 layers; SWA 512; ctx 128K; pattern 4 local:1 global (ssssF x7); last 20 layers share KV (only 15 hold KV); KV heads 1; head_dim 256, global 512. E4B: 4.5B effective, 8B with embeddings; 42 layers; SWA 512; ctx 128K; 5:1 (sssssF x7); 18 KV-shared (24 hold KV); KV heads 2. 12B Unified: 11.95B; 48 layers; SWA 1024; ctx 256K; 5:1; no KV sharing; global layers K=V with 1 KV head; no PLE; image/audio via linear projections (mmproj 175 MB). 26B A4B: 25.2B total/3.8B active, 30 layers, 128 experts (8 active + 1 shared). 31B: 30.7B, 60 layers. Vision encoder ~150M (E2B/E4B), ~550M (26B/31B); audio ~300M (E2B/E4B). PLE table: E4B [262144 x 10752], E2B [262
+[NEW-PLE-RESIDENCY] new | impact=high p1=False
+   llama.cpp v0.5.0 flags per_layer_token_embd TENSOR_READ_LAZY. CLI -lzm/--lazy-mode {on,auto,off}, default auto, which lazy-reads only tensors >4 GiB and requires mmap. Google QAT PLE sizes (E4B 2.31 GB, E2B 1.93 GB, Q6_K) are under the threshold, so by default PLE is fully resident; set -lzm on to read rows from disk on demand. Added in PR #27794 (merged 2026-08-27, b10653, in v0.4.0+). The PR measured E4B Q4_K_M peak RSS falling 7.37 to 6.16 GB, with tg -8 to -11%. MLX (mlx-lm main gemma4_text.py, mlx-vlm gemma4/language.py) loads embed_tokens_per_layer as a normal nn.Embedding with no lazy or offload path, so it is fully resident. LiteRT-LM memory-maps embeddings: E2B README says 'the runt
+[NEW-LLAMACPP-GEMMA4] new | impact=medium p1=False
+   #21309 'model: support gemma 4 (vision + moe, no audio)' merged 2026-04-02 (b8637). Audio #21421 (b8766). Gemma4 specialized chat/tool parser #21418 (2026-04-04). 12B Unified #24077 (b9493, 2026-06-03). Gemma4 MTP #23398 (31B/26B; b9549, 2026-06-07). E2B/E4B assistants #24282 (b9568, 2026-06-08): usage --model-draft <mtp.gguf> --spec-type draft-mtp --spec-draft-n-max N. All of these are in v0.5.0.
+[NEW-LLAMACPP-SEMVER] new | impact=high p1=True
+   Not odd. llama.cpp moved to semver tags: v0.1.x were prereleases (v0.1.2 2026-08-18); v0.2.0 (2026-08-21), v0.3.0 (08-25), v0.4.0 (09-04), v0.4.1 (09-14) and v0.5.0 (2026-09-23) are full releases. GitHub releases/latest = v0.5.0, whose commit 7fe450e19305 = build b11146. bNNNNN builds (now b11235) are marked prerelease. Pin v0.5.0/b11146 in provenance.
+[NEW-LLAMACPP-GGUF-SAMPLING] new | impact=medium p1=True
+   Google QAT GGUFs embed general.sampling.temp=1.0, top_p=0.95, top_k=64. llama.cpp v0.5.0 common.cpp applies general.sampling.* keys as defaults unless the user sets them. The harness must pass explicit sampling params on every runtime, or the runtimes will silently differ.
+[NEW-MLX-VERSIONS] new | impact=medium p1=False
+   mlx-lm: Gemma 4 added in #1093 (2026-04-04), first released in v0.31.2 (2026-04-07). Tool parser #1105 is also in v0.31.2. The latest PyPI/GitHub release is still 0.31.3 (2026-04-22); main is 131 commits ahead. gemma4_unified (12B) remapping exists only on main, so PyPI 0.31.3 cannot load 12B. The Gemma 4 MTP assistant PR #1276 is still open, so mlx-lm has no Gemma 4 MTP. mlx-vlm: Gemma 4 (vision, audio, MoE) #890 in v0.4.3 (2026-04-02); MTP drafter #1112 in v0.5.0 (2026-05-06); 12B Unified #1267 in v0.6.1 (2026-06-03). Latest mlx-vlm is 0.7.3 (2026-09-24, requires_python>=3.10); latest mlx is 0.32.2 (2026-08-25).
+[NEW-SAMPLING] new | impact=medium p1=False
+   Model card 'Best Practices': temperature=1.0, top_p=0.95, top_k=64, 'standardized sampling configuration across all use cases'. generation_config.json: do_sample=true with the same values. The model card and Google docs say nothing about greedy decoding. MTP docs claim 'exact same quality as standard autoregressive generation'. mlx-community READMEs use --temperature 0.0 in their examples (not vendor guidance).
+[NEW-TOOLFORMAT] new | impact=high p1=False
+   Turns use <|turn>{system|user|model}\n ... <turn|>. Tool declarations sit inside the system turn as <|tool>declaration:NAME{description:<|"|>..<|"|>,parameters:{...}}<tool|>. The model emits <|tool_call>call:NAME{key:<|"|>str<|"|>,n:5}<tool_call|>, with strings delimited by the <|"|> token (id 52) rather than JSON quotes, and keys unquoted. Results: <|tool_response>response:NAME{key:value}<tool_response|>. Token ids: <|tool> 46, <tool|> 47, <|tool_call> 48, <tool_call|> 49, <|tool_response> 50, <tool_response|> 51, <|think|> 98, <|channel> 100, <channel|> 101, <|turn> 105, <turn|> 106. generation eos = [1 <eos>, 106 <turn|>, 50 <|tool_response>]. Thinking is on when <|think|> starts the syst
+[NEW-CHAT-TEMPLATE-DRIFT] new | impact=high p1=False
+   Google's canonical template was fixed on 2026-07-15 (commit 6ea8ce9d: 'null handling, reasoning preservation, turn-tag balance'); its header says Published 2026-07-09, 'Fixed tool-calling loops'. The official QAT GGUFs (lastModified 2026-07-17) embed this template. mlx-community qat-* repos (2026-06-05) ship an older template (16,804 B, no header); litert-community ships an 11,995 B template. For fairness, load the same template (google/gemma-4-E4B-it@ee0ef602 chat_template.jinja) into every runtime.
+[NEW-GGMLORG-QAT] new | impact=medium p1=False
+   ggml-org/gemma-4-E4B-it-GGUF (sha b8093469): gemma-4-E4B-it-Q4_0.gguf 4,590,807,392 B, built from google/...-qat-q4_0-unquantized@476025a0 with 'llama-quantize --pure --tensor-type ^token_embd=q8_0 Q4_0'. So PLE is plain Q4_0, not Q6_K, and the file differs from Google's official GGUF. mtp-gemma-4-E4B-it-Q4_0.gguf 59,678,240 B is built from the QAT assistant @27f8d204 (--pure Q4_0). It also ships BF16/Q8_0 builds from non-QAT sources and mmproj BF16 991,552,256 / Q8_0 559,874,816. The E2B repo (sha b4243c15) has the same layout: Q4_0 2,841,481,184 B; mtp Q4_0 59,235,872 B. This is the only first-party-adjacent source for a QAT-matched GGUF drafter.
+[NEW-LITERT-VERSION] new | impact=low p1=False
+   Latest LiteRT-LM release is v0.17.1 (2026-09-16). Earlier: v0.17.0 (09-09), v0.16.1 (08-18), v0.16.0 (08-11), v0.15.0 (2026-08-04). So the B3 statement is stale.
+[NEW-DATES] new | impact=low p1=False
+   Gemma 4 launched 2026-04-02 (blog datePublished). MTP drafters 2026-05-05. 12B released ~2026-06-03. QAT release 2026-06-05 (blog datePublished; the QAT GGUF repos for E2B/E4B/26B/31B were created 2026-05-01). The technical report is arXiv 2607.02770.
+
+================= qwen_others
+[Q1] confirmed | impact=medium p1=False
+   Qwen/Qwen3.5-{0.8B,2B,4B,9B} (+ -Base variants). Public release 2026-03-02 (HF createdAt 2026-02-26..28 = private repo creation; lastModified 2026-03-02). license apache-2.0, gated=false. safetensors.total incl. vision+MTP: 873,438,784 / 2,274,069,824 / 4,659,865,088 / 9,653,104,368 params.
+[Q2] confirmed | impact=medium p1=False
+   All four are Qwen3_5ForConditionalGeneration, pipeline image-text-to-text, with image and video tokens. Vision encoder depth is 12 (0.8B), 24 (2B/4B) and 27 (9B). The checkpoints hold 153 / 297 / 297 / 333 visual tensors. llama.cpp mmproj BF16 is 671,372,992 B (2B), 675,569,344 B (4B) and 921,705,024 B (9B) in the unsloth repos.
+[Q3] changed | impact=high p1=False
+   Only 4B and 9B think by default; 0.8B and 2B default to NON-thinking. For 4B/9B, the template opens '<think>\n' unless enable_thinking is false, in which case it emits an empty '<think>\n\n</think>\n\n'. For 0.8B/2B it emits the empty think block unless enable_thinking is true. Qwen does not officially support /think or /nothink, and there are no separate Instruct or Thinking repos (only -Base). How to set it per runtime: (a) vLLM/SGLang use chat_template_kwargs {enable_thinking:false}. (b) llama.cpp v0.5.0 uses '-rea/--reasoning on|off|auto'; setting enable_thinking through --chat-template-kwargs still works but logs a deprecation warning. (c) mlx_lm.generate uses --chat-template-config '{"
+[Q4] confirmed | impact=medium p1=False
+   All sizes use a 3:1 linear-to-full attention ratio (text_config.full_attention_interval=4), and the full_attention layers are layer_types indices 3,7,11,... . The 0.8B and 2B have 24 layers: 18 linear_attention (Gated DeltaNet) and 6 full_attention at [3,7,11,15,19,23]. The 4B and 9B have 32 layers: 24 linear and 8 full at [3,7,...,31]. All are dense FFN (the README's MoE line refers to the larger models). GDN settings: linear_conv_kernel_dim=4, key_head_dim=value_head_dim=128, 16 QK heads, and 16 V heads (0.8B/2B) or 32 V heads (4B/9B). Full attention: head_dim 256, Q/KV heads 8/2 (0.8B/2B) and 16/4 (4B/9B), partial_rotary_factor 0.25 (mRoPE), max_position_embeddings 262144. Word embeddings
+[Q5] changed | impact=medium p1=False
+   Qwen3.6 has 35B-A3B (2026-04-16) and a 27B DENSE model (2026-04-22), each with an FP8 build. Qwen3.8 also shipped: 27B (HF 2026-08-05, news 2026-08-14, Apache-2.0), 2.4T-A95B (2026-08-12), and Flash-Next (2026-08-24; about 180B params, model_type qwen4_exp, license 'other'). There is no Qwen3.7 or Qwen4 repo, and no Qwen3.6/3.8 model of 10B or less. The only new small Qwen-org LLM is Qwen/Qwen-Drive-1.0-4B (2026-08-27), a driving-domain fine-tune of Qwen3.5-4B. Qwen3.5 small therefore remains the latest general small Qwen. The GitHub repo QwenLM/Qwen3.5 now redirects to QwenLM/Qwen3.8.
+[Q6] partially_confirmed | impact=high p1=False
+   No official Qwen GGUF, MLX, AWQ, GPTQ or FP8 exists for 0.8B–9B; Qwen's GPTQ-Int4 and FP8 cover only 27B and up. The Qwen README says to 'Look for models ending with GGUF/MLX on Hugging Face Hub'. Unsloth is not the only source.
+- unsloth: imatrix (imatrix_unsloth.gguf_file present) plus UD Dynamic 2.0 quants.
+- bartowski: imatrix, quantized with b9222, MTP layers re-added 2026-05-19.
+- lmstudio-community: GGUF and MLX.
+- mlx-community: mlx-vlm conversions that keep vision, affine g64.
+- ggml-org (llama.cpp maintainers): 0.8B only.
+Sizes (bytes):
+- 2B: unsloth Q4_K_M 1,280,835,840 / UD-Q4_K_XL 1,339,752,704 / Q8_0 2,012,012,800 / mmproj-BF16 671,372,992 / F16 668,227,264. bartowski Q4_K_M 1,
+[Q7] confirmed | impact=medium p1=False
+   Config: text_config.mtp_num_hidden_layers=1 and mtp_use_dedicated_embeddings=false (there is no num_nextn_predict_layers key). Each checkpoint carries 15 mtp.* tensors; the README says 'MTP: trained with multi-steps'.
+- llama.cpp: YES since b9180 (PR #22673, merged 2026-05-16) via --spec-type draft-mtp. MTP loads from the same GGUF, so the GGUF must include the MTP tensors. Use the unsloth/Qwen3.5-{0.8B,2B,4B,9B}-MTP-GGUF repos (2026-05-13/16) or the bartowski re-uploads (2026-05-19). The original unsloth and lmstudio 2026-03-02 GGUFs predate MTP; they are smaller (4B Q4_K_M 2,740,937,888 vs MTP 2,834,975,040), so they very likely lack it.
+- mlx-lm: NO. PR #990 is open, other MTP PRs closed 
+[Q8] confirmed | impact=high p1=False
+   llama.cpp: arch 'qwen35' (plus qwen35moe and qwen4exp). Model support, including vision/mmproj, came in PR #19468 (merged 2026-02-10); the first build is b7990. The GGML_OP_GATED_DELTA_NET op came in PR #19504 (2026-03-07; CPU and CUDA). The Metal fused GDN kernel came via #20361 into #20340 (master 2026-03-11); first build b8299. In v0.5.0, Metal supports GDN when there is simdgroup reduction and S_v%32==0 (S_v=128 here). The non-fused GDN path was removed on 2026-08-28 (#27877). A GDN q/k normalization fix (#28068, merged 2026-09-06; affects qwen35) is in v0.4.1 and v0.5.0 but NOT v0.4.0, so pin v0.4.1 or later.
+mlx-lm: qwen3_5.py (text only, PR #869) from v0.30.7 (2026-02-12). mlx-vlm: mo
+[O1] confirmed | impact=low p1=False
+   No SmolVLM3 or newer exists anywhere on HF (HuggingFaceTB lists 84 models, the newest being nanowhale-100m on 2026-04-24). HuggingFaceTB/SmolVLM2-2.2B-Instruct is sha 482adb53, lastModified 2025-04-08, Apache-2.0, not gated. Official GGUF is ggml-org/SmolVLM2-2.2B-Instruct-GGUF: Q4_K_M 1,112,602,656 B, Q8_0 1,927,933,984 B, mmproj Q8_0 592,523,200 B, mmproj f16 872,303,680 B. MLX: mlx-community/SmolVLM2-2.2B-Instruct-mlx.
+[O2] confirmed | impact=low p1=False
+   No Phi-5 exists. microsoft/Phi-4-mini-instruct (sha cfbefacb, lastModified 2025-12-10, MIT, not gated) is still the latest Phi mini. Microsoft's 2026 Phi releases are Phi-4-reasoning-vision-15B (2026-01-23, above 10B) and Phi-Ground-Any. The official ONNX build is microsoft/Phi-4-mini-instruct-onnx (lastModified 2026-02-11); there is no official Phi-4-mini GGUF (Microsoft's GGUFs cover only Phi-3-mini and phi-4 14B). Microsoft's 2026 small agent models are Fara1.5-4B/9B, which are Qwen3.5 fine-tunes.
+[O3] confirmed | impact=low p1=False
+   No SmolLM4 exists. HuggingFaceTB/SmolLM3-3B (sha a07cc9a0, lastModified 2025-09-10, Apache-2.0) is current. Official GGUF is ggml-org/SmolLM3-3B-GGUF (Q4_K_M 1,915,305,312 B, Q8_0 3,275,574,624 B). Official ONNX is HuggingFaceTB/SmolLM3-3B-ONNX. The only 2026 SmolLM3 item is a GSM8K SFT demo (2026-04-03).
+[O4] confirmed | impact=low p1=False
+   No newer small Llama exists. meta-llama's newest models are Llama 4 Scout/Maverick (2025-04, 17B-active MoE) and guard models. Official quantized 3.2 builds are Llama-3.2-{1B,3B}-Instruct-{SpinQuant,QLORA}_INT4_EO8 (2024-10-23). Llama 3.2 repos are gated=manual under the llama3.2 license. Meta's 2026 LLM releases are meta-models/Muse-Glimmer-30B (2026-08-09, with GGUF; above 10B) and facebook/MobileMoE-S/M/L (2026-06; 0.67B–5.3B params, SFT and QAT variants, fair-noncommercial-research-license, gated=auto).
+[O5] new | impact=medium p1=False
+   Dates are HF createdAt.
+- IBM ibm-granite/granite-4.1-{3b,8b} (2026-04-06; official GGUF/FP8) and granite-4.2-{3b,8b} (2026-08-07; official GGUF, MLX q4/q8, FP8, MXFP4, NVFP4), both Apache-2.0. granite-vision-4.1-4b (2026-04-16; GGUF 2026-06-18).
+- NVIDIA nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 (2026-03-07; nemotron_h hybrid; official GGUF and FP8; license 'other').
+- Mistral: no new chat model of 10B or less in 2026. Ministral-3-3B/8B-Instruct-2512 predate the window (repos 2025-10-31, public Dec 2025; official GGUF, Apache-2.0). Only Shieldstral-1.0-3B (safety, 2026-07-16) is new.
+- Google: gemma-4-E2B/E4B (2026-03-02) and gemma-4-12B (2026-05-23), covered by another cluster.
+- Microsoft mic
+[NEW-1] new | impact=high p1=True
+   llama.cpp now cuts semver releases alongside its nightly bNNNN builds. v0.1.0 was tagged 2026-08-17, then v0.2.0 (08-21), v0.3.0 (08-25), v0.4.0 (09-04), v0.4.1 (09-14) and v0.5.0 (2026-09-23). v0.5.0 is commit 7fe450e1 ('llama.cpp : bump version to 0.5.0 (#29333)'), which the release notes map to nightly b11146. GitHub /releases/latest returns v0.5.0; the bNNNN builds are now flagged prerelease (latest b11235, 2026-09-28). Homebrew formula: versions.stable 0.5.0, urls.stable tag v0.5.0, revision 7fe450e1. The brew build includes Qwen3.5, MTP, DSpark and DFlash support and the GDN normalization fix.
+[NEW-2] new | impact=high p1=True
+   mlx-lm on PyPI is 0.31.3 (2026-04-22), which is also the latest GitHub release and tag, while main is active (last commit 3051e26b on 2026-09-28). Fixes made since then are unreleased. One is PR #1623 (merged 2026-08-18): it fixes a Qwen3.5/3.6 RMSNorm double shift when an MLX checkpoint still contains mtp.* tensors (v0.31.3 shifts norms whenever MTP keys are present). Pin either 0.31.3 or a main commit SHA and record it. mlx-vlm is 0.7.3 (2026-09-24, requires mlx>=0.32.2 and transformers>=5.14.0, and no longer depends on mlx-lm). mlx is 0.32.2 (2026-08-25), with wheels for macOS 14, 15 and 26 on arm64.
+[NEW-3] new | impact=medium p1=False
+   All settings below use min_p=0.0 and repetition_penalty=1.0.
+4B/9B:
+- Thinking, general: temperature=1.0, top_p=0.95, top_k=20, presence_penalty=1.5.
+- Thinking, precise coding: temperature=0.6, top_p=0.95, top_k=20, presence_penalty=0.0.
+- Non-thinking, general: temperature=0.7, top_p=0.8, top_k=20, presence_penalty=1.5.
+- Non-thinking, reasoning: the README contradicts itself. The Quickstart gives 1.0 / 0.95 / 20 / 1.5; Best Practices gives 1.0 / 1.0 / 40 / 2.0.
+0.8B/2B:
+- Non-thinking, text: 1.0 / 1.0 / 20 / presence 2.0.
+- Non-thinking, VL: 0.7 / 0.8 / 20 / 1.5.
+- Thinking, text: 1.0 / 0.95 / 20 / 1.5.
+- Thinking, VL or coding: 0.6 / 0.95 / 20 / 0.0.
+The 0.8B and 2B READMEs warn they are
+[NEW-4] new | impact=medium p1=False
+   The chat template tells the model to emit XML-style calls: <tool_call><function=NAME><parameter=ARG>value</parameter></function></tool_call>, which is not JSON. vLLM and SGLang use the tool-call parser 'qwen3_coder' and the reasoning parser 'qwen3'. The harness's own tool-call validator needs a parser for this format.
+[NEW-5] new | impact=low p1=False
+   Only the full-attention layers hold a KV cache. At F16, 4B/9B use 8 layers × 4 KV heads × 256 dim × 2 (K and V) × 2 B = 32 KiB per token, about 256 MiB at 8K context. 0.8B/2B use 6 × 2 × 256 × 2 × 2 = 12 KiB per token, about 96 MiB at 8K. On top of that each GDN layer keeps a fixed recurrent state: for 4B/9B, 32 V heads × 128 × 128 × 4 B ≈ 2 MiB per layer × 24 layers ≈ 48 MiB, plus conv state. Actual peak memory must still be measured.
+[NEW-6] new | impact=medium p1=False
+   Qwen/Qwen3-VL-{2B,4B,8B}-{Instruct,Thinking}-GGUF are OFFICIAL Qwen GGUFs (2025-10-31), and FP8 builds exist too; Qwen3.5 small has neither. Qwen3-VL-4B-Instruct-GGUF: Q4_K_M 2,497,281,664 B, Q8_0 4,280,406,144 B, mmproj Q8_0 453,974,304 B, mmproj F16 836,180,256 B. Qwen3-VL-2B-Instruct-GGUF: Q4_K_M 1,107,409,952 B, mmproj Q8_0 445,053,216 B. This matters for the rule 'best official low-bit release'.
+[NEW-7] new | impact=low p1=False
+   z-lab/Qwen3.5-4B-DFlash and 9B-DFlash (2026-03-05). The 4B drafter is 634,425,856 params (sha 9a1996cc, Apache-2.0, not gated). mlx-vlm v0.7.3 documents '--draft-model z-lab/Qwen3.5-4B-DFlash', and llama.cpp v0.5.0 has --spec-type draft-dflash. z-lab also publishes Qwen3.5-{0.8B,2B,4B,9B}-PARO repos. This could be an optional labelled config; the drafter's memory counts toward the budget.
+
+================= mac_runtimes
+[R1] partially_confirmed | impact=medium p1=False
+   All flags exist in tools/quantize/quantize.cpp usage(). Usage lines: 'usage: %s [--help] [--allow-requantize] [--leave-output-tensor] [--pure] [--imatrix] [--include-weights] [--exclude-weights] [--output-tensor-type] [--token-embedding-type] [--tensor-type] [--tensor-type-file] [--prune-layers] [--keep-split] [--override-kv] [--dry-run] [--max-buffer-size] model-f32.gguf [model-quant.gguf] type [nthreads]'. '--tensor-type tensor_name=ggml_type ... may be specified multiple times. example: --tensor-type attn_q=q8_0'. '--dry-run: calculate and show the final quantization size without performing quantization'. '--include-weights and --exclude-weights cannot be used together'. README says --ten
+[R2] confirmed | impact=medium p1=False
+   convert.py (main 3051e26 and v0.31.3): flags --hf-path/--model, --mlx-path, -q/--quantize, --q-group-size, --q-bits, --q-mode choices [affine, mxfp4, nvfp4, mxfp8] (default affine), --quant-predicate choices QUANT_RECIPES=[mixed_2_6, mixed_3_4, mixed_3_6, mixed_4_6], --dtype {float16,bfloat16,float32}, -d/--dequantize, --upload-repo, --trust-remote-code. Recipes raise 'Quant predicates only support affine quantization' if q_mode != affine. Predicate contract (utils.quantize_model): called as quant_predicate(path, module); returns bool (quantize or skip) or dict passed to to_quantized, e.g. {'group_size','bits','mode'}; dict saved per-path in config['quantization']. Custom predicate must go t
+[NEW-01] new | impact=high p1=False
+   mixed_quant_predicate_builder requires module paths containing 'down_proj'. Otherwise it raises ValueError('Model does not have expected keys for mixed quant.'). mlx_lm/models/lfm2.py MLP uses w1/w3/w2 (and attention out_proj), so no down_proj. The recipes cannot be used for LFM2 text; the knapsack/edge-layer recipes need a custom predicate keyed on w1/w2/w3, q/k/v_proj, out_proj, in_proj. ShortConv's nn.Conv1d kernel has no to_quantized, so it stays unquantized. LFM2.5-1.2B has tie_embedding=true, so there is no separate lm_head. Found by reading the code, not by running it.
+[NEW-02] new | impact=high p1=True
+   llama.cpp adopted semver (PR #26839 merged 2026-08-12). The GitHub 'latest' release is v0.5.0, published 2026-09-23T20:50:06Z, tag commit 7fe450e19305 ('llama.cpp : bump version to 0.5.0 #29333'). Its only asset is nightly-tag.txt = 'b11146'. Earlier: v0.4.1 2026-09-14, v0.4.0 09-04, v0.3.0 08-25, v0.2.0 08-21. Nightly b-builds are now marked prerelease and carry the binaries. b11146 (same commit 7fe450e) has llama-b11146-bin-macos-arm64.tar.gz (11,189,714 B) and xcframework.zip (58,177,795 B). Newest nightly is b11235, published 2026-09-28T16:46:17Z at master 6c7a87f7e5e5, with llama-b11235-bin-macos-arm64.tar.gz (11,758,274 B). The macOS arm64 build runs on a macos-26 runner with '-DGGML_M
+[NEW-03] new | impact=medium p1=True
+   Formula/l/llama.cpp.rb: url tag 'v0.5.0', revision 7fe450e19305b828c199d602c23a8337aaa1f03b, version_scheme 1, livecheck regex semver. The formula went from build-number versions ('llama.cpp 10520', 2026-08-20) to 'llama.cpp 0.2.0' (2026-08-21). version_scheme 1 lets 0.x sort above 10520. Bottles: arm64_golden_gate, arm64_tahoe, arm64_sequoia (+linux). Build flags: -DLLAMA_USE_SYSTEM_GGML=ON, -DBUILD_SHARED_LIBS=ON, -DLLAMA_BUILD_IS_DEV=OFF. It depends_on the separate 'ggml' formula, now v0.25.3 (built with GGML_BACKEND_DL=ON, GGML_NATIVE=OFF, GGML_CPU_ALL_VARIANTS=ON, BLAS; Metal default ON on arm64). The llama.cpp v0.5.0 tree itself bundles ggml 0.25.1. So the brew binary is not bit-identi
+[NEW-04] new | impact=high p1=True
+   ggml/CMakeLists.txt: option(GGML_METAL_EMBED_LIBRARY ... ${GGML_METAL}), so it is ON whenever Metal is ON, and GGML_METAL defaults ON on Apple. With EMBED on, the .metal sources are concatenated and .incbin'd as text, then compiled at runtime via newLibraryWithSource. Only the EMBED=OFF branch calls 'xcrun -sdk ... metal'. Metal 4 language version is set as a numeric constant ('MTLLanguageVersion4_0 is not present in older SDKs'), so older SDKs work. Host probe: CLT SDKs up to MacOSX15.5 (xcrun --show-sdk-version 15.5), and Metal/MetalKit/Foundation/Accelerate frameworks are present. /opt/homebrew/bin/cmake exists; Apple clang 17.0.0 present; no ninja. Expected result: a CLT + cmake build wo
+[NEW-05] new | impact=high p1=True
+   has_tensor = supportsFamily(MTLGPUFamilyMetal4). The tensor API is disabled unless the device name contains M5, M6, A19 or A20 ('tensor API disabled for pre-M5 and pre-A19 devices'); GGML_METAL_TENSOR_ENABLE forces it on and GGML_METAL_TENSOR_DISABLE forces it off. At init it test-compiles an mpp::tensor_ops matmul kernel (f16, then bf16). PR #27461 'metal: enable Metal 4.0 tensor API on M5+/A19+' (merged 2026-09-01) fixed the language version so the probe works. Its body says the fix affects prefill on M5 hardware with dedicated matmul units ('Neural Accelerators'). With EMBED_LIBRARY=OFF the prebuilt default.metallib lacks tensor kernels unless ggml-tensor.metallib is built (it needs a Met
+[NEW-06] new | impact=high p1=True
+   '--jinja, --no-jinja: whether to use jinja template engine for chat (default: enabled)'. So --jinja is now the default and doesn't need passing, though it's harmless. common/chat.cpp has specialized handlers: 'Using specialized template: LFM2' and 'LFM2.5 format detection: template uses plain "List of tools: [...]" with no special tokens'. Request fields: tools, tool_choice, parallel_tool_calls, parse_tool_calls, chat_template_kwargs, reasoning_format, reasoning_effort. Server flags: --reasoning [on|off|auto], --reasoning-budget N, --chat-template-file. An experimental '--tools' server flag exposes built-in agent tools (read_file, grep_search, ...); leave it off.
+[NEW-07] new | impact=medium p1=False
+   /v1/chat/completions accepts response_format {'type':'json_object'} or {'type':'json_object','schema':...} or {'type':'json_schema','schema':...}. The native /completion endpoint takes 'grammar' (GBNF) and 'json_schema'. CLI: --grammar, --grammar-file, -j/--json-schema, -jf/--json-schema-file. v0.5.0 notes: 'Improve JSON Schema and PEG handling'.
+[NEW-08] new | impact=medium p1=False
+   -ctk/--cache-type-k and -ctv/--cache-type-v allowed values: f32, f16, bf16, q8_0, q4_0, q4_1, iq4_nl, q5_0, q5_1 (default f16). Flash attention flag: '-fa, --flash-attn [on|off|auto]' (default auto). A quantized V cache requires FA. In auto mode it is enabled ('enabling flash_attn since it is required for quantized V cache'); with -fa off, context creation fails. Quantized K/V also require head_dim divisible by the block size. Draft model KV: -ctkd/-ctvd (--spec-draft-type-k/v). Metal FA kernels exist for f16, f32, q4_0, q4_1, q5_0, q5_1, q8_0 (no iq4_nl FA kernel in the Metal kernel list). Pin -fa on explicitly and record it.
+[NEW-09] new | impact=high p1=False
+   CHANGED: '--draft, --draft-n, --draft-max N: the argument has been removed. use --spec-draft-n-max or --spec-ngram-mod-n-max'. Same for --draft-min, which now means --spec-draft-n-min. The draft model flag is still '--spec-draft-model, -md, --model-draft FNAME'. Also available: -hfd/--spec-draft-hf, -ngld, -devd, --spec-draft-p-min (default 0.00), --spec-draft-p-split (0.10), --spec-draft-n-max (default 3), --spec-draft-n-min (default 0), and --spec-type {none, draft-simple, draft-eagle3, draft-mtp, draft-dflash, draft-dspark, ngram-*}. The DSpark type is auto-selected when the draft carries a Markov head. PR #27383 'spec : support DSpark for LFM2 models' (merged 2026-08-20) adds partial rol
+[NEW-10] new | impact=medium p1=True
+   --cache-prompt is on by default. The request field cache_prompt defaults to true, and the README warns that logits are not bit-identical across batch sizes, so results may be nondeterministic. --cache-reuse N (default 0) 'requires prompt caching to be enabled'. The server disables cache_reuse for multimodal models and when llama_memory_can_shift() is false, which likely includes the LFM2 hybrid recurrent/conv memory (inferred, not run). For recurrent/SWA models, prefix reuse goes through context checkpoints: -ctxcp/--ctx-checkpoints N (default 32). -cram/--cache-ram N sets a host-RAM prompt cache in MiB (default 8192; 0 disables). --cache-idle-slots is on by default. Slot persistence: POST /
+[NEW-11] new | impact=high p1=True
+   Each response has timings{cache_n, prompt_n, prompt_ms, prompt_per_token_ms, prompt_per_second, predicted_n, predicted_ms, predicted_per_token_ms, predicted_per_second}. The README says total context = prompt_n + cache_n + predicted_n. A standard usage object is also returned. GET /metrics is Prometheus-format and needs the --metrics flag (default disabled). Counters include prompt_tokens_total, prompt_seconds_total, tokens_predicted_total, tokens_predicted_seconds_total, n_decode_total and the spec_decode_* counters. The /slots endpoint is enabled by default.
+[NEW-12] new | impact=high p1=True
+   CHANGED: --mmap, --no-mmap, --mlock and --direct-io were migrated to '-lm, --load-mode MODE' (PR #26934, 2026-08-15). The strings '--no-mmap' and '--mlock' no longer appear in common/arg.cpp. Modes: auto (default; mmap unless the device lacks mmap support), none, mmap, mlock, mmap+mlock, dio. Env var LLAMA_ARG_LOAD_MODE. Metal reports mmap_support=true and buffer_from_host_ptr=true, and wraps host pointers with newBufferWithBytesNoCopy (shared storage). So by default the weights are file-backed mmap pages mapped into Metal with no copy, and phys_footprint may undercount them (this is a hypothesis to verify in Phase 1). For peak-memory accounting, use '--load-mode none' (anonymous allocation)
+[NEW-13] new | impact=medium p1=False
+   -mm/--mmproj FILE, -mmu/--mmproj-url, --mmproj-auto/--no-mmproj (auto with -hf), --mmproj-offload/--no-mmproj-offload, -mmdev/--mmproj-device. --image-min-tokens N and --image-max-tokens N apply 'only [to] vision models with dynamic resolution (default: read from model)'. cache_reuse and ctx_shift are auto-disabled for multimodal.
+[NEW-14] new | impact=medium p1=True
+   src/llama-arch.cpp: LLM_ARCH_LFM2 'lfm2', LLM_ARCH_LFM2MOE 'lfm2moe', LLM_ARCH_QWEN35 'qwen35', LLM_ARCH_QWEN35MOE 'qwen35moe', LLM_ARCH_QWEN3NEXT, LLM_ARCH_GEMMA4 'gemma4', 'gemma4-assistant', 'eagle3', 'dflash', plus DSpark tensors (markov_w1/w2, conf_proj). Converter conversion/lfm2.py registers Lfm2ForCausalLM, Lfm2MoeForCausalLM, Lfm2VlForConditionalGeneration and Lfm2AudioForConditionalGeneration. qwen.py registers Qwen3_5ForConditionalGeneration/ForCausalLM, the MoE variants, Lfm2DSparkDraftModel, and _QwenMtpMixin ('Shared MTP wiring for Qwen3-Next and Qwen3.5/3.6'). gemma.py registers Gemma4ForConditionalGeneration, Gemma4DSparkModel and Gemma4Assistant. mtmd projector types include
+[NEW-15] new | impact=medium p1=False
+   llama.cpp: --spec-type draft-mtp ('Use Multi Token Prediction (MTP) heads from the main model'), and the converter exports Qwen3.5/3.6 MTP layers as nextn tensors (_QwenMtpMixin, supports_mtp_export). mlx-vlm 0.7.3: drafter README maps base qwen3_5/qwen3_5_moe to drafter 'qwen3_5_mtp', extracted via 'python -m mlx_vlm.split_mtp' or 'mlx_vlm.convert --mtp', and run with --draft-kind mtp. Only works if the checkpoint actually ships mtp.* tensors ('Detection is tensor-presence based'). Neither path was run.
+[NEW-16] new | impact=high p1=True
+   mlx: 0.32.2, uploaded 2026-08-25, requires_python >=3.10, MIT. Wheels cp310, cp311, cp312, cp313, cp313t, cp314, cp314t, each for macosx_14_0, 15_0 and 26_0 arm64. Depends on mlx-metal==0.32.2. mlx-metal 0.32.2 wheels: macosx_14_0 (42,516,623 B), macosx_15_0 (42,512,323 B), macosx_26_0 (64,367,860 B). mlx-lm: latest PyPI is 0.31.3, uploaded 2026-04-22, requires_python >=3.8, needs mlx>=0.31.2 and transformers>=5.0.0; no PyPI release since then. mlx-lm GitHub main (3051e26, 2026-09-28) is 131 commits ahead and needs Python >=3.11, mlx>=0.32.2 and transformers>=5.7.0. mlx-vlm: 0.7.3, uploaded 2026-09-24, requires_python >=3.10, needs mlx>=0.32.2, transformers>=5.14.0 and llguidance>=1.7.0 (als
+[NEW-17] new | impact=high p1=True
+   MLX v0.30.0 (2025-11-19) release notes: 'Support for Neural Accelerators on M5 (macOS >= 26.2)'. Runtime check is_nax_available() needs __builtin_available(macOS 26.2) and GPU architecture gen >= 17 (>= 18 for 'p' arch). NAX kernels are compiled only if the SDK is >= 26.2 and MACOSX_DEPLOYMENT_TARGET >= 26.2; otherwise the build defines MLX_METAL_NO_NAX (v0.32.0: 'NAX requires setting MACOSX_DEPLOYMENT_TARGET=26.2'). The host runs macOS 26.3, so pip/uv should select the macosx_26_0 mlx-metal wheel. That this wheel includes the NAX kernels is inferred from its larger size (64.4 MB vs 42.5 MB), not verified. Later M5 work landed in 0.32.1 and 0.32.2 (qmv, NVFP4 QMV on M5 Max, fused head_dim-25
+[NEW-18] new | impact=high p1=True
+   mx.get_peak_memory(), mx.reset_peak_memory(), mx.get_active_memory(), mx.get_cache_memory(), mx.set_memory_limit(), mx.set_cache_limit(), mx.set_wired_limit() and mx.clear_cache() are top-level. The mx.metal.* equivalents still exist but print a deprecation: 'mx.metal.get_peak_memory is deprecated and will be removed in a future release' (use mx.get_peak_memory). mlx-lm GenerationResponse.peak_memory = mx.get_peak_memory()/1e9 (GB). This is the MLX allocator peak only, not process phys_footprint. mlx_lm.server calls maybe_set_recommended_wired_limit() at startup, so wired memory may inflate footprint readings; record it.
+[NEW-19] new | impact=high p1=True
+   mlx_lm.server serves /v1/chat/completions and /v1/models. It reads 'tools' from the request body, renders them via the chat template, parses tool calls with a tool parser, returns choices[].message.tool_calls and sets finish_reason 'tool_calls' whenever any tool text was captured. Tool parsers at main: function_gemma, gemma4, glm47, json_tools, kimi_k2, kimi_k3, laguna, longcat, minimax_m2, mistral, pythonic, qwen3_coder. There is no dedicated lfm2 parser; LFM2/LFM2.5 use 'pythonic' (<|tool_call_start|>[f(a=1)]<|tool_call_end|>). In v0.31.3 (PyPI), pythonic is inferred only if the chat template contains '<|tool_list_start|>'. The official LiquidAI MLX repos' chat_template.jinja starts with a
+[NEW-20] new | impact=high p1=True
+   Since v0.31.3: 04a19108d4 'Fix LFM2 MoE routing to match the HF reference (sigmoid gating)' (2026-06-05); 44b42cc137 'Fix LFM2.5 load failure when config has intermediate_size but no block_ff_dim' (2026-09-01); 11a6ce7558 'Fix unbounded ArraysCache metadata graph during decode' (2026-08-22); 6a22022101 pythonic parser single-quote fix; 8578806551 LFM2.5 tool-parser inference; a1ae4f405b server KV quantization; f2b0c475b9 server model-swap leak fix. LFM2.5-1.2B-Instruct config has block_ff_dim=12288, so #1621 likely does not affect Phase 1. Recommendation: pin mlx-lm to a git SHA (e.g. 3051e26bc72b), not PyPI 0.31.3.
+[NEW-21] new | impact=medium p1=False
+   mlx_lm.cache_prompt (--model, --prompt, --prompt-cache-file, --max-kv-size, --kv-bits, --kv-group-size, --quantized-kv-start) saves a KV/state cache file. mlx_lm.generate --prompt-cache-file loads it. The server keeps an in-memory LRUPromptCache/PromptTrie (--prompt-cache-size default 10, --prompt-cache-bytes). LFM2 conv state (ArraysCache) is not trimmable, so reuse only works when the new prompt strictly extends the cached tokens. If the chat template re-renders prior assistant turns differently, you get cache misses (inferred risk; measure cached_tokens).
+[NEW-22] new | impact=medium p1=False
+   --kv-bits, --kv-group-size (default 64) and --quantized-kv-start (default DEFAULT_QUANTIZED_KV_START = 5000) exist on mlx_lm.generate and cache_prompt, and on the server at main only. Gotcha: with the default start of 5000, KV is only quantized after 5000 tokens. For 8K-context tests set --quantized-kv-start 0, or results will mix FP16 and quantized KV. Only caches with to_quantized (KVCache, RotatingKVCache) are converted; LFM2 conv ArraysCache is untouched. The server help text says --kv-bits 'Disables batching'.
+[NEW-23] new | impact=high p1=False
+   The flags exist on generate (--draft-model, --num-draft-tokens) and server (--draft-model, --num-draft-tokens; request fields draft_model and num_draft_tokens, default 3). speculative_generate_step raises 'Speculative decoding requires a trimmable prompt cache' if any cache is not trimmable. LFM2's ArraysCache is not, so mlx-lm speculative decoding cannot run with LFM2/LFM2.5 targets (from reading the code). For LFM DSpark on MLX use mlx-vlm (NEW-26).
+[NEW-24] new | impact=high p1=False
+   Entry points: mlx_lm.awq, mlx_lm.gptq, mlx_lm.dwq, mlx_lm.dynamic_quant.
+- DWQ ('fine-tunes non-quantized parameters (including quantization scales and biases) using the non-quantized model as a teacher'): uses mx.value_and_grad + kl_div_loss + an optimizer. This is distillation, so it is DISALLOWED.
+- dynamic_quant: uses nn.value_and_grad of the KL vs the unquantized model to compute gradient-times-quant-error sensitivities, then allocates low/high bits (--target-bpw, --low-bits, --high-bits, --sensitivities JSON). Weights are never updated. It is calibration plus gradient-based sensitivity with no training. Allowed only if the user accepts gradient-based sensitivity estimation; flag it for
+[NEW-25] new | impact=medium p1=False
+   The mlx-lm core has no grammar, JSON-schema, llguidance, outlines or xgrammar code (none found in its sources). generate_step/stream_generate accept logits_processors: List[Callable[[tokens, logits], logits]], and sample_utils.make_logits_processors only builds logit_bias and repetition/presence/frequency penalties. Constrained decoding on mlx-lm therefore needs an external processor, e.g. Outlines, which LM Studio's mlx-engine uses. mlx-vlm ships llguidance-based masking (structured.py) and its server accepts response_format.
+[NEW-26] new | impact=high p1=False
+   Version and families:
+- 0.7.3 (tag commit 573562df, 2026-09-24; version.py __version__ = '0.7.3').
+- Families present: lfm2, lfm2_moe, lfm2_vl (LFM2-VL and LFM2.5-VL; LFM2.5-VL-1.6B/3B configs are model_type lfm2_vl), gemma4, gemma4_text, gemma4_unified, qwen3_5, qwen3_5_moe, qwen3_5_text, smolvlm, idefics3.
+
+Speculative decoding:
+- generate: --draft-model, --draft-kind {dflash, eagle3, mtp}, --draft-block-size ('Override the drafter's configured block size').
+- DSpark drafters (model_type 'dspark', 'qwen3_dspark', 'gemma4_dspark') run under kind 'dflash'. The target must expose rollback_speculative_cache; mlx_vlm/models/lfm2/language.py defines it, and the lfm2_moe and lfm2_vl language mode
+[NEW-27] new | impact=high p1=True
+   Base repo chat_template.jinja is 5,487 B and newer (has a format_arg_value macro and preserve_thinking). The MLX-8bit/4bit chat_template.jinja is 1,836 B. It equals the GGUF-embedded template reported by the HF gguf API (1,783 chars) plus one leading comment line '{# <|tool_list_start|> detection hint for mlx_lm #}'. The GGUF template was taken from the HF API's gguf metadata for the repo (one file, not verified for every quant). Recommendation: pin one template file and pass it explicitly to both runtimes (llama-server --chat-template-file; mlx-lm chat_template), and record its hash.
+[NEW-28] new | impact=high p1=True
+   LiquidAI/LFM2.5-1.2B-Instruct-GGUF (sha 8ed288026e23, lastModified 2026-09-22) contains LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf (695,755,488 B). The README says it is 'distinct from the post-training-quantized ... Q4_0.gguf'. The FP32 QAD source is in qad/: model.safetensors 4,681,379,080 B, chat_template.jinja 5,487 B and provenance.json. The QAD file was copied from models/LiquidAI/LFM2.5-QAD-GGUF (commit 430bea1a9f, 2026-08-19). There is no MLX QAD repo. An MLX version would have to be a re-quantization of qad/ (label it 'QAD-derived', like the Gemma MLX 'QAT-derived' case). Pass to the models cluster.
+[NEW-29] new | impact=medium p1=False
+   llama-perplexity supports --kl-divergence-base FNAME (alias --save-all-logits) to save BF16 logits, and --kl-divergence to compare a quantized model. It reports mean KLD, Δp and 'Same top p' (top-1 agreement). Together with llama-quantize --tensor-type, --dry-run and llama-imatrix, this covers the Step-1 proxies on the llama.cpp side. mlx-lm has mlx_lm.perplexity but no built-in KLD tool; it would need custom code, and tuner/losses.kl_div_loss exists.
+[NEW-30] new | impact=low p1=False
+   LM Studio MLX engine (lmstudio-ai/mlx-engine, MIT, HEAD 86f20eb48b 2026-09-25): pins mlx==0.32.0, mlx-metal==0.32.0, mlx-lm git@2c008fd0, mlx-vlm git@321514d6, and uses Outlines for structured output. It wraps the same stack as ours, so it adds little beyond an extra UI layer. Ollama: stable v0.34.4 (2026-09-23; 'Updated llama.cpp, MLX, and XGrammar'). v0.40.0-rc0 (2026-09-25): 'Models run on MLX on Apple Silicon by default'. The MLX engine moved out of x/ (#18489) and gained structured output (#17929). Its own model store and quant formats make provenance harder. Apple Foundation Models framework: Swift API to Apple's on-device model only, with guided generation (constrained decoding) and t
+[NEW-31] new | impact=low p1=False
+   The main README quick start uses 'llama cli -hf ...' and 'llama serve -hf ...'. The llama-server target still exists (tools/server/CMakeLists.txt set(TARGET llama-server)), and the Homebrew test checks both bin/llama and llama-completion. Use llama-server explicitly in the harness.
+
+================= other_runtimes
+[X1a] changed | impact=medium p1=False
+   Latest stable v0.17.1 (2026-09-16); v0.17.0 2026-09-09; v0.16.0 2026-08-11; v0.15.0 2026-08-04. main HEAD 3ced337f (2026-09-28). PyPI litert-lm/litert-lm-api 0.17.1; Google Maven com.google.ai.edge.litertlm:litertlm-android 0.17.1.
+[X1b] confirmed | impact=low p1=False
+   CPU on all platforms; GPU on Android, iOS, macOS, Windows, Linux; NPU on Android, plus Windows (early preview, Intel OpenVINO, since v0.12.0). CLI `--backend` choices are cpu|gpu|npu. Prebuilt GPU libraries (WebGPU/Dawn, Metal, OpenCL) are in the repo's prebuilt/ folder as Git LFS files.
+[X1c] changed | impact=low p1=False
+   At v0.17.1, `--enable-speculative-decoding` is hidden and deprecated. Use `--speculative-decoding true|false`; left unset, the model's own config decides. Gemma 4 MTP support arrived in v0.11.0 (2026-05-07). v0.17.0 added MTP for Gemma 4 12B. The README example still shows the old flag.
+[X1d] partially_confirmed | impact=low p1=False
+   Only the v0.16.0 release ships a C API zip: litert_lm_c_api-0.1.0.zip, 161,599,098 B, described as covering 'all supported platforms'. v0.17.0 and v0.17.1 ship only xcframeworks (CLiteRTLM.xcframework.zip 121.8 MB, CLiteRTLM_mac 47.0 MB) and a macOS arm64 CLI binary. I did not download the zip (over the 20 MB limit), so its per-platform contents, including whether it has Android .so files, are unverified.
+[X1e] partially_confirmed | impact=medium p1=False
+   No prebuilt Android litert_lm_main in any release; the only prebuilt CLI binary is litert_lm_main.macos_arm64. You build it yourself: NDK r28b+ and `bazel build --config=android_arm64 //runtime/engine:litert_lm_main`, then adb push it to /data/local/tmp. The GPU backend also needs the .so files from prebuilt/android_arm64 pushed alongside, with LD_LIBRARY_PATH set. The Python CLI's `--android`/adb benchmark path imports litert_lm.adb, which is not in the public tree. litert-lm-api has android_23_arm64_v8a wheels (13.97 MB).
+[X1f] confirmed | impact=medium p1=False
+   NPU vendors: Google Tensor (G5, G6), Qualcomm AI Engine Direct (SM8550, SM8650, SM8750), MediaTek NeuroPilot (MT6989, MT6991), Intel OpenVINO (Lunar Lake, Panther Lake). The NPU model list is short: Gemma3-1B (Qualcomm, MediaTek, Tensor) and Gemma4-E2B (Tensor G6, Intel). The HF gemma-4-E2B repo also carries NPU files for qualcomm_sm8750, qualcomm_qcs8275, Google_Tensor_G5/G6, intel_LNL/PTL. There is no MediaTek Gemma 4 file and no NPU build for LFM or Qwen. On Android you run `litert_lm_main --backend=npu`.
+[X1g] changed | impact=high p1=False
+   LFM2.5 and Qwen3.5 .litertlm files exist in litert-community, all third-party conversions ('not affiliated with Liquid AI'). LFM2.5: 230M, 1.2B-Instruct, 1.2B-Thinking, 1.2B-JP, 2.6B, VL-450M, VL-1.6B, VL-3B. None for 350M or 8B-A1B. Qwen3.5: 0.8B, 2B, 4B; no 9B. The LFM2.5-1.2B-Instruct files are int4 blockwise-32 (736 MB), int4_gpu, and int8 (1.25 GB); its template includes tool lists. The Qwen3.5 bundles are text-only with a simplified ChatML template, and 'Tool-calling and vision sections are not included'. Docs list official families as Gemma, Llama, Phi-4, Qwen2.5/Qwen3, FunctionGemma.
+[X1h] confirmed | impact=medium p1=False
+   `litert-lm benchmark -p N -d N --runs K [--skip-warmup]` prints prefill tok/s, decode tok/s, init time and TTFT. The Python API litert_lm.Benchmark exposes time_to_first_token_in_second, last_prefill_tokens_per_second and last_decode_tokens_per_second. litert_lm_main has --benchmark, --benchmark_prefill_tokens, --benchmark_decode_tokens, --enable_profiling and --report_peak_memory_footprint. I did not check whether `run` or `serve` report per-request timings.
+[X2a] partially_confirmed | impact=medium p1=False
+   Text-generation engines: llamacpp (system, metal, cuda, vulkan, rocm, cpu); llamacpp-hrx (experimental, gfx1100/gfx1151, Linux); flm (XDNA2 NPU, Windows and Linux); ryzenai-llm (XDNA2 NPU, Windows; ORT GenAI via lemonade-sdk/ryzenai-server built on Ryzen AI SW 1.7.0); vllm (experimental, gfx1151); ds4 (experimental). Versions pinned in release v2026.39.1: llama.cpp b10825 (vulkan, metal, cpu), flm v1.0.5 (main: v1.0.6), ryzenai-llm v1.7.0.
+[X2b] changed | impact=medium p1=False
+   Two Lemonade engines target the XDNA2 NPU: flm (Windows and Linux) and ryzenai-llm (ORT GenAI; Windows only in Lemonade; NPU and hybrid NPU+iGPU modes). Lemonade detects XDNA2 through the amdxdna driver or PCI ID 0x17F0. XDNA1 is not supported by either engine.
+[X2c] confirmed | impact=medium p1=False
+   Default port 13305, host localhost. Base URL http://localhost:13305/v1; /api/v1 also appears in the README. GET /v1/stats returns time_to_first_token, tokens_per_second, prompt_tokens and cache_tokens for the last request.
+[X2d] confirmed | impact=low p1=False
+   Standalone `flm serve` defaults to port 52625. When Lemonade starts FLM, it picks a free port itself (choose_port()) and passes --port and --host 127.0.0.1, so 52625 applies only to standalone FLM.
+[X3] confirmed | impact=high p1=False
+   The GitHub API for FastFlowLM/FastFlowLM resolves to ROCm/FastFlowLM (MIT, created 2025-06-16, last push 2026-09-24). Supports XDNA2 only: Strix, Strix Halo, Kraken, Gorgon Point. Lemonade's FLM Linux doc says Ryzen AI 7000/8000/200 (XDNA1) is not supported.
+[X4] confirmed | impact=medium p1=False
+   Lemonade v10.0.0 (2026-03-11) introduced Linux NPU support via FLM. Current requirements: kernel 7.0+ with in-tree amdxdna, or amdxdna-dkms for 6.18/6.19; NPU firmware 1.1.0.0 or later; XRT (libxrt-npu2 / xrt-plugin-amdxdna); memlock unlimited. Ubuntu 26.04 is listed. Lemonade's versions are now YYYY.WW.N (current v2026.39.1), so a '>= 10.0' comparison against today's version string would be wrong.
+[X5a] changed | impact=medium p1=False
+   Latest is v1.0.6 (2026-09-18). v1.0.0 came out 2026-08-11; v0.9.46 was 2026-07-28. v1.0.6 Linux assets: fastflowlm_1.0.6_linux.tar.gz 45,597,697 B; ubuntu26.04 .deb 31,871,776 B. Windows: fastflowlm_1.0.6_windows_amd64.zip 38,800,683 B; flm-setup.msi 30,491,316 B.
+[X5b] confirmed | impact=low p1=False
+   All three are in the v0.9.46 tag under src/lib/. On main they sit under src/lib/hrx/, next to newer libs: libgemma4_12b_npu.so, libqwen3_5_omni_npu.so, libqwen3_6_moe_npu.so. main sizes: liblfm2_npu.so 313,992 B; libgemma4e_npu.so 890,960 B; libqwen3_5vl_npu.so 717,240 B.
+[X5c] new | impact=high p1=False
+   Tags from v1.0.6 src/model_list.json:
+- LFM: lfm2:1.2b, lfm2:2.6b, lfm2-trans:2.6b (all Q4_0); lfm2.5-it:1.2b (LFM2.5-1.2B-NPU2, Q4_0, min FLM 0.9.25, no 'tool-calling' label); lfm2.5-tk:1.2b (Thinking). No LFM2.5-230M, 350M, 2.6B, 8B-A1B or any LFM2.5-VL.
+- Gemma 4: gemma4-it:e2b and :e4b (Q4_1, min 0.9.43, labelled tool-calling); gemma4-it:12b (Q4_0, min 1.0.4); gemma4e-flash:e2b/e4b (1k context, single-turn).
+- Qwen3.5: 0.8b, 2b, 4b, 9b (Q4_K since v1.0.3, requantized by FLM itself; 2b/4b/9b labelled tool-calling).
+FLM weights use FLM's own .q4nx format. Gemma 4 E2B/E4B are Q4_1 requantizations, not Google's QAT Q4_0.
+[X6] partially_confirmed | impact=high p1=True
+   The content matches: stock Linux 0.9.46, and `max_tokens: 1` with `tool_choice: required` returns HTTP 200, `finish_reason: "tool_calls"`, and empty or undeclared function names for gemma4-it:e2b, qwen3-it:4b and qwen3.5:2b. The issue is still OPEN with 0 comments; companion PR #650 is also open. v1.0.6 fixed part of it: truncated calls now report `finish_reason: "length"`. `tool_choice` now supports only auto and none, so 'required' is still not enforced. Newer open issues show the same class of bug on v1.0.5/1.0.6: #741 (truncated call emitted as complete, well-formed JSON, qwen3_5vl/qwen3_6_moe), #722 (Gemma4 wrong name/args), #750 (Qwen3.5 booleans serialized as "True").
+[X7a] changed | impact=high p1=False
+   The LEAP SDK is deprecated: README notice added 2026-09-22; docs migration commit 2026-09-05. It had been a Kotlin Multiplatform wrapper around llama.cpp, with Maven artifacts for android, jvm, linuxx64/arm64, macosarm64, mingwx64, iOS and wasm-js. Liquid's guide sends Android users to llama.cpp via NDK (examples/llama.android or custom JNI) and iOS users to llama.xcframework. I did not verify the feature list.
+[X7b] changed | impact=medium p1=False
+   0.9.2 exists but is not the latest. The latest release is 0.10.9 (Maven lastUpdated 2026-05-29; GitHub v0.10.9 2026-05-29). GitHub also has prereleases up to v0.10.13-SNAPSHOT (2026-07-06, xcframeworks only). No releases after the deprecation.
+[X7c] partially_confirmed | impact=low p1=False
+   GGUF is consistent with the migration guide ('wrapper around llama.cpp'; download GGUF from HF LiquidAI). I did not verify the bundle slugs, whether it needs an app wrapper, or whether it exposes token timings. All moot now that it is deprecated.
+[X8a] new | impact=low p1=False
+   microsoft/onnxruntime-genai v0.17.0 (GitHub 2026-09-28; PyPI 0.17.0 uploaded 2026-09-25). Wheels: macOS arm64, manylinux x86_64/aarch64, win_amd64/arm64. v0.17.0 adds LFM2-VL, LFM2.5-VL, LFM2-MoE and LFM2/2.5-Audio. onnxruntime is at 1.30.0. onnxruntime-genai-directml is stale at 0.14.1.
+[X8b] new | impact=high p1=False
+   Ryzen AI SW v1.8.0 (amd/RyzenAI-SW release 2026-07-23). LLM (OGA) NPU and hybrid modes run on STX/KRK (XDNA2) only; PHX/HPT (XDNA1) get 'CNN INT8' only, and Ryzen AI 7000/8000 LLMs are limited to GPU and CPU. On Linux, 'Model generation is not supported'; models generated on Windows run on Linux. AMD's HF NPU builds relevant to our roster: amd/LFM2-1.2B_rai_1.8.0_medusa_npu_4K and amd/LFM2-2.6B_rai_1.8.0_medusa_npu_4K (gated: manual), amd/LFM2.5-1.2B-Thinking-ONNX_rai_1.7.1, amd/gemma-4-e4b-npu-eager. There is no AMD NPU build of LFM2.5-1.2B-Instruct or Qwen3.5. Lemonade's ryzenai-llm is pinned to v1.7.0, not 1.8.0. Upshot: an XDNA1 laptop has no NPU LLM path via FLM or Ryzen AI, only llama.
+[A1] confirmed | impact=medium p1=False
+   docs/android.md covers two routes. Termux: build on the device. NDK cross-compile: CMake with ANDROID_ABI=arm64-v8a, ANDROID_PLATFORM=android-28, GGML_NATIVE=OFF, GGML_OPENMP=OFF, GGML_LLAMAFILE=OFF, LLAMA_OPENSSL=OFF; then adb push to /data/local/tmp and run with LD_LIBRARY_PATH=lib. KleidiAI is optional. The release CI uses NDK 29.0.14206865 with GGML_BACKEND_DL=ON and GGML_CPU_ALL_VARIANTS=ON. The Android CPU variants dispatch at runtime across dotprod, fp16, i8mm (MATMUL_INT8), SVE2 and SME (android_armv8.0 through armv9.2_2).
+[A2] confirmed | impact=medium p1=False
+   Every nightly (e.g. b11235, 2026-09-28) ships two Android builds. llama-bXXXX-bin-android-arm64.tar.gz (72.5 MB): CPU with runtime ISA variants plus RPC, including llama-server and tools. llama-bXXXX-bin-android-arm64-snapdragon.tar.gz (57.0 MB): OpenCL + Hexagon, built with -march=armv8.7a+i8mm for android-34. The android-arm64 prebuilt has no Vulkan.
+[A3] confirmed | impact=medium p1=False
+   OpenCL: supported on Adreno 750, 830 and 840 (8 Gen 3, 8 Elite, 8 Elite Gen 5), plus Adreno 810, X1-85 and X2-90. Quants: Q1_0, Q4_0/1, Q5_0/1, Q8_0, Q4_K/Q5_K/Q6_K, MXFP4, IQ4_NL. Hexagon: ggml-hexagon, labelled '(experimental)', with HTP v73/v75/v79/v81 libs and a --device HTP0 selector. Its MUL_MAT supports q4_0, q4_1, q8_0, q4_K, q5_K, q6_K, iq4_nl, mxfp4 and f16. It is a native Hexagon backend, not QNN. Vulkan (ggml-vulkan) is a general backend with no Android prebuilt. From the ops CSVs: SSM_CONV (used by LFM2's conv blocks) is supported on Hexagon, OpenCL and Vulkan. GATED_DELTA_NET (Qwen3.5) is supported on Hexagon and Vulkan but missing from OpenCL, so those ops fall back to CPU on 
+[D1] confirmed | impact=medium p1=False
+   The release CI builds HIP with ROCm 10.0.0. Windows targets include gfx1103, gfx1150, gfx1151, gfx1152 and gfx1153. Ubuntu targets include gfx1103, gfx1150, gfx1151 and gfx1152, but not gfx1153. Prebuilts in b11235: win-rocm-10.0-x64.zip 257.4 MB; ubuntu-rocm-10.0-x64.tar.gz 244.4 MB; win-vulkan-x64.zip 33.1 MB; ubuntu-vulkan-x64.tar.gz 31.4 MB; plus CPU builds. gfx1103 (Radeon 780M/760M) covers XDNA1-era laptops. Lemonade bundles its own llama.cpp (vulkan b10825, rocm-stable b10820) plus TheRock ROCm 10.0.0 covering gfx1150/1151/1152/1153.
+[NEW-1] new | impact=high p1=True
+   llama.cpp now also publishes numbered releases: v0.1.0 (tagged 2026-08-17) through v0.5.0, which is marked 'latest' (2026-09-23; annotated tag, commit 7fe450e19305b828c199d602c23a8337aaa1f03b). The v0.5.0 release has no binaries, only nightly-tag.txt, which reads 'b11146' (the same commit). The bNNNNN builds (latest b11235) are now marked prerelease and carry the binaries. Homebrew stable = tag v0.5.0, revision 7fe450e1. Pin llama.cpp by commit and bNNNNN build, and record the semver alongside. `llama-bench --version` was added in v0.5.0.
+[NEW-2] new | impact=low p1=False
+   `litert-lm serve` exposes /v1/models, /v1/chat/completions and /v1/embeddings, plus a Gemini handler. Default port 9379. Default host is 0.0.0.0 at v0.17.1; main changed it to 127.0.0.1 on 2026-09-23. It could sit behind the same OpenAI-style adapter as Lemonade and llama-server.
+[NEW-3] new | impact=medium p1=False
+   No quant format is shared across these runtimes, so results must be labelled per runtime:
+- FLM LFM2.5-1.2B: Q4_0 in FLM's .q4nx format.
+- FLM Gemma4 E2B/E4B: Q4_1, not QAT.
+- FLM Qwen3.5: FLM's own Q4_K.
+- LiteRT-LM LFM2.5-1.2B: int4 blockwise-32 OCTAV linears with int8 embeddings (GSM8K 72% vs 79% bf16), or int8 (81%).
+- Gemma 4 litert: Google's own .litertlm.
+FLM's HF card metadata is also unreliable: LFM2.5-1.2B-NPU2 lists base_model LiquidAI/LFM2.5-1.2B-Base while its card is the Instruct card; Gemma4-12B-IT-NPU2 lists google/gemma-4-E2B.
+[NEW-4] new | impact=medium p1=False
+   LEAP should be dropped rather than kept as optional, since it is deprecated and its own vendor recommends llama.cpp. llama.cpp prebuilt android-arm64 (includes llama-server) and android-arm64-snapdragon bundles make the adb-push plan feasible without an NDK build on the host. LiteRT-LM could also serve LFM2.5 through community .litertlm files (CPU; GPU with the _int4_gpu variant on litert-lm 0.16.0+), but these are third-party conversions with a different quant recipe.
+
+================= probes
+[P1-a] confirmed | impact=high p1=True
+   Running /usr/bin/powermetrics as uid 501 exits with code 1 and prints 'powermetrics must be invoked as the superuser'. sudo needs a password on this host (no NOPASSWD).
+[P1-b] confirmed | impact=medium p1=True
+   Samplers: cpu_power, gpu_power, ane_power ('dedicated rail ane power'), thermal, battery, and others. Text lines: 'CPU Power: %0.0f mW', 'GPU Power: %0.0f mW', 'ANE Power: %0.0f mW', 'ANE %u Power: %0.0f mW' (multi-ANE chips), 'Combined Power (CPU + GPU + ANE): %0.0f mW', plus 'GPU HW active frequency/residency'.
+[P1-c] confirmed | impact=medium p1=True
+   The help text and man page say average power values 'are estimated and may be inaccurate' and should not be used to compare devices. The man page (dated 5/1/12, Intel-era text) says the energy model is 'not strictly accurate but correlated'.
+[P1-d] confirmed | impact=high p1=True
+   True for powermetrics output: the binary has no 'DRAM Power', 'Package Power' or display power format string, and asitop's README notes Apple removed package power and memory bandwidth. The underlying IOReport 'Energy Model' group does have DRAM and DISP channels, readable without sudo (see NEW-1).
+[P1-e] partially_confirmed | impact=medium p1=True
+   The plist is NUL-separated. The binary contains keys processor{cpu_energy, gpu_energy, ane_energy, cpu_power, gpu_power, ane_power, combined_power, clusters, cpus}, gpu{gpu_energy, freq_hz, idle_ratio, dvfm_states}, thermal_pressure, elapsed_ns, timestamp, hw_model, kern_osversion, tasks[energy_impact, energy_impact_per_s, gputime_ms_per_s]. asitop treats processor.*_energy as mJ per sample and divides by interval to get W. It also divides combined_power (mW) by the interval, which looks like an asitop bug. Units not verified here because a live run needs sudo.
+[P1-f] partially_confirmed | impact=medium p1=True
+   -i is in ms (default 5000; 0 disables). No documented floor; the binary only checks 'interval > 0'. The actual interval differs from the requested one; each sample header reports the elapsed time. `-b 1` gives line-buffered streaming. 100 ms is the common practice. Counter-based IOReport avoids the interval problem altogether.
+[P1-g] changed | impact=medium p1=False
+   It gives a unitless 'energy impact number', described as a rough proxy weighting CPU, GPU, disk I/O and network per platform. It is not joules. For per-process CPU energy in joules use proc_pid_rusage ri_energy_nj (NEW-4). --show-process-gpu gives per-process GPU time only.
+[P1-h] partially_confirmed | impact=medium p1=True
+   Apple's own caveat is the main primary statement. zeus-apple-silicon's README says IOReport values are 'believed to be model-based estimates', with 1 mJ resolution and windows under ~10 ms dominated by quantization. The HPC paper arXiv 2502.05317 acknowledges power-measurement accuracy limits. I found no peer-reviewed validation of M-series powermetrics or IOReport against an external meter, and none for M5.
+[P2-a] confirmed | impact=high p1=True
+   Local test on M5 with clang, Metal and CLT only. A 256 MiB private MTLBuffer filled by a GPU blit raised ri_phys_footprint from 260.0 to 549.4 MiB while RSS fell from 266.9 to 201.4 MiB.
+[P2-b] partially_confirmed | impact=high p1=True
+   Covered: shared MTLBuffer from newBufferWithLength, which is MLX's allocator path (+256 MiB); private GPU buffers; vm_allocate'd memory wrapped with newBufferWithBytesNoCopy, which is llama.cpp's host-buffer path (+256 MiB). NOT covered: an mmap'd file wrapped with newBufferWithBytesNoCopy and read by the GPU, which is llama.cpp's default weights path (phys_fp +0.1 MiB, RSS +161 MiB). xnu's definition is phys_footprint = internal + internal_compressed + iokit_mapped + purgeable_nonvolatile(+compressed) + page_table, plus owned 'graphics' ledger-tag memory, so file-backed pages are excluded. task_vm_info.phys_footprint equals rusage ri_phys_footprint. The footprint CLI total also matches (Fin
+[P2-c] confirmed | impact=high p1=True
+   V4, V5 and V6 have ri_lifetime_max_phys_footprint and ri_interval_max_phys_footprint (V6 is current; the struct is 464 bytes). ctypes CDLL('/usr/lib/libproc.dylib').proc_pid_rusage(pid, 6, buf) works for own and same-user PIDs (tested on Finder). Root or other-user PIDs (launchd, WindowServer) fail with EPERM. Peak tracking verified: touching 300 MB moved lifetime_max from 13.7 MB to 328 MB. ri_user_time/ri_system_time are mach ticks (timebase 125/3 ns per tick, 24 MHz), not ns.
+[P2-d] confirmed | impact=medium p1=True
+   peak_memory_ = max(peak, active_memory_), updated in malloc and make_buffer. active_memory_ excludes the buffer cache. The docstring says it is the peak 'since the last call to reset_peak_memory'. It counts only MLX allocator buffers, so it will read at or below process phys_footprint and must not replace the OS-level peak.
+[P3-a] confirmed | impact=high p1=True
+   macmon v0.8.2 (2026-08-04, MIT) is sudoless. Fields: cpu_power, gpu_power, ane_power, all_power (CPU+GPU+ANE), ram_power (IOReport 'DRAM*' channels), gpu_ram_power ('GPU SRAM*', absent on base M5), and sys_power from SMC key PSTR clamped to at least all_power. It reports W and has a pipe mode with JSON at a -i ms interval. I also confirmed IOReport works without sudo on this macOS 26.3 host with my own ctypes reader (NEW-1).
+[P3-b] changed | impact=medium p1=False
+   The active repo is metaspartan/mactop v2.1.5 (2026-06-14, MIT). Its README says 'No sudo required' and covers CPU/GPU/ANE/DRAM/system power, M5 S-core support, headless JSON/CSV output and -i ms. Only --fan-control needs root. macmon's README line that mactop 'requires sudo' is stale. context-labs/mactop (v0.2.7, 2025-12) is a separate, older repo.
+[P3-c] confirmed | impact=low p1=False
+   The README says it 'requires sudo to run due to powermetrics needing root access'. It has no releases; last commit 74ebe2c on 2023-01-24. Treat it as unmaintained.
+[P3-d] confirmed | impact=medium p1=True
+   All keys are present and readable without sudo. Amperage and InstantAmperage are mA, stored as uint64 two's complement (for example 2^64-776 = -776 mA). Voltage and AppleRawBatteryVoltage are mV (11449). AppleRawCurrentCapacity and NominalChargeCapacity are mAh. Temperature is centi-°C (3036 = 30.36 °C). PowerTelemetryData holds SystemLoad in mW (8884, which equals V x I), BatteryPower in mW signed (-8884), SystemPowerIn/SystemVoltageIn/SystemCurrentIn (0 on battery), WallEnergyEstimate, AdapterEfficiencyLoss, and Accumulated* counters with counts. UpdateTime advanced every 60 s (1790617023 -> 083 -> 143), with identical values in between; the accumulator count rose by 59 per 60 s. Too coars
+[P4-a] confirmed | impact=medium p1=False
+   AndroidPowerConfig fields: battery_poll_ms, battery_counters, collect_power_rails ('Where available enables per-power-rail measurements'), collect_energy_estimation_breakdown (Android S+) and collect_entity_state_residency (Android U+). battery_counters values: CHARGE, CAPACITY_PERCENT, CURRENT, CURRENT_AVG, VOLTAGE. Minimum poll is 100 ms (kMinPollIntervalMs); default 1000 ms; max 32 rails. Perfetto latest is v58.2 (2026-08-24).
+[P4-b] confirmed | impact=medium p1=False
+   Android Studio docs say ODPM is 'only available on Pixel 6 and subsequent Pixel devices running Android 10 (API level 29) and higher'. Listed rail groups: CPU Big/Mid/Little, GPU, Memory, Display, WLAN, Cellular, Camera, GPS, UFS, Sensor core. Perfetto docs say battery counters work on 'most Google Pixel smartphones'. PowerMonitor (API 35) maps OEM rail names to labels.
+[P4-c] confirmed | impact=low p1=False
+   Pixel 6 (gs101) rail names: S2M_VDD_CPUCL2 (big), S3M_VDD_CPUCL1 (mid), S4M_VDD_CPUCL0 (little), S2S_VDD_G3D (GPU), S10M_VDD_TPU, VSYS_PWR_MODEM, VSYS_PWR_RFFE, L9S_GNSS_CORE. ODPM devices are s2mpg10-odpm and s2mpg11-odpm. Names are device-specific; newer SoCs (zuma) not fetched (AOSP returned 503).
+[P4-d] confirmed | impact=medium p1=False
+   CURRENT_NOW and CURRENT_AVERAGE are µA, where 'Positive values indicate net current entering the battery'. CHARGE_COUNTER is µAh. ENERGY_COUNTER is nWh (long). Unsupported properties return Long.MIN_VALUE, or Integer.MIN_VALUE for targetSdk >= P. Perfetto warns a USB cable yields positive (charging) current.
+[P4-e] partially_confirmed | impact=low p1=False
+   Kernel ABI: current_now is µA, 'Negative values are used for discharging batteries'; voltage_now is µV. Both are instantaneous, not averaged. OEM deviations (sign or mA scaling) are widely reported, but I did not verify them against a primary source this session. Calibrate sign and scale per device.
+[P4-f] confirmed | impact=low p1=False
+   Needs Android 11 (API 30) or later on phones (13+ for TV/Wear). Run `adb pair ipaddr:port` with the pairing code, then `adb connect`. Android 10 and lower need USB first, then `adb tcpip 5555`.
+[P5-a] confirmed | impact=medium p1=False
+   intel_rapl_msr matches AMD families 0x17, 0x19 and 0x1A (Zen through Zen5) plus Hygon 0x18. It exposes PACKAGE (MSR_AMD_PKG_ENERGY_STATUS) and PP0/core (MSR_AMD_CORE_ENERGY_STATUS) domains under the 'intel-rapl' control type, so the path is /sys/class/powercap/intel-rapl:0. energy_uj is S_IRUSR (root-only) per commit 949dd0104c49 'powercap: restrict energy meter to root access' (2020-11-10). There is no DRAM or NPU domain on AMD.
+[P5-b] confirmed | impact=low p1=False
+   Removed by commit 9049572fb145 'hwmon: Remove amd_energy driver' (2021-04-20, hwmon-for-v5.13) because the PLATYPUS mitigation made it 'effectively unusable for non-privileged users'. It is absent from master (7.3-rc5).
+[P5-c] changed | impact=medium p1=False
+   There is now an NPU power estimate, but not via RAPL. Linux: commit f3bffef037fb 'accel/amdxdna: Add IOCTL to retrieve realtime NPU power estimate' (2026-02-28) is first in v7.1. It uses DRM_AMDXDNA_QUERY_SENSORS with sensor 'Total Power' in mW from AMD PMF npu_metrics, plus per-column utilization. It is an ioctl, not sysfs. The amd/xdna-driver shim maps it to xrt sdm_sensor_info power. Windows: Ryzen AI 1.8.0 docs show `xrt-smi examine --report platform` printing 'Estimated Power : 1.277 Watts', STX and newer only (not PHX/HPT). Those docs say Linux Estimated Power is 'currently unavailable'.
+[P5-d] partially_confirmed | impact=low p1=False
+   HWiNFO logs sensors to CSV; the default logging period is 2000 ms. The version history reportedly adds NPU power, NPU clocks, NPU TOPS and 'global platform power' for Strix Point, Strix Halo and Kraken Point. hwinfo.com returned 403, so the version numbers are unverified.
+[P5-e] partially_confirmed | impact=low p1=False
+   AMDuProfCLI timechart --event power --interval <ms> is the power/thermal/frequency profiler. uProf 5.2 was listed as released December 11, 2025 (amd.com page title). The official page timed out, and Ryzen AI client-APU and NPU support were not verified.
+[P5-f] partially_confirmed | impact=low p1=False
+   The Ryzen Master GUI has no documented logging. The separate Ryzen Master Monitoring SDK sample app logs CSV, taking a duration in minutes and an interval in seconds. Laptop Ryzen AI support was not verified.
+[P6-a] partially_confirmed | impact=medium p1=True
+   Official specs: 4–28 V, 0–7 A, 0–140 W, 2–100 sps low-speed waveform, up to 4 Msps ripple. The official page states no accuracy figure. baryluk/fnirsi-usb-power-data-logger (MIT, last commit 746e4d3 on 2024-06-15) reads FNB48, C1 and FNB58 over USB HID at a fixed 100 sps (4 samples per 40 ms). Energy is integrated on the host; the device does not send energy.
+[P6-b] partially_confirmed | impact=medium p1=True
+   The open-source okhsunrog/km003c-rs v0.4.0 (2026-09-22, Apache-2.0) has vendor-bulk and HID interfaces, AdcQueue streaming at 2/10/50/1000 SPS, host-side energy integration with missing-sample accounting, and Python bindings (PyPI km003c 0.4.0, Python >= 3.8). Retailer and manual specs: 0–50 V, 0–6 A, 240 W, 20-bit ADC, up to 1000 SPS. The official power-z.com page returned 403, so no official accuracy class or SDK was verified.
+[P6-c] partially_confirmed | impact=low p1=False
+   GET http://<ip>/rpc/Switch.GetStatus?id=0 returns apower (W), voltage, current, pf, freq, and aenergy{total Wh, by_minute mWh for the last 3 minutes, minute_ts}. Shelly docs and KB state no update period or accuracy class.
+[P6-d] partially_confirmed | impact=low p1=False
+   python-kasa 0.10.2 (2025-02-12; no newer release; GPL-3.0; Python >= 3.11) lists KP115 as supported (HW 1.0 EU/US, FW 1.0.16/1.0.17/1.0.21). TP-Link publishes no accuracy or sampling spec.
+[P6-e] partially_confirmed | impact=high p1=True
+   Charge Limit (80–100%) 'Requires macOS Tahoe 26.4 or later and a Mac with Apple silicon'. At the limit the Mac stops charging while on power. Charging resumes if the battery drops more than 5%, and the Mac occasionally charges to 100%. This host is on 26.3, so Charge Limit is not available yet. Optimized Charging ('Charging On Hold' at 80%) is not deterministic. An inline USB-C meter only sees power delivered through a USB-C port; MagSafe bypasses it. Wall meters include adapter loss. I found no published rigorous MacBook validation methodology; the Scott Logic blog measured the two separately and did not compare them. Sudoless cross-checks exist: SMC PSTR (1 Hz), and on AC, SMC PDTR ('DC In
+[T-1] confirmed | impact=medium p1=True
+   Without sudo: `pmset -g therm` prints 'No thermal warning level has been recorded' (and the same for performance and CPU power). NSProcessInfo.thermalState via ctypes/objc returns 0 (Nominal/Fair/Serious/Critical). `notifyutil -g com.apple.system.thermalpressurelevel` returns 0; the key is from the kOSThermalNotificationPressureLevelName symbol, and on macOS levels are Nominal 0, Moderate 1, Heavy 2, Trapping 3, Sleeping 4. That notify level is the same scale as powermetrics' thermal sampler ('Current pressure level: %s' with Nominal/Moderate/Heavy/Trapping/Sleeping), which itself needs sudo. isLowPowerModeEnabled is False and pmset lowpowermode is 0. SMC temperature keys can also be read wi
+[NEW-1] new | impact=high p1=True
+   A ctypes reader of /usr/lib/libIOReport.dylib (in the dyld shared cache) subscribed as uid 501 and returned 169 channels. Units: mJ except 'GPU Energy' (nJ) and PCIe (uJ). Channels: ECPU0-5, PCPU0-3, ECPM, PCPM, *_SRAM, ECPU, PCPU, 'CPU Energy' (= ECPU + PCPU; 1885 + 1206 = 3090 mJ), GPU (mJ), 'GPU Energy' (nJ), ANE, ISP, AVE, MSR, AMCC, DCS, DRAM, DISP, DISPEXT, VDEC, SOC_AON, PCIe ports, and per-DVFS-state CPUDTL channels. There is no 'GPU SRAM' channel on base M5. Idle sample (1.007 s): CPU 3.07 W, GPU 0.47 W, DRAM 0.62 W, DISP 0.19 W. DISP is display-engine energy, not the panel/backlight. The counters are cumulative, so energy over a window is a difference of two reads; at 20–100 ms win
+[NEW-2] new | impact=high p1=True
+   IOServiceOpen('AppleSMC') as uid 501 returns kr=0. flt keys: PSTR 'System Total' 9.02 W, PPBR 'Battery' 10.23 W, PDTR 'DC In' about 0 W on battery, plus PHPC, SBAP, PMVC. B0AC is si16 mA (-788) and B0AV is ui16 mV (11443). PSTR changed 6 times in 5 s at about 1.0 s cadence (396 reads). On battery PSTR ≈ B0AV x |B0AC| (13.51 W vs 1181 mA). This is a whole-system probe, including display and SSD.
+[NEW-3] new | impact=medium p1=False
+   rusage_info_v6 adds ri_energy_nj and ri_penergy_nj (P-core share), plus ri_user_ptime, ri_pinstructions, ri_pcycles and ri_neural_footprint. A 1.0 s single-thread busy loop plus a 300 MB memset gave ri_energy_nj delta 7.63e9 nJ (7.6 J). Source is xnu recount_add_energy (CPU thread energy at context switch), so CPU only, no GPU. Readable for same-user child processes (llama-server, MLX python).
+[NEW-4] new | impact=high p1=True
+   llama.cpp's buffer_from_ptr wraps mmap'd GGUF regions with newBufferWithBytesNoCopy (StorageModeShared). The local experiment showed that file-backed pages wrapped this way and read by the GPU add 0 to phys_footprint. The iso-memory probe for llama.cpp must either run with `--load-mode none` (weights copied into anonymous host buffers, which are counted: +256 MiB in the test) or add the file-backed resident bytes from `footprint -v` 'mapped file' or vmmap. Otherwise llama.cpp will look smaller than MLX at the same weights.
+[NEW-5] new | impact=high p1=True
+   GitHub 'latest' release is v0.5.0 (published 2026-09-23T20:50:06Z, not a prerelease, tag commit 7fe450e1). Rolling bNNNN builds (b11235 on 2026-09-28) are marked prerelease, so Homebrew's stable '0.5.0' is llama.cpp's own semver tag. At v0.5.0 and on master, `--no-mmap`/`--mlock` are gone, replaced by `-lm/--load-mode {auto,none,mmap,mlock,mmap+mlock,dio}` (default auto = mmap unless unsupported; env LLAMA_ARG_LOAD_MODE) and `-lzm/--lazy-mode`. Metal uses residency sets on macOS 15 and later (GGML_METAL_NO_RESIDENCY disables them).
+[NEW-6] new | impact=low p1=False
+   xnu fills ri_neural_footprint from neural_nofootprint_total, so ANE-tagged memory is reported separately and not in phys_footprint. This matters if any runtime (Core ML/ANE) is added later; the probe should add ri_neural_footprint and ri_lifetime_max_neural_footprint.
+[NEW-7] new | impact=medium p1=True
+   `footprint --sample <sec> --sample-duration <sec> -j <file> -p <pid>` exists; --noCategories prints totals only. The Finder total of 376 MB matched ri_phys_footprint 394,773,704 B (376.5 MiB). Categories include 'IOAccelerator (graphics)', 'IOSurface' and 'Owned physical footprint (unmapped) (graphics)'. For a sampler inside the harness, polling rusage via ctypes is cheaper than forking footprint.
+[NEW-8] new | impact=low p1=False
+   On this base M5, sysctl reports perflevel0 'Performance' (4) and perflevel1 'Efficiency' (6), and IOReport uses ECPU*/PCPU* channels. macmon notes base M5 PCPU = 'Super' cores, while M5 Pro/Max use PCPU (Super) plus MCPU (a new Performance tier). zeus-apple-silicon was tested on M5 Max only (base M5 unverified). Channel parsing should be pattern-based, not hardcoded.
+
+================= benchmarks
+[B1-pin] confirmed | impact=medium p1=False
+   bfcl-eval latest = 2026.3.23 (uploaded 2026-03-23T11:41:31Z). No release since. Matches gorilla commit 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8 (2026-03-23), the last commit touching berkeley-function-call-leaderboard/. Apache 2.0. requires_python >=3.10.
+[B1-categories] confirmed | impact=medium p1=False
+   Individual categories with entry counts:
+- simple_python 400, simple_java 100, simple_javascript 50
+- parallel 200, multiple 200, parallel_multiple 200, irrelevance 240
+- live_simple 258, live_multiple 1053, live_parallel 16, live_parallel_multiple 24, live_irrelevance 884, live_relevance 16
+- multi_turn_base / miss_func / miss_param / long_context: 200 each
+- memory_kv / memory_vector / memory_rec_sum: 155 questions each
+- web_search_base / web_search_no_snippet: 100 each
+- format_sensitivity: 10 entries; non-scoring and prompt-mode only
+Groups: all, all_scoring, agentic, multi_turn, single_turn, live, non_live, python, non_python, memory, web_search.
+web_search uses SerpAPI via search_engi
+[B1-local-endpoint] new | impact=high p1=False
+   Path A: local-model handlers (subclasses of OSSHandler).
+- Always call /v1/completions with a prompt built by the handler's own _format_prompt. The tokenizer is loaded client-side via transformers from the model id or REMOTE_OPENAI_TOKENIZER_PATH.
+- Run with `bfcl generate --skip-server-setup`.
+- Endpoint: LOCAL_SERVER_ENDPOINT / LOCAL_SERVER_PORT (default localhost:1053), or REMOTE_OPENAI_BASE_URL + REMOTE_OPENAI_API_KEY (PR #1281, 2026-01-16).
+- 'FC' variants such as QwenFCHandler still use completions; they just embed the native tool template.
+Path B: OpenAICompletionsHandler.
+- Calls chat.completions with tools= (true FC mode).
+- Honours OPENAI_BASE_URL and OPENAI_API_KEY.
+No LFM or Liqu
+[B1-memory] new | impact=medium p1=False
+   Three backends:
+- memory_kv: BM25+ via rank_bm25==0.2.2.
+- memory_vector: SentenceTransformer('all-MiniLM-L6-v2', device='cpu') loaded as a global at import, plus faiss-cpu==1.11.0 IndexFlatIP in memory.
+- memory_rec_sum: plain text buffer capped at 10,000 characters.
+Each backend runs 155 questions in 5 scenarios (customer, finance, healthcare, notetaker, student).
+Prerequisite conversations first fill memory using the model under test. Results are written as snapshot files under result/<model>/agentic/<backend>/.
+The embedding model runs on the host CPU during inference, which would inflate powermetrics readings.
+[B1-drop-websearch] new | impact=medium p1=False
+   v4 overall weights: Live 10, Non-Live 10, Irrelevance 10, Multi-Turn 30, Agentic 40. Agentic is the unweighted mean of web_search and memory, so web search is 20% of overall. Summary columns count unevaluated categories as 0. Without web search our 'Overall' is not comparable to published v4 overall scores (including Liquid's), so report per-category numbers.
+[NEW-bfcl-python] new | impact=low p1=False
+   requires_dist pins numpy==1.26.4, which has macOS arm64 wheels only for cp39-cp312. So the BFCL env must be Python 3.11 or 3.12, not 3.13 or 3.14. It also pulls sentence-transformers (transformers + torch; torch 2.14.0 cp312 macOS wheel is 127.3 MB) plus faiss-cpu, google-genai, anthropic, mistralai, cohere, qwen-agent and others. Use a separate uv env; disk is tight.
+[B2-8B-A1B] partially_confirmed | impact=medium p1=False
+   49.73 is Liquid's self-reported BFCLv4 in the model card's 'Math and agentic workflows' table (BFCLv3 64.79). The same card's 'Improvements over LFM2-8B-A1B' table gives BFCLv4 48.50 and BFCLv3 64.36, so the card is internally inconsistent. BenchLM shows 'BFCL v4 | 49.7%' with no source stated; the page reads 'Last updated: September 28, 2026', so a July snapshot could not be verified. The official BFCL leaderboard (Last Updated 2026-04-12, 108 rows) has no LFM or Liquid entry. The number was not reproduced by Berkeley.
+[B2-230M] confirmed | impact=low p1=False
+   The Liquid card self-reports BFCLv4 21.03 and BFCLv3 43.26, plus τ²-Bench Telecom 5.26 and Retail 13.68. BenchLM shows BFCL v4 21.0%. It is BFCL v4, self-reported, and absent from the official leaderboard.
+[NEW-lfm12-bfcl] new | impact=medium p1=False
+   The card reports only BFCLv3 = 49.12 (no BFCLv4), 'with a custom Liquid handler to support our tool use template'. That handler is not in gorilla, and a GitHub code search found no public copy. Other self-reported BFCLv4 figures: 350M 21.86, 2.6B 56.88.
+Official v4 leaderboard small-model anchors for sanity checks (overall):
+- Qwen3-0.6B (FC) 23.93%
+- Qwen3-1.7B (FC) 28.41%
+- Qwen3-4B-Instruct-2507 (FC) 35.68%
+- Granite-4.0-350m (FC) 18.98%
+- Llama-3.2-1B-Instruct (FC) 10.82%
+- Gemma-3-1b-it (Prompt) 7.17%
+[NEW-benchlm-tau] new | impact=low p1=False
+   BenchLM lists 'τ²-bench results 88.1%' for LFM2.5-8B-A1B. That equals Liquid's Tau² Telecom-only score (88.07); Retail is 39.82. BenchLM mislabels a single-domain number as the τ² aggregate, so do not cite BenchLM for τ.
+[B3-domains] confirmed | impact=medium p1=False
+   Repo is active (main b7ea9074, 2026-09-17), MIT. Domains: mock, airline, retail, telecom, banking_knowledge. Base-split task counts: airline 50 (train 30 / test 20), retail 114 (74/40), telecom 114 (74/40; full 2285, small 20), mock 10, banking_knowledge 97. Default split is base.
+[B3-usersim] partially_confirmed | impact=high p1=False
+   By default --user user_simulator (an LLM) runs; default user and agent LLM is gpt-4.1-2025-04-14 at temperature 0.0, seed 300.
+A no-user ablation exists: `--agent llm_agent_solo --user dummy_user`. The solo agent asserts that the task has a ticket. Telecom small tasks: 20/20 have a ticket; mock 8/10; airline 0/50 and retail 0/114, so there is no solo mode for airline or retail.
+There is no deterministic scripted user simulator. DummyUser only supports solo mode.
+[B3-tau3] changed | impact=medium p1=False
+   τ³-bench is not a separate repo or package. It is release v1.0.0 of sierra-research/tau2-bench (release 2026-03-18, commit 17e07b1d), same Python package `tau2`.
+Current release is v1.0.1 (published 2026-07-22, commit fc0055dc; pyproject version 1.0.1). It fixes banking_knowledge grading; banking scores are not comparable across <1.0.1 and >=1.0.1.
+v1.0.0 added banking_knowledge (97 tasks, 698 docs), voice mode, and 75+ fixes (airline 27, retail 26).
+Breaking changes: install via `uv sync` (extras: voice, knowledge, gym), and Python >=3.12,<3.14 (was >=3.10).
+'Cannot coexist' only means one env can hold one version of `tau2`. Pre-1.0 (τ², e.g. v0.2.0) and >=1.0 scores differ because of the t
+[B3-local-endpoint] new | impact=medium p1=False
+   Pass `--agent-llm openai/<served-name> --agent-llm-args '{"api_base":"http://127.0.0.1:<port>/v1","api_key":"x","temperature":0}'`, and the same with --user-llm / --user-llm-args.
+The llm_args dict is splatted into litellm.completion(model, messages, tools, tool_choice, **kwargs). litellm.drop_params=True. The run seed is injected into llm_args['seed'].
+LiteLLM docs: prefix the model with openai/ and pass api_base and api_key.
+[NEW-tau-retail-judge] new | impact=high p1=False
+   Since v1.0.0, 112/114 retail tasks have reward_basis [DB, NL_ASSERTION] (v0.2.0 had no reward_basis). NL assertions are graded by an LLM whose model, DEFAULT_LLM_NL_ASSERTIONS='gpt-4.1-2025-04-14', is hardcoded in src/tau2/config.py with no CLI flag. Retail grading therefore needs an OpenAI key or a code patch and is not purely programmatic.
+The other domains grade programmatically:
+- airline: [COMMUNICATE, DB] for all 50 tasks
+- telecom small: ENV_ASSERTION 18, ACTION+ENV_ASSERTION 2
+- banking_knowledge: DB 88, ACTION 9
+[NEW-tau-litellm-supplychain] new | impact=high p1=False
+   Commit e40aba6e (2026-03-25) caps litellm<1.82.7 'to block compromised PyPI versions' (#193). The v1.0.0 tag (17e07b1d) predates the cap: its pyproject has litellm>=1.80.15 uncapped and a version string of '0.2.1-dev'; its uv.lock pins 1.81.11.
+Pin v1.0.1 or later, install with uv sync from the lock, and cap litellm<1.82.7 in any harness env that uses LiteLLM.
+The PyPI package 'tau2' (2.4.0) is an unrelated magnetic-relaxation library, and 'tau2-bench' / 'tau-bench' are not on PyPI. Install from git only.
+[B4-tasks] confirmed | impact=low p1=False
+   116 tasks across 20 apps. Source count: 91 task classes in registry._TASKS plus 25 information-retrieval tasks in proto/tasks.textproto. The MiniWoB++ suite is optional. There are no GitHub releases or tags; main is e3fea3cc (2026-09-09).
+[B4-emulator] confirmed | impact=medium p1=False
+   Setup: AVD with Pixel 6 hardware, API 33 (Tiramisu), named AndroidWorldAvd, launched from the command line with `-no-snapshot -grpc 8554`. env_launcher.load_and_setup_env defaults to console_port 5554, grpc_port 8554. First run needs --perform_emulator_setup. Python >=3.11 (README uses 3.11.8); requirements pin numpy==1.26.3 (so Python <=3.12) and android_env==1.2.3 (PyPI latest android-env is 1.3.0). The Docker path on Apple Silicon needs an amd64 image and is slow.
+[B4-physical] refuted | impact=medium p1=False
+   There is no official physical-device support.
+- env_launcher only builds android_env's EmulatorSimulator (console/grpc ports).
+- android_env main (v1.3.0, 2026-06-30) ships only 'emulator' and 'fake' simulators.
+- Copybara PRs #147 'Add real device simulator to AndroidEnv loader' and #148 'Add support for real devices in AndroidWorld' were closed unmerged on 2025-05-20.
+- Issue #169 'Can it be run on real devices' is still open.
+- A11yMethod.UIAUTOMATOR (uiautomator dump) exists as an alternative to the gRPC a11y forwarder.
+No maintained physical-device fork was found; GitHub repo search returned nothing, so fork status is unverifiable.
+[B4-license] confirmed | impact=low p1=False
+   Apache-2.0
+[NEW-aw-root] new | impact=medium p1=False
+   Checkers and setup call adb_utils.set_root_if_needed (runs `adb root`) and run on-device `sqlite3 <db> "<sql>"` against app DBs; file_utils says 'Need root access to access many directories'. A non-rooted production phone breaks these checkers. The port needs either a rooted test phone or new checkers based on content queries, uiautomator, or exported files.
+[B5-ssv2] new | impact=medium p1=False
+   Location: OS-Copilot/ScreenSpot-v2 (sha 5efbb1f1, lastModified 2025-02-10), not gated. License is apache-2.0, from card metadata only; the README is just 28 bytes of front-matter.
+Samples, total 1272:
+- mobile 501 (text 290 / icon 211)
+- desktop 334 (text 194 / icon 140)
+- web 437 (text 234 / icon 203)
+bbox is [x, y, w, h] in absolute pixels. SeeClick's eval converts it to [x1, y1, x1+w, y1+h] and scores a hit when the click point falls inside.
+Images exist only as screenspotv2_image.zip (1,331,012,233 B), above the disk policy.
+Mirrors: Voxel51/ScreenSpot-v2 (per-image PNGs, so a subset can be downloaded; no license declared) and lmms-lab/ScreenSpot-v2 (3 parquet shards, about 768 MB; no li
+[B5-sspro] new | impact=low p1=False
+   Location: likaixin/ScreenSpot-Pro (sha 210e78d3, lastModified 2026-03-18 for an eval.yaml upload), MIT, not gated. 1581 samples (text 977 / icon 604) in 26 per-app/OS annotation files (810,270 B total), covering 23 professional apps plus common Windows/macOS/Linux screens.
+bbox is [x1, y1, x2, y2] in absolute pixels, with img_size included (e.g. 3840x2160). Records carry application, platform, ui_type and group fields.
+Repo storage is about 3.32 GB of high-resolution images.
+[NEW-lfm-toolcall-runtimes] new | impact=high p1=True
+   LFM2.5 emits Pythonic calls `[f(a="x")]` wrapped in `<|tool_call_start|>...<|tool_call_end|>`, with tools listed in the system prompt; tool results come back in the `tool` role.
+The LFM2.5-1.2B-Instruct chat_template.jinja (5487 B) contains <|tool_call_start|>. tokenizer_config has no tool_parser_type. config.json max_position_embeddings is 128000.
+mlx-lm (main 3051e26b) _infer_tool_parser returns 'pythonic' when the template has <|tool_call_start|>.
+llama.cpp master has common/parsers/lfm2.cpp; llama-server needs --jinja for tools.
+mlx_lm.server loads whatever `model` the request names unless it matches the --model string, so the harness must send exactly the served model id or the server f
+[NEW-relwork-mobibench] new | impact=low p1=False
+   MobiBench (arXiv 2609.13159, 2026-07-15) is a llama.cpp-only on-device suite reporting task accuracy plus prefill/decode speed, TTFT, memory and battery energy. It covers single inference, not agent tasks.
+[NEW-relwork-npu] new | impact=low p1=False
+   'Is Your NPU Ready for LLMs?' (arXiv 2607.05475, 2026-07-06) introduces PowerBench, a backend-specific energy attribution tool, across 5 frameworks (llama.cpp, GENIE, ...) and CPU/GPU/NPU. It is motivated by mobile agents.
+[NEW-relwork-dvfs] new | impact=low p1=False
+   DVFSLM (arXiv 2609.13153; MobiSys Workshops 2026 as 'Energy-Efficient Small Language Model Inference for Mobile Agents via DVFS') is a GPU/EMC/CPU frequency governor that minimises energy per token under deadlines. It reports up to 12.4% lower J/token than built-in governors, per the search snippet.
+[NEW-relwork-edge-agentic] new | impact=low p1=False
+   'Agentic Performance at the Edge: Insights from Benchmarking' (arXiv 2605.10384, 2026-05-11) studies <=8B models on tool-enabled agent tasks and gives accuracy-latency Pareto fronts. The abstract mentions latency, not energy.
+[NEW-relwork-mcp-cpu] new | impact=low p1=False
+   arXiv 2609.07370 (2026-09-07) is a CPU reliability benchmark of MCP-style JSON tool calls for 5 sub-2B models on 100 prompts. Qwen2.5-1.5B scores 75% greedy. No energy per task.
+[NEW-relwork-vlm-energy] new | impact=low p1=False
+   'Seeing is Free, Speaking is Not' (arXiv 2607.09520, 2026-07-10) profiles VLM energy on an RTX 3070 and a Jetson Orin NX. Power is roughly constant per model, so energy tracks time, and output tokens dominate (each costs 11-39x an input token in wall time). Relevant to VLM agent energy.
+[NEW-relwork-kairos] new | impact=low p1=False
+   KAIROS (arXiv 2604.16682, 2026-04-17) does context-aware power management for multi-turn tool-interleaved agentic serving. It is datacenter GPU work, not on-device.
+[NEW-relwork-aienergyscore] new | impact=low p1=False
+   huggingface/AIEnergyScore issue #19 (open, 2026-09-14) is an RFC to extend AI Energy Score to agentic workloads using a 'Verified Useful Work/Joule' metric. It is conceptually the same as our success-per-joule headline.

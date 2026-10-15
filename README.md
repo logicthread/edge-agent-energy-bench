@@ -1,0 +1,55 @@
+# Edge Agent Energy Bench
+
+The question: which small model is the best agent to host on consumer hardware under a fixed memory budget, measured as **task success vs. energy** (J per successful task)?
+
+The course scope is a **MacBook Air M4, 16 GB** (fanless), with four models: LFM2.5-2.6B, Gemma 4 E2B, Qwen3.5-4B and Granite-4.0-H-Micro, all on llama.cpp Metal. The full spec is in [`CLAUDE.md`](CLAUDE.md) Part C, and every design choice is in [`DECISIONS.md`](DECISIONS.md).
+
+This repo is the team's shared place for code, raw results, decisions and status.
+
+## Status (2026-10-15)
+
+| Step | State | Where |
+|---|---|---|
+| Phase 0: recon, roster, scope | done (gate answered 2026-10-04) | `docs/phase0-recon.md`, `DECISIONS.md` §J |
+| First task scores (no energy) | done: LFM2.5 7/10, Qwen3.5 7/10, Gemma 4 6/10, Granite 4/10 | `results/2026-10-04_scores/summary.md` |
+| M4 energy calibration | done on battery, 2 runs that agree | `results/2026-10-15_energy_calib_battery*/summary.md` |
+| Energy calibration, on charger at 100% | **to do** | `tools/energy_calib/run_calib.sh` |
+| Headline energy boundary (D-054: idle-subtracted SMC PSTR) | **pending approval** | `DECISIONS.md` §L |
+| External power meter (D-036) | **open** | `DECISIONS.md` §J |
+| Thinking-mode policy across models (D-029a) | **open** | `DECISIONS.md` §K |
+
+### Energy calibration so far
+- The M4 IOReport `DRAM` counter tracks DRAM traffic: checks C1–C4 pass in both runs. Moving one byte from DRAM costs ≈ 31 pJ on the DRAM counter and ≈ 69 pJ including the memory controller and fabric. One fp32 FLOP costs ≈ 2.7 pJ on the GPU.
+- In decode, the memory subsystem accounts for ≈ 1/3 of SoC energy per token and the GPU for ≈ 53–63%.
+- For Gemma 4 E2B, "bytes read per token = file size" is wrong (measured/predicted = 0.46).
+- Prefill PSTR numbers for the fast models aren't repeatable yet, because the measurement windows are too short.
+
+Details, caveats and the plain-language interpretation are in each run's `summary.md`, section 3.
+
+## Layout
+
+```
+harness/            agent testbench (stdlib Python): backends, tasks + checkers, probes
+tools/energy_calib/ M4 energy calibration (calib.mm, run_calib.sh, analyze.py, DIRECTIVE.md)
+results/<run>/      raw outputs + summary.md per run (never edited after the fact)
+configs/            model configs
+scripts/            setup + one-command runs
+docs/               recon, measurement strategy, team onboarding
+recon/              raw Phase 0 evidence
+DECISIONS.md        every design decision, with status (PROPOSED / ACCEPTED / OPEN)
+```
+
+## Reproduce (on an Apple-silicon Mac)
+
+```bash
+bash scripts/go.sh                    # setup, model download (sha256-verified), self-tests, task scores
+zsh tools/energy_calib/run_calib.sh   # energy calibration + llama.cpp decode/prefill energy (~12 min)
+```
+
+`models/` (≈ 9 GB of GGUF) and `third_party/` (the llama.cpp build) are not in git. `scripts/setup_mac.sh` and `scripts/fetch_models.py` recreate them. Checkpoint provenance (repo, revision, sha256) is in `models/manifest.json`.
+
+## Team rules
+- **Never fabricate or smooth results.** Every number must come from a logged run in `results/`. Failed runs are kept, e.g. `*_FAILED_*`.
+- **Write decisions down.** Propose a change in `DECISIONS.md` as PROPOSED; it becomes ACCEPTED once agreed.
+- **Don't change thresholds after seeing the data.**
+- **Use one folder per run** under `results/`, named `YYYY-MM-DD_<what>`, with conditions recorded (power source, brightness, background load).

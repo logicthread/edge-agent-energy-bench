@@ -1,0 +1,99 @@
+run 2026-10-04_scores: 4 models x 10 tasks x 1 -> /Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/results/2026-10-04_scores/attempts.jsonl
+
+== lfm2.5-2.6b-qad-q4_0  (vendor QAD Q4_0)  loading...
+   loaded in 1.5s  runtime built with AppleClang 21.0.0.21000101 for Darwin arm64
+   T01_march_invoices     r0  FAIL (wrong_outcome: missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf']; unexpected=['/Downloads/scan_0012.)  steps=9  88.5s
+   T02_sort_by_type       r0  PASS  steps=5  17.26s
+   T03_bill_amount        r0  PASS  steps=3  5.56s
+   T04_make_structure     r0  PASS  steps=2  6.68s
+   T05_photo_rename       r0  FAIL (wrong_outcome: missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-03-14_101500.jpg', '/Camera/2026-0)  steps=6  16.35s
+   T06_action_items       r0  PASS  steps=4  9.53s
+   T07_latest_resume      r0  PASS  steps=3  17.04s
+   T08_count_invoices     r0  FAIL (wrong_outcome: answer=2.0 expected=3)  steps=4  41.72s
+   T09_cafe_receipts      r0  PASS  steps=6  38.14s
+   T10_dedupe_photos      r0  PASS  steps=6  47.94s
+
+== gemma-4-e2b-it-qat-q4_0  (vendor QAT Q4_0 (embeddings Q6_K))  loading...
+   loaded in 3.0s  runtime built with AppleClang 21.0.0.21000101 for Darwin arm64
+   T01_march_invoices     r0  FAIL (wrong_outcome: missing=['/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.p)  steps=6  98.47s
+   T02_sort_by_type       r0  PASS  steps=11  88.62s
+   T03_bill_amount        r0  PASS  steps=3  11.11s
+   T04_make_structure     r0  PASS  steps=6  20.95s
+   T05_photo_rename       r0  PASS  steps=5  53.58s
+   T06_action_items       r0  PASS  steps=3  23.62s
+   T07_latest_resume      r0  PASS  steps=6  40.78s
+   T08_count_invoices     r0  FAIL (wrong_outcome: answer=2.0 expected=3)  steps=8  72.05s
+   T09_cafe_receipts      r0  FAIL (wrong_outcome: missing=['/Downloads/brew_cafe_invoice.pdf', '/Expenses/Food/r_0925.pdf']; unexpected=['/D)  steps=11  103.68s
+   T10_dedupe_photos      r0  FAIL (wrong_outcome: missing=['/Pictures/Duplicates/goa_sunset (1).jpg']; unexpected=['/Pictures/goa_sunset (1))  steps=10  109.55s
+
+== qwen3.5-4b-q4_k_m  (community PTQ Q4_K_M (unsloth imatrix))  loading...
+   loaded in 2.5s  runtime built with AppleClang 21.0.0.21000101 for Darwin arm64
+   T01_march_invoices     r0  PASS  steps=5  97.24s
+   T02_sort_by_type       r0  PASS  steps=3  30.19s
+   T03_bill_amount        r0  PASS  steps=3  5.27s
+   T04_make_structure     r0  PASS  steps=2  12.22s
+   T05_photo_rename       r0  PASS  steps=4  33.15s
+   T06_action_items       r0  PASS  steps=3  13.01s
+   T07_latest_resume      r0  FAIL (step_limit: missing=['/Resume/cover_letter.docx', '/Resume/resume_v4.docx']; unexpected=['/Resume/Arch)  steps=20  130.76s
+   T08_count_invoices     r0  FAIL (wrong_outcome: answer=2.0 expected=3)  steps=4  33.39s
+   T09_cafe_receipts      r0  FAIL (wrong_outcome: missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf'])  steps=6  51.55s
+   T10_dedupe_photos      r0  PASS  steps=5  61.75s
+
+== granite-4.0-h-micro-q4_0  (vendor PTQ Q4_0)  loading...
+   loaded in 1.5s  runtime built with AppleClang 21.0.0.21000101 for Darwin arm64
+   T01_march_invoices     r0  FAIL (wrong_outcome: missing=['/Downloads/invoice_acme_2026-02-11.pdf', '/Downloads/receipt_brew_2026-03-15.pdf)  steps=4  20.82s
+   T02_sort_by_type       r0  PASS  steps=2  11.29s
+   T03_bill_amount        r0  PASS  steps=3  3.76s
+   T04_make_structure     r0  PASS  steps=2  6.7s
+   T05_photo_rename       r0  FAIL (wrong_outcome: missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/)  steps=3  6.26s
+   T06_action_items       r0  PASS  steps=3  6.28s
+   T07_latest_resume      r0  FAIL (wrong_outcome: missing=['/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/resume_v4.docx'])  steps=7  11.68s
+   T08_count_invoices     r0  FAIL (wrong_outcome: answer=1.0 expected=3)  steps=3  3.5s
+   T09_cafe_receipts      r0  FAIL (wrong_outcome: missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf'])  steps=7  12.3s
+   T10_dedupe_photos      r0  FAIL (wrong_outcome: missing=['/Pictures/Duplicates/IMG_fort_backup.jpg', '/Pictures/Duplicates/goa_sunset (1).)  steps=9  11.62s
+
+# Scores: run 2026-10-04_scores
+
+Device: Mac16,12 / Apple M4 / macOS-15.5-arm64-arm-64bit-Mach-O. Runtime: llama.cpp built with AppleClang 21.0.0.21000101 for Darwin arm64. Temperature 0.0, max 20 steps per task. No energy measured.
+
+| Model | Track | Score | Easy | Medium | Hard | Failures | Avg steps | Decode tok/s (median) | Tokens in / out | Time (s) | Peak RSS (GiB) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| lfm2.5-2.6b-qad-q4_0 | vendor-QAT/QAD | **7/10** | 3/3 | 3/5 | 1/2 | wrong_outcome 3 | 4.8 | 55.8 | 43584 / 13994 | 289 | 1.932 |
+| gemma-4-e2b-it-qat-q4_0 | vendor-QAT/QAD | **6/10** | 3/3 | 3/5 | 0/2 | wrong_outcome 4 | 6.9 | 45.7 | 53947 / 26919 | 622 | 4.124 |
+| qwen3.5-4b-q4_k_m | community-PTQ | **7/10** | 3/3 | 2/5 | 2/2 | wrong_outcome 2, step_limit 1 | 5.5 | 18.8 | 77686 / 7640 | 469 | 4.749 |
+| granite-4.0-h-micro-q4_0 | vendor-PTQ | **4/10** | 3/3 | 1/5 | 0/2 | wrong_outcome 6 | 4.3 | 25.9 | 38761 / 1805 | 94 | 4.928 |
+
+## Per task
+
+| Task | lfm2.5-2.6b-qad-q4_0 | gemma-4-e2b-it-qat-q4_0 | qwen3.5-4b-q4_k_m | granite-4.0-h-micro-q4_0 |
+|---|---|---|---|---|
+| T01_march_invoices | fail: wrong_outcome | fail: wrong_outcome | pass | fail: wrong_outcome |
+| T02_sort_by_type | pass | pass | pass | pass |
+| T03_bill_amount | pass | pass | pass | pass |
+| T04_make_structure | pass | pass | pass | pass |
+| T05_photo_rename | fail: wrong_outcome | pass | pass | fail: wrong_outcome |
+| T06_action_items | pass | pass | pass | pass |
+| T07_latest_resume | pass | pass | fail: step_limit | fail: wrong_outcome |
+| T08_count_invoices | fail: wrong_outcome | fail: wrong_outcome | fail: wrong_outcome | fail: wrong_outcome |
+| T09_cafe_receipts | pass | fail: wrong_outcome | fail: wrong_outcome | fail: wrong_outcome |
+| T10_dedupe_photos | pass | fail: wrong_outcome | pass | fail: wrong_outcome |
+
+## Failure details
+
+- **lfm2.5-2.6b-qad-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=3): missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf']; unexpected=['/Downloads/scan_0012.pdf']
+- **lfm2.5-2.6b-qad-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-03-14_101500.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/20251231_235959.jpg', '/Camera/20260314_101500.jpg', '/Camera/20260402_183012.jpg']
+- **lfm2.5-2.6b-qad-q4_0 / T08_count_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **gemma-4-e2b-it-qat-q4_0 / T01_march_invoices** (wrong_outcome, end=finish, steps=6, malformed=0, tool errors=0): missing=['/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/doc_88.pdf', '/Downloads/invoice_acme_2026-03-04.pdf', '/Downloads/scan_0012.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=8, malformed=0, tool errors=0): answer=2.0 expected=3
+- **gemma-4-e2b-it-qat-q4_0 / T09_cafe_receipts** (wrong_outcome, end=finish, steps=11, malformed=0, tool errors=0): missing=['/Downloads/brew_cafe_invoice.pdf', '/Expenses/Food/r_0925.pdf']; unexpected=['/Downloads/r_0925.pdf', '/Expenses/Food/brew_cafe_invoice.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T10_dedupe_photos** (wrong_outcome, end=finish, steps=10, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/goa_sunset (1).jpg']; unexpected=['/Pictures/goa_sunset (1).jpg']
+- **qwen3.5-4b-q4_k_m / T07_latest_resume** (step_limit, end=step_limit, steps=20, malformed=0, tool errors=8): missing=['/Resume/cover_letter.docx', '/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/cover_letter.docx', '/Resume/Archive/resume_v4.docx']
+- **qwen3.5-4b-q4_k_m / T08_count_invoices** (wrong_outcome, end=finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **qwen3.5-4b-q4_k_m / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **granite-4.0-h-micro-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=3): missing=['/Downloads/invoice_acme_2026-02-11.pdf', '/Downloads/receipt_brew_2026-03-15.pdf', '/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-21_zenith-office-supplies.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/In
+- **granite-4.0-h-micro-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=3, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/IMG_20251231_235959.jpg', '/Camera/IMG_20260314_101500.jpg', '/Camera/IMG_20260402_183012.jpg']; changed=['/Camera/2026-03-14_101500.jpg']
+- **granite-4.0-h-micro-q4_0 / T07_latest_resume** (wrong_outcome, end=finish, steps=7, malformed=0, tool errors=0): missing=['/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/resume_v4.docx']
+- **granite-4.0-h-micro-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=3, malformed=0, tool errors=0): answer=1.0 expected=3
+- **granite-4.0-h-micro-q4_0 / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=7, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **granite-4.0-h-micro-q4_0 / T10_dedupe_photos** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/IMG_fort_backup.jpg', '/Pictures/Duplicates/goa_sunset (1).jpg', '/Pictures/Duplicates/goa_sunset copy.jpg']; unexpected=['/Pictures/IMG_fort_backup.jpg', '/Pictures/goa_sunset (1).jpg', '/Pictures/goa_sunset copy.jpg']
+

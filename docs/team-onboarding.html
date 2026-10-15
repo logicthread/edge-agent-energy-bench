@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important} body{margin:0} img{max-width:100%}</style>
+</head>
+<body>
+<title>Edge Bench Team Onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: lab-notebook reader. Fixed left index of 10 pages, one page visible at a time, readouts in mono. */
+:root {
+  --bg: #F6F5F0;
+  --surface: #FCFBF8;
+  --ink: #16202A;
+  --muted: #4F5964;
+  --rule: #DCD8CD;
+  --accent: #B5501C;
+  --accent-soft: #F6E3D5;
+  --code-bg: #ECEAE2;
+  --ok: #2F6B4F;
+  --warn: #8A5A00;
+  --font-body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12191F; --surface: #19222A; --ink: #ECE9E1; --muted: #A9B3BC; --rule: #2E3A45;
+    --accent: #F2A65A; --accent-soft: #3A2A1C; --code-bg: #1F2932; --ok: #7CC39C; --warn: #E7B85C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12191F; --surface: #19222A; --ink: #ECE9E1; --muted: #A9B3BC; --rule: #2E3A45;
+  --accent: #F2A65A; --accent-soft: #3A2A1C; --code-bg: #1F2932; --ok: #7CC39C; --warn: #E7B85C;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; padding-inline: 16px; padding-block: 0; }
+.shell { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: var(--s7); padding-block: var(--s6) var(--s7); }
+@media (max-width: 860px) { .shell { grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding-block: var(--s4) var(--s6); } }
+
+/* Index */
+.index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; display: flex; flex-direction: column; gap: var(--s4); }
+.brand { display: flex; flex-direction: column; gap: var(--s1); padding-bottom: var(--s4); border-bottom: 1px solid var(--rule); }
+.brand .eyebrow { margin: 0; }
+.brand strong { font-size: 18px; line-height: 1.3; text-wrap: balance; }
+.index ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.index a { display: grid; grid-template-columns: 28px 1fr; gap: var(--s2); align-items: baseline; padding: 6px 10px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 15px; line-height: 1.35; }
+.index a .n { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.index a:hover { color: var(--ink); background: var(--code-bg); }
+.index a[aria-current="page"] { color: var(--ink); background: var(--accent-soft); font-weight: 600; }
+.index a[aria-current="page"] .n { color: var(--accent); }
+.index a:focus-visible, button:focus-visible, .pager a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; }
+@media (max-width: 860px) {
+  .index { position: static; gap: var(--s3); }
+  .brand { padding-bottom: var(--s3); }
+  .index nav { overflow-x: auto; margin-inline: -16px; padding-inline: 16px; }
+  .index ol { flex-direction: row; gap: var(--s2); width: max-content; padding-bottom: var(--s2); }
+  .index a { grid-template-columns: auto auto; white-space: nowrap; border: 1px solid var(--rule); }
+  .index .meta { display: none; }
+}
+
+/* Pages */
+main { min-width: 0; }
+.page { display: flex; flex-direction: column; gap: var(--s5); max-width: 780px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0; }
+h1 { font-size: clamp(30px, 4.2vw, 42px); line-height: 1.15; font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 0; text-wrap: balance; }
+h3 { font-size: 17px; line-height: 1.35; font-weight: 600; margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.lede { font-size: 19px; line-height: 1.55; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: var(--s3); }
+ul.clean, ol.clean { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--s2); max-width: 68ch; }
+code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { margin: 0; background: var(--code-bg); border-radius: var(--radius); padding: var(--s4); overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; }
+pre code { background: none; padding: 0; font-size: inherit; }
+a { color: var(--accent); }
+
+.formula { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s3) var(--s5); padding: var(--s5); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
+.formula .big { font-family: var(--font-mono); font-size: clamp(26px, 4vw, 34px); font-weight: 500; color: var(--accent); white-space: nowrap; }
+.formula p { flex: 1 1 260px; color: var(--muted); }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+@media (max-width: 640px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+.cell { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4); border-top: 2px solid var(--ink); }
+.cell p { color: var(--muted); font-size: 15px; }
+.cell .k { font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.callout { padding: var(--s4) var(--s5); background: var(--accent-soft); border-radius: var(--radius); display: flex; flex-direction: column; gap: var(--s2); }
+.callout p { color: var(--ink); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--code-bg); }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 14px; white-space: nowrap; }
+
+.timeline { display: flex; flex-direction: column; border-left: 2px solid var(--rule); margin-left: 6px; }
+.tl { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--s4); padding: var(--s3) 0 var(--s3) var(--s5); position: relative; }
+.tl::before { content: ""; position: absolute; left: -7px; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); }
+.tl.done::before { background: var(--ok); border-color: var(--ok); }
+.tl .when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.tl.done .when { color: var(--ok); }
+.tl h3 { font-size: 16px; }
+.tl p { color: var(--muted); font-size: 15px; }
+@media (max-width: 520px) { .tl { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+.pill { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.ok { color: var(--ok); }
+.pill.warn { color: var(--warn); }
+.pill.mute { color: var(--muted); }
+
+dl.gloss { margin: 0; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--s3) var(--s5); }
+dl.gloss dt { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--ink); }
+dl.gloss dd { margin: 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 560px) { dl.gloss { grid-template-columns: minmax(0, 1fr); gap: 2px; } dl.gloss dd { margin-bottom: var(--s3); } }
+
+.pager { display: flex; justify-content: space-between; gap: var(--s4); padding-top: var(--s5); margin-top: var(--s3); border-top: 1px solid var(--rule); }
+.pager a { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--ink); padding: var(--s2) 0; max-width: 48%; }
+.pager a span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.pager a.next { text-align: right; margin-left: auto; }
+.pager a:hover strong { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .page:not([hidden]) { animation: rise .25s ease-out; } @keyframes rise { from { transform: translateY(6px); } to { transform: none; } } }
+</style>
+
+<div class="shell">
+  <aside class="index">
+    <div class="brand">
+      <p class="eyebrow">Team brief</p>
+      <strong>Edge Agent Energy Testbench</strong>
+    </div>
+    <nav aria-label="Pages">
+      <ol id="toc">
+        <li><a href="#overview"><span class="n">01</span><span>Overview</span></a></li>
+        <li><a href="#questions"><span class="n">02</span><span>Research questions</span></a></li>
+        <li><a href="#hardware"><span class="n">03</span><span>Hardware and budgets</span></a></li>
+        <li><a href="#design"><span class="n">04</span><span>Testbench design</span></a></li>
+        <li><a href="#models"><span class="n">05</span><span>Models</span></a></li>
+        <li><a href="#tasks"><span class="n">06</span><span>Agent tasks</span></a></li>
+        <li><a href="#measurement"><span class="n">07</span><span>Measurement rules</span></a></li>
+        <li><a href="#plan"><span class="n">08</span><span>Plan</span></a></li>
+        <li><a href="#working"><span class="n">09</span><span>How we work</span></a></li>
+        <li><a href="#open"><span class="n">10</span><span>Open questions and glossary</span></a></li>
+      </ol>
+    </nav>
+    <p class="meta">Status as of 3 Oct 2026<br>Phase 0 done · gate not passed<br>Due early Dec 2026</p>
+  </aside>
+
+  <main id="main">
+
+    <!-- 01 -->
+    <section class="page" id="overview" aria-labelledby="h-overview">
+      <p class="eyebrow">01 · Overview</p>
+      <h1 id="h-overview">Which model should run on this device, in this much memory, per joule?</h1>
+      <p class="lede">We are building a hardware-portable testbench that runs small open models as agents, checks whether they finished real tasks, and measures the energy and memory they used. It starts on consumer laptops and phones, then gaming laptops, then server GPUs.</p>
+      <div class="grid3">
+        <div class="cell"><span class="k">Deliverable</span><h3>The testbench</h3><p>One core, plug-in adapters per device. New hardware means a new adapter, not a rewrite.</p></div>
+        <div class="cell"><span class="k">Result</span><h3>Best model per budget</h3><p>Pareto frontiers of success rate vs. energy, per device and memory budget.</p></div>
+        <div class="cell"><span class="k">Study</span><h3>Architecture and quantization</h3><p>Does the model's architecture or its quantization change energy per completed task?</p></div>
+      </div>
+      <div class="stack">
+        <h2>Where we are</h2>
+        <ul class="clean">
+          <li><b>Phase 0 (recon) is done.</b> Every model, runtime version and probe was checked against primary sources. In the skeptic pass, 75 key claims were re-checked: 64 held, 11 were corrected, none were overturned.</li>
+          <li><b>Nothing is built yet.</b> The Phase 0 gate waits on hardware answers and approval of the proposed decisions.</li>
+          <li><b>Deadline:</b> early December 2026, about eight weeks from now.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <h3>Read these in the repo first</h3>
+        <p><code>CLAUDE.md</code> (the full spec, Part C), <code>DECISIONS.md</code> (every design choice with its status), <code>docs/phase0-recon.md</code> and <code>docs/phase0-gate-questions.md</code>.</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="page" id="questions" aria-labelledby="h-questions" hidden>
+      <p class="eyebrow">02 · Research questions</p>
+      <h1 id="h-questions">What the testbench answers</h1>
+      <div class="formula">
+        <span class="big">J / success</span>
+        <p>Energy per successfully completed agent task: total joules over all attempts, divided by the attempts that passed their checker. Always reported with success rate, latency and peak memory.</p>
+      </div>
+      <p>We present results as a Pareto frontier of success rate vs. joules per task for each (device, budget) pair, never as one overall winner. A cheap model that fails most tasks is not a winner.</p>
+      <div class="stack">
+        <h2>The four questions</h2>
+        <ol class="clean">
+          <li><b>Best model per memory budget.</b> Which model gives the best success-per-joule inside 4, 8 or 12 GiB on laptops and phones, and inside the VRAM tiers on gaming laptops?</li>
+          <li><b>Does architecture matter?</b> At matched size and budget, do convolution hybrids, Mamba-2 hybrids, linear-attention hybrids, RNNs or ternary models beat plain transformers on energy per task?</li>
+          <li><b>Does the quantization strategy matter?</b> Vendor quantization-aware checkpoints (QAT/QAD) vs. plain post-training quantization vs. smart per-layer bit allocation, compared at the same memory size. We do no fine-tuning of our own.</li>
+          <li><b>Does the ranking transfer across hardware?</b> A winner on Apple silicon may lose on CUDA because quantized kernels run at different speeds per backend.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="page" id="hardware" aria-labelledby="h-hardware" hidden>
+      <p class="eyebrow">03 · Hardware and budgets</p>
+      <h1 id="h-hardware">Device classes, in order</h1>
+      <p>A memory budget is the <b>measured peak memory</b> of the inference process, counting weights, KV cache, runtime overhead and any vision encoder. File size never counts as the measurement. A model fits a budget only with at least 10% headroom.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Class</th><th>Examples</th><th>Budgets</th><th>What is measured</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>Unified-memory laptop</td><td>Apple silicon Mac</td><td class="num">4 / 8 / 12 GiB<br>peak ≤ 3.6 / 7.2 / 10.8</td><td>Process physical footprint</td><td><span class="pill ok">Course</span></td></tr>
+            <tr><td>Gaming laptop</td><td>NVIDIA GeForce or AMD Radeon dGPU</td><td class="num">8 / 12 / 16 / 24 GiB</td><td>Peak VRAM; host RSS reported separately; any CPU spill flagged</td><td><span class="pill ok">Course</span></td></tr>
+            <tr><td>Phone</td><td>Android (Pixel preferred for power rails)</td><td class="num">4 / 8 / 12 GiB</td><td>Process footprint; OS kills and throttling logged</td><td><span class="pill mute">Later</span></td></tr>
+            <tr><td>AMD APU laptop</td><td>Ryzen AI (XDNA2 NPU)</td><td class="num">4 / 8 / 12 GiB</td><td>Process footprint; iGPU vs. NPU vs. CPU</td><td><span class="pill mute">Later</span></td></tr>
+            <tr><td>Server GPU</td><td>Datacenter cards</td><td class="num">24 / 48 / 80+ GiB</td><td>Peak device memory; adds a concurrency axis</td><td><span class="pill mute">Later</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <h3>Why budgets differ by class</h3>
+        <p>On a Mac the CPU and GPU share one memory pool, so one footprint number is the budget. On a gaming laptop the model lives in the GPU's own memory, so the budget applies to VRAM. On a server, energy per task depends heavily on batch size, so server results report concurrency 1 (comparable with edge devices) and a throughput-optimal setting.</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="page" id="design" aria-labelledby="h-design" hidden>
+      <p class="eyebrow">04 · Testbench design</p>
+      <h1 id="h-design">One core, plug-in adapters</h1>
+      <p>The core never changes between devices. Each device class adds four kinds of adapter.</p>
+      <div class="grid2">
+        <div class="cell"><span class="k">DeviceProfile</span><h3>Detect the hardware</h3><p>Chip, memory, OS, accelerators and which probes are available.</p></div>
+        <div class="cell"><span class="k">Backend</span><h3>Run the model</h3><p><code>load</code> · <code>generate</code> · <code>unload</code>, reporting prefill and decode tokens, time to first token and tokens/s. MLX, llama.cpp (Metal, CUDA, Vulkan, ROCm), later vLLM, SGLang, LiteRT-LM, Lemonade.</p></div>
+        <div class="cell"><span class="k">EnergyProbe</span><h3>Read energy</h3><p>Cumulative joules per step and per task, per power rail where available.</p></div>
+        <div class="cell"><span class="k">MemoryProbe</span><h3>Read peak memory</h3><p>Host and device peaks reported separately.</p></div>
+      </div>
+      <div class="stack">
+        <h2>Planned repo layout</h2>
+        <pre><code>harness/
+  core/       orchestrator, run loop, config, results schema
+  agents/     prompt building, tool-call parsing, step limits
+  backends/   mlx.py  llamacpp.py  vllm.py  litert.py  lemonade.py
+  envs/       sandbox_fs.py  macos_gui.py  android_gui.py  ...
+  probes/     energy_mac.py  energy_nvml.py  energy_rapl.py
+              energy_external.py  memory.py  thermal.py
+  tasks/      llm/  vlm/      tasks + deterministic checkers
+  analysis/   rollups, Pareto plots, HTML report
+  configs/    YAML: models, devices, budgets, suites, runs
+  results/    one JSONL row per task attempt</code></pre>
+      </div>
+      <div class="callout">
+        <h3>Two rules baked into the core</h3>
+        <p>The harness renders every prompt itself from one pinned chat template per model, and it parses and validates every tool call against its schema. We never trust a runtime's <code>finish_reason</code>: one runtime returns truncated tool calls as success, and llama-server silently adds a tool-call grammar whenever tools are passed.</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="page" id="models" aria-labelledby="h-models" hidden>
+      <p class="eyebrow">05 · Models</p>
+      <h1 id="h-models">The roster spans architectures</h1>
+      <p>Liquid AI's LFM2.5 models are the primary subject. Comparators are chosen to cover architecture families, one model of about 2–4B parameters each. Every family listed runs in both llama.cpp (build b11146) and MLX at our pinned versions.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Family</th><th>Mechanism</th><th>Core model</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Conv + attention hybrid</td><td>Gated short conv + GQA</td><td>LFM2.5-2.6B</td><td>Primary. Ladder 230M → 8B-A1B; vendor QAD Q4_0 GGUFs</td></tr>
+            <tr><td>Dense transformer</td><td>GQA + SwiGLU</td><td>Granite-4.1-3B, Granite-4.0-Micro</td><td>Plain baseline; replaces Llama 3.2</td></tr>
+            <tr><td>Dense + per-layer embeddings</td><td>MatFormer, PLE</td><td>Gemma 4 E2B</td><td>Vendor QAT Q4_0. Ladder E2B / E4B / 12B</td></tr>
+            <tr><td>Linear-attention hybrid</td><td>Gated DeltaNet + attention</td><td>Qwen3.5-4B</td><td>Thinking on and off run as separate configs. Ladder 0.8B–9B</td></tr>
+            <tr><td>Mamba-2 hybrid</td><td>36 Mamba-2 + 4 attention</td><td>Granite-4.0-H-Micro</td><td>Official GGUF</td></tr>
+            <tr><td>Attention-free RNN</td><td>RWKV-7</td><td>RWKV7-G1-2.9B</td><td>Community GGUF; tool calling screened first</td></tr>
+            <tr><td>Native 1.58-bit</td><td>BitLinear, W1.58A8</td><td>BitNet b1.58 2B</td><td>4K context only, so labelled</td></tr>
+            <tr><td>Sparse MoE</td><td>Top-k experts</td><td>gpt-oss-20b</td><td>Stretch; needs about 16 GB, gaming tier</td></tr>
+            <tr><td>Diffusion LM</td><td>Parallel denoising</td><td>Nemotron-Labs-Diffusion-3B</td><td>Stretch; exploratory</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <h3>The controlled pair</h3>
+        <p>Granite-4.0-Micro (3B, 40 attention layers) vs. Granite-4.0-H-Micro (3B, 36 Mamba-2 + 4 attention). Same vendor, size, generation and tool format, so the comparison isolates the effect of architecture on J/success.</p>
+      </div>
+      <p class="meta">Dropped: Llama 3.2 (2024 generation, gated) · LFM2-24B-A2B (smallest official file is 12.54 GiB, over the 12 GiB budget) · LEAP SDK (deprecated 22 Sep 2026).</p>
+    </section>
+
+    <!-- 06 -->
+    <section class="page" id="tasks" aria-labelledby="h-tasks" hidden>
+      <p class="eyebrow">06 · Agent tasks</p>
+      <h1 id="h-tasks">Real user jobs, checked by code</h1>
+      <p>Every task has a deterministic checker that reads the final state. No model ever grades another model for the headline metric. Each suite has 20–40 development tasks and a frozen held-out set for final runs.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Task</th><th>Example prompt</th><th>Checker</th></tr></thead>
+          <tbody>
+            <tr><td>Personal files assistant</td><td>Find March invoices, rename to <code>YYYY-MM-DD_vendor.pdf</code>, move to <code>/Taxes/2026</code></td><td>Final filesystem state</td></tr>
+            <tr><td>Calendar and email triage</td><td>Find a 30-min slot next week for Priya and me, avoid lunch, draft the invite</td><td>Event object and draft fields</td></tr>
+            <tr><td>Local data analyst</td><td>Which category had the biggest month-over-month drop in September?</td><td>Numeric answer within tolerance</td></tr>
+            <tr><td>Structured extraction</td><td>Bank SMS, receipts, order confirmations → JSON schema</td><td>Field-level exact match</td></tr>
+            <tr><td>Workflow with recovery</td><td>Expense report against mock APIs, one transient failure</td><td>Final payload, no duplicate submits</td></tr>
+            <tr><td>Reference slice</td><td>BFCL v4 subset; τ-bench telecom solo mode</td><td>Benchmark's own programmatic checks</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack">
+        <h2>Benchmark notes</h2>
+        <ul class="clean">
+          <li><b>BFCL:</b> <code>bfcl-eval==2026.3.23</code>, web-search categories dropped; reported per category, labelled "our handler" for LFM.</li>
+          <li><b>τ-bench:</b> <code>tau2-bench v1.0.1</code>. Retail is excluded because it is graded by a hardcoded GPT-4.1 judge. Telecom solo mode needs no user simulator.</li>
+          <li><b>Vision agents</b> (ScreenSpot-v2 grounding, receipts and charts, live app control) are designed in but are a stretch goal for the course.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="page" id="measurement" aria-labelledby="h-measurement" hidden>
+      <p class="eyebrow">07 · Measurement rules</p>
+      <h1 id="h-measurement">How a number earns its place</h1>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Device</th><th>Energy</th><th>Peak memory</th></tr></thead>
+          <tbody>
+            <tr><td>Mac</td><td>IOReport energy counters (CPU, GPU, ANE, DRAM) + SMC system power, no sudo; powermetrics as a cross-check</td><td><code>ri_lifetime_max_phys_footprint</code> via <code>proc_pid_rusage</code></td></tr>
+            <tr><td>NVIDIA</td><td>NVML cumulative energy counter; host CPU via RAPL</td><td>NVML per-process VRAM + host RSS</td></tr>
+            <tr><td>Any device</td><td>External meter: validation and fallback</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid2">
+        <div class="cell"><span class="k">Validation</span><h3>The meter wins at 15%</h3><p>Every software probe is checked against an external meter on a fixed workload. If it disagrees by more than 15%, we use the meter and document it.</p></div>
+        <div class="cell"><span class="k">NVIDIA caveat</span><h3>Power readings are averaged</h3><p>On Ampere and newer, NVML power is a 1-second average, and a study found only about 25% of runtime is sampled on A100/H100. So we read the energy counter and aggregate per task.</p></div>
+        <div class="cell"><span class="k">Baseline</span><h3>Idle subtraction</h3><p>60 s idle before each batch; we report raw and idle-subtracted energy, per step and for the whole task.</p></div>
+        <div class="cell"><span class="k">Repeats</span><h3>At least 3 runs</h3><p>Mean ± CI per (model, config, task), plus a 15-minute sustained run per device to capture thermal throttling.</p></div>
+      </div>
+      <div class="stack">
+        <h2>Fixed settings</h2>
+        <ul class="clean">
+          <li>8K context, greedy decoding (temperature 0, repetition penalty 1.0), fixed step and token caps. Sampling parameters are sent explicitly on every call because GGUFs embed their own defaults.</li>
+          <li>llama-server runs with <code>-c 8192 -np 1 --cache-ram 0 --fit off --load-mode none -fa on -ctk f16 -ctv f16 --cache-reuse 0 --metrics</code>. <code>--load-mode none</code> is required: memory-mapped weights don't show up in the Mac footprint.</li>
+          <li>KV-cache quantization, constrained decoding, speculative decoding and prompt caching are separate labelled configs, never mixed into model comparisons.</li>
+          <li>Failures are recorded by type: OOM, runtime crash, malformed tool call, step limit, wrong answer, unsafe action blocked.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="page" id="plan" aria-labelledby="h-plan" hidden>
+      <p class="eyebrow">08 · Plan</p>
+      <h1 id="h-plan">Eight weeks, smallest slice first</h1>
+      <div class="timeline">
+        <div class="tl done"><span class="when">Done</span><div class="stack"><h3>Phase 0: recon</h3><p>Models, runtimes, probes and benchmarks verified; decisions logged.</p></div></div>
+        <div class="tl"><span class="when">Wk 1 · Oct 5</span><div class="stack"><h3>Close the gate, build the core</h3><p>Confirm hardware, approve decisions, write the core interfaces and the results schema.</p></div></div>
+        <div class="tl"><span class="when">Wk 2–3 · Oct 12</span><div class="stack"><h3>Phase 1: Mac vertical slice</h3><p>LFM2.5-1.2B-Instruct, the personal-files task, MLX + llama.cpp, energy and memory probes, JSONL and one plot. Gate: energy validated against the external meter.</p></div></div>
+        <div class="tl"><span class="when">Wk 4 · Oct 26</span><div class="stack"><h3>Phase 1B: gaming laptop slice</h3><p>The same slice on llama.cpp CUDA with NVML + RAPL and a wall meter. Proves portability early.</p></div></div>
+        <div class="tl"><span class="when">Wk 5–6 · Nov 2</span><div class="stack"><h3>Task suite and architecture panel</h3><p>All text-agent tasks; the 2–4B architecture panel on both devices.</p></div></div>
+        <div class="tl"><span class="when">Wk 7 · Nov 16</span><div class="stack"><h3>Quantization study</h3><p>Vendor QAD/QAT vs. PTQ at the same bytes; one mixed-precision recipe.</p></div></div>
+        <div class="tl"><span class="when">Wk 8 · Nov 23</span><div class="stack"><h3>Report and demo</h3><p>Pareto plots, HTML report, live demo. Buffer until the early-December deadline.</p></div></div>
+      </div>
+      <p class="meta">After the course: full quantization study on Mac (2B) · Android (3) · AMD APU and NPU (4) · gaming laptop full run (5) · server GPUs (6).</p>
+    </section>
+
+    <!-- 09 -->
+    <section class="page" id="working" aria-labelledby="h-working" hidden>
+      <p class="eyebrow">09 · How we work</p>
+      <h1 id="h-working">Working agreements</h1>
+      <div class="grid2">
+        <div class="cell"><span class="k">Gates</span><h3>Stop at every phase gate</h3><p>Each phase ends with evidence (logs, tables, plots) and an approval before the next one starts.</p></div>
+        <div class="cell"><span class="k">Verify</span><h3>Verify, don't assume</h3><p>Model names, versions and runtime flags change monthly. Check the current Hugging Face page, docs or source before using anything.</p></div>
+        <div class="cell"><span class="k">Results</span><h3>Never fabricate a number</h3><p>Every number in a report comes from a logged run. A failed run is recorded as a failure, not smoothed over.</p></div>
+        <div class="cell"><span class="k">Decisions</span><h3>Log every choice</h3><p>Each entry in <code>DECISIONS.md</code> has an ID and a status: ACCEPTED, PROPOSED, OPEN or REJECTED, plus the reason.</p></div>
+        <div class="cell"><span class="k">Weights</span><h3>No training by us</h3><p>Off-the-shelf weights only. Calibration (imatrix, GPTQ, AWQ) is allowed; QAT, LoRA, distillation or DWQ done by us is not.</p></div>
+        <div class="cell"><span class="k">Safety</span><h3>GUI agents run sandboxed</h3><p>Test accounts with dummy data, a per-task action allowlist, a kill switch, and state reset before and after each task.</p></div>
+      </div>
+      <div class="stack">
+        <h2>Pinned versions</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Component</th><th>Pin</th></tr></thead>
+            <tbody>
+              <tr><td>llama.cpp</td><td class="num">b11146 (v0.5.0, 7fe450e19305), official prebuilt</td></tr>
+              <tr><td>MLX / mlx-lm / mlx-vlm</td><td class="num">0.32.2 / git 3051e26bc72b / 0.7.3</td></tr>
+              <tr><td>LiteRT-LM · FastFlowLM · Lemonade</td><td class="num">v0.17.1 · v1.0.6 · v2026.39.1</td></tr>
+              <tr><td>Python</td><td class="num">3.12 via uv; separate envs for BFCL and τ-bench</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="callout">
+        <h3>Working with Claude Code</h3>
+        <p>Start Claude Code at the repo root. <code>CLAUDE.md</code> carries the spec and current status, so a new session picks up where the last one stopped. Ask it to follow the gates; it will stop and show evidence before moving on.</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="page" id="open" aria-labelledby="h-open" hidden>
+      <p class="eyebrow">10 · Open questions and glossary</p>
+      <h1 id="h-open">What we still need</h1>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Question</th><th>Why it matters</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Which Mac is the benchmark host, and its chip, memory and free disk?</td><td>An 8 GB Mac can only test the 4 GiB budget. Phase 1 needs 6–10 GB of disk.</td><td><span class="pill warn">Open</span></td></tr>
+            <tr><td>Which gaming laptop: GPU, VRAM, OS, can it run Linux?</td><td>Sets the VRAM tiers and whether vLLM and RAPL are usable.</td><td><span class="pill warn">Open</span></td></tr>
+            <tr><td>Which external power meter, and does it log to a PC?</td><td>The Phase 1 gate is energy validated against it.</td><td><span class="pill warn">Open</span></td></tr>
+            <tr><td>Android phone and AMD laptop details</td><td>Needed only for the later phases.</td><td><span class="pill mute">Later</span></td></tr>
+            <tr><td>Approve the architecture panel and proposed decisions</td><td>Unblocks Phase 1.</td><td><span class="pill warn">Open</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack">
+        <h2>Glossary</h2>
+        <dl class="gloss">
+          <dt>J/success</dt><dd>Joules per successfully completed task; the headline metric.</dd>
+          <dt>Iso-memory</dt><dd>Compared at the same measured bytes. A recipe that wins only by using more memory doesn't count.</dd>
+          <dt>QAT / QAD</dt><dd>Quantization-aware training or distillation, done by the vendor before release (Gemma 4 QAT, LFM2.5 QAD).</dd>
+          <dt>PTQ</dt><dd>Post-training quantization of finished weights, e.g. a plain Q4_0 GGUF.</dd>
+          <dt>GGUF / MLX</dt><dd>Model formats for llama.cpp and Apple's MLX framework.</dd>
+          <dt>imatrix</dt><dd>llama.cpp importance matrix from calibration data; guides which weights keep precision.</dd>
+          <dt>DSpark / MTP</dt><dd>Official draft models (Liquid) and multi-token prediction heads (Gemma, Qwen) for speculative decoding.</dd>
+          <dt>phys_footprint</dt><dd>macOS's count of a process's physical memory, including GPU buffers that plain RSS misses.</dd>
+          <dt>IOReport / SMC</dt><dd>Apple's built-in energy counters and system power sensor, readable without sudo.</dd>
+          <dt>NVML / RAPL</dt><dd>NVIDIA's GPU management library and Intel/AMD's CPU energy counters.</dd>
+          <dt>Pareto frontier</dt><dd>The set of models where no other model is both more successful and cheaper in energy.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="prev" id="prev" href="#"><span>Previous</span><strong></strong></a>
+      <a class="next" id="next" href="#"><span>Next</span><strong></strong></a>
+    </nav>
+  </main>
+</div>
+
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var ids = pages.map(function (p) { return p.id; });
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var titles = links.map(function (a) { return a.lastElementChild.textContent; });
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+
+  function show(id, focus) {
+    var i = ids.indexOf(id);
+    if (i < 0) i = 0;
+    pages.forEach(function (p, j) { p.hidden = j !== i; });
+    links.forEach(function (a, j) {
+      if (j === i) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (i > 0) { prev.hidden = false; prev.href = '#' + ids[i - 1]; prev.querySelector('strong').textContent = titles[i - 1]; }
+    else { prev.hidden = true; }
+    if (i < ids.length - 1) { next.hidden = false; next.href = '#' + ids[i + 1]; next.querySelector('strong').textContent = titles[i + 1]; }
+    else { next.hidden = true; }
+    var active = links[i];
+    if (active && active.scrollIntoView && window.matchMedia('(max-width: 860px)').matches) {
+      try { active.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    }
+    if (focus) {
+      var h = pages[i].querySelector('h1');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function current() { return (location.hash || '').replace('#', ''); }
+  window.addEventListener('hashchange', function () { show(current(), true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    var i = ids.indexOf(current()); if (i < 0) i = 0;
+    if (e.key === 'ArrowRight' && i < ids.length - 1) location.hash = ids[i + 1];
+    if (e.key === 'ArrowLeft' && i > 0) location.hash = ids[i - 1];
+  });
+  show(current(), false);
+})();
+</script>
+
+</body>
+</html>

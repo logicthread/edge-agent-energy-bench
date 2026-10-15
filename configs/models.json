@@ -1,0 +1,16 @@
+{
+  "_note": "Course roster D-026. Deployment track = vendor QAT/QAD where it exists, else vendor PTQ, else community PTQ (labelled). Generation settings identical across models except the explicit per-model keys below.",
+  "defaults": {"ctx": 8192, "gen": {"temperature": 0.0, "seed": 0, "max_tokens": 2048}},
+  "models": [
+    {"id": "lfm2.5-2.6b-qad-q4_0", "family": "F1 conv hybrid", "repo": "LiquidAI/LFM2.5-2.6B-GGUF",
+     "file": "LFM2.5-2.6B-QAD-Q4_0.gguf", "quant": "vendor QAD Q4_0", "track": "vendor-QAT/QAD",
+     "gen": {"max_tokens": 4096}, "notes": "reasoning-only model (D-011); thinking tokens capped by max_tokens"},
+    {"id": "gemma-4-e2b-it-qat-q4_0", "family": "F3 dense + PLE", "repo": "google/gemma-4-E2B-it-qat-q4_0-gguf",
+     "file_glob": "*.gguf", "file_exclude": "mmproj", "quant": "vendor QAT Q4_0 (embeddings Q6_K)", "track": "vendor-QAT/QAD"},
+    {"id": "qwen3.5-4b-q4_k_m", "family": "F4 Gated DeltaNet hybrid", "repo": "unsloth/Qwen3.5-4B-GGUF",
+     "file_glob": "*Q4_K_M.gguf", "file_exclude": "mmproj", "quant": "community PTQ Q4_K_M (unsloth imatrix)", "track": "community-PTQ",
+     "gen": {"chat_template_kwargs": {"enable_thinking": false}}, "notes": "thinking explicitly off (D-014)"},
+    {"id": "granite-4.0-h-micro-q4_0", "family": "F5 Mamba-2 hybrid", "repo": "ibm-granite/granite-4.0-h-micro-GGUF",
+     "file_glob": "*Q4_0.gguf", "file_exclude": "mmproj", "quant": "vendor PTQ Q4_0", "track": "vendor-PTQ"}
+  ]
+}

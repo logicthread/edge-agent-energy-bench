@@ -1,0 +1,311 @@
+# DECISIONS.md
+
+A log of design choices and the reasons for them. **Status:** `ACCEPTED` (approved by the user) · `PROPOSED` (awaiting the Phase 0 gate) · `OPEN` (needs the user's input) · `REJECTED`.
+
+Evidence for every factual claim is in `docs/phase0-recon.md` and `recon/2026-09-28/reverify.json`. Sections A–F were verified on 2026-09-28 against primary sources; sections G–H on 2026-10-03.
+
+---
+
+## A. Project and host
+
+**D-000 · ACCEPTED (user, 2026-09-28).** The harness lives in its own repo, `~/Desktop/Deccan/edge-agent-energy-bench`, not inside `manthan`. The user said it is unrelated to manthan.
+
+**D-001 · FACT (for the 09-28 host; superseded as "primary" until the benchmark Mac is confirmed, see CLAUDE.md Part A).** Original Mac: MacBook Pro Mac17,2, Apple M5 (4P + 6E CPU, 10-core GPU), 16 GiB, macOS 26.3 (25D125). Metal `recommendedMaxWorkingSetSize` is 11.84 GiB.
+
+**D-002 · PROPOSED.** Memory budgets are **GiB (2³⁰ bytes)**: 4 / 8 / 12 GiB. The ≥ 10% headroom rule means a measured peak of ≤ 3.6 / 7.2 / 10.8 GiB.
+*Why:* device RAM is sized in binary units, and at 10.8 GiB the 12 GiB budget still fits under the M5's Metal working set.
+*Caveat:* on a 16 GiB Mac the 12 GiB tier leaves about 5 GiB for macOS. Every run records memory pressure, pageouts and swap, and a 12 GiB result with pageouts is flagged.
+
+## B. Roster
+
+**D-010 · PROPOSED.** The MoE slot uses **LFM2.5-8B-A1B**, not LFM2-8B-A1B.
+*Why:* it is newer and stronger by Liquid's own numbers (BFCLv4 25.5 → 48.5).
+*Caveat:* Liquid says it "builds on" LFM2-8B-A1B rather than replacing it. It is **reasoning-only** and uses a 128,000-token vocab. LFM2-8B-A1B stays as an optional non-reasoning MoE control (see the questions).
+
+**D-011 · PROPOSED.** LFM2.5 text roster: 230M (new), 350M, 1.2B-Instruct, 1.2B-Thinking, 2.6B (**reasoning-only**), 8B-A1B (**reasoning-only**). The two reasoning-only models run with a thinking-token cap and are reported as success/J. The JP, Base, encoder and Longevity variants are out of scope.
+
+**D-012 · PROPOSED.** **LFM2-24B-A2B is excluded from the deployment track.**
+*Why:* the smallest official file is Q4_0 at 13.47 GB (12.54 GiB), and MLX 4-bit is 13.42 GB. Both exceed the 12 GiB budget and the M5's 11.84 GiB Metal working set before KV cache is counted.
+Community IQ3_XS / Q3_K_S files (9.78–10.35 GB) are possible only as an unofficial curiosity, if the user wants that.
+
+**D-013 · PROPOSED.** **Vendor QAD is the LFM deployment track on llama.cpp.** For LFM2.5-230M, 350M, 1.2B-Instruct and 2.6B, the checkpoint is `…-QAD-Q4_0.gguf` from the official GGUF repos. The PTQ `Q4_0.gguf` from the same repo is the control track, which gives the "QAD dividend" at identical bytes.
+MLX has no QAD, so the MLX deployment track uses the official LiquidAI MLX PTQ repos. An MLX "QAD-derived" conversion from `qad/model.safetensors` (FP32) is optional, labelled as such, and waits until disk space allows (1.2B = 4.68 GB).
+*Why:* rule 3 says to use vendor QAT/QAD where it exists. Vendor QAD is an off-the-shelf release; we do not train it, so rule 5 is not violated.
+
+**D-014 · PROPOSED.** **Qwen3.5 small** (4B, 9B; 0.8B/2B as optional) is the Qwen comparator.
+- `enable_thinking` is **always set explicitly**, because the defaults differ by size (0.8B/2B off, 4B/9B on). Thinking and non-thinking are separate configs.
+- There is no official low-bit release, so we use community quants (unsloth imatrix / bartowski) with provenance recorded. GGUFs must include MTP tensors if MTP is used.
+- llama.cpp must be ≥ v0.4.1 for the GDN q/k-norm fix.
+- The VL slot (Qwen3.5-4B community vs. official Qwen3-VL-4B GGUF) is **OPEN**.
+
+**D-015 · PROPOSED.** **Gemma 4** E2B / E4B / 12B:
+- llama.cpp uses Google's official **QAT Q4_0 GGUF**. Its token and per-layer embeddings are Q6_K; report bits per weight.
+- MLX results are labelled **"QAT-derived"**. Which build to use is decided in Phase 2: mlx-community `qat-4bit` is mixed 4/8-bit gs64 with BF16 towers and an old template; gs32 builds are third-party; a local conversion needs disk.
+- Not gated, Apache-2.0.
+- Every runtime gets Google's current per-size chat template (`google/gemma-4-E4B-it@ee0ef602` for the E-series).
+
+**D-016 · PROPOSED.** **Drop Llama 3.2.** It is a 2024 generation, gated under the llama3.2 license, and has no newer small successor. Phi-4-mini and SmolLM3-3B are still current but get no comparator slot by default (OPEN).
+
+**D-017 · PROPOSED.** VLM comparators: Gemma 4 E2B/E4B, Qwen3.5-4B (or Qwen3-VL-4B, see D-014), and **SmolVLM2-2.2B**, which is still the current SmolVLM (ggml-org GGUF available).
+
+## C. Runtimes and pins
+
+**D-020 · PROPOSED.** **llama.cpp is pinned to build b11146**, which is semver v0.5.0 at commit `7fe450e19305`. We use the official prebuilt `llama-b11146-bin-macos-arm64.tar.gz`, not Homebrew.
+*Why not Homebrew:* its 0.5.0 links a separate ggml 0.25.3 formula instead of the bundled ggml 0.25.1, so it is not bit-identical to upstream.
+- Record semver, build number and commit in every result.
+- The M5 Metal tensor API (Neural Accelerators) is on by default. A CommandLineTools-only source build is possible, since `GGML_METAL_EMBED_LIBRARY` compiles shaders at runtime.
+- v0.5.0 CLI changes to account for: `--load-mode` replaces `--no-mmap`/`--mlock`; `--spec-draft-n-max`/`-min` replace `--draft-max`/`-min`; `--jinja` is on by default; `-c 0` means the model's own context; `--fit` is on; `--cache-ram` defaults to 8 GiB.
+
+**D-021 · PROPOSED.** **MLX stack:** mlx 0.32.2 (the macosx_26_0 wheel, whose NAX kernels were verified), **mlx-lm pinned to git `3051e26bc72b`**, and mlx-vlm 0.7.3. Python 3.12 via uv. Separate uv environments are used for BFCL (≤ 3.12) and tau2 (3.12–3.13).
+*Why not PyPI mlx-lm:* 0.31.3 (2026-04-22) lacks the LFM2.5 tool-parser fix, the LFM2-MoE routing fix and server KV quantization.
+
+**D-022 · PROPOSED.** **The LEAP SDK is dropped** (was optional). It was deprecated on 2026-09-22, and Liquid's migration guide points to llama.cpp. The Android LFM backend is the prebuilt llama.cpp `android-arm64` (or `-snapdragon`) `llama-server`, pushed over adb. `backends/leap.py` will not be built.
+
+**D-023 · PROPOSED.** **LiteRT-LM v0.17.1** is the Gemma-on-Android path.
+- Use `--speculative-decoding true|false`; the old flag is deprecated.
+- There is no prebuilt Android CLI, so we build it with Bazel and NDK r28b+.
+- The third-party litert-community LFM2.5 and Qwen3.5 `.litertlm` files use a different quant recipe, and Qwen's has no tool-calling. They are optional and labelled.
+
+**D-024 · PROPOSED.** **AMD:** `backends/lemonade.py` replaces `ortgenai.py`. It covers the `flm` engine (XDNA2, Windows and Linux), `ryzenai-llm` (XDNA2, Windows only) and llama.cpp (Vulkan/ROCm).
+- Pin FLM v1.0.6 and Lemonade v2026.39.1. Lemonade versions are now dated, so a "≥ 10.0" version check would be wrong.
+- XDNA1 has no NPU LLM path.
+
+**D-025 · PROPOSED (carried from B6-6, strengthened).** **The harness parses and validates every tool call and GUI action against the schema itself.** `finish_reason` is never trusted.
+*Why:* FLM #649 is still open, and #741, #722 and #750 show new failures. mlx_lm.server reports `tool_calls` only after a normal `stop`, and parsers differ per runtime.
+
+## D. Fairness and measurement design
+
+**D-030 · PROPOSED.** **One pinned chat template per model**, passed explicitly to every runtime, with its sha256 recorded in results.
+- LFM2.5-1.2B-Instruct uses the base-repo template (5,487 B, sha256 `ba551d58…`), which is also embedded in the QAD GGUF.
+- The MLX-repo template must never be passed to llama-server: its hint comment breaks LFM2.5 detection.
+- The PTQ GGUFs embed an older template that drops assistant `tool_calls`.
+
+**D-031 · PROPOSED.** **The baseline is unconstrained decoding with harness-side prompt rendering.**
+- When `tools` is passed, llama-server silently adds a lazy tool-call grammar for LFM2.5.
+- So the harness renders the prompt from the pinned template and calls raw completion without `tools`: llama.cpp `/completion`, and the mlx-lm Python API or `/v1/completions`. It then parses tool calls itself.
+- Grammar/JSON-schema constrained decoding is a separate labelled config (llama.cpp GBNF/json_schema; mlx-vlm llguidance; mlx-lm has no built-in grammar and needs an external logits processor).
+
+**D-032 · PROPOSED.** **Sampling:** explicit parameters are sent on every call.
+- GGUFs embed `general.sampling.*` defaults that llama.cpp applies silently (Gemma: temperature 1.0, top_p 0.95, top_k 64).
+- The baseline is **greedy (temperature 0), repetition penalty 1.0**, with a max-tokens cap per step.
+- A degeneration detector (repeated n-grams, or hitting the token cap) flags loops. A model that degrades at greedy, most likely a reasoning model or Qwen, is also run at the vendor-recommended settings as a labelled deviation with ≥ 3 seeds, as rule 7 allows.
+- Vendor settings are recorded per model, e.g. LFM2.5-1.2B-Instruct: temperature 0.1, top_k 50, repetition_penalty 1.05.
+
+**D-033 · PROPOSED (refines B6-8).** **Mac peak memory is read from `proc_pid_rusage` V6 `ri_lifetime_max_phys_footprint`** of the inference process and its children, sampled continuously. `ri_neural_footprint` is also logged.
+- **llama.cpp runs with `--load-mode none`.** mmap'd GGUF pages wrapped with `newBufferWithBytesNoCopy` are not charged to `phys_footprint` (verified locally: +0.1 MiB vs. +161 MiB RSS), so mmap mode would make llama.cpp look smaller than MLX.
+- MLX `mx.get_peak_memory()` (allocator only) is logged as a secondary value. mlx_lm's wired limit is recorded.
+
+**D-034 · PROPOSED.** **Fixed llama-server memory flags:** `-c 8192 -np 1 --cache-ram 0 --fit off --load-mode none -fa on -ctk f16 -ctv f16 --cache-reuse 0`, with `--metrics` on. All are recorded per run.
+KV quantization is an ablation. MLX KV quantization needs `--quantized-kv-start 0`; otherwise only tokens past 5,000 are quantized.
+
+**D-035 · PROPOSED (changes Part C §5 / Phase 1 probe).** **Mac energy probes:**
+- **Primary:** IOReport "Energy Model" counters. They need no sudo and give cumulative mJ for CPU, GPU, ANE, **DRAM**, DISP, AMCC, DCS and more; each step's energy is the difference between two reads.
+- **Also primary:** SMC `PSTR` system total at ~1 Hz, no sudo. It includes the display and SSD, which is what a user pays.
+- **Secondary cross-check:** powermetrics, run by the user with sudo.
+*Why:* powermetrics needs a sudo password every run and has no DRAM rail, while IOReport is the same underlying source with more rails.
+*Caveat:* all of these are model-estimated, and no published M-series validation against an external meter was found. The external-meter check therefore stays the Phase 1 gate. Channel parsing is pattern-based (base M5 exposes ECPU/PCPU).
+
+**D-036 · OPEN.** The external-meter validation protocol depends on the meter model, the charge port and the macOS version. Charge Limit, which holds the battery steady while on AC, needs macOS ≥ 26.4. The fallback is battery-discharge integration.
+
+**D-037 · PROPOSED.** **Speculative decoding** is a separate labelled config, and drafter memory counts toward the budget.
+- LFM DSpark on llama.cpp: `-md <sidecar GGUF> --spec-type draft-dspark --spec-draft-n-max N`.
+- On MLX, DSpark runs via mlx-vlm (text ≥ 0.6.16, VL ≥ 0.7.2), not mlx-lm, whose LFM2 cache is not trimmable.
+- Each run records output equality against the non-speculative greedy run, because of llama.cpp #25618 (quantized targets diverge).
+- Block-size meanings differ between runtimes, so log draft_n and accepted tokens per step.
+- Gemma MTP drafters must be QAT at the same precision. Qwen MTP runs via llama.cpp `draft-mtp` with MTP GGUFs, or mlx-vlm `--draft-kind mtp`.
+
+**D-038 · PROPOSED.** MLX per-tensor quantization for LFM2 uses a **custom `quant_predicate(path, module) → bool | {bits, group_size, mode}`** keyed on `w1/w2/w3`, `q/k/v_proj`, `out_proj` and `in_proj`.
+*Why:* the built-in `mixed_*` recipes raise an error on LFM2 (no `down_proj`). Conv1d kernels stay unquantized. The predicates only support affine quantization.
+
+**D-039 · PROPOSED / OPEN.** mlx-lm **DWQ is disallowed**: it updates scales and biases by distillation (rule 5). **`mlx_lm.dynamic_quant`** uses gradients only to rank layer sensitivity and never updates weights. The proposal is to allow it as a labelled reference recipe; the user must confirm.
+
+## E. Benchmarks
+
+**D-050 · PROPOSED (refines B6-7).** **BFCL** uses `bfcl-eval==2026.3.23` in its own Python 3.12 env, with the web_search categories dropped.
+- There is no public LFM handler, so we write our own and label scores "our handler".
+- Report per category. "Overall" is not comparable to the leaderboard without web_search's 20% weight.
+- Liquid's published BFCL numbers are self-reported and absent from the official leaderboard.
+- memory_vector runs a CPU embedding model inside the eval process. It is reported for accuracy only and excluded from inference energy.
+
+**D-051 · PROPOSED (revises B6-7).** **τ-bench** uses sierra-research/tau2-bench **v1.0.1** (τ³), installed from git with `uv sync`. litellm is capped < 1.82.7 because newer PyPI versions were compromised. The PyPI package `tau2` is unrelated.
+- Retail is excluded: grading uses a hardcoded GPT-4.1 judge.
+- The **telecom solo mode** (no user simulator, programmatic ENV_ASSERTION checks) is the τ slice.
+- Airline with a host-side user simulator is OPEN.
+- τ stays a reference slice and never the headline.
+
+**D-052 · PROPOSED.** **AndroidWorld** has no physical-device support, and its checkers need `adb root` + sqlite3. We port a subset of task logic, and write non-root checkers (content queries, uiautomator dumps, exported files) unless the test phone is rooted.
+
+**D-053 · PROPOSED.** **ScreenSpot-v2** uses `OS-Copilot/ScreenSpot-v2@5efbb1f1` (Apache-2.0, 1,272 samples, bbox `[x,y,w,h]`) in Phase 2, once disk allows the 1.33 GB image zip.
+
+## F. Extra training-free tricks (Part C §3B Step 3). Each is a labelled ablation, pending approval
+
+| ID | Trick | Status | Note |
+|---|---|---|---|
+| T-1 | Tool-schema pruning (only relevant schemas per step) | PROPOSED | Cuts prefill energy |
+| T-2 | Accessibility-tree + screenshot hybrid for GUI agents | PROPOSED (separate track) | Changes what is tested |
+| T-3 | Power mode / core affinity (macOS Low Power Mode; Android big vs. little cores) | PROPOSED | |
+| T-4 | Qwen3.5 MTP speculative decoding | PROPOSED | Now verified feasible (llama.cpp ≥ b9180, mlx-vlm) |
+| T-5 (new) | Gemma 4 PLE lazy loading (`-lzm on`) | PROPOSED | Measured −1.2 GB peak on E4B at −8–11% decode. Could move E4B down a budget tier |
+| T-6 (new) | Qwen3.5 DFlash drafter (`z-lab/Qwen3.5-4B-DFlash`, 634M params) | PROPOSED (optional) | Drafter memory counts |
+| T-7 (new) | VLM tiling on/off (LFM2.5-VL official MLX ships tiling off; processor default is on) | PROPOSED | Part of the image-token-budget sweep |
+
+---
+
+## G. Scope change: 2026-10-03 (user directives)
+
+Sources for this section were checked on 2026-10-03 against Hugging Face model pages and API listings, GitHub source trees at the pinned tags, and NVIDIA's NVML docs. Hugging Face is blocked from this environment's shell, so HF facts were read through the web, not through range reads like the 09-28 recon.
+
+**D-003 · ACCEPTED (user, 2026-10-03).** **The main deliverable is a hardware-portable testbench that can run and profile models on many classes of hardware.** The order is:
+1. consumer laptops (Apple silicon, AMD APU) and phones (Android);
+2. **gaming laptops** (discrete NVIDIA GeForce or AMD Radeon GPUs);
+3. **later, server and datacenter GPUs**.
+
+"Best model per budget" is now a *result* the testbench produces, not the whole goal. Consequences:
+- **D-003a · PROPOSED.** The backend, probe and environment interfaces from Part C §5 become a plug-in contract: `DeviceProfile` (detect → capabilities), `Backend` (load / generate / unload + timings), `EnergyProbe` (start / read_cumulative_J / rails / stop), `MemoryProbe` (peak bytes for host and device separately). Adding a hardware class means adding adapters, never touching `core/`.
+- **D-003b · PROPOSED.** New adapters, planned but not built until their phase:
+  - `backends/llamacpp.py`: CUDA, Vulkan and ROCm builds (same adapter, build recorded).
+  - `backends/vllm.py`: gaming-laptop Linux and server.
+  - `backends/sglang.py`: server.
+  - TensorRT-LLM: optional, server only.
+  - `probes/energy_nvml.py`: the cumulative counter `nvmlDeviceGetTotalEnergyConsumption` first, power sampling only as a fallback.
+  - `probes/energy_amdsmi.py`: amd-smi energy counter.
+  - `probes/energy_rapl.py`: host CPU package energy on x86.
+  - `probes/memory_nvml.py`: per-process `usedGpuMemory` plus host RSS.
+- **D-003c · PROPOSED (needs care).** **NVML power readings are averaged or partially sampled.** On Ampere and newer (except GA100), `nvmlDeviceGetPowerUsage` returns a 1-second average. A SC'24 study (arXiv 2312.02741) found that on A100/H100 only about 25% of runtime is actually sampled. So:
+  - per-step energy on NVIDIA uses the cumulative energy counter where supported;
+  - steps shorter than about 1 s are aggregated per task;
+  - every NVIDIA probe is validated against a wall meter (laptop) or a PDU/BMC reading (server), using the same >15% rule as Part C §7.
+  - GeForce laptop GPUs may report power poorly or not at all. This gets verified on the actual laptop in its phase.
+
+**D-004 · PROPOSED.** **Memory budgets become device-class ladders.** Part C rule 1, the measured peak, is unchanged.
+
+| Class | Budgets (GiB) | What is measured |
+|---|---|---|
+| Phone / unified-memory laptop | 4 / 8 / 12 | peak process footprint (unified) |
+| Gaming laptop (dGPU) | 8 / 12 / 16 / 24 (common laptop VRAM sizes) | **peak device VRAM** for the process, **plus** peak host RSS, reported separately. The budget applies to VRAM. Any CPU offload or spill is flagged and recorded, never silently allowed |
+| Server GPU | 24 / 48 / 80+ (decided when the hardware is known) | peak device memory per process |
+
+**D-005 · PROPOSED.** **Server-class runs add a concurrency axis.** On a server, energy per task depends heavily on batch size, so server results report J/success at concurrency 1 (comparable with edge results) **and** at a throughput-optimal concurrency. Edge devices stay at concurrency 1.
+
+## H. Roster: architecture diversity (2026-10-03)
+
+**D-018 · ACCEPTED (user, 2026-10-03).** **The roster deliberately spans model architectures.** Comparators are picked to cover architecture families, not only vendors or leaderboard rank.
+
+**D-019 · PROPOSED.** **Architecture families and candidates.** All have support in **both** llama.cpp b11146 (`src/models/`) and mlx-lm `3051e26bc72b` / mlx-vlm 0.7.3 (`models/`), verified by listing the source trees.
+
+| # | Family | Mechanism | Candidates (HF repo) | Notes |
+|---|---|---|---|---|
+| F1 | Conv + attention hybrid | short gated conv + GQA | **LiquidAI LFM2.5** 230M / 350M / 1.2B / 2.6B, 8B-A1B (MoE) | primary subject (unchanged) |
+| F2 | Dense transformer, vanilla | GQA + SwiGLU | **ibm-granite/granite-4.1-3b**, `-8b` (Apache-2.0, dense, tool calling); **granite-4.0-micro** (3B dense) | the clean baseline that replaces the Llama 3.2 slot |
+| F3 | Dense transformer + per-layer embeddings | MatFormer / PLE | **Gemma 4 E2B / E4B / 12B** (vendor QAT) | unchanged |
+| F4 | Linear-attention hybrid | Gated DeltaNet + attention | **Qwen3.5** 0.8B / 2B / 4B / 9B | unchanged. No newer small Qwen found: the Qwen3.6 and 3.8 releases are 27B and up |
+| F5 | Mamba-2 hybrid | 36 Mamba2 + 4 attention layers, NoPE | **ibm-granite/granite-4.0-h-micro** (3B), `-h-1b`, `-h-350m`, **`-h-tiny`** (7B MoE, 64 experts); official GGUF repos | see D-019a |
+| F5b | Mamba-2 hybrid, parallel heads | attention ‖ SSM in each block | tiiuae Falcon-H1 (0.5–7B), Falcon-H1R-7B (reasoning) | optional second Mamba-hybrid point |
+| F6 | Attention-free RNN | RWKV-7 | RWKV7-G1 1.5B / 2.9B / 7.2B (community GGUF) | tool-calling quality unknown, so screen on 10 tasks first |
+| F7 | Native ternary (1.58-bit) | BitLinear, W1.58A8 | **microsoft/bitnet-b1.58-2B-4T** (MIT, official GGUF); Falcon-E 1B / 3B | **max context 4,096 < our 8K default.** Run at 4K and label it, or exclude. Efficiency needs bitnet.cpp kernels, not plain transformers |
+| F8 | Sparse MoE transformer | top-k experts | **openai/gpt-oss-20b** (21B total, 3.6B active, MXFP4, "runs within 16GB") | does not fit the 12 GiB consumer tier. Belongs to the gaming-laptop 16 / 24 GiB tiers and server |
+| F9 | Diffusion / AR-diffusion LM | parallel denoising decode | nvidia/Nemotron-Labs-Diffusion-3B (≈4B) / 8B (NVIDIA Open Model License; llama.cpp + mlx-vlm support claimed) | exploratory. Tool calling not documented. Very different energy profile (many tokens per forward pass) |
+| F10 | Mamba-2 hybrid MoE (server / gaming) | Mamba2 + attention + MoE | nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B | tiers ≥ 24 GiB only |
+
+**D-019a · PROPOSED (key design point).** **A controlled architecture pair: Granite-4.0-Micro (3B, dense, 40 attention layers) vs. Granite-4.0-H-Micro (3B, 4 attention + 36 Mamba2).** Same vendor, same size and generation, same tool-calling format. This is the cleanest available test of "does the architecture change J/success at a fixed budget?", with far fewer confounds than comparing across vendors.
+
+**D-019b · PROPOSED.** **An iso-size architecture panel at about 2–4B parameters** is the core cross-architecture comparison:
+- LFM2.5-2.6B (F1)
+- Granite-4.1-3B / 4.0-Micro (F2)
+- Gemma 4 E2B (F3)
+- Qwen3.5-4B (F4)
+- Granite-4.0-H-Micro (F5)
+- RWKV7-G1-2.9B (F6)
+- BitNet-2B (F7)
+- Nemotron-Diffusion-3B (F9, optional)
+
+It runs on every device class. Size ladders (small → large within one family) stay for F1, F3 and F4 only, so the run count stays manageable.
+
+**D-019c · PROPOSED.** The Part C "≤ 5 LLM comparators" cap is **replaced** by "≤ 1 core representative per family + ladders for F1 / F3 / F4". Non-core family members (Falcon-H1, the Granite-H size ladder, Nemotron-3-Nano) are extended-tier: they run only if time allows, or only on the hardware class they target.
+
+**D-016 · amended 2026-10-03.** The Llama 3.2 drop still stands. Its role as the plain dense baseline moves to Granite 4.1 / 4.0-Micro (F2), which is newer, Apache-2.0, ungated, and pairs with the F5 hybrid.
+
+**D-019d · PROPOSED.** Fairness notes for the new families:
+- **(a)** F5, F6 and F4 keep **constant-size recurrent state** instead of a growing KV cache, so the context-length setting affects them differently. Peak memory is reported at 8K **and** at the task's actual length.
+- **(b)** F7 (BitNet) is "vendor native low-bit", labelled like QAT/QAD and never mixed into PTQ comparisons.
+- **(c)** F9 tokens/s isn't comparable with autoregressive models. Report J/success and J/output-token only.
+- **(d)** Mamba / RWKV / DeltaNet kernels differ in maturity across Metal, CUDA and Vulkan. Kernel immaturity is a confound recorded in `LIMITATIONS.md`, and per-backend support is verified on each device before its runs.
+
+## I. Phase plan amendment (2026-10-03)
+
+**D-006 · PROPOSED.** The phases get a portability check early, and two new hardware phases:
+- **Phase 1B (new, right after the Phase 1 gate):** run the *same* vertical slice (LFM2.5-1.2B-Instruct, one task) on a **gaming laptop**, using llama.cpp CUDA (or Vulkan/ROCm) with the NVML/amd-smi + RAPL probes and a wall-meter check. *Why:* this proves the plug-in contract (D-003a) on a second, very different memory model (discrete VRAM) before Phase 2 builds out the Mac-only features.
+- Phases 2 / 2B / 3 / 4 are unchanged. The Phase 2 roster becomes the D-019b panel plus the F1/F3/F4 ladders.
+- **Phase 5 (new):** gaming laptop full run on the D-004 dGPU budget ladder, adding gpt-oss-20b (F8) to the 16/24 GiB tiers.
+- **Phase 6 (new, later):** server GPUs, with the vLLM/SGLang adapters, the D-005 concurrency axis, and F10 models.
+
+*Scope note:* this is a two-month course project. The realistic in-course target is Phases 0 → 1 → 1B → part of 2 (the D-019b panel on Mac plus one gaming laptop). Phases 3–6 are designed for in the interfaces now and run when hardware and time allow.
+
+## J. Phase 0 gate answers (2026-10-04, user)
+
+**D-001b · ACCEPTED (user, 2026-10-04).** **Benchmark host: this MacBook Air, Apple M4, 16 GB unified memory.** It is fanless, so sustained runs will thermally throttle. Phase 1 must still probe what the user didn't give: macOS version, Metal `recommendedMaxWorkingSetSize`, free disk, and which IOReport energy channels the M4 exposes. The 09-28 recon read these on an M5, so they must be re-checked here. *Note:* on the 16 GiB M5 the Metal working set was 11.84 GiB. If the M4 reads about the same, the 12 GiB budget is above the default GPU limit and is either flagged or dropped. The four approved models fit comfortably at 4 and 8 GiB.
+
+**D-026 · ACCEPTED (user, 2026-10-04).** **Course roster: four models, one per architecture family.**
+- LFM2.5-2.6B (F1, conv hybrid), vendor QAD Q4_0
+- Gemma 4 E2B (F3, dense + PLE), vendor QAT Q4_0
+- Qwen3.5-4B (F4, Gated DeltaNet), community quant (no official low-bit), labelled
+- Granite-4.0-H-Micro (F5, Mamba-2 hybrid), official IBM PTQ GGUF
+
+This replaces the D-019b panel for the course. The rest of D-019 (F2, F5b, F6–F10, the size ladders, the D-019a controlled pair) is deferred, not rejected. LFM2.5-1.2B-Instruct stays the Phase 1 slice model. Each roster model must pass the smoke test (5 attempts, temp 0, 15-step cap, filesystem checker, keep at ≥3/5).
+
+**D-027 · ACCEPTED (user, 2026-10-04).** **Device scope for the course: M4 Air only.**
+- Dropped from course scope: Android phone, AMD APU laptop, Snapdragon X. This matches the advisor's feedback that hardware without native energy tooling is very hard.
+- Deferred: gaming laptop (Phase 1B, Phase 5) and server GPUs (Phase 6).
+- D-003 (portable testbench) still stands as the long-term goal. In practice: keep the `Backend` / `EnergyProbe` / `MemoryProbe` interfaces as a thin boundary, but build only the Apple adapters (MLX, llama.cpp Metal, IOReport, Mac memory probe). D-003b, D-003c, D-004 dGPU/server rows and D-005 stay PROPOSED and dormant.
+- Course phase plan: **0 → 1 (Mac slice) → 2 (four-model roster on the Mac at 4 / 8 GiB, 12 GiB if D-001b allows)**, then 2B if time allows. D-006's Phase 1B is deferred.
+
+**D-036 (status 2026-10-04) · OPEN.** External meter: not chosen yet. Phase 1's gate still needs one probe check against an external meter (15% rule). For the Air that means an inline USB-C meter that logs to a PC, with the Air charging over USB-C, not MagSafe, during validation.
+
+**Deferred with the hardware they belong to:** Q5 (phone root / AndroidWorld), Q6 (AMD APU), the server question. **Still open, not blocking Phase 1:** Q10–13 (minor roster items, τ-bench, tricks T-1…T-7, `dynamic_quant`); decide them before Phase 2.
+
+## K. First testbench build: task scores, no energy (2026-10-04)
+
+**D-028 · ACCEPTED (user, 2026-10-04).** First run = set up the testbench, download the four D-026 models and score them on tasks. **No power measurement yet.**
+
+**D-029 · PROPOSED.** How the first build is put together (all in `harness/`, standard library only, Python ≥ 3.9):
+- **Backend:** `backends/llamacpp.py` runs the pinned prebuilt `llama-server` b11146 (Metal) per model and uses `/v1/chat/completions` with `tools`. Server flags `-c 8192 -ngl 99 -np 1 --seed 0`. MLX comes later.
+- **Tool calls (D-025):** the harness validates every call itself (known tool, JSON-object args, required keys). If the server returns no structured `tool_calls`, it parses the native text formats itself: LFM `<|tool_call_start|>` pythonic lists, `<tool_call>` JSON (Granite), Qwen XML `<function=…>`, Gemma `call:name{…}`, fenced JSON. Every step records whether its calls came from the server or from text parsing.
+- **Suite:** `tasks/llm/personal_files.py`, dev set v1, 10 tasks: 3 easy, 5 medium, 2 hard. T01 is the canonical March-invoices task. Checkers compare the final sandbox state exactly, or check a numeric answer with the filesystem left unchanged. There is no LLM judge. Every checker is proven passable by an oracle solution and failed by a no-op (`tests/test_tasks.py`).
+- **Settings, same for all models:** temperature 0, seed 0, max 2,048 tokens per step (4,096 for the reasoning-only LFM2.5-2.6B), Qwen `enable_thinking=false`, one attempt per task.
+- **Step cap is 20, not 15.** T01 needs about 14 single-call steps when done perfectly (list, read 7 files, make_dir, 4 moves, finish), so 15 would leave no room for a single recovery. This is recorded in every result row.
+- **Results:** `results/<run>/attempts.jsonl`, one row per attempt with the full trace, plus `summary.md`. `energy` is null. Server peak RSS is logged for information only: with mmap'd GGUFs it is not the D-033 footprint metric.
+- **One command:** `bash scripts/go.sh` runs setup, downloads with verified sha256, the self-tests and the scoring run.
+
+**Result 2026-10-04 (run `results/2026-10-04_scores`).** Scores out of 10: LFM2.5-2.6B 7, Qwen3.5-4B 7, Gemma 4 E2B 6, Granite-4.0-H-Micro 4. Every model passes all 3 easy tasks. There were 0 malformed calls, and every call came back structured from the server (no text-parse fallback was needed). Every failure is a model error, checked in the traces.
+
+**D-029a · OPEN.** Thinking mode isn't controlled across models yet. Gemma 4 E2B reasoned on every step under its embedded template, Qwen ran with `enable_thinking=false`, and LFM2.5-2.6B is reasoning-only. Decide a policy (all on, all off, or per-model and labelled) and set Gemma's mode explicitly before scores are compared as results.
+
+## L. M4 energy calibration (2026-10-15)
+
+Run `results/2026-10-15_energy_calib_battery/` (summary in `summary.md`). Tool: `tools/energy_calib/` (`calib.mm`, `run_calib.sh`, `analyze.py`). This run was **on battery at max brightness** by the user's choice, deviating from the directive's charger-at-100% condition. A charger re-run is planned.
+
+**D-054 · PROPOSED (pending Log's approval).** **Headline energy boundary = idle-subtracted SMC `PSTR`, lag-corrected.**
+- PSTR updates at ~1 Hz and lags IOReport by ~2.3–3.3 s. The lag is estimated per trace by cross-correlation.
+- The IOReport `DRAM`/`GPU`/… split is a secondary decomposition, labelled "SoC energy-model estimate".
+- Why: the DRAM channel passes C1–C4, so it does track DRAM traffic. But IOReport Σ disagrees with PSTR by −36% to +35% depending on workload (FMA vs. DRAM streaming), and in decode PSTR ΔJ/token is 1.19–1.31× IOReport Σ.
+- PSTR is the only measured system-level number, and its idle drift is 2.1% (C5a). C5b failed: IOReport idle Σ moved −14% on a 0.18 W base.
+- Both boundaries stay provisional until the external-meter check (D-036, 15% rule).
+
+**D-055 · PROPOSED.** Decode bytes/token must not be taken as the GGUF file size across architectures. Gemma 4 E2B implies 194 GB/s under that assumption, which is above the 105 GB/s measured peak. Use measured J/token, and the DRAM channel as a bytes/token check, instead.
+
+**D-056 · PROPOSED.** Calibration tool changes and follow-ups:
+- Done: renamed `pName` → `pChName`, because it clashed with an `AERegistry.h` enum (build fix). Raised the phase warm-up from 1.5/1.0 s to 3.5 s, because of the PSTR lag.
+- Next: a read-bandwidth sweep, to test the "≈1 W fixed + ≈21 pJ/B" DRAM model; summing GGUF tensor bytes by type for Gemma; a longer prefill (pp2048 / more reps); and randomized model order, because the thermal drift measured +5% J/token over ~12 min.
+
+**D-056a · NOTE (2026-10-15).** Repeat run `results/2026-10-15_energy_calib_battery_run2/` reproduces run 1:
+- Same C1–C5 verdicts.
+- pJ/B and pJ/FLOP within 0.4%.
+- Decode ΔJ/token within ±1.8% (IOReport Σ) and ±3.4% (PSTR).
+
+Prefill PSTR for LFM and Gemma is not repeatable (±11–13%): the windows are too short. That makes the longer-prefill follow-up in D-056 required, not optional. The run-1 thermal drift (+5% J/token) didn't reproduce (+0.5%), so randomized order stays good practice, but it's no longer motivated by a measured drift.
+
+`run_calib.sh` fixes:
+- resolve `ROOT` before `cd`;
+- `pipefail`;
+- llama-bench stderr goes to a log instead of `/dev/null`;
+- a guard checks that the llama-bench binary exists.

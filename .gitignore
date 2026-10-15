@@ -1,0 +1,11 @@
+third_party/
+results/sandboxes/
+results/*/server-*.log
+__pycache__/
+*.pyc
+.DS_Store
+# keep model provenance, not the 9 GB of weights
+!models/
+models/*
+!models/manifest.json
+tools/energy_calib/calib
