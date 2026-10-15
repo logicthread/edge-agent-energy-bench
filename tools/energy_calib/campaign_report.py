@@ -383,12 +383,16 @@ def main():
                     b += v
                 ax.plot(x, 1e3 * mean("dJ_pstr"), marker="_", color=INK, markersize=22, markeredgewidth=2,
                         label="system ΔPSTR (own idle)" if x == 0 else None, linestyle="")
-                labels.append((x, f"{MODEL[m][0]}\n{'hot' if hot else 'cool'} (n={len(rs)})"))
+                labels.append((x, f"{'hot' if hot else 'cool'}\nn={len(rs)}"))
                 x += 1
+            gx = [a for a, _ in labels[-2:]]
+            ax.annotate(MODEL[m][0], (sum(gx) / len(gx), 0), xycoords=("data", "axes fraction"), textcoords="offset points",
+                        xytext=(0, -36), ha="center", fontsize=8.5, color=INK, annotation_clip=False)
             x += 0.5
         ax.set_xticks([a for a, _ in labels], [b for _, b in labels], fontsize=7)
         style(ax, "Decode energy per token, split by SoC channel", "", "mJ per token (idle-subtracted)")
-        ax.legend(fontsize=8, frameon=False, ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.16))
+        ax.legend(fontsize=8, frameon=False, ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.24))
+        f.subplots_adjust(bottom=0.28)
         save(f, d, "decode_j_per_token_breakdown.png", figs)
 
         # prefill: J/token pp512 vs pp2048
@@ -601,7 +605,7 @@ def main():
             ax.axhline(1, color=INK2, linewidth=0.8); ax.axvline(1, color=INK2, linewidth=0.8)
             style(ax, "Heat-soaked vs. cool, same task and same tokens: energy and latency ratios",
                   "latency ratio hot / cool", "energy ratio hot / cool (cPSTR)")
-            ax.annotate("right of 1 and below 1: slower but cheaper", (0.98, 0.04), xycoords="axes fraction", ha="right", fontsize=8, color=INK2)
+            ax.annotate("right of 1 and below 1:\nslower but cheaper", (0.98, 0.96), xycoords="axes fraction", ha="right", va="top", fontsize=8, color=INK2)
             from matplotlib.lines import Line2D
             ax.legend(handles=[Line2D([], [], marker=MODEL[m][2], color=MODEL[m][1], linestyle="", markersize=7, label=MODEL[m][0]) for m in MODEL],
                       fontsize=7.5, frameon=False, loc="lower left")

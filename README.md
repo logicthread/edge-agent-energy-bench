@@ -14,7 +14,7 @@ This repo is the team's shared place for code, raw results, decisions and status
 | First task scores (no energy) | done: LFM2.5 7/10, Qwen3.5 7/10, Gemma 4 6/10, Granite 4/10 | `results/2026-10-04_scores/summary.md` |
 | M4 energy calibration | done on battery, 2 runs that agree | `results/2026-10-15_energy_calib_battery*/summary.md` |
 | Energy calibration, on charger at 100% | done (3 cool + 1 hot runs, agree with battery runs) | `results/2026-10-15_ac_campaign/report.md` |
-| Agent tasks with energy (cool and heat-soaked) | done; more repeats running | `results/2026-10-15_ac_campaign/report.md` |
+| Agent tasks with energy (cool and heat-soaked) | done: 10 tasks × 4 models × 3 repeats × 2 thermal states | `results/2026-10-15_ac_campaign/report.md` |
 | Thermal soak / throttling profile | done | same, "Sustained load" + figs |
 | Headline energy boundary (D-054 → D-058: PSTR above a common cool-idle floor) | **pending approval** | `DECISIONS.md` §L, §M |
 | External power meter (D-036) | **open** | `DECISIONS.md` §J |
@@ -30,9 +30,9 @@ Details, caveats and the plain-language interpretation are in each run's `summar
 
 ### AC campaign (2026-10-15): start with [`results/2026-10-15_ac_campaign/report.md`](results/2026-10-15_ac_campaign/report.md)
 - **Throttling saves energy on sustained decode.** On the fanless Air, sustained decode drops from ~58 to ~38–42 tok/s while energy per token falls ~40%. Decode is memory-bound, so lower GPU clocks cost little speed.
-- **For agent tasks the effect is smaller.** Heat-soaked runs did *identical* work (80/80 identical outputs). Total task energy fell 14–21% (Granite 35%), concentrated in the long tasks; the median task barely changed. Latency rose 3–8% (Granite 27%).
-- **The display toggled during the unattended run** (≈ 0.84 W). Energy is corrected per sample, and a display-off-only check agrees.
-- **Accuracy vs. energy (cool):** LFM2.5 70% at ~670 J per success; Qwen3.5 70% at ~770 J; Gemma 4 E2B 60% at ~1240 J; Granite 40% at ~337 J. The confidence intervals are wide.
+- **For agent tasks the effect is smaller.** Heat-soaked runs did *identical* work (120/120 identical outputs). Total task energy fell 16–20% (Granite 35%), concentrated in the long tasks; the median task barely changed. Latency rose 2–8% (Granite 25%).
+- **The display toggled during the unattended run** (≈ 1 W). Energy is corrected per sample, and a display-off-only check agrees.
+- **Accuracy vs. energy (cool):** LFM2.5 70% at ~670 J per success; Qwen3.5 70% at ~770 J; Gemma 4 E2B 60% at ~1250 J; Granite 40% at ~340 J (10 distinct tasks × 3 repeats). The confidence intervals are wide.
 - **Method:** run order matters on a fanless machine. Cool down per model (D-059).
 - Charts: `results/2026-10-15_ac_campaign/figs/`.
 
