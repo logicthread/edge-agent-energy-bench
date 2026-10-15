@@ -79,6 +79,22 @@ def mstyle(m, hot):
                 markersize=8, linestyle="")
 
 
+def direct_labels(ax, pts):
+    """pts: list of (model, x, y). Label each model once, at the mean of its points (log-aware not needed here)."""
+    by = {}
+    for m, x, y in pts:
+        if not (math.isnan(x) or math.isnan(y)):
+            by.setdefault(m, []).append((x, y))
+    for m, v in by.items():
+        x = sum(a for a, _ in v) / len(v); y = sum(b for _, b in v) / len(v)
+        ax.annotate(MODEL[m][0], (x, y), textcoords="offset points", xytext=(9, -3), fontsize=7.5, color=INK)
+
+
+def headroom(ax, frac=0.12):
+    lo, hi = ax.get_ylim(); ax.set_ylim(lo, hi + (hi - lo) * frac)
+    lo, hi = ax.get_xlim(); ax.set_xlim(lo, hi + (hi - lo) * 0.08)
+
+
 # ---------------------------------------------------------------- bench
 def bench_rows(d):
     out = []
@@ -225,10 +241,12 @@ def main():
 
         # decode: energy vs latency per token
         f, ax = fig()
-        for r in [r for r in rows if r["kind"] == "tg"]:
+        tg = [r for r in rows if r["kind"] == "tg"]
+        for r in tg:
             ax.plot(1e3 / r["tps"], 1e3 * r["dJ_pstr"], **mstyle(r["m"], r["hot"]))
         style(ax, "Decode: energy per token vs. latency per token", "latency (ms per token)", "energy (mJ per token, ΔPSTR)")
-        ax.set_ylim(0, None); ax.set_xlim(0, None)
+        ax.set_ylim(0, None); ax.set_xlim(0, None); headroom(ax)
+        direct_labels(ax, [(r["m"], 1e3 / r["tps"], 1e3 * r["dJ_pstr"]) for r in tg])
         cond_legend(ax)
         save(f, d, "decode_energy_vs_latency.png", figs)
 
@@ -255,7 +273,7 @@ def main():
             x += 0.5
         ax.set_xticks([a for a, _ in labels], [b for _, b in labels], fontsize=7)
         style(ax, "Decode energy per token, split by SoC channel", "", "mJ per token (idle-subtracted)")
-        ax.legend(fontsize=8, frameon=False, ncol=5, loc="upper left")
+        ax.legend(fontsize=8, frameon=False, ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.16))
         save(f, d, "decode_j_per_token_breakdown.png", figs)
 
         # prefill: J/token pp512 vs pp2048
@@ -266,7 +284,8 @@ def main():
         ax.set_xscale("log", base=2)
         ax.set_xticks([512, 2048], ["512", "2048"])
         style(ax, "Prefill energy per prompt token vs. prompt length", "prompt tokens (log2)", "mJ per token (ΔPSTR)")
-        ax.set_ylim(0, None)
+        ax.set_ylim(0, None); headroom(ax)
+        direct_labels(ax, [(r["m"], 2048, 1e3 * r["dJ_pstr"]) for r in rows if r["kind"] == "pp2048"])
         cond_legend(ax)
         save(f, d, "prefill_j_per_token.png", figs)
 
@@ -362,6 +381,7 @@ def main():
         from matplotlib.lines import Line2D
         cond_legend(ax, [Line2D([], [], marker="o", color=INK2, linestyle="", markersize=4.5, alpha=0.55, label="failed attempt (small)")])
         style(ax, "Agent tasks: energy vs. latency, per attempt", "task wall time (s, log)", "task energy (J, ΔPSTR, log)")
+        direct_labels(ax, [(r["model"], r["wall_s"], r["dE_pstr"]) for r in tr if r["dE_pstr"] > 0])
         save(f, d, "tasks_energy_vs_latency.png", figs)
 
         # energy vs accuracy (success rate vs mean J/task)
@@ -435,7 +455,8 @@ def main():
                 b = sum(r["dJ_pstr"] for r in bt) / len(bt)
                 ax.plot(1e3 * b, 1e3 * a["Jtok"], **mstyle(a["m"], a["cond"] == "hot"))
             lim = ax.get_xlim()[1]
-            ax.plot([0, lim * 4], [0, lim * 4], color=GRID, linewidth=1)
+            ax.plot([0, lim * 4], [0, lim * 4], color=INK2, linewidth=0.8)
+            ax.annotate("y = x", (lim * 0.85, lim * 0.85), fontsize=7, color=INK2)
             style(ax, "Energy per generated token: agent tasks vs. pure decode", "pure decode benchmark (mJ/token, ΔPSTR)",
                   "agent task energy / output tokens (mJ/token)")
             ax.set_xlim(0, None); ax.set_ylim(0, None)
