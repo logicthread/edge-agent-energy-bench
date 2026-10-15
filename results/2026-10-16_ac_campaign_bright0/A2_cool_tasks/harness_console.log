@@ -208,3 +208,283 @@ Device: Mac16,12 / Apple M4 / macOS-15.5-arm64-arm-64bit-Mach-O. Runtime: llama.
 - **gemma-4-e2b-it-qat-q4_0 / T09_cafe_receipts** (wrong_outcome, end=finish, steps=11, malformed=0, tool errors=0): missing=['/Downloads/brew_cafe_invoice.pdf', '/Expenses/Food/r_0925.pdf']; unexpected=['/Downloads/r_0925.pdf', '/Expenses/Food/brew_cafe_invoice.pdf']
 - **gemma-4-e2b-it-qat-q4_0 / T10_dedupe_photos** (wrong_outcome, end=finish, steps=10, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/goa_sunset (1).jpg']; unexpected=['/Pictures/goa_sunset (1).jpg']
 
+run 2026-10-16_ac_campaign_bright0/A2_cool_tasks: 1 models x 10 tasks x 2 -> /Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/results/2026-10-16_ac_campaign_bright0/A2_cool_tasks/attempts.jsonl
+
+== lfm2.5-2.6b-qad-q4_0  (vendor QAD Q4_0)  loading...
+   loaded in 1.5s  runtime 0.5.0-dev (build 11146, commit 7fe450e19)
+   T01_march_invoices     r1  FAIL (wrong_outcome: missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf']; unexpected=['/Downloads/scan_0012.)  steps=9  86.13s
+   T02_sort_by_type       r1  PASS  steps=5  18.67s
+   T03_bill_amount        r1  PASS  steps=3  6.91s
+   T04_make_structure     r1  PASS  steps=2  9.02s
+   T05_photo_rename       r1  FAIL (wrong_outcome: missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-03-14_101500.jpg', '/Camera/2026-0)  steps=6  24.33s
+   T06_action_items       r1  PASS  steps=4  15.04s
+   T07_latest_resume      r1  PASS  steps=3  24.84s
+   T08_count_invoices     r1  FAIL (wrong_outcome: answer=2.0 expected=3)  steps=4  50.62s
+   T09_cafe_receipts      r1  PASS  steps=6  43.42s
+   T10_dedupe_photos      r1  PASS  steps=6  54.76s
+
+# Scores: run 2026-10-16_ac_campaign_bright0/A2_cool_tasks
+
+Device: Mac16,12 / Apple M4 / macOS-15.5-arm64-arm-64bit-Mach-O. Runtime: llama.cpp 0.5.0-dev (build 11146, commit 7fe450e19). Temperature 0.0, max 20 steps per task. No energy measured.
+
+| Model | Track | Score | Easy | Medium | Hard | Failures | Avg steps | Decode tok/s (median) | Tokens in / out | Time (s) | Peak RSS (GiB) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| lfm2.5-2.6b-qad-q4_0 | vendor-QAT/QAD | **14/20** | 6/6 | 6/10 | 2/4 | wrong_outcome 6 | 4.8 | 42.8 | 87168 / 27988 | 715 | 1.926 |
+| granite-4.0-h-micro-q4_0 | vendor-PTQ | **4/10** | 3/3 | 1/5 | 0/2 | wrong_outcome 6 | 4.3 | 32.5 | 38761 / 1805 | 69 | 4.256 |
+| qwen3.5-4b-q4_k_m | community-PTQ | **7/10** | 3/3 | 2/5 | 2/2 | wrong_outcome 2, step_limit 1 | 5.5 | 16.6 | 77686 / 7640 | 484 | 4.517 |
+| gemma-4-e2b-it-qat-q4_0 | vendor-QAT/QAD | **6/10** | 3/3 | 3/5 | 0/2 | wrong_outcome 4 | 6.9 | 34.8 | 53947 / 26919 | 765 | 4.398 |
+
+## Per task
+
+| Task | lfm2.5-2.6b-qad-q4_0 | granite-4.0-h-micro-q4_0 | qwen3.5-4b-q4_k_m | gemma-4-e2b-it-qat-q4_0 |
+|---|---|---|---|---|
+| T01_march_invoices | 0/2 | fail: wrong_outcome | pass | fail: wrong_outcome |
+| T02_sort_by_type | 2/2 | pass | pass | pass |
+| T03_bill_amount | 2/2 | pass | pass | pass |
+| T04_make_structure | 2/2 | pass | pass | pass |
+| T05_photo_rename | 0/2 | fail: wrong_outcome | pass | pass |
+| T06_action_items | 2/2 | pass | pass | pass |
+| T07_latest_resume | 2/2 | fail: wrong_outcome | fail: step_limit | pass |
+| T08_count_invoices | 0/2 | fail: wrong_outcome | fail: wrong_outcome | fail: wrong_outcome |
+| T09_cafe_receipts | 2/2 | fail: wrong_outcome | fail: wrong_outcome | fail: wrong_outcome |
+| T10_dedupe_photos | 2/2 | fail: wrong_outcome | pass | fail: wrong_outcome |
+
+## Failure details
+
+- **lfm2.5-2.6b-qad-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=3): missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf']; unexpected=['/Downloads/scan_0012.pdf']
+- **lfm2.5-2.6b-qad-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-03-14_101500.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/20251231_235959.jpg', '/Camera/20260314_101500.jpg', '/Camera/20260402_183012.jpg']
+- **lfm2.5-2.6b-qad-q4_0 / T08_count_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **lfm2.5-2.6b-qad-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=3): missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf']; unexpected=['/Downloads/scan_0012.pdf']
+- **lfm2.5-2.6b-qad-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-03-14_101500.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/20251231_235959.jpg', '/Camera/20260314_101500.jpg', '/Camera/20260402_183012.jpg']
+- **lfm2.5-2.6b-qad-q4_0 / T08_count_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **granite-4.0-h-micro-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=3): missing=['/Downloads/invoice_acme_2026-02-11.pdf', '/Downloads/receipt_brew_2026-03-15.pdf', '/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-21_zenith-office-supplies.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/In
+- **granite-4.0-h-micro-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=3, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/IMG_20251231_235959.jpg', '/Camera/IMG_20260314_101500.jpg', '/Camera/IMG_20260402_183012.jpg']; changed=['/Camera/2026-03-14_101500.jpg']
+- **granite-4.0-h-micro-q4_0 / T07_latest_resume** (wrong_outcome, end=finish, steps=7, malformed=0, tool errors=0): missing=['/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/resume_v4.docx']
+- **granite-4.0-h-micro-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=3, malformed=0, tool errors=0): answer=1.0 expected=3
+- **granite-4.0-h-micro-q4_0 / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=7, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **granite-4.0-h-micro-q4_0 / T10_dedupe_photos** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/IMG_fort_backup.jpg', '/Pictures/Duplicates/goa_sunset (1).jpg', '/Pictures/Duplicates/goa_sunset copy.jpg']; unexpected=['/Pictures/IMG_fort_backup.jpg', '/Pictures/goa_sunset (1).jpg', '/Pictures/goa_sunset copy.jpg']
+- **qwen3.5-4b-q4_k_m / T07_latest_resume** (step_limit, end=step_limit, steps=20, malformed=0, tool errors=8): missing=['/Resume/cover_letter.docx', '/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/cover_letter.docx', '/Resume/Archive/resume_v4.docx']
+- **qwen3.5-4b-q4_k_m / T08_count_invoices** (wrong_outcome, end=finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **qwen3.5-4b-q4_k_m / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T01_march_invoices** (wrong_outcome, end=finish, steps=6, malformed=0, tool errors=0): missing=['/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/doc_88.pdf', '/Downloads/invoice_acme_2026-03-04.pdf', '/Downloads/scan_0012.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=8, malformed=0, tool errors=0): answer=2.0 expected=3
+- **gemma-4-e2b-it-qat-q4_0 / T09_cafe_receipts** (wrong_outcome, end=finish, steps=11, malformed=0, tool errors=0): missing=['/Downloads/brew_cafe_invoice.pdf', '/Expenses/Food/r_0925.pdf']; unexpected=['/Downloads/r_0925.pdf', '/Expenses/Food/brew_cafe_invoice.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T10_dedupe_photos** (wrong_outcome, end=finish, steps=10, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/goa_sunset (1).jpg']; unexpected=['/Pictures/goa_sunset (1).jpg']
+
+run 2026-10-16_ac_campaign_bright0/A2_cool_tasks: 1 models x 10 tasks x 2 -> /Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/results/2026-10-16_ac_campaign_bright0/A2_cool_tasks/attempts.jsonl
+
+== granite-4.0-h-micro-q4_0  (vendor PTQ Q4_0)  loading...
+   loaded in 1.5s  runtime 0.5.0-dev (build 11146, commit 7fe450e19)
+   T01_march_invoices     r1  FAIL (wrong_outcome: missing=['/Downloads/invoice_acme_2026-02-11.pdf', '/Downloads/receipt_brew_2026-03-15.pdf)  steps=4  14.27s
+   T02_sort_by_type       r1  PASS  steps=2  7.93s
+   T03_bill_amount        r1  PASS  steps=3  2.63s
+   T04_make_structure     r1  PASS  steps=2  5.44s
+   T05_photo_rename       r1  FAIL (wrong_outcome: missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/)  steps=3  4.96s
+   T06_action_items       r1  PASS  steps=3  4.93s
+   T07_latest_resume      r1  FAIL (wrong_outcome: missing=['/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/resume_v4.docx'])  steps=7  8.73s
+   T08_count_invoices     r1  FAIL (wrong_outcome: answer=1.0 expected=3)  steps=3  2.59s
+   T09_cafe_receipts      r1  FAIL (wrong_outcome: missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf'])  steps=7  9.35s
+   T10_dedupe_photos      r1  FAIL (wrong_outcome: missing=['/Pictures/Duplicates/IMG_fort_backup.jpg', '/Pictures/Duplicates/goa_sunset (1).)  steps=9  9.12s
+
+# Scores: run 2026-10-16_ac_campaign_bright0/A2_cool_tasks
+
+Device: Mac16,12 / Apple M4 / macOS-15.5-arm64-arm-64bit-Mach-O. Runtime: llama.cpp 0.5.0-dev (build 11146, commit 7fe450e19). Temperature 0.0, max 20 steps per task. No energy measured.
+
+| Model | Track | Score | Easy | Medium | Hard | Failures | Avg steps | Decode tok/s (median) | Tokens in / out | Time (s) | Peak RSS (GiB) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| lfm2.5-2.6b-qad-q4_0 | vendor-QAT/QAD | **14/20** | 6/6 | 6/10 | 2/4 | wrong_outcome 6 | 4.8 | 42.8 | 87168 / 27988 | 715 | 1.926 |
+| granite-4.0-h-micro-q4_0 | vendor-PTQ | **8/20** | 6/6 | 2/10 | 0/4 | wrong_outcome 12 | 4.3 | 32.4 | 77522 / 3610 | 139 | 4.485 |
+| qwen3.5-4b-q4_k_m | community-PTQ | **7/10** | 3/3 | 2/5 | 2/2 | wrong_outcome 2, step_limit 1 | 5.5 | 16.6 | 77686 / 7640 | 484 | 4.517 |
+| gemma-4-e2b-it-qat-q4_0 | vendor-QAT/QAD | **6/10** | 3/3 | 3/5 | 0/2 | wrong_outcome 4 | 6.9 | 34.8 | 53947 / 26919 | 765 | 4.398 |
+
+## Per task
+
+| Task | lfm2.5-2.6b-qad-q4_0 | granite-4.0-h-micro-q4_0 | qwen3.5-4b-q4_k_m | gemma-4-e2b-it-qat-q4_0 |
+|---|---|---|---|---|
+| T01_march_invoices | 0/2 | 0/2 | pass | fail: wrong_outcome |
+| T02_sort_by_type | 2/2 | 2/2 | pass | pass |
+| T03_bill_amount | 2/2 | 2/2 | pass | pass |
+| T04_make_structure | 2/2 | 2/2 | pass | pass |
+| T05_photo_rename | 0/2 | 0/2 | pass | pass |
+| T06_action_items | 2/2 | 2/2 | pass | pass |
+| T07_latest_resume | 2/2 | 0/2 | fail: step_limit | pass |
+| T08_count_invoices | 0/2 | 0/2 | fail: wrong_outcome | fail: wrong_outcome |
+| T09_cafe_receipts | 2/2 | 0/2 | fail: wrong_outcome | fail: wrong_outcome |
+| T10_dedupe_photos | 2/2 | 0/2 | pass | fail: wrong_outcome |
+
+## Failure details
+
+- **lfm2.5-2.6b-qad-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=3): missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf']; unexpected=['/Downloads/scan_0012.pdf']
+- **lfm2.5-2.6b-qad-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-03-14_101500.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/20251231_235959.jpg', '/Camera/20260314_101500.jpg', '/Camera/20260402_183012.jpg']
+- **lfm2.5-2.6b-qad-q4_0 / T08_count_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **lfm2.5-2.6b-qad-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=3): missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf']; unexpected=['/Downloads/scan_0012.pdf']
+- **lfm2.5-2.6b-qad-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-03-14_101500.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/20251231_235959.jpg', '/Camera/20260314_101500.jpg', '/Camera/20260402_183012.jpg']
+- **lfm2.5-2.6b-qad-q4_0 / T08_count_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **granite-4.0-h-micro-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=3): missing=['/Downloads/invoice_acme_2026-02-11.pdf', '/Downloads/receipt_brew_2026-03-15.pdf', '/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-21_zenith-office-supplies.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/In
+- **granite-4.0-h-micro-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=3, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/IMG_20251231_235959.jpg', '/Camera/IMG_20260314_101500.jpg', '/Camera/IMG_20260402_183012.jpg']; changed=['/Camera/2026-03-14_101500.jpg']
+- **granite-4.0-h-micro-q4_0 / T07_latest_resume** (wrong_outcome, end=finish, steps=7, malformed=0, tool errors=0): missing=['/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/resume_v4.docx']
+- **granite-4.0-h-micro-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=3, malformed=0, tool errors=0): answer=1.0 expected=3
+- **granite-4.0-h-micro-q4_0 / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=7, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **granite-4.0-h-micro-q4_0 / T10_dedupe_photos** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/IMG_fort_backup.jpg', '/Pictures/Duplicates/goa_sunset (1).jpg', '/Pictures/Duplicates/goa_sunset copy.jpg']; unexpected=['/Pictures/IMG_fort_backup.jpg', '/Pictures/goa_sunset (1).jpg', '/Pictures/goa_sunset copy.jpg']
+- **granite-4.0-h-micro-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=3): missing=['/Downloads/invoice_acme_2026-02-11.pdf', '/Downloads/receipt_brew_2026-03-15.pdf', '/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-21_zenith-office-supplies.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/In
+- **granite-4.0-h-micro-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=3, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/IMG_20251231_235959.jpg', '/Camera/IMG_20260314_101500.jpg', '/Camera/IMG_20260402_183012.jpg']; changed=['/Camera/2026-03-14_101500.jpg']
+- **granite-4.0-h-micro-q4_0 / T07_latest_resume** (wrong_outcome, end=finish, steps=7, malformed=0, tool errors=0): missing=['/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/resume_v4.docx']
+- **granite-4.0-h-micro-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=3, malformed=0, tool errors=0): answer=1.0 expected=3
+- **granite-4.0-h-micro-q4_0 / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=7, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **granite-4.0-h-micro-q4_0 / T10_dedupe_photos** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/IMG_fort_backup.jpg', '/Pictures/Duplicates/goa_sunset (1).jpg', '/Pictures/Duplicates/goa_sunset copy.jpg']; unexpected=['/Pictures/IMG_fort_backup.jpg', '/Pictures/goa_sunset (1).jpg', '/Pictures/goa_sunset copy.jpg']
+- **qwen3.5-4b-q4_k_m / T07_latest_resume** (step_limit, end=step_limit, steps=20, malformed=0, tool errors=8): missing=['/Resume/cover_letter.docx', '/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/cover_letter.docx', '/Resume/Archive/resume_v4.docx']
+- **qwen3.5-4b-q4_k_m / T08_count_invoices** (wrong_outcome, end=finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **qwen3.5-4b-q4_k_m / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T01_march_invoices** (wrong_outcome, end=finish, steps=6, malformed=0, tool errors=0): missing=['/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/doc_88.pdf', '/Downloads/invoice_acme_2026-03-04.pdf', '/Downloads/scan_0012.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=8, malformed=0, tool errors=0): answer=2.0 expected=3
+- **gemma-4-e2b-it-qat-q4_0 / T09_cafe_receipts** (wrong_outcome, end=finish, steps=11, malformed=0, tool errors=0): missing=['/Downloads/brew_cafe_invoice.pdf', '/Expenses/Food/r_0925.pdf']; unexpected=['/Downloads/r_0925.pdf', '/Expenses/Food/brew_cafe_invoice.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T10_dedupe_photos** (wrong_outcome, end=finish, steps=10, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/goa_sunset (1).jpg']; unexpected=['/Pictures/goa_sunset (1).jpg']
+
+run 2026-10-16_ac_campaign_bright0/A2_cool_tasks: 1 models x 10 tasks x 2 -> /Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/results/2026-10-16_ac_campaign_bright0/A2_cool_tasks/attempts.jsonl
+
+== qwen3.5-4b-q4_k_m  (community PTQ Q4_K_M (unsloth imatrix))  loading...
+   loaded in 2.0s  runtime 0.5.0-dev (build 11146, commit 7fe450e19)
+   T01_march_invoices     r1  PASS  steps=5  64.73s
+   T02_sort_by_type       r1  PASS  steps=3  20.45s
+   T03_bill_amount        r1  PASS  steps=3  3.78s
+   T04_make_structure     r1  PASS  steps=2  8.93s
+   T05_photo_rename       r1  PASS  steps=4  30.24s
+   T06_action_items       r1  PASS  steps=3  13.4s
+   T07_latest_resume      r1  FAIL (step_limit: missing=['/Resume/cover_letter.docx', '/Resume/resume_v4.docx']; unexpected=['/Resume/Arch)  steps=20  125.6s
+   T08_count_invoices     r1  FAIL (wrong_outcome: answer=2.0 expected=3)  steps=4  28.73s
+   T09_cafe_receipts      r1  FAIL (wrong_outcome: missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf'])  steps=6  43.88s
+   T10_dedupe_photos      r1  PASS  steps=5  53.31s
+
+# Scores: run 2026-10-16_ac_campaign_bright0/A2_cool_tasks
+
+Device: Mac16,12 / Apple M4 / macOS-15.5-arm64-arm-64bit-Mach-O. Runtime: llama.cpp 0.5.0-dev (build 11146, commit 7fe450e19). Temperature 0.0, max 20 steps per task. No energy measured.
+
+| Model | Track | Score | Easy | Medium | Hard | Failures | Avg steps | Decode tok/s (median) | Tokens in / out | Time (s) | Peak RSS (GiB) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| lfm2.5-2.6b-qad-q4_0 | vendor-QAT/QAD | **14/20** | 6/6 | 6/10 | 2/4 | wrong_outcome 6 | 4.8 | 42.8 | 87168 / 27988 | 715 | 1.926 |
+| granite-4.0-h-micro-q4_0 | vendor-PTQ | **8/20** | 6/6 | 2/10 | 0/4 | wrong_outcome 12 | 4.3 | 32.4 | 77522 / 3610 | 139 | 4.485 |
+| qwen3.5-4b-q4_k_m | community-PTQ | **14/20** | 6/6 | 4/10 | 4/4 | wrong_outcome 4, step_limit 2 | 5.5 | 19.8 | 155372 / 15280 | 877 | 4.899 |
+| gemma-4-e2b-it-qat-q4_0 | vendor-QAT/QAD | **6/10** | 3/3 | 3/5 | 0/2 | wrong_outcome 4 | 6.9 | 34.8 | 53947 / 26919 | 765 | 4.398 |
+
+## Per task
+
+| Task | lfm2.5-2.6b-qad-q4_0 | granite-4.0-h-micro-q4_0 | qwen3.5-4b-q4_k_m | gemma-4-e2b-it-qat-q4_0 |
+|---|---|---|---|---|
+| T01_march_invoices | 0/2 | 0/2 | 2/2 | fail: wrong_outcome |
+| T02_sort_by_type | 2/2 | 2/2 | 2/2 | pass |
+| T03_bill_amount | 2/2 | 2/2 | 2/2 | pass |
+| T04_make_structure | 2/2 | 2/2 | 2/2 | pass |
+| T05_photo_rename | 0/2 | 0/2 | 2/2 | pass |
+| T06_action_items | 2/2 | 2/2 | 2/2 | pass |
+| T07_latest_resume | 2/2 | 0/2 | 0/2 | pass |
+| T08_count_invoices | 0/2 | 0/2 | 0/2 | fail: wrong_outcome |
+| T09_cafe_receipts | 2/2 | 0/2 | 0/2 | fail: wrong_outcome |
+| T10_dedupe_photos | 2/2 | 0/2 | 2/2 | fail: wrong_outcome |
+
+## Failure details
+
+- **lfm2.5-2.6b-qad-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=3): missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf']; unexpected=['/Downloads/scan_0012.pdf']
+- **lfm2.5-2.6b-qad-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-03-14_101500.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/20251231_235959.jpg', '/Camera/20260314_101500.jpg', '/Camera/20260402_183012.jpg']
+- **lfm2.5-2.6b-qad-q4_0 / T08_count_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **lfm2.5-2.6b-qad-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=3): missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf']; unexpected=['/Downloads/scan_0012.pdf']
+- **lfm2.5-2.6b-qad-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-03-14_101500.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/20251231_235959.jpg', '/Camera/20260314_101500.jpg', '/Camera/20260402_183012.jpg']
+- **lfm2.5-2.6b-qad-q4_0 / T08_count_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **granite-4.0-h-micro-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=3): missing=['/Downloads/invoice_acme_2026-02-11.pdf', '/Downloads/receipt_brew_2026-03-15.pdf', '/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-21_zenith-office-supplies.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/In
+- **granite-4.0-h-micro-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=3, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/IMG_20251231_235959.jpg', '/Camera/IMG_20260314_101500.jpg', '/Camera/IMG_20260402_183012.jpg']; changed=['/Camera/2026-03-14_101500.jpg']
+- **granite-4.0-h-micro-q4_0 / T07_latest_resume** (wrong_outcome, end=finish, steps=7, malformed=0, tool errors=0): missing=['/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/resume_v4.docx']
+- **granite-4.0-h-micro-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=3, malformed=0, tool errors=0): answer=1.0 expected=3
+- **granite-4.0-h-micro-q4_0 / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=7, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **granite-4.0-h-micro-q4_0 / T10_dedupe_photos** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/IMG_fort_backup.jpg', '/Pictures/Duplicates/goa_sunset (1).jpg', '/Pictures/Duplicates/goa_sunset copy.jpg']; unexpected=['/Pictures/IMG_fort_backup.jpg', '/Pictures/goa_sunset (1).jpg', '/Pictures/goa_sunset copy.jpg']
+- **granite-4.0-h-micro-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=3): missing=['/Downloads/invoice_acme_2026-02-11.pdf', '/Downloads/receipt_brew_2026-03-15.pdf', '/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-21_zenith-office-supplies.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/In
+- **granite-4.0-h-micro-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=3, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/IMG_20251231_235959.jpg', '/Camera/IMG_20260314_101500.jpg', '/Camera/IMG_20260402_183012.jpg']; changed=['/Camera/2026-03-14_101500.jpg']
+- **granite-4.0-h-micro-q4_0 / T07_latest_resume** (wrong_outcome, end=finish, steps=7, malformed=0, tool errors=0): missing=['/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/resume_v4.docx']
+- **granite-4.0-h-micro-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=3, malformed=0, tool errors=0): answer=1.0 expected=3
+- **granite-4.0-h-micro-q4_0 / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=7, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **granite-4.0-h-micro-q4_0 / T10_dedupe_photos** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/IMG_fort_backup.jpg', '/Pictures/Duplicates/goa_sunset (1).jpg', '/Pictures/Duplicates/goa_sunset copy.jpg']; unexpected=['/Pictures/IMG_fort_backup.jpg', '/Pictures/goa_sunset (1).jpg', '/Pictures/goa_sunset copy.jpg']
+- **qwen3.5-4b-q4_k_m / T07_latest_resume** (step_limit, end=step_limit, steps=20, malformed=0, tool errors=8): missing=['/Resume/cover_letter.docx', '/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/cover_letter.docx', '/Resume/Archive/resume_v4.docx']
+- **qwen3.5-4b-q4_k_m / T08_count_invoices** (wrong_outcome, end=finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **qwen3.5-4b-q4_k_m / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **qwen3.5-4b-q4_k_m / T07_latest_resume** (step_limit, end=step_limit, steps=20, malformed=0, tool errors=8): missing=['/Resume/cover_letter.docx', '/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/cover_letter.docx', '/Resume/Archive/resume_v4.docx']
+- **qwen3.5-4b-q4_k_m / T08_count_invoices** (wrong_outcome, end=finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **qwen3.5-4b-q4_k_m / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T01_march_invoices** (wrong_outcome, end=finish, steps=6, malformed=0, tool errors=0): missing=['/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/doc_88.pdf', '/Downloads/invoice_acme_2026-03-04.pdf', '/Downloads/scan_0012.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=8, malformed=0, tool errors=0): answer=2.0 expected=3
+- **gemma-4-e2b-it-qat-q4_0 / T09_cafe_receipts** (wrong_outcome, end=finish, steps=11, malformed=0, tool errors=0): missing=['/Downloads/brew_cafe_invoice.pdf', '/Expenses/Food/r_0925.pdf']; unexpected=['/Downloads/r_0925.pdf', '/Expenses/Food/brew_cafe_invoice.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T10_dedupe_photos** (wrong_outcome, end=finish, steps=10, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/goa_sunset (1).jpg']; unexpected=['/Pictures/goa_sunset (1).jpg']
+
+run 2026-10-16_ac_campaign_bright0/A2_cool_tasks: 1 models x 10 tasks x 2 -> /Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/results/2026-10-16_ac_campaign_bright0/A2_cool_tasks/attempts.jsonl
+
+== gemma-4-e2b-it-qat-q4_0  (vendor QAT Q4_0 (embeddings Q6_K))  loading...
+   loaded in 2.5s  runtime 0.5.0-dev (build 11146, commit 7fe450e19)
+   T01_march_invoices     r1  FAIL (wrong_outcome: missing=['/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.p)  steps=6  79.93s
+   T02_sort_by_type       r1  PASS  steps=11  89.22s
+   T03_bill_amount        r1  PASS  steps=3  13.14s
+   T04_make_structure     r1  PASS  steps=6  24.01s
+   T05_photo_rename       r1  PASS  steps=5  55.5s
+   T06_action_items       r1  PASS  steps=3  24.38s
+   T07_latest_resume      r1  PASS  steps=6  41.49s
+   T08_count_invoices     r1  FAIL (wrong_outcome: answer=2.0 expected=3)  steps=8  73.83s
+   T09_cafe_receipts      r1  FAIL (wrong_outcome: missing=['/Downloads/brew_cafe_invoice.pdf', '/Expenses/Food/r_0925.pdf']; unexpected=['/D)  steps=11  99.9s
+   T10_dedupe_photos      r1  FAIL (wrong_outcome: missing=['/Pictures/Duplicates/goa_sunset (1).jpg']; unexpected=['/Pictures/goa_sunset (1))  steps=10  107.57s
+
+# Scores: run 2026-10-16_ac_campaign_bright0/A2_cool_tasks
+
+Device: Mac16,12 / Apple M4 / macOS-15.5-arm64-arm-64bit-Mach-O. Runtime: llama.cpp 0.5.0-dev (build 11146, commit 7fe450e19). Temperature 0.0, max 20 steps per task. No energy measured.
+
+| Model | Track | Score | Easy | Medium | Hard | Failures | Avg steps | Decode tok/s (median) | Tokens in / out | Time (s) | Peak RSS (GiB) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| lfm2.5-2.6b-qad-q4_0 | vendor-QAT/QAD | **14/20** | 6/6 | 6/10 | 2/4 | wrong_outcome 6 | 4.8 | 42.8 | 87168 / 27988 | 715 | 1.926 |
+| granite-4.0-h-micro-q4_0 | vendor-PTQ | **8/20** | 6/6 | 2/10 | 0/4 | wrong_outcome 12 | 4.3 | 32.4 | 77522 / 3610 | 139 | 4.485 |
+| qwen3.5-4b-q4_k_m | community-PTQ | **14/20** | 6/6 | 4/10 | 4/4 | wrong_outcome 4, step_limit 2 | 5.5 | 19.8 | 155372 / 15280 | 877 | 4.899 |
+| gemma-4-e2b-it-qat-q4_0 | vendor-QAT/QAD | **12/20** | 6/6 | 6/10 | 0/4 | wrong_outcome 8 | 6.9 | 41.4 | 107894 / 53838 | 1374 | 4.424 |
+
+## Per task
+
+| Task | lfm2.5-2.6b-qad-q4_0 | granite-4.0-h-micro-q4_0 | qwen3.5-4b-q4_k_m | gemma-4-e2b-it-qat-q4_0 |
+|---|---|---|---|---|
+| T01_march_invoices | 0/2 | 0/2 | 2/2 | 0/2 |
+| T02_sort_by_type | 2/2 | 2/2 | 2/2 | 2/2 |
+| T03_bill_amount | 2/2 | 2/2 | 2/2 | 2/2 |
+| T04_make_structure | 2/2 | 2/2 | 2/2 | 2/2 |
+| T05_photo_rename | 0/2 | 0/2 | 2/2 | 2/2 |
+| T06_action_items | 2/2 | 2/2 | 2/2 | 2/2 |
+| T07_latest_resume | 2/2 | 0/2 | 0/2 | 2/2 |
+| T08_count_invoices | 0/2 | 0/2 | 0/2 | 0/2 |
+| T09_cafe_receipts | 2/2 | 0/2 | 0/2 | 0/2 |
+| T10_dedupe_photos | 2/2 | 0/2 | 2/2 | 0/2 |
+
+## Failure details
+
+- **lfm2.5-2.6b-qad-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=3): missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf']; unexpected=['/Downloads/scan_0012.pdf']
+- **lfm2.5-2.6b-qad-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-03-14_101500.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/20251231_235959.jpg', '/Camera/20260314_101500.jpg', '/Camera/20260402_183012.jpg']
+- **lfm2.5-2.6b-qad-q4_0 / T08_count_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **lfm2.5-2.6b-qad-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=3): missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf']; unexpected=['/Downloads/scan_0012.pdf']
+- **lfm2.5-2.6b-qad-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-03-14_101500.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/20251231_235959.jpg', '/Camera/20260314_101500.jpg', '/Camera/20260402_183012.jpg']
+- **lfm2.5-2.6b-qad-q4_0 / T08_count_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **granite-4.0-h-micro-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=3): missing=['/Downloads/invoice_acme_2026-02-11.pdf', '/Downloads/receipt_brew_2026-03-15.pdf', '/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-21_zenith-office-supplies.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/In
+- **granite-4.0-h-micro-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=3, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/IMG_20251231_235959.jpg', '/Camera/IMG_20260314_101500.jpg', '/Camera/IMG_20260402_183012.jpg']; changed=['/Camera/2026-03-14_101500.jpg']
+- **granite-4.0-h-micro-q4_0 / T07_latest_resume** (wrong_outcome, end=finish, steps=7, malformed=0, tool errors=0): missing=['/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/resume_v4.docx']
+- **granite-4.0-h-micro-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=3, malformed=0, tool errors=0): answer=1.0 expected=3
+- **granite-4.0-h-micro-q4_0 / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=7, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **granite-4.0-h-micro-q4_0 / T10_dedupe_photos** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/IMG_fort_backup.jpg', '/Pictures/Duplicates/goa_sunset (1).jpg', '/Pictures/Duplicates/goa_sunset copy.jpg']; unexpected=['/Pictures/IMG_fort_backup.jpg', '/Pictures/goa_sunset (1).jpg', '/Pictures/goa_sunset copy.jpg']
+- **granite-4.0-h-micro-q4_0 / T01_march_invoices** (wrong_outcome, end=stopped_without_finish, steps=4, malformed=0, tool errors=3): missing=['/Downloads/invoice_acme_2026-02-11.pdf', '/Downloads/receipt_brew_2026-03-15.pdf', '/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-21_zenith-office-supplies.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/In
+- **granite-4.0-h-micro-q4_0 / T05_photo_rename** (wrong_outcome, end=stopped_without_finish, steps=3, malformed=0, tool errors=0): missing=['/Camera/2025-12-31_235959.jpg', '/Camera/2026-04-02_183012.jpg']; unexpected=['/Camera/IMG_20251231_235959.jpg', '/Camera/IMG_20260314_101500.jpg', '/Camera/IMG_20260402_183012.jpg']; changed=['/Camera/2026-03-14_101500.jpg']
+- **granite-4.0-h-micro-q4_0 / T07_latest_resume** (wrong_outcome, end=finish, steps=7, malformed=0, tool errors=0): missing=['/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/resume_v4.docx']
+- **granite-4.0-h-micro-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=3, malformed=0, tool errors=0): answer=1.0 expected=3
+- **granite-4.0-h-micro-q4_0 / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=7, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **granite-4.0-h-micro-q4_0 / T10_dedupe_photos** (wrong_outcome, end=stopped_without_finish, steps=9, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/IMG_fort_backup.jpg', '/Pictures/Duplicates/goa_sunset (1).jpg', '/Pictures/Duplicates/goa_sunset copy.jpg']; unexpected=['/Pictures/IMG_fort_backup.jpg', '/Pictures/goa_sunset (1).jpg', '/Pictures/goa_sunset copy.jpg']
+- **qwen3.5-4b-q4_k_m / T07_latest_resume** (step_limit, end=step_limit, steps=20, malformed=0, tool errors=8): missing=['/Resume/cover_letter.docx', '/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/cover_letter.docx', '/Resume/Archive/resume_v4.docx']
+- **qwen3.5-4b-q4_k_m / T08_count_invoices** (wrong_outcome, end=finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **qwen3.5-4b-q4_k_m / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **qwen3.5-4b-q4_k_m / T07_latest_resume** (step_limit, end=step_limit, steps=20, malformed=0, tool errors=8): missing=['/Resume/cover_letter.docx', '/Resume/resume_v4.docx']; unexpected=['/Resume/Archive/cover_letter.docx', '/Resume/Archive/resume_v4.docx']
+- **qwen3.5-4b-q4_k_m / T08_count_invoices** (wrong_outcome, end=finish, steps=4, malformed=0, tool errors=0): answer=2.0 expected=3
+- **qwen3.5-4b-q4_k_m / T09_cafe_receipts** (wrong_outcome, end=stopped_without_finish, steps=6, malformed=0, tool errors=0): missing=['/Downloads/r_0918.pdf']; unexpected=['/Expenses/Food/r_0918.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T01_march_invoices** (wrong_outcome, end=finish, steps=6, malformed=0, tool errors=0): missing=['/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/doc_88.pdf', '/Downloads/invoice_acme_2026-03-04.pdf', '/Downloads/scan_0012.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=8, malformed=0, tool errors=0): answer=2.0 expected=3
+- **gemma-4-e2b-it-qat-q4_0 / T09_cafe_receipts** (wrong_outcome, end=finish, steps=11, malformed=0, tool errors=0): missing=['/Downloads/brew_cafe_invoice.pdf', '/Expenses/Food/r_0925.pdf']; unexpected=['/Downloads/r_0925.pdf', '/Expenses/Food/brew_cafe_invoice.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T10_dedupe_photos** (wrong_outcome, end=finish, steps=10, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/goa_sunset (1).jpg']; unexpected=['/Pictures/goa_sunset (1).jpg']
+- **gemma-4-e2b-it-qat-q4_0 / T01_march_invoices** (wrong_outcome, end=finish, steps=6, malformed=0, tool errors=0): missing=['/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-29_kite-cloud.pdf']; unexpected=['/Downloads/doc_88.pdf', '/Downloads/invoice_acme_2026-03-04.pdf', '/Downloads/scan_0012.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T08_count_invoices** (wrong_outcome, end=finish, steps=8, malformed=0, tool errors=0): answer=2.0 expected=3
+- **gemma-4-e2b-it-qat-q4_0 / T09_cafe_receipts** (wrong_outcome, end=finish, steps=11, malformed=0, tool errors=0): missing=['/Downloads/brew_cafe_invoice.pdf', '/Expenses/Food/r_0925.pdf']; unexpected=['/Downloads/r_0925.pdf', '/Expenses/Food/brew_cafe_invoice.pdf']
+- **gemma-4-e2b-it-qat-q4_0 / T10_dedupe_photos** (wrong_outcome, end=finish, steps=10, malformed=0, tool errors=0): missing=['/Pictures/Duplicates/goa_sunset (1).jpg']; unexpected=['/Pictures/goa_sunset (1).jpg']
+
