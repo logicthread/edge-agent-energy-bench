@@ -203,7 +203,8 @@ def load_trace(path, chans):
             filled.append(f)
     filled.append(ts[-1])
     ts = filled
-    return {"ts": ts, "n_filled": sum(1 for s in ts if s.get("_filled")), "idle_sum": idle_sum, "idle_pstr": idle_pstr, "idleW": idleW, "lag": lag}
+    disp_on = idleW.get("DISP", 0) > 0.05  # display pipeline power at idle: ~0.11 W on, ~0.01 W off
+    return {"disp_on": disp_on, "ts": ts, "n_filled": sum(1 for s in ts if s.get("_filled")), "idle_sum": idle_sum, "idle_pstr": idle_pstr, "idleW": idleW, "lag": lag}
 
 
 def integrate(tr, t0, t1, chans):
@@ -257,7 +258,7 @@ def task_rows(d, chans):
             e = integrate(tr, r["t_start_epoch"], r["t_end_epoch"], chans)
             if e is None:
                 continue
-            out.append({"cond": cond, "hot": cond == "hot", "model": base, "task": r["task_id"], "difficulty": r["difficulty"],
+            out.append({"disp_on": tr["disp_on"], "idle_pstr": tr["idle_pstr"], "cond": cond, "hot": cond == "hot", "model": base, "task": r["task_id"], "difficulty": r["difficulty"],
                         "repeat": r["repeat"], "success": bool(r["success"]), "failure": r["failure"], "wall_s": r["wall_s"],
                         "ctoks": r["completion_tokens"], "ptoks": r["prompt_tokens"], "steps": r["steps"], **e})
     return out
@@ -424,8 +425,15 @@ def main():
             chans = A.nonoverlap(ph[0]["joules"].keys())
             break
     tr = task_rows(d, chans) if chans else []
+    # The display went off part-way through the campaign (~1 W less floor). Use the floor that matches each
+    # trace's display state: P0 (display on, from cool bench idles) or P0_off (median idle of cool display-off traces).
+    offs = sorted({(r["model"], r["repeat"]): r["idle_pstr"] for r in tr if r["cond"] == "cool" and not r["disp_on"]}.values())
+    P0_off = offs[len(offs) // 2] if offs else NAN
     for r in tr:
-        r["cE_pstr"] = r["E_pstr"] - P0 * r["span"]
+        r["cE_pstr"] = r["E_pstr"] - (P0 if r["disp_on"] else P0_off) * r["span"]
+    if offs:
+        md.append(f"**Display-off floor P0_off = {P0_off:.2f} W** (median idle of {len(offs)} cool display-off task traces). "
+                  "The display turned off at ~20:19 despite caffeinate; task rows from display-off traces use P0_off.\n")
     if tr:
         md.append("## Agent tasks: energy per task, energy per success\n")
         rep = {os.path.basename(k): v for k, v in A.REPAIRS.items() if "_tasks_" in k}
@@ -455,10 +463,10 @@ def main():
                           f"{js} | {a['lat']:.1f} | {1e3*a['Jtok']:.1f} mJ | {a['tmax']:.1f} | {100*a['therm']:.0f}% | {100*a['ci'][0]:.0f}–{100*a['ci'][1]:.0f}% |")
         md.append("")
         md.append("### Per attempt\n")
-        md.append("| cond | model | task | rep | success | wall s | E cPSTR J | E raw PSTR J | ΔE PSTR J (own idle) | ΔE IOReport J | out tokens | steps | Tmax °C |")
-        md.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        md.append("| cond | model | task | rep | display | success | wall s | E cPSTR J | E raw PSTR J | ΔE PSTR J (own idle) | ΔE IOReport J | out tokens | steps | Tmax °C |")
+        md.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for r in tr:
-            md.append(f"| {r['cond']} | {MODEL[r['model']][0]} | {r['task']} | {r['repeat']} | {'PASS' if r['success'] else 'FAIL'} | "
+            md.append(f"| {r['cond']} | {MODEL[r['model']][0]} | {r['task']} | {r['repeat']} | {'on' if r['disp_on'] else 'off'} | {'PASS' if r['success'] else 'FAIL'} | "
                       f"{r['wall_s']:.1f} | {r['cE_pstr']:.1f} | {r['E_pstr']:.1f} | {r['dE_pstr']:.1f} | {r['dE_io']:.1f} | {r['ctoks']} | {r['steps']} | {r['tmax']:.1f} |")
         md.append("")
 
