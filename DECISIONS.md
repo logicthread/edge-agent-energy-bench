@@ -309,3 +309,19 @@ Prefill PSTR for LFM and Gemma is not repeatable (±11–13%): the windows are t
 - `pipefail`;
 - llama-bench stderr goes to a log instead of `/dev/null`;
 - a guard checks that the llama-bench binary exists.
+
+## M. AC energy campaign and thermal profiling (2026-10-15)
+
+Campaign `results/2026-10-15_ac_campaign/`: findings are in `notes.md`, tables and charts in `report.md`. Tools: `tools/energy_calib/campaign.py`, `sustain.py` and `campaign_report.py`. Traces now record epoch, macOS thermal state and SMC GPU/SoC temperatures (`tkeys.txt`). Harness rows record `t_start_epoch`/`t_end_epoch`.
+
+**D-057 · PROPOSED.** **Thermal state is an experimental variable, reported with every energy number.** On the fanless Air, throttled (thermal state 1) runs did identical work at −13% to −39% energy per task and +3% to +19% latency (40/40 identical cool/hot pairs).
+- Results report the time fraction at thermal state ≥1 and the mean max die temperature.
+- Comparisons between models are made within one thermal condition.
+
+**D-058 · PROPOSED (refines D-054).** Charts use **cPSTR**: PSTR minus one common floor P0, the median idle PSTR of the cool runs (≈ 3.0 W at max brightness).
+- Subtracting each run's own idle (D-054 as written) hides the higher hot-idle leakage.
+- Raw PSTR and own-idle Δ are kept in the tables.
+
+**D-059 · PROPOSED.** Run benchmarks with a cooldown before each model (thermal state nominal, max sensor ≤ 50 °C), or in randomized order. In a fixed order, the 4th model (Gemma) ran at thermal state 1 after Qwen's ~100 °C decode, which biased its numbers.
+
+**D-060 · NOTE.** Under `calib run`, child-process console output spliced into TS lines (~11 per trace). The loader now rebuilds such lines, accepting a rebuilt line only if it has the full key set; gaps are filled with neighbour means. The campaign now sends harness output to `harness_console.log`.

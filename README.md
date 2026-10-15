@@ -6,15 +6,17 @@ The course scope is a **MacBook Air M4, 16 GB** (fanless), with four models: LFM
 
 This repo is the team's shared place for code, raw results, decisions and status.
 
-## Status (2026-10-15)
+## Status (2026-10-15 evening)
 
 | Step | State | Where |
 |---|---|---|
 | Phase 0: recon, roster, scope | done (gate answered 2026-10-04) | `docs/phase0-recon.md`, `DECISIONS.md` §J |
 | First task scores (no energy) | done: LFM2.5 7/10, Qwen3.5 7/10, Gemma 4 6/10, Granite 4/10 | `results/2026-10-04_scores/summary.md` |
 | M4 energy calibration | done on battery, 2 runs that agree | `results/2026-10-15_energy_calib_battery*/summary.md` |
-| Energy calibration, on charger at 100% | **to do** | `tools/energy_calib/run_calib.sh` |
-| Headline energy boundary (D-054: idle-subtracted SMC PSTR) | **pending approval** | `DECISIONS.md` §L |
+| Energy calibration, on charger at 100% | done (3 cool + 1 hot runs, agree with battery runs) | `results/2026-10-15_ac_campaign/report.md` |
+| Agent tasks with energy (cool and heat-soaked) | done; more repeats running | `results/2026-10-15_ac_campaign/report.md` |
+| Thermal soak / throttling profile | done | same, "Sustained load" + figs |
+| Headline energy boundary (D-054 → D-058: PSTR above a common cool-idle floor) | **pending approval** | `DECISIONS.md` §L, §M |
 | External power meter (D-036) | **open** | `DECISIONS.md` §J |
 | Thinking-mode policy across models (D-029a) | **open** | `DECISIONS.md` §K |
 
@@ -25,6 +27,12 @@ This repo is the team's shared place for code, raw results, decisions and status
 - Prefill PSTR numbers for the fast models aren't repeatable yet, because the measurement windows are too short.
 
 Details, caveats and the plain-language interpretation are in each run's `summary.md`, section 3.
+
+### AC campaign (2026-10-15): start with [`results/2026-10-15_ac_campaign/report.md`](results/2026-10-15_ac_campaign/report.md)
+- **Throttling saves energy.** On the fanless Air, heat-soaked (thermal state 1) runs did *identical* agent work (40/40 identical outputs) for 13–39% less energy per task, at 3–19% more latency. Sustained decode drops from ~58 to ~38–42 tok/s, but energy per token falls ~40%. Decode is memory-bound, so lower GPU clocks cost little speed.
+- **Accuracy vs. energy (cool, 10 tasks):** LFM2.5 7/10 at ~720 J per success; Qwen3.5 7/10 at ~830 J; Gemma 4 E2B 6/10 at ~1340 J; Granite 4/10 at ~352 J. The confidence intervals are wide.
+- **Method:** run order matters on a fanless machine. Cool down per model (D-059).
+- Charts: `results/2026-10-15_ac_campaign/figs/`.
 
 ## Layout
 
