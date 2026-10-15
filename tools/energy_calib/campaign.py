@@ -30,6 +30,7 @@ MODELS = {  # harness id -> gguf basename
 LFM = os.path.join(ROOT, "models", "LFM2.5-2.6B-QAD-Q4_0.gguf")
 QWEN = os.path.join(ROOT, "models", "Qwen3.5-4B-Q4_K_M.gguf")
 COOL_C = 50.0
+BRIGHT = os.environ.get("CAMPAIGN_BRIGHTNESS", "maximum (assumed unchanged)")  # user-reported, recorded per step
 
 
 def log(msg):
@@ -63,7 +64,7 @@ def conditions(path, note):
     with open(path, "w") as f:
         f.write(f"date: {time.strftime('%Y-%m-%dT%H:%M:%S%z')}\nnote: {note}\n")
         f.write(subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout)
-        f.write(f"therm: {therm()}\nbrightness (user-reported): maximum (assumed unchanged)\n")
+        f.write(f"therm: {therm()}\nbrightness (user-reported): {BRIGHT}\n")
 
 
 def calib_run(cmd, trace_path):
@@ -87,7 +88,7 @@ def bench_run(name, note, cool):
     os.makedirs(out, exist_ok=True)
     cd = cooldown(name) if cool else {"skipped": True, **therm()}
     json.dump(cd, open(os.path.join(out, "cooldown.json"), "w"))
-    env = {**ENV, "OUT": out, "BRIGHTNESS": f"maximum (assumed); on AC; {note}"}
+    env = {**ENV, "OUT": out, "BRIGHTNESS": f"{BRIGHT}; on AC; {note}"}
     with open(os.path.join(out, "run.log"), "w") as f:
         rc = subprocess.run(["zsh", os.path.join(HERE, "run_calib.sh")], stdout=f, stderr=subprocess.STDOUT, env=env).returncode
     log(f"{name}: run_calib.sh rc={rc}")
