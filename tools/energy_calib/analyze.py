@@ -197,6 +197,10 @@ def trace(path, chans):
     mean = {c: sum(ts[i].get(c, 0) * ts[i]["_dt"] for i in win) / tot for c in chans + ["_sum"]}
     pv = [(ys[i + lag], ts[i]["_dt"]) for i in win if i + lag < len(ys) and not math.isnan(ys[i + lag])]
     mean["_pstr"] = sum(a * b for a, b in pv) / sum(b for _, b in pv) if pv else NAN
+    # thermal fields exist only in traces from 2026-10-15 campaign onwards
+    tv = [ts[i]["_tmax"] for i in win if ts[i].get("_tmax") is not None]
+    mean["_tmax"] = sum(tv) / len(tv) if tv else NAN
+    mean["_therm"] = max((ts[i].get("_therm", 0) for i in win), default=0)
     return {"mean": mean, "idle": idleW, "win_s": tot, "n": len(win), "lag_s": lag * dt, "lag_r": best, "gmax": gmax}
 
 
@@ -243,6 +247,8 @@ def models(folder, cal, md):
                 "dram_share": djt.get("DRAM", NAN) / dsum, "mem_share": dmem / dsum, "gpu_share": djt.get("GPU", NAN) / dsum,
                 "eff_bw": (size * tps if b["n_gen"] else size * tps / b["n_prompt"]) / 1e9,
                 "W_sum": mean["_sum"], "W_pstr": mean["_pstr"], "W_gpu": mean.get("GPU", NAN), "W_dram": mean.get("DRAM", NAN),
+                "tmax": mean["_tmax"], "therm": mean["_therm"],
+                "dJ_dcs_amcc": djt.get("DCS", 0) + djt.get("AMCC", 0), "dJ_cpu": djt.get("ECPU", 0) + djt.get("PCPU", 0),
                 "win": t["win_s"], "lag": t["lag_s"], "lag_r": t["lag_r"], "ntok": ntok,
             })
     md.append("## 2. llama.cpp decode / prefill energy\n")
