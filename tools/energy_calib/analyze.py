@@ -41,11 +41,51 @@ def pf(ok):
     return "PASS" if ok else "FAIL"
 
 
+REPAIRS = {}  # path -> number of TS lines rebuilt (see load_json_lines)
+
+
 def load_json_lines(path, prefix):
+    """Parse '<prefix> {json}' lines. A child process writing to the same stdout (the harness under
+    `calib run`) can splice a text line into the middle of a TS line, splitting it in two. Such lines are
+    rebuilt: join with the next non-TS line (the JSON tail) and cut out the inserted span, trying cut
+    points from the end until the JSON parses. Lines that can't be rebuilt are dropped and counted."""
     out = []
-    for line in open(path):
+    lines = open(path).read().split("\n")
+    need = None  # key set of an intact line; a rebuilt line must have all of them (else it was cut wrongly)
+    for line in lines:
         if line.startswith(prefix + " "):
-            out.append(json.loads(line[len(prefix) + 1:]))
+            try:
+                need = set(json.loads(line[len(prefix) + 1:])); break
+            except ValueError:
+                pass
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith(prefix + " "):
+            body = line[len(prefix) + 1:]
+            try:
+                out.append(json.loads(body))
+            except ValueError:
+                fixed = None
+                j = i + 1
+                while j < len(lines) and j <= i + 6 and fixed is None:  # the tail is within a few lines
+                    tail = lines[j]
+                    if not tail.startswith(("TS ", "JSON ")) and tail.rstrip().endswith("}"):
+                        for cut in range(len(body), 0, -1):
+                            try:
+                                cand = json.loads(body[:cut] + tail)
+                            except ValueError:
+                                continue
+                            if isinstance(cand, dict) and need is not None and need <= set(cand):
+                                fixed = cand
+                                break
+                    j += 1
+                k = REPAIRS.setdefault(path, [0, 0])
+                if fixed is not None:
+                    out.append(fixed); k[0] += 1
+                else:
+                    k[1] += 1
+        i += 1
     return out
 
 

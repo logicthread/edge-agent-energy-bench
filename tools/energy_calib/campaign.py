@@ -132,7 +132,9 @@ def tasks_run(name, note, cool, repeats):
                       os.path.join(out, f"heater_{base}_r{repeats-1}_energy.txt"))
             cd = {"heater": True, **therm()}
         json.dump(cd, open(os.path.join(out, f"pre_{base}_r{repeats-1}.json"), "w"))
-        rc = calib_run(f"caffeinate -i python3 -m harness.core.run --run-id {run_id} --models {mid} --repeats {repeats}", tr)
+        # harness console to its own file: sharing calib's stdout splices text into TS lines
+        rc = calib_run(f"caffeinate -i python3 -m harness.core.run --run-id {run_id} --models {mid} --repeats {repeats} "
+                       f">> {out}/harness_console.log 2>&1", tr)
         log(f"{name}/{mid}: tasks rc={rc}")
         ok &= rc == 0
     return ok

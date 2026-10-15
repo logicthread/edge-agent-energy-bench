@@ -9,8 +9,8 @@ Inputs (whatever exists so far; missing phases are skipped, not invented):
   <dir>/B_soak                               sustained-load chunks + trace
   results/2026-10-15_energy_calib_battery*   earlier on-battery runs, for the calibration comparison
 
-Task energy: trace samples whose midpoint falls in [t_start_epoch, t_end_epoch] of an attempt are
-integrated (W x dt). PSTR samples are shifted by the trace's estimated lag. Δ = minus the 8 s idle
+Task energy: each trace sample's power is integrated over the part of its interval [epoch-dt, epoch]
+that overlaps the attempt's [t_start_epoch, t_end_epoch]. PSTR samples are shifted by the trace's estimated lag. Δ = minus the 8 s idle
 baseline recorded at the start of the same trace. Energy covers the whole machine-side task:
 prefill + decode + tool execution + harness overhead (not the model load).
 """
@@ -79,20 +79,41 @@ def mstyle(m, hot):
                 markersize=8, linestyle="")
 
 
-def direct_labels(ax, pts):
-    """pts: list of (model, x, y). Label each model once, at the mean of its points (log-aware not needed here)."""
+def direct_labels(ax, pts, log=False):
+    """pts: list of (model, x, y). Label each model once at the centre of its points
+    (geometric centre on log axes), nudged off the markers."""
     by = {}
     for m, x, y in pts:
-        if not (math.isnan(x) or math.isnan(y)):
+        if not (math.isnan(x) or math.isnan(y)) and (not log or (x > 0 and y > 0)):
             by.setdefault(m, []).append((x, y))
     for m, v in by.items():
-        x = sum(a for a, _ in v) / len(v); y = sum(b for _, b in v) / len(v)
-        ax.annotate(MODEL[m][0], (x, y), textcoords="offset points", xytext=(9, -3), fontsize=7.5, color=INK)
+        if log:
+            x = math.exp(sum(math.log(a) for a, _ in v) / len(v)); y = math.exp(sum(math.log(b) for _, b in v) / len(v))
+        else:
+            x = sum(a for a, _ in v) / len(v); y = sum(b for _, b in v) / len(v)
+        ax.annotate(MODEL[m][0], (x, y), textcoords="offset points", xytext=(0, -16), ha="center", fontsize=7.5, color=INK,
+                    bbox=dict(boxstyle="round,pad=0.15", fc=SURF, ec="none", alpha=0.85))
 
 
 def headroom(ax, frac=0.12):
     lo, hi = ax.get_ylim(); ax.set_ylim(lo, hi + (hi - lo) * frac)
     lo, hi = ax.get_xlim(); ax.set_xlim(lo, hi + (hi - lo) * 0.08)
+
+
+def wilson(k, n, z=1.96):
+    """95% Wilson score interval for k successes out of n."""
+    if n == 0:
+        return NAN, NAN
+    p = k / n; d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d; h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return c - h, c + h
+
+
+def sem(xs):
+    if len(xs) < 2:
+        return NAN
+    m = sum(xs) / len(xs)
+    return math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1) / len(xs))
 
 
 # ---------------------------------------------------------------- bench
@@ -151,23 +172,39 @@ def load_trace(path, chans):
         lag = 2.7
     for s in ts:
         s["_sum"] = sum(s.get(c, 0) for c in chans)
-    return {"ts": ts, "idle_sum": idle_sum, "idle_pstr": idle_pstr, "idleW": idleW, "lag": lag}
+    # fill gaps left by trace lines that couldn't be rebuilt: synthetic sample = mean of the two neighbours
+    filled = []
+    for a, b in zip(ts, ts[1:]):
+        filled.append(a)
+        gap = (b["_epoch"] - b["_dt"]) - a["_epoch"]
+        if gap > 0.05:
+            f = {k: (a[k] + b[k]) / 2 for k in a if isinstance(a.get(k), (int, float)) and isinstance(b.get(k), (int, float))}
+            f.update(_epoch=b["_epoch"] - b["_dt"], _dt=gap, _filled=True)
+            f["_pstr"] = a["_pstr"] if a["_pstr"] is not None else b["_pstr"]
+            filled.append(f)
+    filled.append(ts[-1])
+    ts = filled
+    return {"ts": ts, "n_filled": sum(1 for s in ts if s.get("_filled")), "idle_sum": idle_sum, "idle_pstr": idle_pstr, "idleW": idleW, "lag": lag}
 
 
 def integrate(tr, t0, t1, chans):
     E = {c: 0.0 for c in chans}
     Esum = Ep = dur = 0.0
     tmax = []
+    def overlap(s, a, b):  # seconds of sample interval [epoch-dt, epoch] inside [a, b]
+        return max(0.0, min(s["_epoch"], b) - max(s["_epoch"] - s["_dt"], a))
     for s in tr["ts"]:
-        mid = s["_epoch"] - s["_dt"] / 2
-        if t0 <= mid <= t1:
-            Esum += s["_sum"] * s["_dt"]; dur += s["_dt"]
+        o = overlap(s, t0, t1)
+        if o > 0:
+            Esum += s["_sum"] * o; dur += o
             for c in chans:
-                E[c] += s.get(c, 0) * s["_dt"]
+                E[c] += s.get(c, 0) * o
             if s.get("_tmax") is not None:
                 tmax.append(s["_tmax"])
-        if t0 + tr["lag"] <= mid <= t1 + tr["lag"] and s["_pstr"] is not None:
-            Ep += s["_pstr"] * s["_dt"]
+        # PSTR is an instantaneous ~1 Hz reading that lags by tr["lag"]: hold it over its sample interval
+        op = overlap(s, t0 + tr["lag"], t1 + tr["lag"])
+        if op > 0 and s["_pstr"] is not None:
+            Ep += s["_pstr"] * op
     if dur == 0:
         return None
     span = t1 - t0
@@ -353,10 +390,13 @@ def main():
     tr = task_rows(d, chans) if chans else []
     if tr:
         md.append("## Agent tasks: energy per task, energy per success\n")
+        rep = {os.path.basename(k): v for k, v in A.REPAIRS.items() if "_tasks_" in k}
+        md.append(f"Trace integrity: TS lines rebuilt/dropped per trace (harness output spliced into the trace; see analyze.load_json_lines): {rep}. "
+                  "Gaps left by dropped lines are filled with the mean of the neighbouring samples.\n")
         md.append("Per (model, condition), over all attempts that have energy. J/success = total ΔE / number of successes "
                   "(the headline metric). Latency = wall time per task attempt.\n")
-        md.append("| model | cond | attempts | success | mean ΔJ/task PSTR | mean ΔJ/task IOReport Σ | J/success PSTR | mean latency s | J per output token (PSTR) | mean Tmax °C |")
-        md.append("|---|---|---|---|---|---|---|---|---|---|")
+        md.append("| model | cond | attempts | success | mean ΔJ/task PSTR | mean ΔJ/task IOReport Σ | J/success PSTR | mean latency s | J per output token (PSTR) | mean Tmax °C | success 95% CI |")
+        md.append("|---|---|---|---|---|---|---|---|---|---|---|")
         agg = []
         for m in MODEL:
             for cond in ("cool", "hot"):
@@ -368,11 +408,12 @@ def main():
                 a = {"m": m, "cond": cond, "n": n, "succ": s, "rate": s / n, "mJ": Ep / n, "mJio": sum(r["dE_io"] for r in rs) / n,
                      "Jsucc": Ep / s if s else NAN, "lat": sum(r["wall_s"] for r in rs) / n,
                      "Jtok": Ep / max(1, sum(r["ctoks"] for r in rs)),
+                     "ci": wilson(s, n), "mJ_sem": sem([r["dE_pstr"] for r in rs]),
                      "tmax": sum(r["tmax"] for r in rs if not math.isnan(r["tmax"])) / max(1, sum(not math.isnan(r["tmax"]) for r in rs))}
                 agg.append(a)
                 js = f"{a['Jsucc']:.1f}" if s else "—"
                 md.append(f"| {MODEL[m][0]} | {cond} | {n} | {s}/{n} ({100*a['rate']:.0f}%) | {a['mJ']:.1f} | {a['mJio']:.1f} | "
-                          f"{js} | {a['lat']:.1f} | {1e3*a['Jtok']:.1f} mJ | {a['tmax']:.1f} |")
+                          f"{js} | {a['lat']:.1f} | {1e3*a['Jtok']:.1f} mJ | {a['tmax']:.1f} | {100*a['ci'][0]:.0f}–{100*a['ci'][1]:.0f}% |")
         md.append("")
         md.append("### Per attempt\n")
         md.append("| cond | model | task | rep | success | wall s | ΔE PSTR J | ΔE IOReport J | out tokens | steps | Tmax °C |")
@@ -393,16 +434,23 @@ def main():
         from matplotlib.lines import Line2D
         cond_legend(ax, [Line2D([], [], marker="o", color=INK2, linestyle="", markersize=4.5, alpha=0.55, label="failed attempt (small)")])
         style(ax, "Agent tasks: energy vs. latency, per attempt", "task wall time (s, log)", "task energy (J, ΔPSTR, log)")
-        direct_labels(ax, [(r["model"], r["wall_s"], r["dE_pstr"]) for r in tr if r["dE_pstr"] > 0])
+        direct_labels(ax, [(r["model"], r["wall_s"], r["dE_pstr"]) for r in tr if r["dE_pstr"] > 0], log=True)
         save(f, d, "tasks_energy_vs_latency.png", figs)
 
         # energy vs accuracy (success rate vs mean J/task)
         f, ax = fig()
         for a in agg:
+            lo, hi = a["ci"]
+            ax.errorbar(a["mJ"], 100 * a["rate"], yerr=[[100 * (a["rate"] - lo)], [100 * (hi - a["rate"])]],
+                        xerr=None if math.isnan(a["mJ_sem"]) else 1.96 * a["mJ_sem"], fmt="none", ecolor=MODEL[a["m"]][1],
+                        elinewidth=1, alpha=0.5, capsize=0)
             ax.plot(a["mJ"], 100 * a["rate"], **mstyle(a["m"], a["cond"] == "hot"))
+            # alternate label side per model so close points (e.g. LFM and Qwen at 70%) don't collide
+            k = list(MODEL).index(a["m"])
+            off = [(-8, 8), (8, -12), (8, 8), (-8, -12)][k]
             ax.annotate(f"{MODEL[a['m']][0]} ({a['cond']})", (a["mJ"], 100 * a["rate"]), textcoords="offset points",
-                        xytext=(6, 4), fontsize=7, color=INK2)
-        style(ax, "Agent tasks: success rate vs. mean energy per task", "mean energy per task attempt (J, ΔPSTR)", "success rate (%)")
+                        xytext=off, ha="right" if off[0] < 0 else "left", fontsize=7.5, color=INK)
+        style(ax, "Agent tasks: success rate vs. mean energy per task (bars: 95% CI)", "mean energy per task attempt (J, ΔPSTR; ±1.96 SEM)", "success rate (%; Wilson 95% CI)")
         ax.set_ylim(0, 105); ax.set_xlim(0, None)
         cond_legend(ax)
         save(f, d, "tasks_accuracy_vs_energy.png", figs)
@@ -449,8 +497,9 @@ def main():
                 for j in range(len(tasks)):
                     v = grid[i][j]
                     if not math.isnan(v):
+                        frac = im.norm(v)  # position on the colormap: dark half gets white text
                         ax.text(j, i, f"{v:.0f} J\n{succ[i][j]}", ha="center", va="center", fontsize=6.5,
-                                color="#ffffff" if v > (sum(x for row in grid for x in row if not math.isnan(x)) / max(1, sum(not math.isnan(x) for row in grid for x in row))) else INK)
+                                color="#ffffff" if frac > 0.5 else INK)
             ax.set_yticks(range(len(ms)), [MODEL[m][0] for m in ms], fontsize=8)
             ax.set_xticks(range(len(tasks)), [t.split("_")[0] for t in tasks], fontsize=8)
             ax.set_title(f"Energy per task ({cond}), mean ΔJ PSTR; cell = J and successes/attempts", loc="left", fontsize=10, color=INK, fontweight="bold")
