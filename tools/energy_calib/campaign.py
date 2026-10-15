@@ -94,6 +94,25 @@ def bench_run(name, note, cool):
     return rc == 0
 
 
+def bench_permodel(name, note):
+    """Like run_calib.sh's llama-bench part, but with a cooldown before EACH model (no fixed-order heat carry-over).
+    Added after A1 showed the 4th model (Gemma) running at thermal state 1 in 'cool' runs."""
+    out = os.path.join(CD, name)
+    os.makedirs(out, exist_ok=True)
+    conditions(os.path.join(out, "conditions.txt"), note)
+    bench = os.path.join(ROOT, "third_party/llama-b11146/llama-b11146/llama-bench")
+    ok = True
+    for base in MODELS.values():
+        cd = cooldown(f"{name}/{base}")
+        json.dump(cd, open(os.path.join(out, f"pre_{base}.json"), "w"))
+        for kind, args in (("tg", "-p 0 -n 256"), ("pp", "-p 512 -n 0"), ("pp2048", "-p 2048 -n 0")):
+            rc = calib_run(f"{bench} -m {ROOT}/models/{base}.gguf -ngl 99 {args} -r 3 -o json > {out}/{base}_{kind}.json "
+                           f"2>>{out}/llama-bench.stderr.log", os.path.join(out, f"{base}_{kind}_energy.txt"))
+            ok &= rc == 0
+    log(f"{name}: ok={ok}")
+    return ok
+
+
 def tasks_run(name, note, cool, repeats):
     """One results dir for the harness (attempts.jsonl) + one energy trace per model."""
     out = os.path.join(CD, name)
@@ -157,6 +176,7 @@ def main():
         ("A1_cool_bench_1", lambda: bench_run("A1_cool_bench_1", "cool run 1", True)),
         ("A1_cool_bench_2", lambda: bench_run("A1_cool_bench_2", "cool run 2", True)),
         ("A1_cool_bench_3", lambda: bench_run("A1_cool_bench_3", "cool run 3", True)),
+        ("A3_cool_permodel_1", lambda: bench_permodel("A3_cool_permodel_1", "cooldown before each model")),
         ("A2_cool_tasks_r0", lambda: tasks_run("A2_cool_tasks", "cool task suite", True, 1)),
         ("B_soak", lambda: soak("B_soak")),
         ("C1_hot_bench_1", lambda: bench_run("C1_hot_bench_1", "hot run 1 (right after soak)", False)),
@@ -167,6 +187,7 @@ def main():
         steps += [
             (f"X_cool_tasks_r{k}", (lambda k=k: lambda: tasks_run("A2_cool_tasks", f"cool task suite repeat {k}", True, k + 1))()),
             (f"X_hot_tasks_r{k}", (lambda k=k: lambda: tasks_run("C2_hot_tasks", f"hot task suite repeat {k}", False, k + 1))()),
+            (f"X_cool_permodel_{k+1}", (lambda k=k: lambda: bench_permodel(f"A3_cool_permodel_{k+1}", "cooldown before each model"))()),
             (f"X_hot_bench_{k+1}", (lambda k=k: lambda: bench_run(f"C1_hot_bench_{k+1}", f"hot run {k+1}", False))()),
         ]
         k += 1
@@ -174,7 +195,7 @@ def main():
     for name, fn in steps:
         if name in st["done"]:
             continue
-        kind = "tasks" if "tasks" in name else "soak" if "soak" in name else "bench"
+        kind = "tasks" if "tasks" in name else "soak" if "soak" in name else "tasks" if "permodel" in name else "bench"
         if time.time() + est[kind] > deadline:
             log(f"deadline: skipping {name} and the rest")
             break

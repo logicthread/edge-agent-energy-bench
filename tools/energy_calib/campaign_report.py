@@ -98,16 +98,28 @@ def headroom(ax, frac=0.12):
 # ---------------------------------------------------------------- bench
 def bench_rows(d):
     out = []
-    for folder in sorted(glob.glob(os.path.join(d, "A1_cool_bench_*")) + glob.glob(os.path.join(d, "C1_hot_bench_*"))):
-        if not os.path.exists(os.path.join(folder, "calib.txt")):
+    last_cal = None
+    folders = sorted(glob.glob(os.path.join(d, "A1_cool_bench_*")) + glob.glob(os.path.join(d, "A3_cool_permodel_*"))
+                     + glob.glob(os.path.join(d, "C1_hot_bench_*")))
+    for folder in folders:
+        has_cal = os.path.exists(os.path.join(folder, "calib.txt"))
+        if not has_cal and last_cal is None:
             continue
         try:
-            cal, _ = A.calib(folder, [])
+            # per-model runs have no calibration phase: reuse the latest cool calibration's constants
+            cal = A.calib(folder, [])[0] if has_cal else last_cal
+            if has_cal and "cool" in folder:
+                last_cal = cal
             rows = A.models(folder, cal, [])
         except Exception as e:  # noqa: BLE001
             print(f"skip {folder}: {e!r}")
             continue
         hot = "hot" in os.path.basename(folder)
+        if not has_cal:
+            for r in rows:
+                r.update(run=os.path.basename(folder), hot=hot)
+            out += [r for r in rows if "err" not in r]
+            continue
         for r in rows:
             if "err" in r:
                 continue
