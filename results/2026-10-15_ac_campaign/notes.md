@@ -39,6 +39,16 @@ Why the switch: once the chip is hot, its idle power is higher (leakage), so sub
 - **Energy per token goes down when throttled.** Decode is limited by memory bandwidth, so at lower GPU clocks (and voltage) the GPU still keeps most of the DRAM bandwidth busy, while spending far less power doing it.
   - LFM2.5 in the soak: ~225–260 mJ/token at 24–28 ms/token, vs ~410 mJ/token at 17 ms/token cool.
   - The hot bench run (C1) shows the same effect even at near-full speed: LFM2.5 at 56.9 tok/s (−2%) draws 6.2 W GPU (vs 10.5 W) and 320 mJ/token (vs 407–420).
+- **Clean bench replication (both display off): cool per-model run 2 vs. hot bench 2 after a 10-min soak.**
+
+  | model | decode tok/s cool → hot | decode mJ/token (cPSTR) | pp2048 tok/s | pp2048 mJ/token |
+  |---|---|---|---|---|
+  | LFM2.5 | 58.2 → 56.2 | 407 → 357 (−12%) | 577 → 510 | 51.2 → 40.2 (−21%) |
+  | Granite | 33.0 → 32.1 | 611 → 578 (−5%) | 375 → 331 | 69.3 → 52.9 (−24%) |
+  | Qwen3.5 | 30.5 → 26.4 | 881 → 731 (−17%) | 311 → 246 | 88.9 → 71.7 (−19%) |
+  | Gemma 4 | 58.9 → 49.8 | 382 → 338 (−12%) | 679 → 543 | 41.1 → 27.9 (−32%) |
+
+  Prefill is compute-bound, so it loses more speed (−12% to −21%) than decode, but it also saves more energy per token.
 - **Agent tasks: real, but smaller and concentrated in long tasks.**
   - All 80 cool/hot pairs (same model, task, repeat) produced *identical* output tokens, steps and outcomes. So the difference is only the hardware state.
   - Cool runs spent 0% of the time in thermal state ≥1; hot runs spent 100%.

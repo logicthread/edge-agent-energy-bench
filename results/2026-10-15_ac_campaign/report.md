@@ -43,6 +43,16 @@ Why the switch: once the chip is hot, its idle power is higher (leakage), so sub
 - **Energy per token goes down when throttled.** Decode is limited by memory bandwidth, so at lower GPU clocks (and voltage) the GPU still keeps most of the DRAM bandwidth busy, while spending far less power doing it.
   - LFM2.5 in the soak: ~225–260 mJ/token at 24–28 ms/token, vs ~410 mJ/token at 17 ms/token cool.
   - The hot bench run (C1) shows the same effect even at near-full speed: LFM2.5 at 56.9 tok/s (−2%) draws 6.2 W GPU (vs 10.5 W) and 320 mJ/token (vs 407–420).
+- **Clean bench replication (both display off): cool per-model run 2 vs. hot bench 2 after a 10-min soak.**
+
+  | model | decode tok/s cool → hot | decode mJ/token (cPSTR) | pp2048 tok/s | pp2048 mJ/token |
+  |---|---|---|---|---|
+  | LFM2.5 | 58.2 → 56.2 | 407 → 357 (−12%) | 577 → 510 | 51.2 → 40.2 (−21%) |
+  | Granite | 33.0 → 32.1 | 611 → 578 (−5%) | 375 → 331 | 69.3 → 52.9 (−24%) |
+  | Qwen3.5 | 30.5 → 26.4 | 881 → 731 (−17%) | 311 → 246 | 88.9 → 71.7 (−19%) |
+  | Gemma 4 | 58.9 → 49.8 | 382 → 338 (−12%) | 679 → 543 | 41.1 → 27.9 (−32%) |
+
+  Prefill is compute-bound, so it loses more speed (−12% to −21%) than decode, but it also saves more energy per token.
 - **Agent tasks: real, but smaller and concentrated in long tasks.**
   - All 80 cool/hot pairs (same model, task, repeat) produced *identical* output tokens, steps and outcomes. So the difference is only the hardware state.
   - Cool runs spent 0% of the time in thermal state ≥1; hot runs spent 100%.
@@ -95,7 +105,7 @@ What this means:
 
 # Generated tables
 
-**Energy floors (cPSTR):** display on P0_on = 3.73 W (n=17 cool idle phases), display off P0_off = 2.89 W (n=42); backlight ≈ 0.84 W. The display toggled on/off during the unattended run despite caffeinate, so every trace sample subtracts the floor matching its own display state (IOReport DISP > 0.05 W = on). cPSTR = system energy above the cool-idle floor, display removed, hot-chip leakage kept. Tables also give raw PSTR and own-idle Δ.
+**Energy floors (cPSTR):** display on P0_on = 3.73 W (n=17 cool idle phases), display off P0_off = 2.77 W (n=54); backlight ≈ 0.97 W. The display toggled on/off during the unattended run despite caffeinate, so every trace sample subtracts the floor matching its own display state (IOReport DISP > 0.05 W = on). cPSTR = system energy above the cool-idle floor, display removed, hot-chip leakage kept. Tables also give raw PSTR and own-idle Δ.
 
 ## Calibration constants per run
 
@@ -105,6 +115,7 @@ What this means:
 | A1_cool_bench_2 | 30.90 | 70.08 | 83.5 | 2.811 | 103.7 | PASS | PASS | PASS | PASS | FAIL | FAIL |
 | A1_cool_bench_3 | 31.03 | 70.33 | 101.9 | 2.813 | 104.2 | PASS | PASS | PASS | PASS | PASS | FAIL |
 | C1_hot_bench_1 | 31.46 | 70.08 | 86.3 | 2.888 | 99.1 | PASS | PASS | PASS | PASS | PASS | FAIL |
+| C1_hot_bench_2 | 30.96 | 69.08 | 78.8 | 2.836 | 97.8 | PASS | PASS | PASS | PASS | PASS | FAIL |
 | battery run1 | 30.78 | 68.57 | 94.3 | 2.720 | 104.9 | PASS | PASS | PASS | PASS | PASS | FAIL |
 | battery run2 | 30.81 | 68.64 | 94.2 | 2.731 | 104.9 | PASS | PASS | PASS | PASS | PASS | FAIL |
 
@@ -112,73 +123,96 @@ What this means:
 
 | run | model | tok/s | ms/tok | mJ/tok PSTR raw | mJ/tok cPSTR | ΔmJ/tok PSTR (own idle) | ΔmJ/tok IOReport Σ | ΔmJ/tok DRAM | DRAM share | GPU share | W PSTR | W GPU | mean Tmax °C | max thermal state |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A1_cool_bench_1 | LFM2.5-2.6B | 58.2 | 17.18 | 458.5 | 408.7 | 408.8 | 332.8 | 51.3 | 15% | 54% | 26.7 | 10.5 | 78.9 | 0 |
-| A1_cool_bench_1 | Granite-4.0-H-Micro | 33.0 | 30.35 | 715.5 | 627.7 | 625.7 | 520.6 | 71.1 | 14% | 63% | 23.6 | 10.8 | 85.4 | 0 |
-| A1_cool_bench_1 | Qwen3.5-4B | 30.4 | 32.94 | 1005.6 | 910.2 | 905.3 | 677.3 | 94.8 | 14% | 63% | 30.5 | 12.9 | 102.4 | 0 |
-| A1_cool_bench_1 | Gemma 4 E2B | 55.1 | 18.16 | 356.5 | 303.9 | 301.3 | 231.0 | 47.4 | 21% | 43% | 19.6 | 5.5 | 79.1 | 1 |
-| A1_cool_bench_2 | LFM2.5-2.6B | 58.2 | 17.17 | 461.1 | 411.4 | 413.6 | 335.1 | 51.2 | 15% | 54% | 26.9 | 10.6 | 82.1 | 0 |
-| A1_cool_bench_2 | Granite-4.0-H-Micro | 33.0 | 30.30 | 718.0 | 630.2 | 633.0 | 524.7 | 71.2 | 14% | 63% | 23.7 | 10.9 | 88.0 | 0 |
-| A1_cool_bench_2 | Qwen3.5-4B | 29.8 | 33.61 | 1002.3 | 905.0 | 904.6 | 663.5 | 96.0 | 14% | 62% | 29.8 | 12.2 | 101.9 | 1 |
-| A1_cool_bench_2 | Gemma 4 E2B | 52.3 | 19.12 | 403.1 | 347.7 | 339.6 | 257.9 | 50.5 | 20% | 42% | 21.1 | 5.6 | 79.8 | 1 |
-| A1_cool_bench_3 | LFM2.5-2.6B | 58.3 | 17.16 | 460.9 | 411.2 | 414.6 | 336.6 | 51.2 | 15% | 54% | 26.9 | 10.7 | 82.8 | 0 |
-| A1_cool_bench_3 | Granite-4.0-H-Micro | 33.0 | 30.30 | 718.6 | 630.9 | 637.0 | 526.6 | 71.2 | 14% | 63% | 23.7 | 10.9 | 88.9 | 0 |
-| A1_cool_bench_3 | Qwen3.5-4B | 27.7 | 36.04 | 1081.1 | 976.8 | 982.9 | 736.0 | 104.0 | 14% | 63% | 30.0 | 12.8 | 99.5 | 1 |
-| A1_cool_bench_3 | Gemma 4 E2B | 54.1 | 18.49 | 350.9 | 297.4 | 301.2 | 243.5 | 48.5 | 20% | 44% | 19.0 | 5.8 | 77.6 | 1 |
+| A1_cool_bench_1 | LFM2.5-2.6B | 58.2 | 17.18 | 458.5 | 410.9 | 408.8 | 332.8 | 51.3 | 15% | 54% | 26.7 | 10.5 | 78.9 | 0 |
+| A1_cool_bench_1 | Granite-4.0-H-Micro | 33.0 | 30.35 | 715.5 | 631.5 | 625.7 | 520.6 | 71.1 | 14% | 63% | 23.6 | 10.8 | 85.4 | 0 |
+| A1_cool_bench_1 | Qwen3.5-4B | 30.4 | 32.94 | 1005.6 | 914.4 | 905.3 | 677.3 | 94.8 | 14% | 63% | 30.5 | 12.9 | 102.4 | 0 |
+| A1_cool_bench_1 | Gemma 4 E2B | 55.1 | 18.16 | 356.5 | 306.2 | 301.3 | 231.0 | 47.4 | 21% | 43% | 19.6 | 5.5 | 79.1 | 1 |
+| A1_cool_bench_2 | LFM2.5-2.6B | 58.2 | 17.17 | 461.1 | 413.6 | 413.6 | 335.1 | 51.2 | 15% | 54% | 26.9 | 10.6 | 82.1 | 0 |
+| A1_cool_bench_2 | Granite-4.0-H-Micro | 33.0 | 30.30 | 718.0 | 634.1 | 633.0 | 524.7 | 71.2 | 14% | 63% | 23.7 | 10.9 | 88.0 | 0 |
+| A1_cool_bench_2 | Qwen3.5-4B | 29.8 | 33.61 | 1002.3 | 909.3 | 904.6 | 663.5 | 96.0 | 14% | 62% | 29.8 | 12.2 | 101.9 | 1 |
+| A1_cool_bench_2 | Gemma 4 E2B | 52.3 | 19.12 | 403.1 | 350.1 | 339.6 | 257.9 | 50.5 | 20% | 42% | 21.1 | 5.6 | 79.8 | 1 |
+| A1_cool_bench_3 | LFM2.5-2.6B | 58.3 | 17.16 | 460.9 | 413.4 | 414.6 | 336.6 | 51.2 | 15% | 54% | 26.9 | 10.7 | 82.8 | 0 |
+| A1_cool_bench_3 | Granite-4.0-H-Micro | 33.0 | 30.30 | 718.6 | 634.7 | 637.0 | 526.6 | 71.2 | 14% | 63% | 23.7 | 10.9 | 88.9 | 0 |
+| A1_cool_bench_3 | Qwen3.5-4B | 27.7 | 36.04 | 1081.1 | 981.3 | 982.9 | 736.0 | 104.0 | 14% | 63% | 30.0 | 12.8 | 99.5 | 1 |
+| A1_cool_bench_3 | Gemma 4 E2B | 54.1 | 18.49 | 350.9 | 299.8 | 301.2 | 243.5 | 48.5 | 20% | 44% | 19.0 | 5.8 | 77.6 | 1 |
 | A3_cool_permodel_1 | LFM2.5-2.6B | 57.5 | 17.39 | 471.7 | 406.8 | 407.6 | 328.0 | 51.0 | 16% | 55% | 27.1 | 10.5 | 77.8 | 0 |
 | A3_cool_permodel_1 | Granite-4.0-H-Micro | 31.9 | 31.35 | 706.9 | 589.8 | 591.8 | 488.2 | 70.4 | 14% | 65% | 22.5 | 10.2 | 76.6 | 0 |
 | A3_cool_permodel_1 | Qwen3.5-4B | 29.3 | 34.14 | 988.1 | 860.7 | 858.8 | 647.7 | 94.9 | 15% | 65% | 28.9 | 12.3 | 89.2 | 0 |
 | A3_cool_permodel_1 | Gemma 4 E2B | 58.3 | 17.16 | 442.2 | 378.2 | 379.2 | 304.6 | 46.9 | 15% | 55% | 25.8 | 9.8 | 75.8 | 0 |
-| C1_hot_bench_1 | LFM2.5-2.6B | 56.9 | 17.58 | 373.1 | 322.2 | 325.3 | 252.6 | 51.4 | 20% | 43% | 21.2 | 6.2 | 78.5 | 0 |
-| C1_hot_bench_1 | Granite-4.0-H-Micro | 32.3 | 30.94 | 684.5 | 595.0 | 598.9 | 489.6 | 71.4 | 15% | 60% | 22.1 | 9.5 | 87.2 | 1 |
-| C1_hot_bench_1 | Qwen3.5-4B | 26.7 | 37.41 | 787.5 | 679.2 | 683.3 | 507.2 | 97.4 | 19% | 52% | 21.0 | 7.1 | 84.1 | 1 |
-| C1_hot_bench_1 | Gemma 4 E2B | 50.1 | 19.95 | 365.9 | 308.2 | 307.2 | 253.5 | 52.4 | 21% | 42% | 18.3 | 5.3 | 73.4 | 1 |
+| A3_cool_permodel_2 | LFM2.5-2.6B | 58.2 | 17.17 | 454.2 | 406.7 | 410.0 | 331.6 | 51.3 | 15% | 54% | 26.5 | 10.5 | 77.7 | 0 |
+| A3_cool_permodel_2 | Granite-4.0-H-Micro | 33.0 | 30.30 | 694.3 | 610.5 | 614.3 | 510.0 | 70.7 | 14% | 62% | 22.9 | 10.5 | 78.0 | 0 |
+| A3_cool_permodel_2 | Qwen3.5-4B | 30.5 | 32.83 | 972.2 | 881.4 | 886.4 | 668.8 | 95.0 | 14% | 63% | 29.6 | 12.8 | 91.2 | 0 |
+| A3_cool_permodel_2 | Gemma 4 E2B | 58.9 | 16.97 | 428.7 | 381.7 | 383.5 | 310.8 | 47.3 | 15% | 54% | 25.3 | 9.8 | 76.4 | 0 |
+| C1_hot_bench_1 | LFM2.5-2.6B | 56.9 | 17.58 | 373.1 | 324.5 | 325.3 | 252.6 | 51.4 | 20% | 43% | 21.2 | 6.2 | 78.5 | 0 |
+| C1_hot_bench_1 | Granite-4.0-H-Micro | 32.3 | 30.94 | 684.5 | 598.9 | 598.9 | 489.6 | 71.4 | 15% | 60% | 22.1 | 9.5 | 87.2 | 1 |
+| C1_hot_bench_1 | Qwen3.5-4B | 26.7 | 37.41 | 787.5 | 683.9 | 683.3 | 507.2 | 97.4 | 19% | 52% | 21.0 | 7.1 | 84.1 | 1 |
+| C1_hot_bench_1 | Gemma 4 E2B | 50.1 | 19.95 | 365.9 | 310.7 | 307.2 | 253.5 | 52.4 | 21% | 42% | 18.3 | 5.3 | 73.4 | 1 |
+| C1_hot_bench_2 | LFM2.5-2.6B | 56.2 | 17.81 | 406.7 | 357.4 | 357.5 | 274.5 | 52.3 | 19% | 45% | 22.8 | 7.0 | 75.0 | 0 |
+| C1_hot_bench_2 | Granite-4.0-H-Micro | 32.1 | 31.17 | 664.2 | 577.9 | 579.7 | 471.6 | 71.3 | 15% | 59% | 21.3 | 8.9 | 85.8 | 1 |
+| C1_hot_bench_2 | Qwen3.5-4B | 26.4 | 37.82 | 835.2 | 730.5 | 729.5 | 535.9 | 99.8 | 19% | 52% | 22.1 | 7.3 | 83.2 | 1 |
+| C1_hot_bench_2 | Gemma 4 E2B | 49.8 | 20.07 | 393.2 | 337.7 | 337.9 | 264.1 | 52.1 | 20% | 42% | 19.6 | 5.5 | 76.3 | 1 |
 
 ## Prefill pp512: per run
 
 | run | model | tok/s | ms/tok | mJ/tok PSTR raw | mJ/tok cPSTR | ΔmJ/tok PSTR (own idle) | ΔmJ/tok IOReport Σ | ΔmJ/tok DRAM | DRAM share | GPU share | W PSTR | W GPU | mean Tmax °C | max thermal state |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A1_cool_bench_1 | LFM2.5-2.6B | 593.5 | 1.68 | 53.4 | 48.6 | 48.4 | 36.8 | 2.1 | 6% | 85% | 31.7 | 18.6 | 84.1 | 0 |
-| A1_cool_bench_1 | Granite-4.0-H-Micro | 379.5 | 2.63 | 74.6 | 67.0 | 66.8 | 52.3 | 2.7 | 5% | 86% | 28.3 | 17.0 | 88.9 | 0 |
-| A1_cool_bench_1 | Qwen3.5-4B | 329.7 | 3.03 | 102.1 | 93.3 | 92.8 | 65.3 | 3.3 | 5% | 85% | 33.7 | 18.2 | 104.5 | 1 |
-| A1_cool_bench_1 | Gemma 4 E2B | 647.7 | 1.54 | 37.9 | 33.5 | 32.9 | 24.1 | 1.6 | 7% | 83% | 24.6 | 13.0 | 83.4 | 1 |
-| A1_cool_bench_2 | LFM2.5-2.6B | 589.8 | 1.70 | 50.9 | 46.0 | 46.3 | 37.3 | 2.1 | 6% | 85% | 30.0 | 18.7 | 88.1 | 0 |
-| A1_cool_bench_2 | Granite-4.0-H-Micro | 378.3 | 2.64 | 74.6 | 66.9 | 67.1 | 52.6 | 2.7 | 5% | 86% | 28.2 | 17.0 | 91.3 | 0 |
-| A1_cool_bench_2 | Qwen3.5-4B | 268.9 | 3.72 | 88.1 | 77.3 | 76.0 | 52.1 | 3.3 | 6% | 82% | 23.7 | 11.4 | 89.0 | 1 |
-| A1_cool_bench_3 | LFM2.5-2.6B | 589.0 | 1.70 | 50.8 | 45.9 | 46.2 | 37.3 | 2.1 | 6% | 85% | 29.9 | 18.7 | 88.3 | 0 |
-| A1_cool_bench_3 | Granite-4.0-H-Micro | 377.7 | 2.65 | 75.0 | 67.3 | 67.8 | 52.8 | 2.8 | 5% | 86% | 28.3 | 17.1 | 92.2 | 0 |
-| A1_cool_bench_3 | Gemma 4 E2B | 580.4 | 1.72 | 41.4 | 36.4 | 36.7 | 26.2 | 1.9 | 7% | 73% | 24.0 | 11.1 | 80.9 | 1 |
+| A1_cool_bench_1 | LFM2.5-2.6B | 593.5 | 1.68 | 53.4 | 48.8 | 48.4 | 36.8 | 2.1 | 6% | 85% | 31.7 | 18.6 | 84.1 | 0 |
+| A1_cool_bench_1 | Granite-4.0-H-Micro | 379.5 | 2.63 | 74.6 | 67.3 | 66.8 | 52.3 | 2.7 | 5% | 86% | 28.3 | 17.0 | 88.9 | 0 |
+| A1_cool_bench_1 | Qwen3.5-4B | 329.7 | 3.03 | 102.1 | 93.7 | 92.8 | 65.3 | 3.3 | 5% | 85% | 33.7 | 18.2 | 104.5 | 1 |
+| A1_cool_bench_1 | Gemma 4 E2B | 647.7 | 1.54 | 37.9 | 33.7 | 32.9 | 24.1 | 1.6 | 7% | 83% | 24.6 | 13.0 | 83.4 | 1 |
+| A1_cool_bench_2 | LFM2.5-2.6B | 589.8 | 1.70 | 50.9 | 46.2 | 46.3 | 37.3 | 2.1 | 6% | 85% | 30.0 | 18.7 | 88.1 | 0 |
+| A1_cool_bench_2 | Granite-4.0-H-Micro | 378.3 | 2.64 | 74.6 | 67.2 | 67.1 | 52.6 | 2.7 | 5% | 86% | 28.2 | 17.0 | 91.3 | 0 |
+| A1_cool_bench_2 | Qwen3.5-4B | 268.9 | 3.72 | 88.1 | 77.8 | 76.0 | 52.1 | 3.3 | 6% | 82% | 23.7 | 11.4 | 89.0 | 1 |
+| A1_cool_bench_3 | LFM2.5-2.6B | 589.0 | 1.70 | 50.8 | 46.1 | 46.2 | 37.3 | 2.1 | 6% | 85% | 29.9 | 18.7 | 88.3 | 0 |
+| A1_cool_bench_3 | Granite-4.0-H-Micro | 377.7 | 2.65 | 75.0 | 67.7 | 67.8 | 52.8 | 2.8 | 5% | 86% | 28.3 | 17.1 | 92.2 | 0 |
+| A1_cool_bench_3 | Gemma 4 E2B | 580.4 | 1.72 | 41.4 | 36.6 | 36.7 | 26.2 | 1.9 | 7% | 73% | 24.0 | 11.1 | 80.9 | 1 |
 | A3_cool_permodel_1 | LFM2.5-2.6B | 588.7 | 1.70 | 52.4 | 46.0 | 45.9 | 37.3 | 2.1 | 6% | 85% | 30.8 | 18.7 | 85.9 | 0 |
 | A3_cool_permodel_1 | Granite-4.0-H-Micro | 379.1 | 2.64 | 76.5 | 66.6 | 66.6 | 52.3 | 2.8 | 5% | 85% | 29.0 | 16.9 | 85.5 | 0 |
 | A3_cool_permodel_1 | Qwen3.5-4B | 332.0 | 3.01 | 105.1 | 93.8 | 93.6 | 67.0 | 3.4 | 5% | 85% | 34.9 | 19.0 | 98.3 | 0 |
 | A3_cool_permodel_1 | Gemma 4 E2B | 716.2 | 1.40 | 39.1 | 33.9 | 33.8 | 30.0 | 1.7 | 6% | 85% | 28.0 | 18.4 | 82.1 | 0 |
-| C1_hot_bench_1 | LFM2.5-2.6B | 545.2 | 1.83 | 51.1 | 45.8 | 46.0 | 31.6 | 2.1 | 7% | 83% | 27.8 | 14.3 | 85.8 | 0 |
-| C1_hot_bench_1 | Granite-4.0-H-Micro | 346.6 | 2.89 | 68.5 | 60.2 | 60.4 | 44.3 | 2.7 | 6% | 83% | 23.7 | 12.8 | 88.1 | 1 |
-| C1_hot_bench_1 | Gemma 4 E2B | 548.4 | 1.82 | 42.5 | 37.2 | 37.4 | 21.2 | 1.7 | 8% | 81% | 23.3 | 9.4 | 78.6 | 1 |
+| A3_cool_permodel_2 | LFM2.5-2.6B | 593.1 | 1.69 | 53.0 | 48.4 | 48.6 | 37.0 | 2.1 | 6% | 85% | 31.5 | 18.7 | 84.2 | 0 |
+| A3_cool_permodel_2 | Granite-4.0-H-Micro | 381.5 | 2.62 | 73.3 | 66.1 | 66.3 | 51.9 | 2.7 | 5% | 86% | 28.0 | 16.9 | 86.7 | 0 |
+| A3_cool_permodel_2 | Qwen3.5-4B | 335.2 | 2.98 | 101.6 | 93.3 | 93.3 | 66.5 | 3.3 | 5% | 85% | 34.1 | 19.0 | 99.6 | 0 |
+| A3_cool_permodel_2 | Gemma 4 E2B | 720.9 | 1.39 | 42.2 | 38.4 | 38.5 | 29.3 | 1.6 | 6% | 85% | 30.4 | 18.0 | 81.6 | 0 |
+| C1_hot_bench_1 | LFM2.5-2.6B | 545.2 | 1.83 | 51.1 | 46.0 | 46.0 | 31.6 | 2.1 | 7% | 83% | 27.8 | 14.3 | 85.8 | 0 |
+| C1_hot_bench_1 | Granite-4.0-H-Micro | 346.6 | 2.89 | 68.5 | 60.5 | 60.4 | 44.3 | 2.7 | 6% | 83% | 23.7 | 12.8 | 88.1 | 1 |
+| C1_hot_bench_1 | Gemma 4 E2B | 548.4 | 1.82 | 42.5 | 37.4 | 37.4 | 21.2 | 1.7 | 8% | 81% | 23.3 | 9.4 | 78.6 | 1 |
+| C1_hot_bench_2 | LFM2.5-2.6B | 529.4 | 1.89 | 49.1 | 43.9 | 44.0 | 29.7 | 2.1 | 7% | 82% | 26.0 | 12.8 | 85.5 | 0 |
+| C1_hot_bench_2 | Granite-4.0-H-Micro | 341.7 | 2.93 | 65.8 | 57.7 | 57.7 | 43.2 | 2.7 | 6% | 83% | 22.5 | 12.2 | 87.1 | 1 |
+| C1_hot_bench_2 | Gemma 4 E2B | 548.1 | 1.82 | 34.0 | 28.9 | 29.1 | 21.9 | 1.8 | 8% | 80% | 18.6 | 9.6 | 78.6 | 1 |
 
 ## Prefill pp2048: per run
 
 | run | model | tok/s | ms/tok | mJ/tok PSTR raw | mJ/tok cPSTR | ΔmJ/tok PSTR (own idle) | ΔmJ/tok IOReport Σ | ΔmJ/tok DRAM | DRAM share | GPU share | W PSTR | W GPU | mean Tmax °C | max thermal state |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A1_cool_bench_1 | LFM2.5-2.6B | 577.8 | 1.73 | 56.0 | 51.0 | 51.0 | 38.6 | 2.1 | 5% | 85% | 32.4 | 19.0 | 96.9 | 0 |
-| A1_cool_bench_1 | Granite-4.0-H-Micro | 374.7 | 2.67 | 77.2 | 69.5 | 69.5 | 53.8 | 2.8 | 5% | 85% | 28.9 | 17.2 | 99.1 | 0 |
-| A1_cool_bench_1 | Qwen3.5-4B | 252.8 | 3.96 | 69.3 | 57.8 | 57.2 | 47.2 | 3.3 | 7% | 80% | 17.5 | 9.5 | 86.3 | 1 |
-| A1_cool_bench_1 | Gemma 4 E2B | 628.2 | 1.59 | 38.3 | 33.7 | 33.5 | 26.4 | 1.7 | 6% | 83% | 24.1 | 13.8 | 88.7 | 0 |
-| A1_cool_bench_2 | LFM2.5-2.6B | 575.6 | 1.74 | 56.3 | 51.3 | 51.6 | 38.8 | 2.1 | 6% | 85% | 32.4 | 18.9 | 99.7 | 0 |
-| A1_cool_bench_2 | Granite-4.0-H-Micro | 373.3 | 2.68 | 77.1 | 69.3 | 69.2 | 53.8 | 2.8 | 5% | 85% | 28.8 | 17.2 | 101.0 | 0 |
-| A1_cool_bench_2 | Qwen3.5-4B | 264.4 | 3.78 | 79.0 | 68.1 | 66.7 | 50.0 | 3.2 | 6% | 82% | 20.9 | 10.8 | 86.2 | 1 |
-| A1_cool_bench_2 | Gemma 4 E2B | 576.5 | 1.73 | 36.0 | 31.0 | 23.4 | 22.0 | 1.4 | 6% | 90% | 20.8 | 11.4 | 84.9 | 1 |
-| A1_cool_bench_3 | LFM2.5-2.6B | 575.1 | 1.74 | 56.3 | 51.3 | 51.6 | 38.7 | 2.1 | 6% | 85% | 32.4 | 18.8 | 100.2 | 0 |
-| A1_cool_bench_3 | Granite-4.0-H-Micro | 372.5 | 2.68 | 77.1 | 69.4 | 69.8 | 53.9 | 2.8 | 5% | 85% | 28.7 | 17.1 | 101.8 | 0 |
-| A1_cool_bench_3 | Qwen3.5-4B | 258.1 | 3.87 | 73.8 | 62.6 | 63.6 | 48.0 | 3.3 | 7% | 81% | 19.1 | 10.0 | 81.6 | 1 |
-| A1_cool_bench_3 | Gemma 4 E2B | 595.9 | 1.68 | 36.3 | 31.5 | 31.6 | 25.1 | 1.7 | 7% | 82% | 21.7 | 12.3 | 85.5 | 1 |
+| A1_cool_bench_1 | LFM2.5-2.6B | 577.8 | 1.73 | 56.0 | 51.2 | 51.0 | 38.6 | 2.1 | 5% | 85% | 32.4 | 19.0 | 96.9 | 0 |
+| A1_cool_bench_1 | Granite-4.0-H-Micro | 374.7 | 2.67 | 77.2 | 69.8 | 69.5 | 53.8 | 2.8 | 5% | 85% | 28.9 | 17.2 | 99.1 | 0 |
+| A1_cool_bench_1 | Qwen3.5-4B | 252.8 | 3.96 | 69.3 | 58.3 | 57.2 | 47.2 | 3.3 | 7% | 80% | 17.5 | 9.5 | 86.3 | 1 |
+| A1_cool_bench_1 | Gemma 4 E2B | 628.2 | 1.59 | 38.3 | 33.9 | 33.5 | 26.4 | 1.7 | 6% | 83% | 24.1 | 13.8 | 88.7 | 0 |
+| A1_cool_bench_2 | LFM2.5-2.6B | 575.6 | 1.74 | 56.3 | 51.5 | 51.6 | 38.8 | 2.1 | 6% | 85% | 32.4 | 18.9 | 99.7 | 0 |
+| A1_cool_bench_2 | Granite-4.0-H-Micro | 373.3 | 2.68 | 77.1 | 69.7 | 69.2 | 53.8 | 2.8 | 5% | 85% | 28.8 | 17.2 | 101.0 | 0 |
+| A1_cool_bench_2 | Qwen3.5-4B | 264.4 | 3.78 | 79.0 | 68.6 | 66.7 | 50.0 | 3.2 | 6% | 82% | 20.9 | 10.8 | 86.2 | 1 |
+| A1_cool_bench_2 | Gemma 4 E2B | 576.5 | 1.73 | 36.0 | 31.2 | 23.4 | 22.0 | 1.4 | 6% | 90% | 20.8 | 11.4 | 84.9 | 1 |
+| A1_cool_bench_3 | LFM2.5-2.6B | 575.1 | 1.74 | 56.3 | 51.5 | 51.6 | 38.7 | 2.1 | 6% | 85% | 32.4 | 18.8 | 100.2 | 0 |
+| A1_cool_bench_3 | Granite-4.0-H-Micro | 372.5 | 2.68 | 77.1 | 69.7 | 69.8 | 53.9 | 2.8 | 5% | 85% | 28.7 | 17.1 | 101.8 | 0 |
+| A1_cool_bench_3 | Qwen3.5-4B | 258.1 | 3.87 | 73.8 | 63.1 | 63.6 | 48.0 | 3.3 | 7% | 81% | 19.1 | 10.0 | 81.6 | 1 |
+| A1_cool_bench_3 | Gemma 4 E2B | 595.9 | 1.68 | 36.3 | 31.7 | 31.6 | 25.1 | 1.7 | 7% | 82% | 21.7 | 12.3 | 85.5 | 1 |
 | A3_cool_permodel_1 | LFM2.5-2.6B | 572.7 | 1.75 | 58.2 | 51.7 | 51.6 | 38.8 | 2.1 | 5% | 85% | 33.3 | 18.9 | 98.8 | 0 |
 | A3_cool_permodel_1 | Granite-4.0-H-Micro | 372.7 | 2.68 | 80.0 | 70.0 | 70.0 | 54.5 | 2.9 | 5% | 85% | 29.8 | 17.3 | 97.8 | 0 |
 | A3_cool_permodel_1 | Qwen3.5-4B | 308.5 | 3.24 | 102.2 | 90.1 | 89.9 | 63.4 | 3.4 | 5% | 85% | 31.5 | 16.7 | 106.0 | 0 |
 | A3_cool_permodel_1 | Gemma 4 E2B | 675.5 | 1.48 | 47.5 | 42.0 | 42.0 | 32.2 | 1.7 | 5% | 84% | 32.1 | 18.3 | 94.6 | 0 |
-| C1_hot_bench_1 | LFM2.5-2.6B | 523.9 | 1.91 | 45.7 | 40.2 | 40.5 | 31.2 | 2.1 | 7% | 82% | 23.9 | 13.5 | 89.9 | 0 |
-| C1_hot_bench_1 | Granite-4.0-H-Micro | 333.6 | 3.00 | 62.4 | 53.7 | 54.3 | 43.0 | 2.8 | 6% | 82% | 20.8 | 11.8 | 89.2 | 1 |
-| C1_hot_bench_1 | Qwen3.5-4B | 247.0 | 4.05 | 78.1 | 66.4 | 67.0 | 49.0 | 3.3 | 7% | 81% | 19.3 | 9.8 | 82.4 | 1 |
-| C1_hot_bench_1 | Gemma 4 E2B | 538.3 | 1.86 | 33.1 | 27.7 | 28.1 | 23.0 | 1.7 | 7% | 82% | 17.8 | 10.1 | 79.6 | 1 |
+| A3_cool_permodel_2 | LFM2.5-2.6B | 576.9 | 1.73 | 56.0 | 51.2 | 51.5 | 38.6 | 2.1 | 5% | 85% | 32.3 | 18.9 | 98.1 | 0 |
+| A3_cool_permodel_2 | Granite-4.0-H-Micro | 375.2 | 2.67 | 76.6 | 69.3 | 69.6 | 53.7 | 2.8 | 5% | 85% | 28.8 | 17.2 | 98.0 | 0 |
+| A3_cool_permodel_2 | Qwen3.5-4B | 311.2 | 3.21 | 97.8 | 88.9 | 89.2 | 63.6 | 3.4 | 5% | 84% | 30.4 | 16.6 | 106.2 | 0 |
+| A3_cool_permodel_2 | Gemma 4 E2B | 679.3 | 1.47 | 45.1 | 41.1 | 41.3 | 31.5 | 1.7 | 5% | 85% | 30.7 | 18.3 | 94.2 | 0 |
+| C1_hot_bench_1 | LFM2.5-2.6B | 523.9 | 1.91 | 45.7 | 40.4 | 40.5 | 31.2 | 2.1 | 7% | 82% | 23.9 | 13.5 | 89.9 | 0 |
+| C1_hot_bench_1 | Granite-4.0-H-Micro | 333.6 | 3.00 | 62.4 | 54.1 | 54.3 | 43.0 | 2.8 | 6% | 82% | 20.8 | 11.8 | 89.2 | 1 |
+| C1_hot_bench_1 | Qwen3.5-4B | 247.0 | 4.05 | 78.1 | 66.9 | 67.0 | 49.0 | 3.3 | 7% | 81% | 19.3 | 9.8 | 82.4 | 1 |
+| C1_hot_bench_1 | Gemma 4 E2B | 538.3 | 1.86 | 33.1 | 28.0 | 28.1 | 23.0 | 1.7 | 7% | 82% | 17.8 | 10.1 | 79.6 | 1 |
+| C1_hot_bench_2 | LFM2.5-2.6B | 510.4 | 1.96 | 45.6 | 40.2 | 40.4 | 30.6 | 2.1 | 7% | 82% | 23.3 | 12.8 | 88.4 | 0 |
+| C1_hot_bench_2 | Granite-4.0-H-Micro | 330.8 | 3.02 | 61.2 | 52.9 | 52.9 | 42.4 | 2.7 | 6% | 82% | 20.3 | 11.5 | 88.2 | 1 |
+| C1_hot_bench_2 | Qwen3.5-4B | 245.9 | 4.07 | 83.0 | 71.7 | 71.9 | 49.3 | 3.4 | 7% | 82% | 20.4 | 9.9 | 82.2 | 1 |
+| C1_hot_bench_2 | Gemma 4 E2B | 543.3 | 1.84 | 33.0 | 27.9 | 28.1 | 23.2 | 1.6 | 7% | 83% | 17.9 | 10.4 | 79.7 | 1 |
 
 ## Sustained load (thermal soak)
 
@@ -194,14 +228,14 @@ Per (model, condition), over all attempts that have energy. J/success = total Δ
 
 | model | cond | attempts | success | mean J/task cPSTR | mean J/task raw PSTR | mean ΔJ/task PSTR (own idle) | mean ΔJ/task IOReport Σ | J/success cPSTR | mean latency s | J per output token (cPSTR) | mean Tmax °C | time in thermal state ≥1 | success 95% CI |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| LFM2.5-2.6B | cool | 20 | 14/20 (70%) | 468.8 | 586.9 | 460.7 | 358.5 | 669.7 | 35.8 | 335.0 mJ | 80.8 | 0% | 48–85% |
-| LFM2.5-2.6B | hot | 20 | 14/20 (70%) | 362.6 | 477.8 | 366.1 | 285.0 | 517.9 | 40.0 | 259.1 mJ | 73.0 | 100% | 48–85% |
-| Granite-4.0-H-Micro | cool | 20 | 8/20 (40%) | 134.7 | 157.8 | 135.0 | 114.2 | 336.8 | 7.1 | 746.4 mJ | 87.3 | 0% | 22–61% |
-| Granite-4.0-H-Micro | hot | 20 | 8/20 (40%) | 86.5 | 111.5 | 87.9 | 74.2 | 216.2 | 8.8 | 479.2 mJ | 74.6 | 100% | 22–61% |
-| Qwen3.5-4B | cool | 20 | 14/20 (70%) | 538.3 | 684.0 | 543.6 | 405.0 | 769.0 | 44.1 | 704.6 mJ | 83.8 | 0% | 48–85% |
-| Qwen3.5-4B | hot | 20 | 14/20 (70%) | 439.0 | 581.6 | 442.9 | 330.9 | 627.2 | 49.5 | 574.7 mJ | 72.9 | 100% | 48–85% |
-| Gemma 4 E2B | cool | 20 | 12/20 (60%) | 743.9 | 968.1 | 755.7 | 582.7 | 1239.8 | 67.7 | 276.3 mJ | 76.2 | 0% | 39–78% |
-| Gemma 4 E2B | hot | 20 | 12/20 (60%) | 630.3 | 843.4 | 642.4 | 498.5 | 1050.6 | 73.2 | 234.2 mJ | 72.5 | 100% | 39–78% |
+| LFM2.5-2.6B | cool | 20 | 14/20 (70%) | 471.1 | 586.9 | 460.7 | 358.5 | 673.1 | 35.8 | 336.7 mJ | 80.8 | 0% | 48–85% |
+| LFM2.5-2.6B | hot | 20 | 14/20 (70%) | 367.6 | 477.8 | 366.1 | 285.0 | 525.2 | 40.0 | 262.7 mJ | 73.0 | 100% | 48–85% |
+| Granite-4.0-H-Micro | cool | 20 | 8/20 (40%) | 135.2 | 157.8 | 135.0 | 114.2 | 337.9 | 7.1 | 748.8 mJ | 87.3 | 0% | 22–61% |
+| Granite-4.0-H-Micro | hot | 20 | 8/20 (40%) | 87.6 | 111.5 | 87.9 | 74.2 | 219.0 | 8.8 | 485.3 mJ | 74.6 | 100% | 22–61% |
+| Qwen3.5-4B | cool | 20 | 14/20 (70%) | 541.1 | 684.0 | 543.6 | 405.0 | 773.0 | 44.1 | 708.2 mJ | 83.8 | 0% | 48–85% |
+| Qwen3.5-4B | hot | 20 | 14/20 (70%) | 445.3 | 581.6 | 442.9 | 330.9 | 636.1 | 49.5 | 582.8 mJ | 72.9 | 100% | 48–85% |
+| Gemma 4 E2B | cool | 20 | 12/20 (60%) | 748.2 | 968.1 | 755.7 | 582.7 | 1247.0 | 67.7 | 277.9 mJ | 76.2 | 0% | 39–78% |
+| Gemma 4 E2B | hot | 20 | 12/20 (60%) | 639.3 | 843.4 | 642.4 | 498.5 | 1065.6 | 73.2 | 237.5 mJ | 72.5 | 100% | 39–78% |
 
 ### Per attempt
 
@@ -233,7 +267,7 @@ Per (model, condition), over all attempts that have energy. J/success = total Δ
 | cool | Qwen3.5-4B | T04_make_structure | 0 | 100% | PASS | 10.0 | 137.8 | 175.1 | 138.2 | 104.2 | 207 | 2 | 90.4 |
 | cool | Qwen3.5-4B | T05_photo_rename | 0 | 100% | PASS | 36.5 | 338.2 | 474.5 | 339.7 | 251.0 | 551 | 4 | 80.3 |
 | cool | Qwen3.5-4B | T06_action_items | 0 | 100% | PASS | 16.6 | 128.5 | 190.4 | 129.2 | 94.7 | 208 | 3 | 74.7 |
-| cool | Qwen3.5-4B | T07_latest_resume | 0 | 100% | FAIL | 142.4 | 1299.7 | 1830.9 | 1305.3 | 966.3 | 2132 | 20 | 74.2 |
+| cool | Qwen3.5-4B | T07_latest_resume | 0 | 100% | FAIL | 142.4 | 1299.8 | 1830.9 | 1305.3 | 966.3 | 2132 | 20 | 74.2 |
 | cool | Qwen3.5-4B | T08_count_invoices | 0 | 100% | FAIL | 32.5 | 319.6 | 441.2 | 321.0 | 236.0 | 491 | 4 | 75.0 |
 | cool | Qwen3.5-4B | T09_cafe_receipts | 0 | 99% | FAIL | 51.3 | 489.3 | 680.5 | 491.1 | 363.9 | 808 | 6 | 74.7 |
 | cool | Qwen3.5-4B | T10_dedupe_photos | 0 | 100% | PASS | 60.0 | 561.8 | 782.0 | 560.6 | 422.4 | 984 | 5 | 74.2 |
@@ -247,126 +281,126 @@ Per (model, condition), over all attempts that have energy. J/success = total Δ
 | cool | Gemma 4 E2B | T08_count_invoices | 0 | 100% | FAIL | 83.1 | 773.1 | 1083.3 | 776.8 | 579.9 | 3154 | 8 | 73.4 |
 | cool | Gemma 4 E2B | T09_cafe_receipts | 0 | 100% | FAIL | 113.0 | 1041.5 | 1463.5 | 1046.6 | 784.7 | 4248 | 11 | 73.3 |
 | cool | Gemma 4 E2B | T10_dedupe_photos | 0 | 100% | FAIL | 121.8 | 1107.1 | 1556.9 | 1107.7 | 839.7 | 4596 | 10 | 73.2 |
-| cool | LFM2.5-2.6B | T01_march_invoices | 1 | 0% | FAIL | 86.4 | 2103.5 | 2353.7 | 2065.1 | 1631.8 | 4720 | 9 | 98.0 |
-| cool | LFM2.5-2.6B | T02_sort_by_type | 1 | 0% | PASS | 19.7 | 288.0 | 345.0 | 279.3 | 214.3 | 863 | 5 | 92.0 |
-| cool | LFM2.5-2.6B | T03_bill_amount | 1 | 0% | PASS | 7.7 | 82.6 | 105.0 | 79.2 | 63.7 | 243 | 3 | 84.8 |
-| cool | LFM2.5-2.6B | T04_make_structure | 1 | 0% | PASS | 10.6 | 96.4 | 127.2 | 91.7 | 72.1 | 316 | 2 | 80.9 |
-| cool | LFM2.5-2.6B | T05_photo_rename | 1 | 0% | FAIL | 30.2 | 218.4 | 305.9 | 205.0 | 155.9 | 809 | 6 | 75.7 |
-| cool | LFM2.5-2.6B | T06_action_items | 1 | 0% | PASS | 17.7 | 121.6 | 172.9 | 113.7 | 86.7 | 433 | 4 | 72.7 |
-| cool | LFM2.5-2.6B | T07_latest_resume | 1 | 0% | PASS | 27.9 | 208.5 | 289.2 | 196.1 | 150.1 | 808 | 3 | 71.9 |
-| cool | LFM2.5-2.6B | T08_count_invoices | 1 | 0% | FAIL | 56.1 | 483.8 | 646.2 | 458.9 | 349.3 | 1950 | 4 | 72.6 |
-| cool | LFM2.5-2.6B | T09_cafe_receipts | 1 | 0% | PASS | 47.8 | 432.3 | 570.7 | 411.1 | 312.9 | 1670 | 6 | 73.3 |
-| cool | LFM2.5-2.6B | T10_dedupe_photos | 1 | 0% | PASS | 62.2 | 552.6 | 729.4 | 521.5 | 400.8 | 2182 | 6 | 73.2 |
-| cool | Granite-4.0-H-Micro | T01_march_invoices | 1 | 0% | FAIL | 14.4 | 283.3 | 325.0 | 286.1 | 235.8 | 353 | 4 | 75.0 |
-| cool | Granite-4.0-H-Micro | T02_sort_by_type | 1 | 0% | PASS | 7.9 | 153.6 | 176.5 | 155.1 | 131.4 | 236 | 2 | 82.8 |
-| cool | Granite-4.0-H-Micro | T03_bill_amount | 1 | 0% | PASS | 2.6 | 49.5 | 57.0 | 50.0 | 42.6 | 56 | 3 | 85.1 |
-| cool | Granite-4.0-H-Micro | T04_make_structure | 1 | 0% | PASS | 5.2 | 101.1 | 116.3 | 102.2 | 85.9 | 151 | 2 | 86.3 |
-| cool | Granite-4.0-H-Micro | T05_photo_rename | 1 | 0% | FAIL | 4.9 | 89.9 | 104.0 | 90.9 | 78.7 | 127 | 3 | 87.8 |
-| cool | Granite-4.0-H-Micro | T06_action_items | 1 | 0% | PASS | 4.8 | 91.8 | 105.7 | 92.8 | 79.1 | 123 | 3 | 89.4 |
-| cool | Granite-4.0-H-Micro | T07_latest_resume | 1 | 0% | FAIL | 8.8 | 170.7 | 196.1 | 172.5 | 145.3 | 228 | 7 | 91.1 |
-| cool | Granite-4.0-H-Micro | T08_count_invoices | 1 | 0% | FAIL | 2.6 | 45.2 | 52.6 | 45.7 | 41.4 | 59 | 3 | 91.1 |
-| cool | Granite-4.0-H-Micro | T09_cafe_receipts | 1 | 0% | FAIL | 9.3 | 190.7 | 217.7 | 192.5 | 157.4 | 250 | 7 | 93.2 |
-| cool | Granite-4.0-H-Micro | T10_dedupe_photos | 1 | 0% | FAIL | 8.9 | 158.8 | 181.1 | 157.0 | 151.6 | 222 | 9 | 95.7 |
-| cool | Qwen3.5-4B | T01_march_invoices | 1 | 0% | PASS | 64.8 | 1705.8 | 1893.4 | 1719.9 | 1280.4 | 1683 | 5 | 101.1 |
-| cool | Qwen3.5-4B | T02_sort_by_type | 1 | 0% | PASS | 21.2 | 417.3 | 478.8 | 421.9 | 314.6 | 504 | 3 | 102.5 |
-| cool | Qwen3.5-4B | T03_bill_amount | 1 | 0% | PASS | 4.2 | 58.8 | 71.0 | 59.8 | 44.6 | 72 | 3 | 94.4 |
-| cool | Qwen3.5-4B | T04_make_structure | 1 | 0% | PASS | 10.1 | 133.3 | 162.4 | 135.5 | 101.4 | 207 | 2 | 89.4 |
-| cool | Qwen3.5-4B | T05_photo_rename | 1 | 0% | PASS | 38.1 | 314.8 | 425.0 | 323.0 | 242.7 | 551 | 4 | 78.8 |
-| cool | Qwen3.5-4B | T06_action_items | 1 | 0% | PASS | 16.5 | 116.0 | 163.8 | 119.5 | 90.3 | 208 | 3 | 73.3 |
-| cool | Qwen3.5-4B | T07_latest_resume | 1 | 0% | FAIL | 142.6 | 1216.6 | 1629.4 | 1247.6 | 932.8 | 2132 | 20 | 73.0 |
-| cool | Qwen3.5-4B | T08_count_invoices | 1 | 0% | FAIL | 32.9 | 300.7 | 396.1 | 307.9 | 230.0 | 491 | 4 | 73.8 |
-| cool | Qwen3.5-4B | T09_cafe_receipts | 1 | 0% | FAIL | 49.4 | 460.4 | 603.2 | 471.1 | 351.7 | 808 | 6 | 73.7 |
-| cool | Qwen3.5-4B | T10_dedupe_photos | 1 | 0% | PASS | 59.7 | 547.7 | 717.5 | 557.8 | 424.2 | 984 | 5 | 73.7 |
-| cool | Gemma 4 E2B | T01_march_invoices | 1 | 0% | FAIL | 80.1 | 1893.5 | 2125.3 | 1918.8 | 1539.7 | 4447 | 6 | 95.7 |
-| cool | Gemma 4 E2B | T02_sort_by_type | 1 | 0% | PASS | 103.2 | 1060.8 | 1359.5 | 1093.4 | 842.1 | 3981 | 11 | 81.2 |
-| cool | Gemma 4 E2B | T03_bill_amount | 1 | 0% | PASS | 14.7 | 114.2 | 156.8 | 118.8 | 92.4 | 474 | 3 | 72.2 |
-| cool | Gemma 4 E2B | T04_make_structure | 1 | 0% | PASS | 26.4 | 214.5 | 290.8 | 222.8 | 172.8 | 911 | 6 | 72.3 |
-| cool | Gemma 4 E2B | T05_photo_rename | 1 | 0% | PASS | 61.1 | 547.4 | 724.4 | 566.7 | 436.7 | 2296 | 5 | 73.1 |
-| cool | Gemma 4 E2B | T06_action_items | 1 | 0% | PASS | 27.1 | 250.8 | 329.3 | 259.4 | 200.2 | 1035 | 3 | 73.6 |
-| cool | Gemma 4 E2B | T07_latest_resume | 1 | 0% | PASS | 46.6 | 424.6 | 559.6 | 439.3 | 338.9 | 1777 | 6 | 73.5 |
-| cool | Gemma 4 E2B | T08_count_invoices | 1 | 0% | FAIL | 82.7 | 747.6 | 987.0 | 773.7 | 593.8 | 3154 | 8 | 73.3 |
-| cool | Gemma 4 E2B | T09_cafe_receipts | 1 | 0% | FAIL | 112.8 | 1012.2 | 1338.8 | 1047.8 | 806.4 | 4248 | 11 | 73.2 |
-| cool | Gemma 4 E2B | T10_dedupe_photos | 1 | 0% | FAIL | 120.8 | 1078.3 | 1424.4 | 1112.8 | 862.9 | 4596 | 10 | 73.1 |
-| hot | LFM2.5-2.6B | T01_march_invoices | 0 | 0% | FAIL | 121.8 | 1209.5 | 1562.0 | 1221.7 | 937.5 | 4720 | 9 | 73.7 |
-| hot | LFM2.5-2.6B | T02_sort_by_type | 0 | 0% | PASS | 27.3 | 239.9 | 318.8 | 242.6 | 187.4 | 863 | 5 | 73.2 |
-| hot | LFM2.5-2.6B | T03_bill_amount | 0 | 0% | PASS | 8.7 | 76.1 | 101.4 | 77.0 | 61.8 | 243 | 3 | 73.1 |
-| hot | LFM2.5-2.6B | T04_make_structure | 0 | 0% | PASS | 10.6 | 92.1 | 122.8 | 93.1 | 74.4 | 316 | 2 | 72.9 |
-| hot | LFM2.5-2.6B | T05_photo_rename | 0 | 0% | FAIL | 25.2 | 218.5 | 291.5 | 221.1 | 174.7 | 809 | 6 | 72.9 |
-| hot | LFM2.5-2.6B | T06_action_items | 0 | 0% | PASS | 14.0 | 126.3 | 166.9 | 127.7 | 101.3 | 433 | 4 | 73.2 |
-| hot | LFM2.5-2.6B | T07_latest_resume | 0 | 0% | PASS | 23.8 | 212.6 | 281.5 | 215.0 | 170.0 | 808 | 3 | 73.2 |
-| hot | LFM2.5-2.6B | T08_count_invoices | 0 | 0% | FAIL | 54.1 | 490.2 | 646.7 | 495.6 | 382.4 | 1950 | 4 | 73.1 |
-| hot | LFM2.5-2.6B | T09_cafe_receipts | 0 | 0% | PASS | 48.7 | 430.6 | 571.4 | 435.5 | 337.5 | 1670 | 6 | 73.0 |
-| hot | LFM2.5-2.6B | T10_dedupe_photos | 0 | 0% | PASS | 62.1 | 540.1 | 714.2 | 540.7 | 431.1 | 2182 | 6 | 72.9 |
-| hot | Granite-4.0-H-Micro | T01_march_invoices | 0 | 0% | FAIL | 18.5 | 185.9 | 239.4 | 190.2 | 157.9 | 353 | 4 | 71.9 |
-| hot | Granite-4.0-H-Micro | T02_sort_by_type | 0 | 0% | PASS | 9.5 | 103.5 | 130.9 | 105.7 | 87.8 | 236 | 2 | 74.6 |
-| hot | Granite-4.0-H-Micro | T03_bill_amount | 0 | 0% | PASS | 3.2 | 32.6 | 41.9 | 33.4 | 28.6 | 56 | 3 | 74.5 |
-| hot | Granite-4.0-H-Micro | T04_make_structure | 0 | 0% | PASS | 6.3 | 66.5 | 84.8 | 68.0 | 58.9 | 151 | 2 | 75.4 |
-| hot | Granite-4.0-H-Micro | T05_photo_rename | 0 | 0% | FAIL | 5.8 | 60.8 | 77.6 | 62.1 | 52.6 | 127 | 3 | 75.5 |
-| hot | Granite-4.0-H-Micro | T06_action_items | 0 | 0% | PASS | 5.8 | 60.3 | 77.1 | 61.6 | 52.2 | 123 | 3 | 75.6 |
-| hot | Granite-4.0-H-Micro | T07_latest_resume | 0 | 0% | FAIL | 11.0 | 113.0 | 144.8 | 115.6 | 93.2 | 228 | 7 | 75.5 |
-| hot | Granite-4.0-H-Micro | T08_count_invoices | 0 | 0% | FAIL | 3.2 | 30.3 | 39.5 | 31.0 | 28.3 | 59 | 3 | 75.5 |
-| hot | Granite-4.0-H-Micro | T09_cafe_receipts | 0 | 0% | FAIL | 12.1 | 118.8 | 153.6 | 121.5 | 97.6 | 250 | 7 | 75.2 |
-| hot | Granite-4.0-H-Micro | T10_dedupe_photos | 0 | 0% | FAIL | 12.1 | 96.4 | 125.4 | 93.2 | 93.8 | 222 | 9 | 74.9 |
-| hot | Qwen3.5-4B | T01_march_invoices | 0 | 0% | PASS | 98.9 | 1000.9 | 1287.2 | 1025.1 | 763.1 | 1683 | 5 | 74.4 |
-| hot | Qwen3.5-4B | T02_sort_by_type | 0 | 0% | PASS | 33.3 | 282.9 | 379.4 | 291.1 | 217.5 | 504 | 3 | 73.2 |
-| hot | Qwen3.5-4B | T03_bill_amount | 0 | 0% | PASS | 6.0 | 49.5 | 66.9 | 51.0 | 35.9 | 72 | 3 | 72.6 |
-| hot | Qwen3.5-4B | T04_make_structure | 0 | 0% | PASS | 12.9 | 107.9 | 145.2 | 111.1 | 85.9 | 207 | 2 | 72.6 |
-| hot | Qwen3.5-4B | T05_photo_rename | 0 | 0% | PASS | 36.5 | 313.4 | 418.9 | 322.3 | 238.8 | 551 | 4 | 72.6 |
-| hot | Qwen3.5-4B | T06_action_items | 0 | 0% | PASS | 14.0 | 120.2 | 160.7 | 123.7 | 93.0 | 208 | 3 | 72.7 |
-| hot | Qwen3.5-4B | T07_latest_resume | 0 | 0% | FAIL | 139.2 | 1232.1 | 1635.0 | 1266.2 | 931.4 | 2132 | 20 | 73.0 |
-| hot | Qwen3.5-4B | T08_count_invoices | 0 | 0% | FAIL | 33.7 | 300.5 | 398.2 | 308.8 | 226.0 | 491 | 4 | 73.1 |
-| hot | Qwen3.5-4B | T09_cafe_receipts | 0 | 0% | FAIL | 52.7 | 461.8 | 614.3 | 474.7 | 348.2 | 808 | 6 | 72.9 |
-| hot | Qwen3.5-4B | T10_dedupe_photos | 0 | 0% | PASS | 62.2 | 532.3 | 706.6 | 541.7 | 412.4 | 984 | 5 | 72.8 |
-| hot | Gemma 4 E2B | T01_march_invoices | 0 | 0% | FAIL | 111.6 | 1091.9 | 1414.9 | 1108.3 | 857.3 | 4447 | 6 | 73.8 |
-| hot | Gemma 4 E2B | T02_sort_by_type | 0 | 0% | PASS | 110.8 | 925.9 | 1246.6 | 942.2 | 726.9 | 3981 | 11 | 72.3 |
-| hot | Gemma 4 E2B | T03_bill_amount | 0 | 0% | PASS | 13.6 | 113.5 | 152.8 | 115.5 | 91.6 | 474 | 3 | 72.5 |
-| hot | Gemma 4 E2B | T04_make_structure | 0 | 0% | PASS | 25.5 | 216.6 | 290.5 | 220.4 | 171.7 | 911 | 6 | 72.5 |
-| hot | Gemma 4 E2B | T05_photo_rename | 0 | 0% | PASS | 63.2 | 536.5 | 719.4 | 545.8 | 421.5 | 2296 | 5 | 72.3 |
-| hot | Gemma 4 E2B | T06_action_items | 0 | 0% | PASS | 28.6 | 242.5 | 325.2 | 246.7 | 192.1 | 1035 | 3 | 72.4 |
-| hot | Gemma 4 E2B | T07_latest_resume | 0 | 0% | PASS | 48.7 | 417.1 | 558.0 | 424.3 | 327.3 | 1777 | 6 | 72.4 |
-| hot | Gemma 4 E2B | T08_count_invoices | 0 | 0% | FAIL | 85.4 | 738.3 | 985.4 | 750.9 | 577.5 | 3154 | 8 | 72.5 |
-| hot | Gemma 4 E2B | T09_cafe_receipts | 0 | 0% | FAIL | 115.0 | 998.6 | 1331.4 | 1015.5 | 786.8 | 4248 | 11 | 72.6 |
-| hot | Gemma 4 E2B | T10_dedupe_photos | 0 | 0% | FAIL | 124.7 | 1060.6 | 1414.9 | 1072.4 | 846.1 | 4596 | 10 | 72.5 |
-| hot | LFM2.5-2.6B | T01_march_invoices | 1 | 0% | FAIL | 123.6 | 1208.9 | 1566.6 | 1221.9 | 935.9 | 4720 | 9 | 73.7 |
-| hot | LFM2.5-2.6B | T02_sort_by_type | 1 | 0% | PASS | 28.3 | 236.3 | 318.1 | 239.3 | 184.2 | 863 | 5 | 72.7 |
-| hot | LFM2.5-2.6B | T03_bill_amount | 1 | 0% | PASS | 8.9 | 75.2 | 101.1 | 76.2 | 61.6 | 243 | 3 | 72.7 |
-| hot | LFM2.5-2.6B | T04_make_structure | 1 | 0% | PASS | 11.1 | 91.4 | 123.4 | 92.6 | 74.2 | 316 | 2 | 72.6 |
-| hot | LFM2.5-2.6B | T05_photo_rename | 1 | 0% | FAIL | 26.0 | 220.1 | 295.3 | 222.9 | 172.8 | 809 | 6 | 72.6 |
-| hot | LFM2.5-2.6B | T06_action_items | 1 | 0% | PASS | 14.7 | 123.8 | 166.2 | 125.3 | 98.3 | 433 | 4 | 72.6 |
-| hot | LFM2.5-2.6B | T07_latest_resume | 1 | 0% | PASS | 24.8 | 213.0 | 284.8 | 215.6 | 168.2 | 808 | 3 | 72.6 |
-| hot | LFM2.5-2.6B | T08_count_invoices | 1 | 0% | FAIL | 55.8 | 486.7 | 648.3 | 492.6 | 380.1 | 1950 | 4 | 72.7 |
-| hot | LFM2.5-2.6B | T09_cafe_receipts | 1 | 0% | PASS | 49.4 | 422.2 | 565.0 | 427.4 | 333.5 | 1670 | 6 | 72.7 |
-| hot | LFM2.5-2.6B | T10_dedupe_photos | 1 | 0% | PASS | 62.1 | 537.8 | 710.5 | 537.3 | 433.3 | 2182 | 6 | 72.9 |
-| hot | Granite-4.0-H-Micro | T01_march_invoices | 1 | 0% | FAIL | 18.9 | 188.1 | 242.8 | 192.3 | 154.4 | 353 | 4 | 71.6 |
-| hot | Granite-4.0-H-Micro | T02_sort_by_type | 1 | 0% | PASS | 9.9 | 100.6 | 129.3 | 102.8 | 83.5 | 236 | 2 | 73.8 |
-| hot | Granite-4.0-H-Micro | T03_bill_amount | 1 | 0% | PASS | 3.2 | 31.2 | 40.5 | 31.9 | 29.3 | 56 | 3 | 74.1 |
-| hot | Granite-4.0-H-Micro | T04_make_structure | 1 | 0% | PASS | 6.5 | 67.3 | 86.1 | 68.8 | 57.1 | 151 | 2 | 74.7 |
-| hot | Granite-4.0-H-Micro | T05_photo_rename | 1 | 0% | FAIL | 6.0 | 62.5 | 80.0 | 63.8 | 50.1 | 127 | 3 | 74.8 |
-| hot | Granite-4.0-H-Micro | T06_action_items | 1 | 0% | PASS | 6.1 | 60.2 | 77.8 | 61.6 | 49.8 | 123 | 3 | 75.0 |
-| hot | Granite-4.0-H-Micro | T07_latest_resume | 1 | 0% | FAIL | 11.4 | 108.6 | 141.5 | 111.1 | 91.2 | 228 | 7 | 74.9 |
-| hot | Granite-4.0-H-Micro | T08_count_invoices | 1 | 0% | FAIL | 3.2 | 32.3 | 41.5 | 33.0 | 27.9 | 59 | 3 | 74.8 |
-| hot | Granite-4.0-H-Micro | T09_cafe_receipts | 1 | 0% | FAIL | 12.4 | 115.5 | 151.3 | 118.2 | 97.3 | 250 | 7 | 74.8 |
-| hot | Granite-4.0-H-Micro | T10_dedupe_photos | 1 | 0% | FAIL | 12.0 | 95.3 | 124.6 | 92.4 | 92.5 | 222 | 9 | 74.3 |
-| hot | Qwen3.5-4B | T01_march_invoices | 1 | 0% | PASS | 100.9 | 986.1 | 1278.3 | 979.8 | 738.9 | 1683 | 5 | 74.0 |
-| hot | Qwen3.5-4B | T02_sort_by_type | 1 | 0% | PASS | 34.5 | 285.4 | 385.4 | 283.2 | 214.7 | 504 | 3 | 73.0 |
-| hot | Qwen3.5-4B | T03_bill_amount | 1 | 0% | PASS | 5.8 | 46.5 | 63.4 | 46.1 | 35.0 | 72 | 3 | 72.3 |
-| hot | Qwen3.5-4B | T04_make_structure | 1 | 0% | PASS | 13.2 | 108.9 | 147.2 | 108.0 | 83.7 | 207 | 2 | 72.4 |
-| hot | Qwen3.5-4B | T05_photo_rename | 1 | 0% | PASS | 37.3 | 310.1 | 418.0 | 307.7 | 229.0 | 551 | 4 | 72.3 |
-| hot | Qwen3.5-4B | T06_action_items | 1 | 0% | PASS | 14.1 | 117.3 | 158.0 | 116.4 | 89.9 | 208 | 3 | 72.3 |
-| hot | Qwen3.5-4B | T07_latest_resume | 1 | 0% | FAIL | 141.6 | 1213.3 | 1623.1 | 1204.2 | 898.4 | 2132 | 20 | 72.8 |
-| hot | Qwen3.5-4B | T08_count_invoices | 1 | 0% | FAIL | 35.0 | 297.6 | 398.8 | 295.3 | 220.3 | 491 | 4 | 72.7 |
-| hot | Qwen3.5-4B | T09_cafe_receipts | 1 | 0% | FAIL | 52.7 | 456.3 | 608.7 | 452.9 | 337.4 | 808 | 6 | 72.6 |
-| hot | Qwen3.5-4B | T10_dedupe_photos | 1 | 0% | PASS | 64.6 | 557.6 | 739.0 | 547.8 | 418.2 | 984 | 5 | 72.9 |
-| hot | Gemma 4 E2B | T01_march_invoices | 1 | 0% | FAIL | 113.8 | 1089.8 | 1419.4 | 1107.2 | 853.4 | 4447 | 6 | 73.4 |
-| hot | Gemma 4 E2B | T02_sort_by_type | 1 | 37% | PASS | 112.8 | 893.2 | 1254.3 | 945.1 | 726.4 | 3981 | 11 | 72.1 |
-| hot | Gemma 4 E2B | T03_bill_amount | 1 | 0% | PASS | 13.8 | 114.9 | 154.7 | 117.0 | 91.1 | 474 | 3 | 72.2 |
-| hot | Gemma 4 E2B | T04_make_structure | 1 | 0% | PASS | 25.8 | 212.8 | 287.4 | 216.7 | 170.0 | 911 | 6 | 72.2 |
-| hot | Gemma 4 E2B | T05_photo_rename | 1 | 0% | PASS | 63.8 | 536.7 | 721.5 | 546.5 | 423.4 | 2296 | 5 | 72.2 |
-| hot | Gemma 4 E2B | T06_action_items | 1 | 0% | PASS | 28.9 | 241.8 | 325.6 | 246.2 | 191.7 | 1035 | 3 | 72.3 |
-| hot | Gemma 4 E2B | T07_latest_resume | 1 | 0% | PASS | 49.7 | 414.1 | 557.9 | 421.7 | 326.8 | 1777 | 6 | 72.1 |
-| hot | Gemma 4 E2B | T08_count_invoices | 1 | 0% | FAIL | 86.4 | 727.8 | 978.0 | 741.0 | 573.0 | 3154 | 8 | 72.2 |
-| hot | Gemma 4 E2B | T09_cafe_receipts | 1 | 0% | FAIL | 116.7 | 987.5 | 1325.2 | 1005.3 | 780.8 | 4248 | 11 | 72.4 |
-| hot | Gemma 4 E2B | T10_dedupe_photos | 1 | 0% | FAIL | 126.3 | 1046.5 | 1405.6 | 1059.3 | 835.0 | 4596 | 10 | 72.3 |
+| cool | LFM2.5-2.6B | T01_march_invoices | 1 | 0% | FAIL | 86.4 | 2114.4 | 2353.7 | 2065.1 | 1631.8 | 4720 | 9 | 98.0 |
+| cool | LFM2.5-2.6B | T02_sort_by_type | 1 | 0% | PASS | 19.7 | 290.5 | 345.0 | 279.3 | 214.3 | 863 | 5 | 92.0 |
+| cool | LFM2.5-2.6B | T03_bill_amount | 1 | 0% | PASS | 7.7 | 83.6 | 105.0 | 79.2 | 63.7 | 243 | 3 | 84.8 |
+| cool | LFM2.5-2.6B | T04_make_structure | 1 | 0% | PASS | 10.6 | 97.7 | 127.2 | 91.7 | 72.1 | 316 | 2 | 80.9 |
+| cool | LFM2.5-2.6B | T05_photo_rename | 1 | 0% | FAIL | 30.2 | 222.2 | 305.9 | 205.0 | 155.9 | 809 | 6 | 75.7 |
+| cool | LFM2.5-2.6B | T06_action_items | 1 | 0% | PASS | 17.7 | 123.8 | 172.9 | 113.7 | 86.7 | 433 | 4 | 72.7 |
+| cool | LFM2.5-2.6B | T07_latest_resume | 1 | 0% | PASS | 27.9 | 212.0 | 289.2 | 196.1 | 150.1 | 808 | 3 | 71.9 |
+| cool | LFM2.5-2.6B | T08_count_invoices | 1 | 0% | FAIL | 56.1 | 490.9 | 646.2 | 458.9 | 349.3 | 1950 | 4 | 72.6 |
+| cool | LFM2.5-2.6B | T09_cafe_receipts | 1 | 0% | PASS | 47.8 | 438.4 | 570.7 | 411.1 | 312.9 | 1670 | 6 | 73.3 |
+| cool | LFM2.5-2.6B | T10_dedupe_photos | 1 | 0% | PASS | 62.2 | 560.3 | 729.4 | 521.5 | 400.8 | 2182 | 6 | 73.2 |
+| cool | Granite-4.0-H-Micro | T01_march_invoices | 1 | 0% | FAIL | 14.4 | 285.1 | 325.0 | 286.1 | 235.8 | 353 | 4 | 75.0 |
+| cool | Granite-4.0-H-Micro | T02_sort_by_type | 1 | 0% | PASS | 7.9 | 154.6 | 176.5 | 155.1 | 131.4 | 236 | 2 | 82.8 |
+| cool | Granite-4.0-H-Micro | T03_bill_amount | 1 | 0% | PASS | 2.6 | 49.8 | 57.0 | 50.0 | 42.6 | 56 | 3 | 85.1 |
+| cool | Granite-4.0-H-Micro | T04_make_structure | 1 | 0% | PASS | 5.2 | 101.8 | 116.3 | 102.2 | 85.9 | 151 | 2 | 86.3 |
+| cool | Granite-4.0-H-Micro | T05_photo_rename | 1 | 0% | FAIL | 4.9 | 90.5 | 104.0 | 90.9 | 78.7 | 127 | 3 | 87.8 |
+| cool | Granite-4.0-H-Micro | T06_action_items | 1 | 0% | PASS | 4.8 | 92.4 | 105.7 | 92.8 | 79.1 | 123 | 3 | 89.4 |
+| cool | Granite-4.0-H-Micro | T07_latest_resume | 1 | 0% | FAIL | 8.8 | 171.9 | 196.1 | 172.5 | 145.3 | 228 | 7 | 91.1 |
+| cool | Granite-4.0-H-Micro | T08_count_invoices | 1 | 0% | FAIL | 2.6 | 45.5 | 52.6 | 45.7 | 41.4 | 59 | 3 | 91.1 |
+| cool | Granite-4.0-H-Micro | T09_cafe_receipts | 1 | 0% | FAIL | 9.3 | 191.9 | 217.7 | 192.5 | 157.4 | 250 | 7 | 93.2 |
+| cool | Granite-4.0-H-Micro | T10_dedupe_photos | 1 | 0% | FAIL | 8.9 | 159.8 | 181.1 | 157.0 | 151.6 | 222 | 9 | 95.7 |
+| cool | Qwen3.5-4B | T01_march_invoices | 1 | 0% | PASS | 64.8 | 1714.1 | 1893.4 | 1719.9 | 1280.4 | 1683 | 5 | 101.1 |
+| cool | Qwen3.5-4B | T02_sort_by_type | 1 | 0% | PASS | 21.2 | 420.0 | 478.8 | 421.9 | 314.6 | 504 | 3 | 102.5 |
+| cool | Qwen3.5-4B | T03_bill_amount | 1 | 0% | PASS | 4.2 | 59.4 | 71.0 | 59.8 | 44.6 | 72 | 3 | 94.4 |
+| cool | Qwen3.5-4B | T04_make_structure | 1 | 0% | PASS | 10.1 | 134.6 | 162.4 | 135.5 | 101.4 | 207 | 2 | 89.4 |
+| cool | Qwen3.5-4B | T05_photo_rename | 1 | 0% | PASS | 38.1 | 319.6 | 425.0 | 323.0 | 242.7 | 551 | 4 | 78.8 |
+| cool | Qwen3.5-4B | T06_action_items | 1 | 0% | PASS | 16.5 | 118.1 | 163.8 | 119.5 | 90.3 | 208 | 3 | 73.3 |
+| cool | Qwen3.5-4B | T07_latest_resume | 1 | 0% | FAIL | 142.6 | 1234.7 | 1629.4 | 1247.6 | 932.8 | 2132 | 20 | 73.0 |
+| cool | Qwen3.5-4B | T08_count_invoices | 1 | 0% | FAIL | 32.9 | 304.9 | 396.1 | 307.9 | 230.0 | 491 | 4 | 73.8 |
+| cool | Qwen3.5-4B | T09_cafe_receipts | 1 | 0% | FAIL | 49.4 | 466.6 | 603.2 | 471.1 | 351.7 | 808 | 6 | 73.7 |
+| cool | Qwen3.5-4B | T10_dedupe_photos | 1 | 0% | PASS | 59.7 | 555.2 | 717.5 | 557.8 | 424.2 | 984 | 5 | 73.7 |
+| cool | Gemma 4 E2B | T01_march_invoices | 1 | 0% | FAIL | 80.1 | 1903.7 | 2125.3 | 1918.8 | 1539.7 | 4447 | 6 | 95.7 |
+| cool | Gemma 4 E2B | T02_sort_by_type | 1 | 0% | PASS | 103.2 | 1073.9 | 1359.5 | 1093.4 | 842.1 | 3981 | 11 | 81.2 |
+| cool | Gemma 4 E2B | T03_bill_amount | 1 | 0% | PASS | 14.7 | 116.0 | 156.8 | 118.8 | 92.4 | 474 | 3 | 72.2 |
+| cool | Gemma 4 E2B | T04_make_structure | 1 | 0% | PASS | 26.4 | 217.8 | 290.8 | 222.8 | 172.8 | 911 | 6 | 72.3 |
+| cool | Gemma 4 E2B | T05_photo_rename | 1 | 0% | PASS | 61.1 | 555.2 | 724.4 | 566.7 | 436.7 | 2296 | 5 | 73.1 |
+| cool | Gemma 4 E2B | T06_action_items | 1 | 0% | PASS | 27.1 | 254.3 | 329.3 | 259.4 | 200.2 | 1035 | 3 | 73.6 |
+| cool | Gemma 4 E2B | T07_latest_resume | 1 | 0% | PASS | 46.6 | 430.5 | 559.6 | 439.3 | 338.9 | 1777 | 6 | 73.5 |
+| cool | Gemma 4 E2B | T08_count_invoices | 1 | 0% | FAIL | 82.7 | 758.1 | 987.0 | 773.7 | 593.8 | 3154 | 8 | 73.3 |
+| cool | Gemma 4 E2B | T09_cafe_receipts | 1 | 0% | FAIL | 112.8 | 1026.5 | 1338.8 | 1047.8 | 806.4 | 4248 | 11 | 73.2 |
+| cool | Gemma 4 E2B | T10_dedupe_photos | 1 | 0% | FAIL | 120.8 | 1093.5 | 1424.4 | 1112.8 | 862.9 | 4596 | 10 | 73.1 |
+| hot | LFM2.5-2.6B | T01_march_invoices | 0 | 0% | FAIL | 121.8 | 1224.9 | 1562.0 | 1221.7 | 937.5 | 4720 | 9 | 73.7 |
+| hot | LFM2.5-2.6B | T02_sort_by_type | 0 | 0% | PASS | 27.3 | 243.3 | 318.8 | 242.6 | 187.4 | 863 | 5 | 73.2 |
+| hot | LFM2.5-2.6B | T03_bill_amount | 0 | 0% | PASS | 8.7 | 77.2 | 101.4 | 77.0 | 61.8 | 243 | 3 | 73.1 |
+| hot | LFM2.5-2.6B | T04_make_structure | 0 | 0% | PASS | 10.6 | 93.4 | 122.8 | 93.1 | 74.4 | 316 | 2 | 72.9 |
+| hot | LFM2.5-2.6B | T05_photo_rename | 0 | 0% | FAIL | 25.2 | 221.7 | 291.5 | 221.1 | 174.7 | 809 | 6 | 72.9 |
+| hot | LFM2.5-2.6B | T06_action_items | 0 | 0% | PASS | 14.0 | 128.1 | 166.9 | 127.7 | 101.3 | 433 | 4 | 73.2 |
+| hot | LFM2.5-2.6B | T07_latest_resume | 0 | 0% | PASS | 23.8 | 215.6 | 281.5 | 215.0 | 170.0 | 808 | 3 | 73.2 |
+| hot | LFM2.5-2.6B | T08_count_invoices | 0 | 0% | FAIL | 54.1 | 497.0 | 646.7 | 495.6 | 382.4 | 1950 | 4 | 73.1 |
+| hot | LFM2.5-2.6B | T09_cafe_receipts | 0 | 0% | PASS | 48.7 | 436.8 | 571.4 | 435.5 | 337.5 | 1670 | 6 | 73.0 |
+| hot | LFM2.5-2.6B | T10_dedupe_photos | 0 | 0% | PASS | 62.1 | 547.7 | 714.2 | 540.7 | 431.1 | 2182 | 6 | 72.9 |
+| hot | Granite-4.0-H-Micro | T01_march_invoices | 0 | 0% | FAIL | 18.5 | 188.3 | 239.4 | 190.2 | 157.9 | 353 | 4 | 71.9 |
+| hot | Granite-4.0-H-Micro | T02_sort_by_type | 0 | 0% | PASS | 9.5 | 104.7 | 130.9 | 105.7 | 87.8 | 236 | 2 | 74.6 |
+| hot | Granite-4.0-H-Micro | T03_bill_amount | 0 | 0% | PASS | 3.2 | 33.0 | 41.9 | 33.4 | 28.6 | 56 | 3 | 74.5 |
+| hot | Granite-4.0-H-Micro | T04_make_structure | 0 | 0% | PASS | 6.3 | 67.3 | 84.8 | 68.0 | 58.9 | 151 | 2 | 75.4 |
+| hot | Granite-4.0-H-Micro | T05_photo_rename | 0 | 0% | FAIL | 5.8 | 61.5 | 77.6 | 62.1 | 52.6 | 127 | 3 | 75.5 |
+| hot | Granite-4.0-H-Micro | T06_action_items | 0 | 0% | PASS | 5.8 | 61.0 | 77.1 | 61.6 | 52.2 | 123 | 3 | 75.6 |
+| hot | Granite-4.0-H-Micro | T07_latest_resume | 0 | 0% | FAIL | 11.0 | 114.4 | 144.8 | 115.6 | 93.2 | 228 | 7 | 75.5 |
+| hot | Granite-4.0-H-Micro | T08_count_invoices | 0 | 0% | FAIL | 3.2 | 30.7 | 39.5 | 31.0 | 28.3 | 59 | 3 | 75.5 |
+| hot | Granite-4.0-H-Micro | T09_cafe_receipts | 0 | 0% | FAIL | 12.1 | 120.3 | 153.6 | 121.5 | 97.6 | 250 | 7 | 75.2 |
+| hot | Granite-4.0-H-Micro | T10_dedupe_photos | 0 | 0% | FAIL | 12.1 | 97.7 | 125.4 | 93.2 | 93.8 | 222 | 9 | 74.9 |
+| hot | Qwen3.5-4B | T01_march_invoices | 0 | 0% | PASS | 98.9 | 1013.4 | 1287.2 | 1025.1 | 763.1 | 1683 | 5 | 74.4 |
+| hot | Qwen3.5-4B | T02_sort_by_type | 0 | 0% | PASS | 33.3 | 287.1 | 379.4 | 291.1 | 217.5 | 504 | 3 | 73.2 |
+| hot | Qwen3.5-4B | T03_bill_amount | 0 | 0% | PASS | 6.0 | 50.3 | 66.9 | 51.0 | 35.9 | 72 | 3 | 72.6 |
+| hot | Qwen3.5-4B | T04_make_structure | 0 | 0% | PASS | 12.9 | 109.5 | 145.2 | 111.1 | 85.9 | 207 | 2 | 72.6 |
+| hot | Qwen3.5-4B | T05_photo_rename | 0 | 0% | PASS | 36.5 | 318.0 | 418.9 | 322.3 | 238.8 | 551 | 4 | 72.6 |
+| hot | Qwen3.5-4B | T06_action_items | 0 | 0% | PASS | 14.0 | 122.0 | 160.7 | 123.7 | 93.0 | 208 | 3 | 72.7 |
+| hot | Qwen3.5-4B | T07_latest_resume | 0 | 0% | FAIL | 139.2 | 1249.8 | 1635.0 | 1266.2 | 931.4 | 2132 | 20 | 73.0 |
+| hot | Qwen3.5-4B | T08_count_invoices | 0 | 0% | FAIL | 33.7 | 304.8 | 398.2 | 308.8 | 226.0 | 491 | 4 | 73.1 |
+| hot | Qwen3.5-4B | T09_cafe_receipts | 0 | 0% | FAIL | 52.7 | 468.5 | 614.3 | 474.7 | 348.2 | 808 | 6 | 72.9 |
+| hot | Qwen3.5-4B | T10_dedupe_photos | 0 | 0% | PASS | 62.2 | 540.0 | 706.6 | 541.7 | 412.4 | 984 | 5 | 72.8 |
+| hot | Gemma 4 E2B | T01_march_invoices | 0 | 0% | FAIL | 111.6 | 1106.0 | 1414.9 | 1108.3 | 857.3 | 4447 | 6 | 73.8 |
+| hot | Gemma 4 E2B | T02_sort_by_type | 0 | 0% | PASS | 110.8 | 940.0 | 1246.6 | 942.2 | 726.9 | 3981 | 11 | 72.3 |
+| hot | Gemma 4 E2B | T03_bill_amount | 0 | 0% | PASS | 13.6 | 115.2 | 152.8 | 115.5 | 91.6 | 474 | 3 | 72.5 |
+| hot | Gemma 4 E2B | T04_make_structure | 0 | 0% | PASS | 25.5 | 219.9 | 290.5 | 220.4 | 171.7 | 911 | 6 | 72.5 |
+| hot | Gemma 4 E2B | T05_photo_rename | 0 | 0% | PASS | 63.2 | 544.5 | 719.4 | 545.8 | 421.5 | 2296 | 5 | 72.3 |
+| hot | Gemma 4 E2B | T06_action_items | 0 | 0% | PASS | 28.6 | 246.1 | 325.2 | 246.7 | 192.1 | 1035 | 3 | 72.4 |
+| hot | Gemma 4 E2B | T07_latest_resume | 0 | 0% | PASS | 48.7 | 423.3 | 558.0 | 424.3 | 327.3 | 1777 | 6 | 72.4 |
+| hot | Gemma 4 E2B | T08_count_invoices | 0 | 0% | FAIL | 85.4 | 749.1 | 985.4 | 750.9 | 577.5 | 3154 | 8 | 72.5 |
+| hot | Gemma 4 E2B | T09_cafe_receipts | 0 | 0% | FAIL | 115.0 | 1013.1 | 1331.4 | 1015.5 | 786.8 | 4248 | 11 | 72.6 |
+| hot | Gemma 4 E2B | T10_dedupe_photos | 0 | 0% | FAIL | 124.7 | 1076.1 | 1414.9 | 1072.4 | 846.1 | 4596 | 10 | 72.5 |
+| hot | LFM2.5-2.6B | T01_march_invoices | 1 | 0% | FAIL | 123.6 | 1224.5 | 1566.6 | 1221.9 | 935.9 | 4720 | 9 | 73.7 |
+| hot | LFM2.5-2.6B | T02_sort_by_type | 1 | 0% | PASS | 28.3 | 239.9 | 318.1 | 239.3 | 184.2 | 863 | 5 | 72.7 |
+| hot | LFM2.5-2.6B | T03_bill_amount | 1 | 0% | PASS | 8.9 | 76.4 | 101.1 | 76.2 | 61.6 | 243 | 3 | 72.7 |
+| hot | LFM2.5-2.6B | T04_make_structure | 1 | 0% | PASS | 11.1 | 92.8 | 123.4 | 92.6 | 74.2 | 316 | 2 | 72.6 |
+| hot | LFM2.5-2.6B | T05_photo_rename | 1 | 0% | FAIL | 26.0 | 223.4 | 295.3 | 222.9 | 172.8 | 809 | 6 | 72.6 |
+| hot | LFM2.5-2.6B | T06_action_items | 1 | 0% | PASS | 14.7 | 125.6 | 166.2 | 125.3 | 98.3 | 433 | 4 | 72.6 |
+| hot | LFM2.5-2.6B | T07_latest_resume | 1 | 0% | PASS | 24.8 | 216.1 | 284.8 | 215.6 | 168.2 | 808 | 3 | 72.6 |
+| hot | LFM2.5-2.6B | T08_count_invoices | 1 | 0% | FAIL | 55.8 | 493.8 | 648.3 | 492.6 | 380.1 | 1950 | 4 | 72.7 |
+| hot | LFM2.5-2.6B | T09_cafe_receipts | 1 | 0% | PASS | 49.4 | 428.4 | 565.0 | 427.4 | 333.5 | 1670 | 6 | 72.7 |
+| hot | LFM2.5-2.6B | T10_dedupe_photos | 1 | 0% | PASS | 62.1 | 545.4 | 710.5 | 537.3 | 433.3 | 2182 | 6 | 72.9 |
+| hot | Granite-4.0-H-Micro | T01_march_invoices | 1 | 0% | FAIL | 18.9 | 190.5 | 242.8 | 192.3 | 154.4 | 353 | 4 | 71.6 |
+| hot | Granite-4.0-H-Micro | T02_sort_by_type | 1 | 0% | PASS | 9.9 | 101.8 | 129.3 | 102.8 | 83.5 | 236 | 2 | 73.8 |
+| hot | Granite-4.0-H-Micro | T03_bill_amount | 1 | 0% | PASS | 3.2 | 31.6 | 40.5 | 31.9 | 29.3 | 56 | 3 | 74.1 |
+| hot | Granite-4.0-H-Micro | T04_make_structure | 1 | 0% | PASS | 6.5 | 68.2 | 86.1 | 68.8 | 57.1 | 151 | 2 | 74.7 |
+| hot | Granite-4.0-H-Micro | T05_photo_rename | 1 | 0% | FAIL | 6.0 | 63.3 | 80.0 | 63.8 | 50.1 | 127 | 3 | 74.8 |
+| hot | Granite-4.0-H-Micro | T06_action_items | 1 | 0% | PASS | 6.1 | 61.0 | 77.8 | 61.6 | 49.8 | 123 | 3 | 75.0 |
+| hot | Granite-4.0-H-Micro | T07_latest_resume | 1 | 0% | FAIL | 11.4 | 110.0 | 141.5 | 111.1 | 91.2 | 228 | 7 | 74.9 |
+| hot | Granite-4.0-H-Micro | T08_count_invoices | 1 | 0% | FAIL | 3.2 | 32.7 | 41.5 | 33.0 | 27.9 | 59 | 3 | 74.8 |
+| hot | Granite-4.0-H-Micro | T09_cafe_receipts | 1 | 0% | FAIL | 12.4 | 117.1 | 151.3 | 118.2 | 97.3 | 250 | 7 | 74.8 |
+| hot | Granite-4.0-H-Micro | T10_dedupe_photos | 1 | 0% | FAIL | 12.0 | 96.6 | 124.6 | 92.4 | 92.5 | 222 | 9 | 74.3 |
+| hot | Qwen3.5-4B | T01_march_invoices | 1 | 0% | PASS | 100.9 | 998.9 | 1278.3 | 979.8 | 738.9 | 1683 | 5 | 74.0 |
+| hot | Qwen3.5-4B | T02_sort_by_type | 1 | 0% | PASS | 34.5 | 289.8 | 385.4 | 283.2 | 214.7 | 504 | 3 | 73.0 |
+| hot | Qwen3.5-4B | T03_bill_amount | 1 | 0% | PASS | 5.8 | 47.3 | 63.4 | 46.1 | 35.0 | 72 | 3 | 72.3 |
+| hot | Qwen3.5-4B | T04_make_structure | 1 | 0% | PASS | 13.2 | 110.6 | 147.2 | 108.0 | 83.7 | 207 | 2 | 72.4 |
+| hot | Qwen3.5-4B | T05_photo_rename | 1 | 0% | PASS | 37.3 | 314.8 | 418.0 | 307.7 | 229.0 | 551 | 4 | 72.3 |
+| hot | Qwen3.5-4B | T06_action_items | 1 | 0% | PASS | 14.1 | 119.1 | 158.0 | 116.4 | 89.9 | 208 | 3 | 72.3 |
+| hot | Qwen3.5-4B | T07_latest_resume | 1 | 0% | FAIL | 141.6 | 1231.3 | 1623.1 | 1204.2 | 898.4 | 2132 | 20 | 72.8 |
+| hot | Qwen3.5-4B | T08_count_invoices | 1 | 0% | FAIL | 35.0 | 302.0 | 398.8 | 295.3 | 220.3 | 491 | 4 | 72.7 |
+| hot | Qwen3.5-4B | T09_cafe_receipts | 1 | 0% | FAIL | 52.7 | 463.0 | 608.7 | 452.9 | 337.4 | 808 | 6 | 72.6 |
+| hot | Qwen3.5-4B | T10_dedupe_photos | 1 | 0% | PASS | 64.6 | 565.6 | 739.0 | 547.8 | 418.2 | 984 | 5 | 72.9 |
+| hot | Gemma 4 E2B | T01_march_invoices | 1 | 0% | FAIL | 113.8 | 1104.3 | 1419.4 | 1107.2 | 853.4 | 4447 | 6 | 73.4 |
+| hot | Gemma 4 E2B | T02_sort_by_type | 1 | 37% | PASS | 112.8 | 902.3 | 1254.3 | 945.1 | 726.4 | 3981 | 11 | 72.1 |
+| hot | Gemma 4 E2B | T03_bill_amount | 1 | 0% | PASS | 13.8 | 116.7 | 154.7 | 117.0 | 91.1 | 474 | 3 | 72.2 |
+| hot | Gemma 4 E2B | T04_make_structure | 1 | 0% | PASS | 25.8 | 216.0 | 287.4 | 216.7 | 170.0 | 911 | 6 | 72.2 |
+| hot | Gemma 4 E2B | T05_photo_rename | 1 | 0% | PASS | 63.8 | 544.8 | 721.5 | 546.5 | 423.4 | 2296 | 5 | 72.2 |
+| hot | Gemma 4 E2B | T06_action_items | 1 | 0% | PASS | 28.9 | 245.5 | 325.6 | 246.2 | 191.7 | 1035 | 3 | 72.3 |
+| hot | Gemma 4 E2B | T07_latest_resume | 1 | 0% | PASS | 49.7 | 420.4 | 557.9 | 421.7 | 326.8 | 1777 | 6 | 72.1 |
+| hot | Gemma 4 E2B | T08_count_invoices | 1 | 0% | FAIL | 86.4 | 738.8 | 978.0 | 741.0 | 573.0 | 3154 | 8 | 72.2 |
+| hot | Gemma 4 E2B | T09_cafe_receipts | 1 | 0% | FAIL | 116.7 | 1002.3 | 1325.2 | 1005.3 | 780.8 | 4248 | 11 | 72.4 |
+| hot | Gemma 4 E2B | T10_dedupe_photos | 1 | 0% | FAIL | 126.3 | 1062.2 | 1405.6 | 1059.3 | 835.0 | 4596 | 10 | 72.3 |
 
 ## Thermal: paired cool vs. heat-soaked (same model, task, repeat)
 
@@ -374,18 +408,18 @@ Per (model, condition), over all attempts that have energy. J/success = total Δ
 
 | model | pairs | median energy ratio hot/cool | median latency ratio hot/cool | total energy cool → hot (J, cPSTR) |
 |---|---|---|---|---|
-| LFM2.5-2.6B | 20 | 0.96 | 1.04 | 9376 → 7251 |
-| Granite-4.0-H-Micro | 20 | 0.65 | 1.24 | 2695 → 1730 |
-| Qwen3.5-4B | 20 | 0.94 | 1.07 | 10766 → 8781 |
-| Gemma 4 E2B | 20 | 0.96 | 1.04 | 14878 → 12607 |
+| LFM2.5-2.6B | 20 | 0.97 | 1.04 | 9423 → 7352 |
+| Granite-4.0-H-Micro | 20 | 0.65 | 1.24 | 2703 → 1752 |
+| Qwen3.5-4B | 20 | 0.95 | 1.07 | 10822 → 8906 |
+| Gemma 4 E2B | 20 | 0.97 | 1.04 | 14964 → 12787 |
 Robustness: only pairs with the display off on both sides (39 pairs), so no display correction is involved:
 
 | model | pairs | median energy ratio hot/cool | median latency ratio hot/cool | total energy cool → hot (J) | total ratio | total ratio, tasks with cool energy > median |
 |---|---|---|---|---|---|---|
-| LFM2.5-2.6B | 10 | 0.98 | 1.03 | 4588 → 3615 | 0.79 | 0.74 |
-| Granite-4.0-H-Micro | 10 | 0.66 | 1.27 | 1335 → 862 | 0.65 | 0.63 |
-| Qwen3.5-4B | 10 | 0.99 | 1.08 | 5271 → 4379 | 0.83 | 0.82 |
-| Gemma 4 E2B | 9 | 0.98 | 1.04 | 6283 → 5372 | 0.86 | 0.81 |
+| LFM2.5-2.6B | 10 | 0.98 | 1.03 | 4634 → 3666 | 0.79 | 0.75 |
+| Granite-4.0-H-Micro | 10 | 0.66 | 1.27 | 1343 → 873 | 0.65 | 0.64 |
+| Qwen3.5-4B | 10 | 0.99 | 1.08 | 5327 → 4442 | 0.83 | 0.82 |
+| Gemma 4 E2B | 9 | 0.98 | 1.04 | 6355 → 5451 | 0.86 | 0.82 |
 
 ## Figures
 
