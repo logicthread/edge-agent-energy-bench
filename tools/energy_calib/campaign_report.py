@@ -91,7 +91,8 @@ def direct_labels(ax, pts, log=False):
             x = math.exp(sum(math.log(a) for a, _ in v) / len(v)); y = math.exp(sum(math.log(b) for _, b in v) / len(v))
         else:
             x = sum(a for a, _ in v) / len(v); y = sum(b for _, b in v) / len(v)
-        ax.annotate(MODEL[m][0], (x, y), textcoords="offset points", xytext=(0, -16), ha="center", fontsize=7.5, color=INK,
+        xmax = max(a for a, _ in v)  # label to the right of the model's right-most point, at its centre height
+        ax.annotate(MODEL[m][0], (xmax, y), textcoords="offset points", xytext=(10, 0), ha="left", va="center", fontsize=7.5, color=INK,
                     bbox=dict(boxstyle="round,pad=0.15", fc=SURF, ec="none", alpha=0.85))
 
 
@@ -114,6 +115,24 @@ def sem(xs):
         return NAN
     m = sum(xs) / len(xs)
     return math.sqrt(sum((x - m) ** 2 for x in xs) / (len(xs) - 1) / len(xs))
+
+
+def soak_chunks(d, P0, lag=2.7):
+    """Per sustained-load decode chunk: (ms/token, mJ/token above P0), PSTR averaged over the chunk (lag-shifted)."""
+    pts = []
+    for base in ("soak1_lfm_tg", "soak3_lfm_tg"):
+        tp, jp = os.path.join(d, "B_soak", base + "_energy.txt"), os.path.join(d, "B_soak", base + ".jsonl")
+        if not (os.path.exists(tp) and os.path.exists(jp)):
+            continue
+        ts = [s for s in A.load_json_lines(tp, "TS") if "_epoch" in s and s["_pstr"] is not None]
+        for c in (json.loads(l) for l in open(jp)):
+            if "avg_ts" not in c:
+                continue
+            p = [s["_pstr"] for s in ts if c["t_start_epoch"] + lag + 1 <= s["_epoch"] <= c["t_end_epoch"] + lag]
+            if p:
+                pw = sum(p) / len(p)
+                pts.append((1e3 / c["avg_ts"], 1e3 * (pw - P0) / c["avg_ts"]))
+    return pts
 
 
 # ---------------------------------------------------------------- bench
@@ -208,7 +227,7 @@ def integrate(tr, t0, t1, chans):
     if dur == 0:
         return None
     span = t1 - t0
-    return {"E_io": Esum, "dE_io": Esum - tr["idle_sum"] * dur, "E_pstr": Ep, "dE_pstr": Ep - tr["idle_pstr"] * span,
+    return {"span": span, "E_io": Esum, "dE_io": Esum - tr["idle_sum"] * dur, "E_pstr": Ep, "dE_pstr": Ep - tr["idle_pstr"] * span,
             "dE_dram": E.get("DRAM", 0) - tr["idleW"].get("DRAM", 0) * dur,
             "dE_gpu": E.get("GPU", 0) - tr["idleW"].get("GPU", 0) * dur,
             "tmax": sum(tmax) / len(tmax) if tmax else NAN, "cover_s": dur}
@@ -252,6 +271,15 @@ def main():
     br = bench_rows(d)
     cals = [r for r in br if r.get("kind") == "_cal"]
     rows = [r for r in br if r.get("kind") != "_cal"]
+    # Common energy floor: median idle PSTR over cool bench traces (8 s idle before each command). Subtracting ONE floor
+    # (instead of each trace's own idle) keeps the extra leakage of a hot chip in the hot numbers, while still removing
+    # the display/system floor. Columns "c..." use it; "Δ" = own-idle; "raw" = no subtraction.
+    idles = sorted((r["J_pstr"] - r["dJ_pstr"]) * r["tps"] for r in rows if not r["hot"])
+    P0 = idles[len(idles) // 2] if idles else NAN
+    for r in rows:
+        r["cJ_pstr"] = r["J_pstr"] - P0 / r["tps"]
+    md.append(f"**Common floor P0 = {P0:.2f} W** (median idle PSTR of {len(idles)} cool bench traces; display at max brightness). "
+              "Charts use energy above P0 (\"cPSTR\"). Tables also give raw and own-idle Δ.\n")
 
     # --- calibration repeatability
     if cals:
@@ -281,21 +309,27 @@ def main():
             if not rs:
                 continue
             md.append(f"## {title}: per run\n")
-            md.append("| run | model | tok/s | ms/tok | ΔmJ/tok PSTR | ΔmJ/tok IOReport Σ | ΔmJ/tok DRAM | DRAM share | GPU share | mean Tmax °C | max thermal state |")
-            md.append("|---|---|---|---|---|---|---|---|---|---|---|")
+            md.append("| run | model | tok/s | ms/tok | mJ/tok PSTR raw | mJ/tok cPSTR | ΔmJ/tok PSTR (own idle) | ΔmJ/tok IOReport Σ | ΔmJ/tok DRAM | DRAM share | GPU share | W PSTR | W GPU | mean Tmax °C | max thermal state |")
+            md.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
             for r in rs:
-                md.append(f"| {r['run']} | {MODEL[r['m']][0]} | {r['tps']:.1f} | {1e3/r['tps']:.2f} | {1e3*r['dJ_pstr']:.2f} | {1e3*r['dJ_sum']:.2f} | "
-                          f"{1e3*r['dJ_dram']:.2f} | {100*r['dram_share']:.0f}% | {100*r['gpu_share']:.0f}% | {r['tmax']:.1f} | {r['therm']} |")
+                md.append(f"| {r['run']} | {MODEL[r['m']][0]} | {r['tps']:.1f} | {1e3/r['tps']:.2f} | {1e3*r['J_pstr']:.1f} | {1e3*r['cJ_pstr']:.1f} | {1e3*r['dJ_pstr']:.1f} | {1e3*r['dJ_sum']:.1f} | "
+                          f"{1e3*r['dJ_dram']:.1f} | {100*r['dram_share']:.0f}% | {100*r['gpu_share']:.0f}% | {r['W_pstr']:.1f} | {r['W_gpu']:.1f} | {r['tmax']:.1f} | {r['therm']} |")
             md.append("")
 
         # decode: energy vs latency per token
         f, ax = fig()
         tg = [r for r in rows if r["kind"] == "tg"]
         for r in tg:
-            ax.plot(1e3 / r["tps"], 1e3 * r["dJ_pstr"], **mstyle(r["m"], r["hot"]))
-        style(ax, "Decode: energy per token vs. latency per token", "latency (ms per token)", "energy (mJ per token, ΔPSTR)")
+            ax.plot(1e3 / r["tps"], 1e3 * r["cJ_pstr"], **mstyle(r["m"], r["hot"]))
+        soak_pts = soak_chunks(d, P0)
+        for x_, y_ in soak_pts:
+            ax.plot(x_, y_, marker="o", color=MODEL["LFM2.5-2.6B-QAD-Q4_0"][1], markerfacecolor="none", markersize=4, alpha=0.45, linestyle="")
+        if soak_pts:
+            ax.annotate("LFM2.5 sustained soak\n(throttled, per 5-rep chunk)", (sum(a for a, _ in soak_pts) / len(soak_pts), min(b for _, b in soak_pts)),
+                        textcoords="offset points", xytext=(0, -26), ha="center", fontsize=7, color=INK2)
+        style(ax, "Decode: energy per token vs. latency per token", "latency (ms per token)", "energy (mJ per token above cool-idle floor, cPSTR)")
         ax.set_ylim(0, None); ax.set_xlim(0, None); headroom(ax)
-        direct_labels(ax, [(r["m"], 1e3 / r["tps"], 1e3 * r["dJ_pstr"]) for r in tg])
+        direct_labels(ax, [(r["m"], 1e3 / r["tps"], 1e3 * r["cJ_pstr"]) for r in tg])
         cond_legend(ax)
         save(f, d, "decode_energy_vs_latency.png", figs)
 
@@ -316,7 +350,7 @@ def main():
                            label=name if x == 0 else None)
                     b += v
                 ax.plot(x, 1e3 * mean("dJ_pstr"), marker="_", color=INK, markersize=22, markeredgewidth=2,
-                        label="system ΔPSTR" if x == 0 else None, linestyle="")
+                        label="system ΔPSTR (own idle)" if x == 0 else None, linestyle="")
                 labels.append((x, f"{MODEL[m][0]}\n{'hot' if hot else 'cool'} (n={len(rs)})"))
                 x += 1
             x += 0.5
@@ -329,12 +363,12 @@ def main():
         f, ax = fig()
         for r in [r for r in rows if r["kind"] in ("pp", "pp2048")]:
             st = mstyle(r["m"], r["hot"])
-            ax.plot(r["ntok"], 1e3 * r["dJ_pstr"], **st)
+            ax.plot(r["ntok"], 1e3 * r["cJ_pstr"], **st)
         ax.set_xscale("log", base=2)
         ax.set_xticks([512, 2048], ["512", "2048"])
-        style(ax, "Prefill energy per prompt token vs. prompt length", "prompt tokens (log2)", "mJ per token (ΔPSTR)")
+        style(ax, "Prefill energy per prompt token vs. prompt length", "prompt tokens (log2)", "mJ per token (cPSTR)")
         ax.set_ylim(0, None); headroom(ax)
-        direct_labels(ax, [(r["m"], 2048, 1e3 * r["dJ_pstr"]) for r in rows if r["kind"] == "pp2048"])
+        direct_labels(ax, [(r["m"], 2048, 1e3 * r["cJ_pstr"]) for r in rows if r["kind"] == "pp2048"])
         cond_legend(ax)
         save(f, d, "prefill_j_per_token.png", figs)
 
@@ -388,6 +422,8 @@ def main():
             chans = A.nonoverlap(ph[0]["joules"].keys())
             break
     tr = task_rows(d, chans) if chans else []
+    for r in tr:
+        r["cE_pstr"] = r["E_pstr"] - P0 * r["span"]
     if tr:
         md.append("## Agent tasks: energy per task, energy per success\n")
         rep = {os.path.basename(k): v for k, v in A.REPAIRS.items() if "_tasks_" in k}
@@ -395,8 +431,8 @@ def main():
                   "Gaps left by dropped lines are filled with the mean of the neighbouring samples.\n")
         md.append("Per (model, condition), over all attempts that have energy. J/success = total ΔE / number of successes "
                   "(the headline metric). Latency = wall time per task attempt.\n")
-        md.append("| model | cond | attempts | success | mean ΔJ/task PSTR | mean ΔJ/task IOReport Σ | J/success PSTR | mean latency s | J per output token (PSTR) | mean Tmax °C | success 95% CI |")
-        md.append("|---|---|---|---|---|---|---|---|---|---|---|")
+        md.append("| model | cond | attempts | success | mean J/task cPSTR | mean J/task raw PSTR | mean ΔJ/task PSTR (own idle) | mean ΔJ/task IOReport Σ | J/success cPSTR | mean latency s | J per output token (cPSTR) | mean Tmax °C | success 95% CI |")
+        md.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         agg = []
         for m in MODEL:
             for cond in ("cool", "hot"):
@@ -404,23 +440,24 @@ def main():
                 if not rs:
                     continue
                 n, s = len(rs), sum(r["success"] for r in rs)
-                Ep = sum(r["dE_pstr"] for r in rs)
+                Ep = sum(r["cE_pstr"] for r in rs)
                 a = {"m": m, "cond": cond, "n": n, "succ": s, "rate": s / n, "mJ": Ep / n, "mJio": sum(r["dE_io"] for r in rs) / n,
                      "Jsucc": Ep / s if s else NAN, "lat": sum(r["wall_s"] for r in rs) / n,
                      "Jtok": Ep / max(1, sum(r["ctoks"] for r in rs)),
-                     "ci": wilson(s, n), "mJ_sem": sem([r["dE_pstr"] for r in rs]),
+                     "ci": wilson(s, n), "mJ_sem": sem([r["cE_pstr"] for r in rs]),
+                     "mJraw": sum(r["E_pstr"] for r in rs) / n, "mJd": sum(r["dE_pstr"] for r in rs) / n,
                      "tmax": sum(r["tmax"] for r in rs if not math.isnan(r["tmax"])) / max(1, sum(not math.isnan(r["tmax"]) for r in rs))}
                 agg.append(a)
                 js = f"{a['Jsucc']:.1f}" if s else "—"
-                md.append(f"| {MODEL[m][0]} | {cond} | {n} | {s}/{n} ({100*a['rate']:.0f}%) | {a['mJ']:.1f} | {a['mJio']:.1f} | "
+                md.append(f"| {MODEL[m][0]} | {cond} | {n} | {s}/{n} ({100*a['rate']:.0f}%) | {a['mJ']:.1f} | {a['mJraw']:.1f} | {a['mJd']:.1f} | {a['mJio']:.1f} | "
                           f"{js} | {a['lat']:.1f} | {1e3*a['Jtok']:.1f} mJ | {a['tmax']:.1f} | {100*a['ci'][0]:.0f}–{100*a['ci'][1]:.0f}% |")
         md.append("")
         md.append("### Per attempt\n")
-        md.append("| cond | model | task | rep | success | wall s | ΔE PSTR J | ΔE IOReport J | out tokens | steps | Tmax °C |")
-        md.append("|---|---|---|---|---|---|---|---|---|---|---|")
+        md.append("| cond | model | task | rep | success | wall s | E cPSTR J | E raw PSTR J | ΔE PSTR J (own idle) | ΔE IOReport J | out tokens | steps | Tmax °C |")
+        md.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for r in tr:
             md.append(f"| {r['cond']} | {MODEL[r['model']][0]} | {r['task']} | {r['repeat']} | {'PASS' if r['success'] else 'FAIL'} | "
-                      f"{r['wall_s']:.1f} | {r['dE_pstr']:.1f} | {r['dE_io']:.1f} | {r['ctoks']} | {r['steps']} | {r['tmax']:.1f} |")
+                      f"{r['wall_s']:.1f} | {r['cE_pstr']:.1f} | {r['E_pstr']:.1f} | {r['dE_pstr']:.1f} | {r['dE_io']:.1f} | {r['ctoks']} | {r['steps']} | {r['tmax']:.1f} |")
         md.append("")
 
         # energy vs latency per attempt
@@ -429,12 +466,12 @@ def main():
             st = mstyle(r["model"], r["hot"])
             if not r["success"]:
                 st.update(markersize=5, alpha=0.55)
-            ax.plot(r["wall_s"], r["dE_pstr"], **st)
+            ax.plot(r["wall_s"], r["cE_pstr"], **st)
         ax.set_xscale("log"); ax.set_yscale("log")
         from matplotlib.lines import Line2D
         cond_legend(ax, [Line2D([], [], marker="o", color=INK2, linestyle="", markersize=4.5, alpha=0.55, label="failed attempt (small)")])
-        style(ax, "Agent tasks: energy vs. latency, per attempt", "task wall time (s, log)", "task energy (J, ΔPSTR, log)")
-        direct_labels(ax, [(r["model"], r["wall_s"], r["dE_pstr"]) for r in tr if r["dE_pstr"] > 0], log=True)
+        style(ax, "Agent tasks: energy vs. latency, per attempt", "task wall time (s, log)", "task energy (J above cool-idle floor, cPSTR, log)")
+        direct_labels(ax, [(r["model"], r["wall_s"], r["cE_pstr"]) for r in tr if r["cE_pstr"] > 0], log=True)
         save(f, d, "tasks_energy_vs_latency.png", figs)
 
         # energy vs accuracy (success rate vs mean J/task)
@@ -450,7 +487,7 @@ def main():
             off = [(-8, 8), (8, -12), (8, 8), (-8, -12)][k]
             ax.annotate(f"{MODEL[a['m']][0]} ({a['cond']})", (a["mJ"], 100 * a["rate"]), textcoords="offset points",
                         xytext=off, ha="right" if off[0] < 0 else "left", fontsize=7.5, color=INK)
-        style(ax, "Agent tasks: success rate vs. mean energy per task (bars: 95% CI)", "mean energy per task attempt (J, ΔPSTR; ±1.96 SEM)", "success rate (%; Wilson 95% CI)")
+        style(ax, "Agent tasks: success rate vs. mean energy per task (bars: 95% CI)", "mean energy per task attempt (J, cPSTR; ±1.96 SEM)", "success rate (%; Wilson 95% CI)")
         ax.set_ylim(0, 105); ax.set_xlim(0, None)
         cond_legend(ax)
         save(f, d, "tasks_accuracy_vs_energy.png", figs)
@@ -472,7 +509,7 @@ def main():
                 x += 1
             x += 0.5
         ax.set_xticks([a for a, _ in ticks], [b for _, b in ticks], fontsize=7)
-        style(ax, "Energy per successful task (headline metric)", "", "J per success (ΔPSTR)")
+        style(ax, "Energy per successful task (headline metric)", "", "J per success (cPSTR)")
         save(f, d, "tasks_j_per_success.png", figs)
 
         # energy per task heatmap (model x task), cool, mean over repeats
@@ -486,7 +523,7 @@ def main():
                 row, srow = [], []
                 for t in tasks:
                     rs = [r for r in tr if r["model"] == m and r["task"] == t and r["cond"] == cond]
-                    row.append(sum(r["dE_pstr"] for r in rs) / len(rs) if rs else NAN)
+                    row.append(sum(r["cE_pstr"] for r in rs) / len(rs) if rs else NAN)
                     srow.append(f"{sum(r['success'] for r in rs)}/{len(rs)}" if rs else "")
                 grid.append(row); succ.append(srow)
             f, ax = fig(9.5, 0.6 * len(ms) + 2.2)
@@ -502,7 +539,7 @@ def main():
                                 color="#ffffff" if frac > 0.5 else INK)
             ax.set_yticks(range(len(ms)), [MODEL[m][0] for m in ms], fontsize=8)
             ax.set_xticks(range(len(tasks)), [t.split("_")[0] for t in tasks], fontsize=8)
-            ax.set_title(f"Energy per task ({cond}), mean ΔJ PSTR; cell = J and successes/attempts", loc="left", fontsize=10, color=INK, fontweight="bold")
+            ax.set_title(f"Energy per task ({cond}), mean J cPSTR; cell = J and successes/attempts", loc="left", fontsize=10, color=INK, fontweight="bold")
             f.colorbar(im, ax=ax, label="J per task attempt").outline.set_visible(False)
             save(f, d, f"tasks_energy_heatmap_{cond}.png", figs)
 
@@ -513,12 +550,12 @@ def main():
                 bt = [r for r in rows if r["kind"] == "tg" and r["m"] == a["m"] and r["hot"] == (a["cond"] == "hot")]
                 if not bt:
                     continue
-                b = sum(r["dJ_pstr"] for r in bt) / len(bt)
+                b = sum(r["cJ_pstr"] for r in bt) / len(bt)
                 ax.plot(1e3 * b, 1e3 * a["Jtok"], **mstyle(a["m"], a["cond"] == "hot"))
             lim = ax.get_xlim()[1]
             ax.plot([0, lim * 4], [0, lim * 4], color=INK2, linewidth=0.8)
             ax.annotate("y = x", (lim * 0.85, lim * 0.85), fontsize=7, color=INK2)
-            style(ax, "Energy per generated token: agent tasks vs. pure decode", "pure decode benchmark (mJ/token, ΔPSTR)",
+            style(ax, "Energy per generated token: agent tasks vs. pure decode", "pure decode benchmark (mJ/token, cPSTR)",
                   "agent task energy / output tokens (mJ/token)")
             ax.set_xlim(0, None); ax.set_ylim(0, None)
             cond_legend(ax)
