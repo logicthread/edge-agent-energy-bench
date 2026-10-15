@@ -97,6 +97,38 @@ static double smc_pstr() {
   float f; memcpy(&f, out.bytes, 4); return f;
 }
 
+// Generic SMC reads (added 2026-10-15 for thermal profiling): temperatures are 'flt ' keys starting with 'T'.
+static std::string fcc_str(uint32_t k) { char c[5] = {(char)(k >> 24), (char)(k >> 16), (char)(k >> 8), (char)k, 0}; return c; }
+static double smc_flt(uint32_t key) {
+  SMCParam in = {}, out = {}; in.key = key; in.data8 = 9;
+  if (!smc_call(&in, &out) || out.keyInfo.dataType != fcc("flt ") || out.keyInfo.dataSize != 4) return NAN;
+  SMCParam in2 = {}, out2 = {}; in2.key = key; in2.keyInfo.dataSize = 4; in2.data8 = 5;
+  if (!smc_call(&in2, &out2)) return NAN;
+  float f; memcpy(&f, out2.bytes, 4); return f;
+}
+static std::vector<uint32_t> smc_all_keys() {
+  std::vector<uint32_t> keys;
+  SMCParam in = {}, out = {}; in.key = fcc("#KEY"); in.keyInfo.dataSize = 4; in.data8 = 5;
+  if (!smc_call(&in, &out)) return keys;
+  uint32_t n = ((uint32_t)out.bytes[0] << 24) | ((uint32_t)out.bytes[1] << 16) | ((uint32_t)out.bytes[2] << 8) | out.bytes[3];
+  for (uint32_t i = 0; i < n; i++) {
+    SMCParam a = {}, b = {}; a.data8 = 8; a.data32 = i;
+    if (smc_call(&a, &b)) keys.push_back(b.key);
+  }
+  return keys;
+}
+// Temperature keys to log, from env CALIB_TKEYS="Tp01,Tg05,..." (chosen with `calib smckeys`).
+static std::vector<uint32_t> gTKeys;
+static void tkeys_init() {
+  const char *e = getenv("CALIB_TKEYS"); if (!e) return;
+  for (NSString *k in [@(e) componentsSeparatedByString:@","]) if (k.length == 4) gTKeys.push_back(fcc(k.UTF8String));
+}
+static void temps(double *tmax, double *tmean) {
+  double mx = NAN, sum = 0; int n = 0;
+  for (uint32_t k : gTKeys) { double v = smc_flt(k); if (std::isnan(v)) continue; sum += v; n++; if (std::isnan(mx) || v > mx) mx = v; }
+  *tmax = mx; *tmean = n ? sum / n : NAN;
+}
+
 // ---------------- Metal kernels ----------------
 static const char *kSrc = R"MSL(
 #include <metal_stdlib>
@@ -214,6 +246,17 @@ int main(int argc, const char **argv) {
     if (!smc) fprintf(stderr, "warning: SMC PSTR unavailable\n");
     std::string mode = argc > 1 ? argv[1] : "calib";
 
+    tkeys_init();
+    if (mode == "smckeys") {  // list all float temperature-like keys with current values
+      for (uint32_t k : smc_all_keys()) { std::string n = fcc_str(k); if (n[0] != 'T') continue;
+        double v = smc_flt(k); if (!std::isnan(v)) printf("%s %.2f\n", n.c_str(), v); }
+      return 0;
+    }
+    if (mode == "therm") {  // one line: thermal state, tmax, tmean, PSTR
+      double tmx, tmn; temps(&tmx, &tmn);
+      printf("therm=%ld tmax=%.2f tmean=%.2f pstr=%.2f\n", (long)NSProcessInfo.processInfo.thermalState, tmx, tmn, smc_pstr());
+      return 0;
+    }
     if (mode == "run") {
       if (argc < 3) { fprintf(stderr, "usage: calib run \"<cmd>\"\n"); return 2; }
       Result idle = run_phase(Work{"idle"}, 8);
@@ -232,6 +275,11 @@ int main(int argc, const char **argv) {
         NSMutableDictionary *ts = [NSMutableDictionary dictionary];
         for (NSString *k in jj) if (is_top_level(k)) ts[k] = @([jj[k] doubleValue] / dt);
         ts[@"_t"] = @(-[t0 timeIntervalSinceNow]); ts[@"_dt"] = @(dt); ts[@"_pstr"] = std::isnan(p) ? (id)[NSNull null] : @(p);
+        // added 2026-10-15: wall-clock for aligning with harness task times; macOS thermal state; SMC temps
+        ts[@"_epoch"] = @([[NSDate date] timeIntervalSince1970]);
+        ts[@"_therm"] = @((long)NSProcessInfo.processInfo.thermalState);
+        double tmx, tmn; temps(&tmx, &tmn);
+        ts[@"_tmax"] = std::isnan(tmx) ? (id)[NSNull null] : @(tmx); ts[@"_tmean"] = std::isnan(tmn) ? (id)[NSNull null] : @(tmn);
         NSData *d = [NSJSONSerialization dataWithJSONObject:ts options:0 error:nil];
         printf("TS %s\n", [[NSString alloc] initWithData:d encoding:NSUTF8StringEncoding].UTF8String);
       }

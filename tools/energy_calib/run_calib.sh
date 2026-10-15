@@ -16,6 +16,8 @@ BENCH="$ROOT/third_party/llama-b11146/llama-b11146/llama-bench"
 for m in LFM2.5-2.6B-QAD-Q4_0 granite-4.0-h-micro-Q4_0 Qwen3.5-4B-Q4_K_M gemma-4-E2B_q4_0-it; do
   ./calib run "$BENCH -m $ROOT/models/$m.gguf -ngl 99 -p 0 -n 256 -r 3 -o json > $OUT/${m}_tg.json 2>>$OUT/llama-bench.stderr.log" | tee "$OUT/${m}_tg_energy.txt"
   ./calib run "$BENCH -m $ROOT/models/$m.gguf -ngl 99 -p 512 -n 0 -r 3 -o json > $OUT/${m}_pp.json 2>>$OUT/llama-bench.stderr.log" | tee "$OUT/${m}_pp_energy.txt"
+  # longer prefill (D-056): pp512 windows were too short for a stable PSTR reading on fast models
+  ./calib run "$BENCH -m $ROOT/models/$m.gguf -ngl 99 -p 2048 -n 0 -r 3 -o json > $OUT/${m}_pp2048.json 2>>$OUT/llama-bench.stderr.log" | tee "$OUT/${m}_pp2048_energy.txt"
 done
 # thermal-throttle check (fanless Air): repeat decode of the first model at the end
 m=LFM2.5-2.6B-QAD-Q4_0

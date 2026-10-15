@@ -13,6 +13,7 @@ import os
 import platform
 import subprocess
 import sys
+import time
 
 from harness.agents.loop import run_attempt
 from harness.core.config import REPO, load_models
@@ -87,14 +88,16 @@ def main(argv=None):
         try:
             for t, r in todo:
                 sampler = RssSampler(be.pid()).start()
+                t_start = time.time()  # epoch, to cut this attempt out of an external energy trace
                 res = run_attempt(be, t, m["gen"], a.max_steps, sandbox_dir=os.path.join(REPO, "results", "sandboxes"))
+                t_end = time.time()
                 peak = sampler.stop()
                 rec = {"run_id": run_id, "git_commit": commit, "timestamp": dt.datetime.now().isoformat(timespec="seconds"),
                        "device": dev, **be.info(), "model_id": m["id"], "family": m["family"], "repo": m["repo"],
                        "revision": m.get("revision"), "file": m.get("file"), "file_bytes": m.get("bytes"),
                        "sha256": m.get("sha256"), "quant": m["quant"], "track": m["track"], "ctx": m["ctx"],
                        "gen": m["gen"], "max_steps": a.max_steps, "repeat": r, "server_peak_rss_gib": peak,
-                       "energy": None, **res}
+                       "energy": None, "t_start_epoch": t_start, "t_end_epoch": t_end, **res}
                 with open(path, "a") as f:
                     f.write(json.dumps(rec) + "\n")
                 mark = "PASS" if res["success"] else f"FAIL ({res['failure']}: {res['check_detail'][:90]})"

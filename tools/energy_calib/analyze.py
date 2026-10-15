@@ -213,7 +213,7 @@ def models(folder, cal, md):
         manifest = {v["file"]: v["bytes"] for v in json.load(open(mp)).values()}
     rows = []
     for m in MODELS:
-        for kind in ("tg", "pp", "tg_rerun"):
+        for kind in ("tg", "pp", "pp2048", "tg_rerun"):
             ep, jp = os.path.join(folder, f"{m}_{kind}_energy.txt"), os.path.join(folder, f"{m}_{kind}.json")
             if not (os.path.exists(ep) and os.path.exists(jp)):
                 continue
@@ -253,7 +253,7 @@ def models(folder, cal, md):
     md.append("Assumption: decode bytes/token ≈ GGUF file size (every weight read once per token; this over-counts the "
               "token-embedding table, which is read sparsely, and ignores KV-cache traffic, negligible at this short context). "
               "Prefill bytes/token ≈ GGUF size / 512 (weights streamed once per 512-token batch).\n")
-    for kind, title in (("tg", "Decode (tg256)"), ("pp", "Prefill (pp512)"), ("tg_rerun", "Decode re-run (thermal check)")):
+    for kind, title in (("tg", "Decode (tg256)"), ("pp", "Prefill (pp512)"), ("pp2048", "Prefill (pp2048)"), ("tg_rerun", "Decode re-run (thermal check)")):
         rs = [r for r in rows if r["kind"] == kind]
         if not rs:
             continue
