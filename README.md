@@ -30,6 +30,9 @@ This repo is the team's shared place for code, raw results, decisions and status
 
 Details, caveats and the plain-language interpretation are in each run's `summary.md`, section 3.
 
+### Dashboard
+All progress and charts in one page: https://claude.ai/artifact/Gn4WRA8FyceWFQp8c61MAK (private until shared). Its data comes from `tools/energy_calib/dashboard_data.py`, and its page source is in `docs/dashboard/`.
+
 ### AC campaign (2026-10-15): start with [`results/2026-10-15_ac_campaign/report.md`](results/2026-10-15_ac_campaign/report.md)
 - **Throttling saves energy on sustained decode.** On the fanless Air, sustained decode drops from ~58 to ~38–42 tok/s while energy per token falls ~40%. Decode is memory-bound, so lower GPU clocks cost little speed.
 - **For agent tasks the effect is smaller.** Heat-soaked runs did *identical* work (120/120 identical outputs). Total task energy fell 16–20% (Granite 35%), concentrated in the long tasks; the median task barely changed. Latency rose 2–8% (Granite 25%).

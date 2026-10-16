@@ -1,0 +1,791 @@
+<style>
+.eb { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); max-width: 82rem; margin-inline: auto; }
+.eb-head { display: grid; gap: var(--cds-gap-sm); }
+.eb-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+.eb-take { margin: 0; max-width: 62ch; color: var(--color-fg); line-height: 1.5; }
+.eb-meta { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+.eb-nav { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); }
+.eb-nav a { color: var(--color-fg-muted); text-decoration: none; }
+.eb-nav a:hover, .eb-nav a:focus-visible { color: var(--color-fg); text-decoration: underline; }
+.eb-kpis { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.eb-kpi { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-xs); align-content: start; }
+.eb-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.eb-kpi-num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.eb-kpi-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.eb-sec { display: grid; gap: var(--cds-gap-md); scroll-margin-top: var(--cds-gap-xl); }
+.eb-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--cds-gap-sm); }
+.eb-sec h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+.eb-sec-note { margin: 0; color: var(--color-fg-muted); max-width: 70ch; line-height: 1.5; }
+.eb-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.eb-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); align-content: start; min-width: 0; }
+.eb-card h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.eb-card p { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; }
+.eb-chart { position: relative; min-height: 18rem; }
+.eb-chart.eb-tall { min-height: 22rem; }
+.eb-chart svg { display: block; overflow: visible; }
+.eb-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.eb-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.eb-legend svg { overflow: visible; }
+.eb-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); max-width: 16rem; z-index: 3; line-height: 1.45; }
+.eb-tip .eb-tip-h { color: var(--cds-text-secondary); }
+.eb-tip b { font-weight: var(--cds-font-weight-medium); }
+.eb-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+.eb-seg button { font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); background: var(--color-panel); color: var(--color-fg-muted); border: 0; cursor: pointer; }
+.eb-seg button + button { border-left: 1px solid var(--color-border-line); }
+.eb-seg button[aria-pressed="true"] { background: var(--color-bg); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.eb-seg button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+.eb-tablewrap { overflow-x: auto; }
+.eb table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.eb th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.eb td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.eb td.num, .eb th.num { text-align: right; }
+.eb-pill { display: inline-block; padding: 0 0.5rem; border-radius: 999px; border: 1px solid currentColor; font-size: var(--cds-font-size-caption); white-space: nowrap; }
+.eb-pill.done { color: var(--color-ok); }
+.eb-pill.pending, .eb-pill.proposed { color: var(--color-warn); }
+.eb-pill.open { color: var(--color-bad); }
+.eb-pill.next { color: var(--color-fg-muted); }
+.eb-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--color-fg-muted); }
+[data-dash-source-state=empty] { color: transparent; }
+[data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+.eb-fail { display: flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: inherit; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.eb-fail::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--color-bad); }
+</style>
+
+<div class="eb">
+  <header class="eb-head" id="top">
+    <h1 class="eb-title">Edge Agent Energy Bench</h1>
+    <p class="eb-take dash-skeleton" id="takeaway">
+      On the fanless M4 Air, heat-soaked runs did identical agent work for
+      <b data-source="pairs" data-field="saving_clean" data-where="campaign=2026-10-16&amp;model=LFM2.5-2.6B">—</b> less energy (LFM2.5, night 2),
+      and LFM2.5 matched Qwen3.5's success at
+      <b data-source="task_summary" data-field="j_per_success" data-where="campaign=2026-10-16&amp;model=LFM2.5-2.6B&amp;cond=cool">—</b> J vs
+      <b data-source="task_summary" data-field="j_per_success" data-where="campaign=2026-10-16&amp;model=Qwen3.5-4B&amp;cond=cool">—</b> J per successful task.
+    </p>
+    <p class="eb-meta">MacBook Air M4 · 16 GB · macOS 15.5 · llama.cpp b11146 Metal · temperature 0 · on AC at 100%. Energy is SMC system power above the cool-idle floor (cPSTR) unless noted. Updated 2026-10-16.</p>
+    <nav class="eb-nav" aria-label="Sections">
+      <a href="#progress">Progress</a><a href="#calibration">Calibration</a><a href="#decode">Decode and prefill</a><a href="#soak">Sustained load</a><a href="#tasks">Agent tasks</a><a href="#thermal">Cool vs. hot</a><a href="#clock">Clock-state anomaly</a><a href="#decisions">Decisions</a>
+    </nav>
+  </header>
+
+  <section class="eb-kpis" aria-label="Headline figures">
+    <div class="eb-kpi">
+      <span class="eb-kpi-label">Calibration runs that pass the DRAM checks</span>
+      <span class="eb-kpi-num dash-skeleton" data-source="kpi" data-field="calib_pass">—</span>
+      <span class="eb-kpi-sub">DRAM <span data-source="kpi" data-field="dram_min">—</span>–<span data-source="kpi" data-field="dram_max">—</span> pJ per byte across runs</span>
+    </div>
+    <div class="eb-kpi">
+      <span class="eb-kpi-label">Agent task attempts with energy</span>
+      <span class="eb-kpi-num dash-skeleton" data-source="kpi" data-field="attempts">—</span>
+      <span class="eb-kpi-sub">4 models × 10 tasks × 3 repeats × cool and hot × 2 nights</span>
+    </div>
+    <div class="eb-kpi">
+      <span class="eb-kpi-label">Energy saved when heat-soaked, LFM2.5 (night 2, clean pairs)</span>
+      <span class="eb-kpi-num dash-skeleton" data-source="pairs" data-field="saving_clean" data-where="campaign=2026-10-16&amp;model=LFM2.5-2.6B">—</span>
+      <span class="eb-kpi-sub">Night 1: <span data-source="pairs" data-field="saving_clean" data-where="campaign=2026-10-15&amp;model=LFM2.5-2.6B">—</span> · same tokens, same outcomes</span>
+    </div>
+    <div class="eb-kpi">
+      <span class="eb-kpi-label">Energy per successful task, LFM2.5 (cool, night 2)</span>
+      <span class="eb-kpi-num dash-skeleton"><span data-source="task_summary" data-field="j_per_success" data-where="campaign=2026-10-16&amp;model=LFM2.5-2.6B&amp;cond=cool">—</span> J</span>
+      <span class="eb-kpi-sub">Success <span data-source="task_summary" data-field="successes" data-where="campaign=2026-10-16&amp;model=LFM2.5-2.6B&amp;cond=cool">—</span> of 30 attempts</span>
+    </div>
+  </section>
+
+  <section class="eb-sec" id="progress">
+    <div class="eb-sec-head"><h2>Progress</h2></div>
+    <p class="eb-sec-note">Where the study stands. Phase 1's gate still needs the energy-boundary decision and an external meter.</p>
+    <div class="eb-card">
+      <div class="eb-tablewrap">
+        <table id="progress-table" data-source="progress" data-row-key="order">
+          <thead><tr><th data-field="order" class="num">#</th><th data-field="step">Step</th><th data-field="state">State</th><th data-field="date">Date</th><th data-field="detail">Detail</th><th data-field="where">Where</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="eb-sec" id="calibration">
+    <div class="eb-sec-head"><h2>Calibration</h2></div>
+    <p class="eb-sec-note">Synthetic DRAM-read and GPU FMA kernels convert the M4's IOReport energy channels into a cost per byte and per FLOP. The constants hold across battery, AC, cool and throttled runs.</p>
+    <div class="eb-card">
+      <h3>Energy constants per calibration run</h3>
+      <p>Each dot is one run. DRAM channel alone; memory subsystem = DRAM + DCS + AMCC; GPU per fp32 FLOP.</p>
+      <div class="eb-legend" id="calib-legend" data-source="calibration"></div>
+      <div class="eb-chart" id="calib-chart" data-source="calibration"></div>
+    </div>
+  </section>
+
+  <section class="eb-sec" id="decode">
+    <div class="eb-sec-head">
+      <h2>Decode and prefill</h2>
+      <div class="eb-seg" role="group" aria-label="Night"><button type="button" id="night-1-a" data-night="2026-10-15">Night 1 · max brightness</button><button type="button" id="night-2-a" data-night="2026-10-16">Night 2 · brightness 0</button></div>
+    </div>
+    <p class="eb-sec-note">llama-bench tg256 and pp2048. Filled marks are cool runs, hollow marks are hot runs after a soak. Decode is memory-bound, so a lower GPU clock costs little speed but saves a lot of energy.</p>
+    <div class="eb-legend" id="model-legend" data-source="bench"></div>
+    <div class="eb-grid">
+      <div class="eb-card">
+        <h3>Decode: energy per token vs. latency per token</h3>
+        <p>Every bench run, plus each 5-rep chunk of the 20-minute LFM2.5 soak (small muted dots).</p>
+        <div class="eb-chart eb-tall" id="decode-scatter" data-source="bench soak"></div>
+      </div>
+      <div class="eb-card">
+        <h3>Where decode energy goes: cool vs. hot</h3>
+        <p>mJ per token by component. Cool = cooldown before each model; hot = after a 10-minute soak. The saving is GPU energy; DRAM energy per token stays put.</p>
+        <div class="eb-legend" id="breakdown-legend" data-source="breakdown"></div>
+        <div class="eb-chart eb-tall" id="breakdown-chart" data-source="breakdown"></div>
+      </div>
+      <div class="eb-card">
+        <h3>Prefill (pp2048): energy per token, cool vs. hot</h3>
+        <p>Same runs as the breakdown. Prefill is compute-bound, so it loses more speed when throttled.</p>
+        <div class="eb-chart" id="prefill-chart" data-source="bench"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="eb-sec" id="soak">
+    <div class="eb-sec-head"><h2>Sustained load</h2></div>
+    <p class="eb-sec-note">20 minutes of continuous LFM2.5 decode. Cool decode runs at ~58 tok/s. Night 2's soak overlaps the unexplained slow window, so part of its drop may not be heat.</p>
+    <div class="eb-legend" id="night-legend" data-source="soak"></div>
+    <div class="eb-grid">
+      <div class="eb-card">
+        <h3>Throughput during the soak</h3>
+        <p>Tokens per second per 5-rep chunk.</p>
+        <div class="eb-chart" id="soak-tps" data-source="soak"></div>
+      </div>
+      <div class="eb-card">
+        <h3>Energy per token during the soak</h3>
+        <p>mJ per token above the cool-idle floor. Cool decode is ~410 mJ per token.</p>
+        <div class="eb-chart" id="soak-mj" data-source="soak"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="eb-sec" id="tasks">
+    <div class="eb-sec-head">
+      <h2>Agent tasks</h2>
+      <div class="eb-seg" role="group" aria-label="Night"><button type="button" id="night-1-b" data-night="2026-10-15">Night 1 · max brightness</button><button type="button" id="night-2-b" data-night="2026-10-16">Night 2 · brightness 0</button></div>
+    </div>
+    <p class="eb-sec-note">10 personal-files tasks with deterministic checkers, 3 repeats per model. At temperature 0 the repeats reproduce every outcome, so this is effectively 10 distinct tasks and the success intervals are wide.</p>
+    <div class="eb-grid">
+      <div class="eb-card">
+        <h3>Success rate vs. mean energy per task</h3>
+        <p>Bars show the Wilson 95% interval on 30 attempts (optimistic: the attempts are not independent).</p>
+        <div class="eb-chart eb-tall" id="acc-energy" data-source="task_ci"></div>
+      </div>
+      <div class="eb-card">
+        <h3>Energy per successful task</h3>
+        <p>The study's headline metric. Total task energy divided by successes.</p>
+        <div class="eb-chart eb-tall" id="jsuccess" data-source="task_summary"></div>
+      </div>
+      <div class="eb-card">
+        <h3>Energy per task attempt, cool</h3>
+        <p>Mean over 3 repeats, in joules. Long tasks dominate total energy.</p>
+        <div class="eb-chart eb-tall" id="heatmap" data-source="heat"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="eb-sec" id="thermal">
+    <div class="eb-sec-head"><h2>Cool vs. heat-soaked, on identical work</h2></div>
+    <p class="eb-sec-note">Every cool attempt is paired with its hot twin (same model, task and repeat). All pairs produced identical output tokens. "Clean" uses repeats 2 and 3, which ran outside night 2's slow window.</p>
+    <div class="eb-grid">
+      <div class="eb-card">
+        <h3>Hot/cool ratios per pair</h3>
+        <p>Below 1 means the hot run used less energy. Ringed points are night 2's first repeat, slowed by the clock-state anomaly.</p>
+        <div class="eb-chart eb-tall" id="pairs-scatter" data-source="pair_points"></div>
+      </div>
+      <div class="eb-card">
+        <h3>Total task energy, hot vs. cool</h3>
+        <p>Sum over pairs. Clean pairs, both nights.</p>
+        <div class="eb-tablewrap">
+          <table id="pairs-table" data-source="pairs" data-row-key="campaign,model">
+            <thead><tr><th data-field="campaign">Night</th><th data-field="model">Model</th><th data-field="pairs_clean" class="num">Pairs</th><th data-field="energy_ratio_clean" class="num">Energy hot/cool</th><th data-field="median_task_ratio_clean" class="num">Median task</th><th data-field="latency_ratio_clean" class="num">Latency hot/cool</th><th data-field="energy_ratio_all" class="num">Energy, all repeats</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="eb-sec" id="clock">
+    <div class="eb-sec-head">
+      <h2>Clock-state anomaly</h2>
+      <div class="eb-seg" role="group" aria-label="Night"><button type="button" id="night-1-c" data-night="2026-10-15">Night 1 · max brightness</button><button type="button" id="night-2-c" data-night="2026-10-16">Night 2 · brightness 0</button></div>
+    </div>
+    <p class="eb-sec-note">Median decode speed per task attempt, over the night. On night 2, from about 01:18 to 02:45, the same work ran 20–25% slower at lower GPU power with no thermal or power event logged. Cause unknown (D-062). Night 1 ran steadily but ~10% below night 2's normal.</p>
+    <div class="eb-card">
+      <div class="eb-chart" id="clock-chart" data-source="attempts"></div>
+    </div>
+  </section>
+
+  <section class="eb-sec" id="decisions">
+    <div class="eb-sec-head"><h2>Decisions awaiting the team</h2></div>
+    <div class="eb-card">
+      <div class="eb-tablewrap">
+        <table id="decisions-table" data-source="decisions" data-row-key="id">
+          <thead><tr><th data-field="id">ID</th><th data-field="status">Status</th><th data-field="title">Decision</th><th data-field="summary">What it means</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const MODELS = ['LFM2.5-2.6B', 'Granite-4.0-H-Micro', 'Qwen3.5-4B', 'Gemma 4 E2B'];
+  const NIGHTS = { '2026-10-15': 'Night 1 · max brightness', '2026-10-16': 'Night 2 · brightness 0', '2026-10-15 battery': 'Battery runs' };
+
+  dash.calc('kpi', {
+    inputs: ['calibration', 'attempts'],
+    title: 'Headline counts',
+    description: 'Calibration runs passing checks C1–C4, the DRAM pJ/byte range across runs, and the number of task attempts with energy.',
+    fn: (calibration, attempts) => ({
+      calib_pass: calibration.filter(r => r.checks_passed === 4).length,
+      dram_min: Math.min(...calibration.map(r => r.dram_pj_b)),
+      dram_max: Math.max(...calibration.map(r => r.dram_pj_b)),
+      attempts: attempts.length
+    })
+  });
+
+  dash.calc('pairs', {
+    inputs: ['attempts'],
+    title: 'Cool vs. hot pair ratios',
+    description: 'Per night and model: hot/cool ratio of summed task energy and latency over identical pairs; clean = repeats 2 and 3.',
+    fn: (attempts) => {
+      const key = a => [a.campaign, a.model, a.task, a.rep].join('|');
+      const hot = new Map(attempts.filter(a => a.cond === 'hot').map(a => [key(a), a]));
+      const sum = (xs, f) => xs.reduce((s, x) => s + f(x), 0);
+      const med = v => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+      const out = [];
+      for (const campaign of ['2026-10-15', '2026-10-16']) {
+        for (const model of ['LFM2.5-2.6B', 'Granite-4.0-H-Micro', 'Qwen3.5-4B', 'Gemma 4 E2B']) {
+          const cool = attempts.filter(a => a.cond === 'cool' && a.campaign === campaign && a.model === model && hot.has(key(a)));
+          const clean = cool.filter(a => a.rep > 0);
+          const ratio = (xs, f) => sum(xs, a => f(hot.get(key(a)))) / sum(xs, f);
+          const e = ratio(clean, a => a.e_cpstr_j);
+          out.push({
+            campaign, model,
+            pairs_clean: clean.length,
+            energy_ratio_clean: e,
+            saving_clean: 1 - e,
+            median_task_ratio_clean: med(clean.map(a => hot.get(key(a)).e_cpstr_j / a.e_cpstr_j)),
+            latency_ratio_clean: ratio(clean, a => a.wall_s),
+            energy_ratio_all: ratio(cool, a => a.e_cpstr_j),
+            identical_tokens: cool.every(a => a.out_tokens === hot.get(key(a)).out_tokens)
+          });
+        }
+      }
+      return out;
+    }
+  });
+
+  dash.calc('pair_points', {
+    inputs: ['attempts'],
+    title: 'Per-pair hot/cool ratios',
+    description: 'Each cool attempt joined to its hot twin: energy and latency ratios.',
+    fn: (attempts) => {
+      const key = a => [a.campaign, a.model, a.task, a.rep].join('|');
+      const hot = new Map(attempts.filter(a => a.cond === 'hot').map(a => [key(a), a]));
+      return attempts.filter(a => a.cond === 'cool' && hot.has(key(a))).map(a => ({
+        campaign: a.campaign, model: a.model, task: a.task, rep: a.rep,
+        energy_ratio: hot.get(key(a)).e_cpstr_j / a.e_cpstr_j,
+        latency_ratio: hot.get(key(a)).wall_s / a.wall_s,
+        cool_j: a.e_cpstr_j, hot_j: hot.get(key(a)).e_cpstr_j
+      }));
+    }
+  });
+
+  dash.calc('heat', {
+    inputs: ['attempts'],
+    title: 'Mean cool energy per task',
+    description: 'Mean cPSTR energy of the cool attempts per night, model and task, over repeats.',
+    fn: (attempts) => {
+      const g = new Map();
+      for (const a of attempts.filter(a => a.cond === 'cool')) {
+        const k = [a.campaign, a.model, a.task].join('|');
+        const v = g.get(k) || { campaign: a.campaign, model: a.model, task: a.task, total: 0, n: 0, passes: 0 };
+        v.total += a.e_cpstr_j; v.n += 1; v.passes += a.success ? 1 : 0; g.set(k, v);
+      }
+      return [...g.values()].map(v => ({ campaign: v.campaign, model: v.model, task: v.task, mean_j: v.total / v.n, passes: v.passes, attempts: v.n }));
+    }
+  });
+
+  dash.calc('task_ci', {
+    inputs: ['task_summary'],
+    title: 'Success rate with Wilson interval',
+    description: 'Success rate per night, model and condition with its Wilson 95% interval over the attempts.',
+    fn: (task_summary) => task_summary.map(r => {
+      const n = r.attempts, p = r.successes / n, z = 1.96, d = 1 + z * z / n;
+      const c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+      return { campaign: r.campaign, model: r.model, cond: r.cond, success_rate: p, lo: c - h, hi: c + h, mean_j_task: r.mean_j_task };
+    })
+  });
+
+  dash.calc('breakdown', {
+    inputs: ['bench'],
+    title: 'Decode energy by component',
+    description: 'Decode mJ/token split into DRAM, GPU, other SoC channels and the rest of the system, for the cooldown-per-model run 2 (cool) and the hot bench run 2.',
+    fn: (bench) => bench
+      .filter(r => r.kind === 'decode tg256' && (r.run === 'A3_cool_permodel_2' || r.run === 'C1_hot_bench_2'))
+      .map(r => {
+        const gpu = r.mj_ioreport * r.gpu_share / 100;
+        return {
+          campaign: r.campaign, model: r.model, cond: r.cond, tok_s: r.tok_s, total: r.mj_cpstr,
+          dram: r.mj_dram, gpu, other_soc: Math.max(0, r.mj_ioreport - r.mj_dram - gpu), rest: Math.max(0, r.mj_cpstr - r.mj_ioreport)
+        };
+      })
+  });
+
+  // ---------- shared helpers
+  const state = { night: '2026-10-16' };
+  const modelColor = m => dash.colors[Math.max(0, MODELS.indexOf(m))];
+  const SYMS = [d3.symbolCircle, d3.symbolSquare, d3.symbolTriangle, d3.symbolDiamond];
+  const sym = (m, size) => d3.symbol(SYMS[Math.max(0, MODELS.indexOf(m))], size || 70)();
+  const fmt = { j: d3.format(',.0f'), r2: d3.format('.2f'), pct: d3.format('.0%'), d1: d3.format('.1f'), d2: d3.format('.2f') };
+
+  function measure(svg, texts) {
+    const t = svg.append('text').attr('font-size', 12).attr('visibility', 'hidden');
+    let w = 0;
+    for (const s of texts) { t.text(s); w = Math.max(w, t.node().getComputedTextLength()); }
+    t.remove();
+    return w;
+  }
+
+  function tipFor(box) {
+    let tip = box.querySelector('.eb-tip');
+    if (!tip) { tip = document.createElement('div'); tip.className = 'eb-tip'; tip.hidden = true; box.appendChild(tip); }
+    return {
+      show(ev, lines) {
+        tip.replaceChildren();
+        lines.forEach((l, i) => {
+          const div = document.createElement('div');
+          if (i === 0) div.className = 'eb-tip-h';
+          if (Array.isArray(l)) { const b = document.createElement('b'); b.textContent = l[0]; div.append(b, document.createTextNode(' ' + l[1])); }
+          else div.textContent = l;
+          tip.appendChild(div);
+        });
+        tip.hidden = false;
+        const r = box.getBoundingClientRect(), [x, y] = [ev.clientX - r.left, ev.clientY - r.top];
+        const tw = tip.offsetWidth, th = tip.offsetHeight;
+        tip.style.left = Math.max(0, Math.min(r.width - tw, x + 12 > r.width - tw ? x - tw - 12 : x + 12)) + 'px';
+        tip.style.top = Math.max(0, y - th - 8) + 'px';
+      },
+      hide() { tip.hidden = true; }
+    };
+  }
+
+  function frame(box, height, xLabels, yLabels, xTitle, yTitle) {
+    d3.select(box).selectAll('svg,.eb-fail').remove();
+    const W = Math.max(280, box.clientWidth);
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${height}`).attr('role', 'img');
+    const ml = Math.ceil(measure(svg, yLabels)) + (yTitle ? 30 : 12);
+    const mr = Math.ceil(measure(svg, xLabels.slice(-1)) / 2) + 8;
+    const m = { l: ml, r: mr, t: 10, b: xTitle ? 46 : 28 };
+    return { svg, W, H: height, m, iw: W - m.l - m.r, ih: height - m.t - m.b };
+  }
+
+  function axes(f, x, y, opts) {
+    const { svg, m, iw, ih } = f;
+    const g = svg.append('g').attr('transform', `translate(${m.l},${m.t})`);
+    g.append('g').selectAll('line').data(y.ticks ? y.ticks(opts.yTicks || 5) : []).join('line')
+      .attr('x1', 0).attr('x2', iw).attr('y1', d => y(d)).attr('y2', d => y(d)).attr('stroke', 'var(--cds-chart-grid)');
+    const ax = g.append('g').attr('transform', `translate(0,${ih})`).call(opts.xAxis || d3.axisBottom(x).ticks(opts.xTicks || 5).tickFormat(opts.xFmt || null).tickSizeOuter(0));
+    const ay = g.append('g').call(opts.yAxis || d3.axisLeft(y).ticks(opts.yTicks || 5).tickFormat(opts.yFmt || null).tickSizeOuter(0));
+    for (const a of [ax, ay]) {
+      a.attr('font-size', null).attr('font-family', null);
+      a.selectAll('text').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)');
+      a.selectAll('line,path').attr('stroke', 'var(--cds-chart-axis)');
+    }
+    if (opts.xTitle) g.append('text').attr('x', iw / 2).attr('y', ih + 38).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(opts.xTitle);
+    if (opts.yTitle) g.append('text').attr('transform', `translate(${-m.l + 12},${ih / 2}) rotate(-90)`).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(opts.yTitle);
+    return g;
+  }
+
+  function fail(box, st) {
+    d3.select(box).selectAll('svg,.eb-fail').remove();
+    if (st === 'error' || st === 'connect') { const d = document.createElement('div'); d.className = 'eb-fail'; d.textContent = 'Failed to load'; box.appendChild(d); }
+  }
+
+  function ready(box, ...ids) {
+    const sts = ids.map(id => dash.data(id).status);
+    const bad = sts.find(s => s !== 'ok');
+    box.classList.toggle('dash-skeleton', bad === 'loading');
+    if (bad) { fail(box, bad); return false; }
+    return true;
+  }
+
+  function legend(el, items) {
+    el.replaceChildren();
+    for (const it of items) {
+      const span = document.createElement('span');
+      const s = d3.create('svg').attr('width', 12).attr('height', 12).attr('viewBox', '-6 -6 12 12');
+      if (it.line) s.append('line').attr('x1', -6).attr('x2', 6).attr('stroke', it.color).attr('stroke-width', 2.5).attr('stroke-linecap', 'round');
+      else s.append('path').attr('d', it.path || d3.symbol(d3.symbolCircle, 60)()).attr('fill', it.hollow ? 'var(--color-panel)' : it.color).attr('stroke', it.color).attr('stroke-width', 1.5);
+      span.append(s.node(), document.createTextNode(it.label));
+      el.appendChild(span);
+    }
+  }
+
+  function syncSeg() {
+    document.querySelectorAll('.eb-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.night === state.night)));
+  }
+  document.querySelectorAll('.eb-seg button').forEach(b => b.addEventListener('click', () => {
+    state.night = b.dataset.night;
+    syncSeg(); draw();
+  }));
+
+  // ---------- figures
+  function fillText() {
+    const ok = ['pairs', 'task_summary', 'kpi'].map(id => dash.data(id).status).every(s => s === 'ok');
+    document.querySelectorAll('.eb-kpi-num, #takeaway').forEach(e => e.classList.toggle('dash-skeleton', !ok));
+    const pairs = dash.data('pairs'), ts = dash.data('task_summary'), kpi = dash.data('kpi');
+    document.querySelectorAll('[data-source]').forEach(e => {
+      if (e.children.length || e.tagName === 'TABLE' || e.classList.contains('eb-chart') || e.classList.contains('eb-legend')) return;
+      const src = e.dataset.source, field = e.dataset.field;
+      if (!field) return;
+      let row = null;
+      if (src === 'kpi') row = kpi.status === 'ok' ? kpi.data : null;
+      else {
+        const d = src === 'pairs' ? pairs : src === 'task_summary' ? ts : null;
+        if (!d || d.status !== 'ok') { e.textContent = '—'; return; }
+        const w = new URLSearchParams(e.dataset.where || '');
+        row = d.data.find(r => [...w].every(([k, v]) => String(r[k]) === v));
+      }
+      if (!row) { e.textContent = '—'; return; }
+      const v = row[field];
+      e.textContent = field === 'saving_clean' ? fmt.pct(v) : field === 'j_per_success' ? fmt.j(v) : (field.startsWith('dram_') ? fmt.d1(v) : d3.format(',')(v));
+    });
+  }
+
+  function drawProgress() {
+    const tb = document.querySelector('#progress-table tbody');
+    const d = dash.data('progress');
+    tb.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of [...d.data].sort((a, b) => a.order - b.order)) {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.order;
+      const cells = [String(r.order), r.step, null, r.date || '—', r.detail, r.where];
+      cells.forEach((c, i) => {
+        const td = document.createElement('td');
+        if (i === 0) td.className = 'num';
+        if (i === 2) { const p = document.createElement('span'); p.className = 'eb-pill ' + r.state; p.textContent = r.state; td.appendChild(p); }
+        else if (i === 5) { const s = document.createElement('span'); s.className = 'eb-mono'; s.textContent = c; td.appendChild(s); }
+        else td.textContent = c;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    }
+  }
+
+  function drawDecisions() {
+    const tb = document.querySelector('#decisions-table tbody');
+    const d = dash.data('decisions');
+    tb.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      const id = document.createElement('td'); id.textContent = r.id;
+      const st = document.createElement('td'); const p = document.createElement('span'); p.className = 'eb-pill ' + r.status; p.textContent = r.status; st.appendChild(p);
+      const t = document.createElement('td'); t.textContent = r.title;
+      const s = document.createElement('td'); s.textContent = r.summary;
+      tr.append(id, st, t, s); tb.appendChild(tr);
+    }
+  }
+
+  function drawCalib() {
+    const box = document.getElementById('calib-chart');
+    const groups = ['2026-10-15 battery', '2026-10-15', '2026-10-16'];
+    const gc = g => dash.colors[4 + groups.indexOf(g)];
+    legend(document.getElementById('calib-legend'), groups.map(g => ({ label: NIGHTS[g], color: gc(g) })));
+    if (!ready(box, 'calibration')) return;
+    const rows = dash.data('calibration').data;
+    const panels = [
+      { f: 'dram_pj_b', t: 'DRAM channel, pJ/byte', fm: fmt.d1 },
+      { f: 'mem_pj_b', t: 'Memory subsystem, pJ/byte', fm: fmt.d1 },
+      { f: 'gpu_pj_flop', t: 'GPU, pJ/FLOP', fm: fmt.d2 }
+    ];
+    d3.select(box).selectAll('svg,.eb-fail').remove();
+    const W = Math.max(280, box.clientWidth), narrow = W < 640;
+    const pw = narrow ? W : W / 3, ph = narrow ? 120 : 240, H = narrow ? ph * 3 : ph;
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const tip = tipFor(box);
+    panels.forEach((p, i) => {
+      const ox = narrow ? 0 : i * pw, oy = narrow ? i * ph : 0;
+      const ext = d3.extent(rows, r => r[p.f]), pad = (ext[1] - ext[0]) * 0.6 || 1;
+      const x = d3.scaleLinear([ext[0] - pad, ext[1] + pad], [16, pw - 16]).nice();
+      const g = svg.append('g').attr('transform', `translate(${ox},${oy})`);
+      g.append('text').attr('x', 16).attr('y', 16).attr('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(p.t);
+      const cy = ph / 2 + 4;
+      g.append('line').attr('x1', 16).attr('x2', pw - 16).attr('y1', cy + 26).attr('y2', cy + 26).attr('stroke', 'var(--cds-chart-axis)');
+      const ax = g.append('g').attr('transform', `translate(0,${cy + 26})`).call(d3.axisBottom(x).ticks(4).tickFormat(p.fm).tickSizeOuter(0));
+      ax.attr('font-size', null).attr('font-family', null);
+      ax.selectAll('text').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)');
+      ax.selectAll('line,path').attr('stroke', 'var(--cds-chart-axis)');
+      const jit = d3.scalePoint(groups, [cy - 14, cy + 10]);
+      g.selectAll('circle').data(rows).join('circle')
+        .attr('cx', r => x(r[p.f])).attr('cy', r => jit(r.campaign)).attr('r', 5)
+        .attr('fill', r => gc(r.campaign)).attr('fill-opacity', 0.85).attr('stroke', 'var(--color-panel)').attr('stroke-width', 1.5)
+        .on('pointermove', (ev, r) => tip.show(ev, [NIGHTS[r.campaign] + ' · ' + r.run, [p.fm(r[p.f]), p.t.split(',')[1].trim()], ['Checks C1–C4:', r.checks_passed + '/4 pass']]))
+        .on('pointerleave', () => tip.hide());
+    });
+  }
+
+  function drawDecode() {
+    const box = document.getElementById('decode-scatter');
+    legend(document.getElementById('model-legend'), [
+      ...MODELS.map(m => ({ label: m, color: modelColor(m), path: sym(m, 60) })),
+      { label: 'cool (filled)', color: 'var(--color-fg-muted)' }, { label: 'hot (hollow)', color: 'var(--color-fg-muted)', hollow: true }
+    ]);
+    if (!ready(box, 'bench', 'soak')) return;
+    const rows = dash.data('bench').data.filter(r => r.kind === 'decode tg256' && r.campaign === state.night && r.mj_cpstr != null);
+    const soak = dash.data('soak').data.filter(r => r.campaign === state.night);
+    const all = [...rows.map(r => [r.ms_per_tok, r.mj_cpstr]), ...soak.map(s => [1000 / s.tok_s, s.mj_per_tok])];
+    const xMax = d3.max(all, d => d[0]) * 1.08, yMax = d3.max(all, d => d[1]) * 1.08;
+    const x = d3.scaleLinear([0, xMax], [0, 1]).nice(), y = d3.scaleLinear([0, yMax], [0, 1]).nice();
+    const f = frame(box, 340, x.ticks(5).map(String), y.ticks(5).map(String), true, true);
+    x.range([0, f.iw]); y.range([f.ih, 0]);
+    const g = axes(f, x, y, { xTitle: 'latency, ms per token', yTitle: 'mJ per token (cPSTR)' });
+    const tip = tipFor(box);
+    g.append('g').selectAll('circle').data(soak).join('circle')
+      .attr('cx', s => x(1000 / s.tok_s)).attr('cy', s => y(s.mj_per_tok)).attr('r', 3)
+      .attr('fill', 'var(--cds-chart-muted)').attr('fill-opacity', 0.7)
+      .on('pointermove', (ev, s) => tip.show(ev, ['Soak chunk ' + s.chunk + ' · minute ' + fmt.d1(s.minutes), [fmt.d1(s.tok_s), 'tok/s'], [fmt.j(s.mj_per_tok), 'mJ/token'], ['thermal state', String(s.therm)]]))
+      .on('pointerleave', () => tip.hide());
+    g.append('g').selectAll('path').data(rows).join('path')
+      .attr('d', r => sym(r.model, 80)).attr('transform', r => `translate(${x(r.ms_per_tok)},${y(r.mj_cpstr)})`)
+      .attr('fill', r => r.cond === 'hot' ? 'var(--color-panel)' : modelColor(r.model)).attr('stroke', r => modelColor(r.model)).attr('stroke-width', 1.8)
+      .on('pointermove', (ev, r) => tip.show(ev, [r.model + ' · ' + r.run, [fmt.d1(r.tok_s), 'tok/s'], [fmt.j(r.mj_cpstr), 'mJ/token'], ['GPU', fmt.d1(r.w_gpu) + ' W'], ['thermal state', String(r.therm) + ' · ' + fmt.j(r.tmax_c) + ' °C'], r.protocol]))
+      .on('pointerleave', () => tip.hide());
+  }
+
+  function drawBreakdown() {
+    const box = document.getElementById('breakdown-chart');
+    const parts = [
+      { k: 'dram', label: 'DRAM', color: dash.colors[0] },
+      { k: 'gpu', label: 'GPU', color: dash.colors[2] },
+      { k: 'other_soc', label: 'Other SoC (fabric, memory controller, CPU)', color: dash.colors[4] },
+      { k: 'rest', label: 'Rest of system', color: 'var(--cds-chart-muted)' }
+    ];
+    legend(document.getElementById('breakdown-legend'), parts.map(p => ({ label: p.label, color: p.color, path: d3.symbol(d3.symbolSquare, 60)() })));
+    if (!ready(box, 'breakdown')) return;
+    const rows = dash.data('breakdown').data.filter(r => r.campaign === state.night);
+    const cats = MODELS.flatMap(m => ['cool', 'hot'].map(c => m + '|' + c)).filter(k => rows.some(r => r.model + '|' + r.cond === k));
+    const yMax = d3.max(rows, r => r.dram + r.gpu + r.other_soc + r.rest) * 1.05;
+    const y = d3.scaleLinear([0, yMax], [0, 1]).nice();
+    const f = frame(box, 340, ['Gemma'], y.ticks(5).map(String), true, true);
+    const x0 = d3.scaleBand(MODELS, [0, f.iw]).paddingInner(0.25).paddingOuter(0.1);
+    const x1 = d3.scaleBand(['cool', 'hot'], [0, x0.bandwidth()]).padding(0.12);
+    y.range([f.ih, 0]);
+    const g = axes(f, x0, y, { yTitle: 'mJ per token', xAxis: d3.axisBottom(x0).tickFormat(m => m.split(/[- ]/)[0]).tickSizeOuter(0), xTitle: 'left bar cool, right bar hot' });
+    const tip = tipFor(box);
+    for (const k of cats) {
+      const [m, c] = k.split('|'), r = rows.find(r => r.model === m && r.cond === c);
+      let acc = 0;
+      const bx = x0(m) + x1(c), bw = Math.min(32, x1.bandwidth());
+      for (const p of parts) {
+        const v = r[p.k];
+        g.append('rect').attr('x', bx + (x1.bandwidth() - bw) / 2).attr('width', bw).attr('y', y(acc + v)).attr('height', Math.max(0, y(acc) - y(acc + v) - (acc > 0 ? 2 : 0)))
+          .attr('fill', p.color).attr('fill-opacity', c === 'hot' ? 0.6 : 1)
+          .on('pointermove', ev => tip.show(ev, [m + ' · ' + c, [p.label, fmt.j(v) + ' mJ/token'], ['total', fmt.j(r.total) + ' mJ/token'], [fmt.d1(r.tok_s), 'tok/s']]))
+          .on('pointerleave', () => tip.hide());
+        acc += v;
+      }
+    }
+  }
+
+  function drawPrefill() {
+    const box = document.getElementById('prefill-chart');
+    if (!ready(box, 'bench')) return;
+    const rows = dash.data('bench').data.filter(r => r.kind === 'prefill pp2048' && r.campaign === state.night && (r.run === 'A3_cool_permodel_2' || r.run === 'C1_hot_bench_2'));
+    const y = d3.scaleLinear([0, d3.max(rows, r => r.mj_cpstr) * 1.1], [0, 1]).nice();
+    const f = frame(box, 290, ['Gemma'], y.ticks(5).map(String), false, true);
+    const x0 = d3.scaleBand(MODELS, [0, f.iw]).paddingInner(0.25).paddingOuter(0.1);
+    const x1 = d3.scaleBand(['cool', 'hot'], [0, x0.bandwidth()]).padding(0.12);
+    y.range([f.ih, 0]);
+    const g = axes(f, x0, y, { yTitle: 'mJ per token', xAxis: d3.axisBottom(x0).tickFormat(m => m.split(/[- ]/)[0]).tickSizeOuter(0) });
+    const tip = tipFor(box);
+    g.selectAll('rect').data(rows).join('rect')
+      .attr('x', r => x0(r.model) + x1(r.cond) + (x1.bandwidth() - Math.min(32, x1.bandwidth())) / 2).attr('width', Math.min(32, x1.bandwidth()))
+      .attr('y', r => y(r.mj_cpstr)).attr('height', r => f.ih - y(r.mj_cpstr)).attr('rx', 4)
+      .attr('fill', r => r.cond === 'hot' ? 'var(--color-panel)' : modelColor(r.model)).attr('stroke', r => modelColor(r.model)).attr('stroke-width', 1.8)
+      .on('pointermove', (ev, r) => tip.show(ev, [r.model + ' · ' + r.cond, [fmt.d1(r.mj_cpstr), 'mJ/token'], [fmt.j(r.tok_s), 'tok/s'], ['thermal state', String(r.therm)]]))
+      .on('pointerleave', () => tip.hide());
+  }
+
+  function drawSoak() {
+    const nightColor = n => n === '2026-10-15' ? dash.colors[5] : dash.colors[6];
+    legend(document.getElementById('night-legend'), ['2026-10-15', '2026-10-16'].map(n => ({ label: NIGHTS[n], color: nightColor(n), line: true })));
+    for (const [id, field, title, fm] of [['soak-tps', 'tok_s', 'tok/s', fmt.d1], ['soak-mj', 'mj_per_tok', 'mJ per token', fmt.j]]) {
+      const box = document.getElementById(id);
+      if (!ready(box, 'soak')) continue;
+      const rows = dash.data('soak').data;
+      const x = d3.scaleLinear([0, d3.max(rows, r => r.minutes)], [0, 1]).nice();
+      const y = d3.scaleLinear([0, d3.max(rows, r => r[field]) * 1.1], [0, 1]).nice();
+      const f = frame(box, 270, x.ticks(5).map(String), y.ticks(5).map(String), true, true);
+      x.range([0, f.iw]); y.range([f.ih, 0]);
+      const g = axes(f, x, y, { xTitle: 'minutes since soak start', yTitle: title });
+      const tip = tipFor(box);
+      for (const n of ['2026-10-15', '2026-10-16']) {
+        const rs = rows.filter(r => r.campaign === n).sort((a, b) => a.minutes - b.minutes);
+        g.append('path').datum(rs).attr('fill', 'none').attr('stroke', nightColor(n)).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round')
+          .attr('d', d3.line(r => x(r.minutes), r => y(r[field])));
+        g.append('g').selectAll('circle').data(rs).join('circle').attr('cx', r => x(r.minutes)).attr('cy', r => y(r[field])).attr('r', 6).attr('fill', 'transparent')
+          .on('pointermove', (ev, r) => tip.show(ev, [NIGHTS[n] + ' · minute ' + fmt.d1(r.minutes), [fm(r[field]), title], ['power above floor', fmt.d1(r.w_above_floor) + ' W'], ['max die temp', fmt.j(r.tmax_c) + ' °C']]))
+          .on('pointerleave', () => tip.hide());
+      }
+    }
+  }
+
+  function drawAccEnergy() {
+    const box = document.getElementById('acc-energy');
+    if (!ready(box, 'task_ci')) return;
+    const rows = dash.data('task_ci').data.filter(r => r.campaign === state.night);
+    const x = d3.scaleLinear([0, d3.max(rows, r => r.mean_j_task) * 1.15], [0, 1]).nice();
+    const y = d3.scaleLinear([0, 1], [0, 1]);
+    const f = frame(box, 340, x.ticks(5).map(String), ['100%'], true, true);
+    x.range([0, f.iw]); y.range([f.ih, 0]);
+    const g = axes(f, x, y, { xTitle: 'mean energy per task attempt, J', yTitle: 'success rate', yFmt: fmt.pct, xFmt: d3.format(',') });
+    const tip = tipFor(box);
+    g.append('g').selectAll('line').data(rows).join('line')
+      .attr('x1', r => x(r.mean_j_task)).attr('x2', r => x(r.mean_j_task)).attr('y1', r => y(r.lo)).attr('y2', r => y(r.hi))
+      .attr('stroke', r => modelColor(r.model)).attr('stroke-opacity', 0.5).attr('stroke-width', 2);
+    g.append('g').selectAll('path').data(rows).join('path')
+      .attr('d', r => sym(r.model, 110)).attr('transform', r => `translate(${x(r.mean_j_task)},${y(r.success_rate)})`)
+      .attr('fill', r => r.cond === 'hot' ? 'var(--color-panel)' : modelColor(r.model)).attr('stroke', r => modelColor(r.model)).attr('stroke-width', 2)
+      .on('pointermove', (ev, r) => tip.show(ev, [r.model + ' · ' + r.cond, [fmt.pct(r.success_rate), 'success (' + fmt.pct(r.lo) + '–' + fmt.pct(r.hi) + ')'], [fmt.j(r.mean_j_task) + ' J', 'per attempt']]))
+      .on('pointerleave', () => tip.hide());
+    const cool = rows.filter(r => r.cond === 'cool');
+    const lab = g.append('g').selectAll('text').data(cool).join('text')
+      .attr('x', r => x(r.mean_j_task) + 10).attr('y', r => y(r.success_rate) - 10)
+      .attr('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(r => r.model.split(/[- ]/)[0]);
+    lab.attr('text-anchor', r => x(r.mean_j_task) > f.iw * 0.8 ? 'end' : 'start').attr('x', r => x(r.mean_j_task) + (x(r.mean_j_task) > f.iw * 0.8 ? -10 : 10));
+  }
+
+  function drawJSuccess() {
+    const box = document.getElementById('jsuccess');
+    if (!ready(box, 'task_summary')) return;
+    const rows = dash.data('task_summary').data.filter(r => r.campaign === state.night);
+    const y = d3.scaleLinear([0, d3.max(rows, r => r.j_per_success) * 1.12], [0, 1]).nice();
+    const f = frame(box, 340, ['Gemma'], y.ticks(5).map(d3.format(',')), true, true);
+    const x0 = d3.scaleBand(MODELS, [0, f.iw]).paddingInner(0.25).paddingOuter(0.1);
+    const x1 = d3.scaleBand(['cool', 'hot'], [0, x0.bandwidth()]).padding(0.12);
+    y.range([f.ih, 0]);
+    const g = axes(f, x0, y, { yTitle: 'J per successful task', yFmt: d3.format(','), xAxis: d3.axisBottom(x0).tickFormat(m => m.split(/[- ]/)[0]).tickSizeOuter(0), xTitle: 'filled cool, hollow hot' });
+    const tip = tipFor(box);
+    const bw = Math.min(32, x1.bandwidth());
+    g.selectAll('rect').data(rows).join('rect')
+      .attr('x', r => x0(r.model) + x1(r.cond) + (x1.bandwidth() - bw) / 2).attr('width', bw)
+      .attr('y', r => y(r.j_per_success)).attr('height', r => f.ih - y(r.j_per_success)).attr('rx', 4)
+      .attr('fill', r => r.cond === 'hot' ? 'var(--color-panel)' : modelColor(r.model)).attr('stroke', r => modelColor(r.model)).attr('stroke-width', 1.8)
+      .on('pointermove', (ev, r) => tip.show(ev, [r.model + ' · ' + r.cond, [fmt.j(r.j_per_success) + ' J', 'per success'], [r.successes + '/' + r.attempts, 'succeeded'], [fmt.d1(r.mean_latency_s) + ' s', 'mean latency']]))
+      .on('pointerleave', () => tip.hide());
+    g.selectAll('text.eb-v').data(rows.filter(r => r.cond === 'cool')).join('text').attr('class', 'eb-v')
+      .attr('x', r => x0(r.model) + x1('cool') + x1.bandwidth() / 2).attr('y', r => y(r.j_per_success) - 6).attr('text-anchor', 'middle')
+      .attr('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(r => fmt.j(r.j_per_success));
+  }
+
+  function drawHeat() {
+    const box = document.getElementById('heatmap');
+    if (!ready(box, 'heat')) return;
+    const rows = dash.data('heat').data.filter(r => r.campaign === state.night);
+    const tasks = [...new Set(rows.map(r => r.task))].sort();
+    const short = t => t.replace(/^T\d+_/, '').replace(/_/g, ' ');
+    d3.select(box).selectAll('svg,.eb-fail').remove();
+    const W = Math.max(280, box.clientWidth);
+    const svg = d3.select(box).append('svg').attr('width', '100%');
+    const ml = Math.ceil(measure(svg, tasks.map(short))) + 10, mt = 22;
+    const cw = (W - ml) / MODELS.length, ch = 26, H = mt + ch * tasks.length + 4;
+    svg.attr('viewBox', `0 0 ${W} ${H}`);
+    const max = d3.max(rows, r => r.mean_j);
+    const op = d3.scaleSqrt([0, max], [0.06, 1]);
+    const tip = tipFor(box);
+    svg.append('g').selectAll('text').data(MODELS).join('text').attr('x', (m, i) => ml + cw * i + cw / 2).attr('y', 14).attr('text-anchor', 'middle')
+      .attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(m => m.split(/[- ]/)[0]);
+    svg.append('g').selectAll('text').data(tasks).join('text').attr('x', ml - 8).attr('y', (t, i) => mt + ch * i + ch / 2 + 4).attr('text-anchor', 'end')
+      .attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text(short);
+    const cells = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', r => `translate(${ml + cw * MODELS.indexOf(r.model)},${mt + ch * tasks.indexOf(r.task)})`);
+    cells.append('rect').attr('width', cw - 2).attr('height', ch - 2).attr('rx', 3).attr('fill', dash.colors[0]).attr('fill-opacity', r => op(r.mean_j))
+      .on('pointermove', (ev, r) => tip.show(ev, [r.model + ' · ' + short(r.task), [fmt.j(r.mean_j) + ' J', 'mean per attempt'], [r.passes + '/' + r.attempts, 'passed']]))
+      .on('pointerleave', () => tip.hide());
+    cells.append('text').attr('x', (cw - 2) / 2).attr('y', ch / 2 + 3).attr('text-anchor', 'middle').style('font-size', 'var(--cds-font-size-caption)').style('pointer-events', 'none')
+      .attr('fill', r => op(r.mean_j) > 0.6 ? 'var(--color-bg)' : 'var(--color-fg)')
+      .text(r => fmt.j(r.mean_j) + (r.passes === r.attempts ? ' ✓' : r.passes === 0 ? ' ✗' : ''));
+  }
+
+  function drawPairs() {
+    const box = document.getElementById('pairs-scatter');
+    if (ready(box, 'pair_points')) {
+      const rows = dash.data('pair_points').data;
+      const x = d3.scaleLinear(d3.extent(rows, r => r.latency_ratio), [0, 1]).nice();
+      const y = d3.scaleLinear(d3.extent(rows, r => r.energy_ratio), [0, 1]).nice();
+      const f = frame(box, 340, x.ticks(5).map(fmt.r2), y.ticks(5).map(fmt.r2), true, true);
+      x.range([0, f.iw]); y.range([f.ih, 0]);
+      const g = axes(f, x, y, { xTitle: 'latency ratio, hot/cool', yTitle: 'energy ratio, hot/cool', xFmt: d3.format('.1f'), yFmt: d3.format('.1f') });
+      g.append('line').attr('x1', x(1)).attr('x2', x(1)).attr('y1', 0).attr('y2', f.ih).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+      g.append('line').attr('x1', 0).attr('x2', f.iw).attr('y1', y(1)).attr('y2', y(1)).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+      const tip = tipFor(box);
+      const shown = rows.filter(r => r.campaign === state.night);
+      g.append('g').selectAll('path').data(shown).join('path')
+        .attr('d', r => sym(r.model, 60)).attr('transform', r => `translate(${x(r.latency_ratio)},${y(r.energy_ratio)})`)
+        .attr('fill', r => modelColor(r.model)).attr('fill-opacity', 0.8)
+        .attr('stroke', r => (r.campaign === '2026-10-16' && r.rep === 0) ? 'var(--color-fg)' : 'var(--color-panel)').attr('stroke-width', r => (r.campaign === '2026-10-16' && r.rep === 0) ? 1.6 : 1)
+        .on('pointermove', (ev, r) => tip.show(ev, [r.model + ' · ' + r.task.replace(/_/g, ' ') + ' · repeat ' + (r.rep + 1), ['energy', fmt.j(r.cool_j) + ' → ' + fmt.j(r.hot_j) + ' J (' + fmt.r2(r.energy_ratio) + ')'], ['latency ratio', fmt.r2(r.latency_ratio)]]))
+        .on('pointerleave', () => tip.hide());
+    }
+    const tb = document.querySelector('#pairs-table tbody');
+    tb.replaceChildren();
+    const p = dash.data('pairs');
+    if (p.status !== 'ok') return;
+    for (const r of p.data) {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.campaign) + ',' + encodeURIComponent(r.model);
+      const vals = [r.campaign, r.model, String(r.pairs_clean), fmt.r2(r.energy_ratio_clean), fmt.r2(r.median_task_ratio_clean), fmt.r2(r.latency_ratio_clean), fmt.r2(r.energy_ratio_all)];
+      vals.forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i >= 2) td.className = 'num'; tr.appendChild(td); });
+      tb.appendChild(tr);
+    }
+  }
+
+  function drawClock() {
+    const box = document.getElementById('clock-chart');
+    if (!ready(box, 'attempts')) return;
+    const rows = dash.data('attempts').data.filter(r => r.campaign === state.night && r.decode_tok_s != null).map(r => ({ ...r, t: new Date(r.start) }));
+    const x = d3.scaleTime(d3.extent(rows, r => r.t), [0, 1]);
+    const y = d3.scaleLinear([0, d3.max(rows, r => r.decode_tok_s) * 1.1], [0, 1]).nice();
+    const tf = d3.timeFormat('%H:%M');
+    const f = frame(box, 320, x.ticks(6).map(tf), y.ticks(5).map(String), true, true);
+    x.range([0, f.iw]); y.range([f.ih, 0]);
+    const g = axes(f, x, y, { xTitle: 'start time of the attempt (local)', yTitle: 'median decode tok/s', xAxis: d3.axisBottom(x).ticks(Math.max(3, Math.floor(f.iw / 90))).tickFormat(tf).tickSizeOuter(0) });
+    if (state.night === '2026-10-16') {
+      const a = new Date('2026-10-16T01:18:00'), b = new Date('2026-10-16T02:45:00');
+      g.insert('rect', ':first-child').attr('x', x(a)).attr('width', x(b) - x(a)).attr('y', 0).attr('height', f.ih).attr('fill', 'var(--cds-chart-grid)').attr('fill-opacity', 0.9);
+      g.append('text').attr('x', x(a) + 6).attr('y', 14).attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('slow window');
+    }
+    const tip = tipFor(box);
+    g.append('g').selectAll('path').data(rows).join('path')
+      .attr('d', r => sym(r.model, 55)).attr('transform', r => `translate(${x(r.t)},${y(r.decode_tok_s)})`)
+      .attr('fill', r => r.cond === 'hot' ? 'var(--color-panel)' : modelColor(r.model)).attr('stroke', r => modelColor(r.model)).attr('stroke-width', 1.5)
+      .on('pointermove', (ev, r) => tip.show(ev, [tf(r.t) + ' · ' + r.model + ' · ' + r.cond + ' repeat ' + (r.rep + 1), [fmt.d1(r.decode_tok_s), 'tok/s median decode'], [r.task.replace(/_/g, ' '), ''], [fmt.j(r.e_cpstr_j) + ' J', 'task energy']]))
+      .on('pointerleave', () => tip.hide());
+  }
+
+  function draw() {
+    syncSeg(); fillText(); drawProgress(); drawDecisions(); drawCalib(); drawDecode(); drawBreakdown(); drawPrefill();
+    drawSoak(); drawAccEnergy(); drawJSuccess(); drawHeat(); drawPairs(); drawClock();
+  }
+
+  let linked = false;
+  dash.onData(() => {
+    draw();
+    if (!linked && dash.data('attempts').status === 'ok') {
+      linked = true;
+      const named = location.hash && document.getElementById(location.hash.slice(1));
+      if (named) named.scrollIntoView();
+    }
+  });
+  document.querySelectorAll('.eb-nav a').forEach(a => a.addEventListener('click', ev => {
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) { ev.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); dash.setLink(el.id); }
+  }));
+})();
+</script>
