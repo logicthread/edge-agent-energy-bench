@@ -6,7 +6,7 @@ The course scope is a **MacBook Air M4, 16 GB** (fanless), with four models: LFM
 
 This repo is the team's shared place for code, raw results, decisions and status.
 
-## Status (2026-10-15 evening)
+## Status (2026-10-16 morning)
 
 | Step | State | Where |
 |---|---|---|
@@ -16,7 +16,9 @@ This repo is the team's shared place for code, raw results, decisions and status
 | Energy calibration, on charger at 100% | done (3 cool + 1 hot runs, agree with battery runs) | `results/2026-10-15_ac_campaign/report.md` |
 | Agent tasks with energy (cool and heat-soaked) | done: 10 tasks × 4 models × 3 repeats × 2 thermal states | `results/2026-10-15_ac_campaign/report.md` |
 | Thermal soak / throttling profile | done | same, "Sustained load" + figs |
+| Re-run at brightness 0 (no display confound) | done: thermal result reproduces; an unexplained slow-clock window was found (D-062) | `results/2026-10-16_ac_campaign_bright0/notes.md` |
 | Headline energy boundary (D-054 → D-058: PSTR above a common cool-idle floor) | **pending approval** | `DECISIONS.md` §L, §M |
+| Display policy (brightness 0), clock-state run check (D-061, D-062) | **pending approval** | `DECISIONS.md` §N |
 | External power meter (D-036) | **open** | `DECISIONS.md` §J |
 | Thinking-mode policy across models (D-029a) | **open** | `DECISIONS.md` §K |
 
@@ -35,6 +37,13 @@ Details, caveats and the plain-language interpretation are in each run's `summar
 - **Accuracy vs. energy (cool):** LFM2.5 70% at ~670 J per success; Qwen3.5 70% at ~770 J; Gemma 4 E2B 60% at ~1250 J; Granite 40% at ~340 J (10 distinct tasks × 3 repeats). The confidence intervals are wide.
 - **Method:** run order matters on a fanless machine. Cool down per model (D-059).
 - Charts: `results/2026-10-15_ac_campaign/figs/`.
+
+### Re-run at brightness 0 (2026-10-16): [`results/2026-10-16_ac_campaign_bright0/notes.md`](results/2026-10-16_ac_campaign_bright0/notes.md)
+- **No display confound:** the display drew ≈ 0 W all night.
+- **Thermal result reproduces.** On the clean repeats, heat-soaked runs did identical work for 11–19% less total task energy (Granite 25%), vs. 14–20% (Granite 34%) the night before. The median task still barely changes.
+- **Accuracy and J/success reproduce** within ±5%: LFM2.5 ~695 J, Qwen3.5 ~800 J, Gemma 4 ~1310 J, Granite ~345 J per success (same 7/4/7/6 outcomes).
+- **New method issue (D-062):** for about 90 minutes, the same work ran 20–25% slower at lower GPU power, with no thermal or power event logged. The cause is unknown. That clock state also cut energy per task by 13–20%. Energy numbers need the measured tok/s next to them.
+- **Analyzer fix (D-063):** throttled bench rows were measured 10–25% too high before; both reports are regenerated. Bench throttling savings are now 0–35% per decoded token.
 
 ## Layout
 

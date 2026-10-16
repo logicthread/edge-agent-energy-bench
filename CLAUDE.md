@@ -22,6 +22,8 @@
 
 > **Update 2026-10-15 (calibration run 1, on battery):** Done. See `results/2026-10-15_energy_calib_battery/summary.md` and `DECISIONS.md` §L. C1–C4 pass: the DRAM channel tracks DRAM traffic. C5a passes, C5b fails (small idle base). Proposed headline boundary: idle-subtracted PSTR (D-054, pending approval). Repeat run 2 reproduces it (D-056a). The charger re-run is still to do.
 
+> **Update 2026-10-16 (AC campaigns):** Two unattended campaigns on AC: `results/2026-10-15_ac_campaign/` (max brightness, display toggled) and `results/2026-10-16_ac_campaign_bright0/` (brightness 0, clean). The thermal result reproduces: heat-soaked runs did identical work for 11–20% less total task energy (Granite 25–34%). Calibration is stable over 8 runs. Open: an unexplained slow-clock window (D-062), the analyzer window fix (D-063), and proposals D-057–D-062 pending approval. Read each folder's `notes.md` first.
+
 1. Read Part C in full. All of its rules apply: phase gates, "verify, don't assume," never fabricate results, DECISIONS.md, and the fairness and quantization rules.
 2. **Re-verify the Part B findings on this machine before relying on them.** They came from web research on 2026-09-28, and model repos and runtimes change monthly. Where anything differs, tell the user and update DECISIONS.md.
 3. Detect the local hardware yourself first:

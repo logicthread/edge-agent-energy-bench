@@ -47,12 +47,14 @@ Why the switch: once the chip is hot, its idle power is higher (leakage), so sub
 
   | model | decode tok/s cool → hot | decode mJ/token (cPSTR) | pp2048 tok/s | pp2048 mJ/token |
   |---|---|---|---|---|
-  | LFM2.5 | 58.2 → 56.2 | 407 → 357 (−12%) | 577 → 510 | 51.2 → 40.2 (−21%) |
+  | LFM2.5 | 58.2 → 56.2 | 407 → 300 (−26%) | 577 → 510 | 51.2 → 40.2 (−21%) |
   | Granite | 33.0 → 32.1 | 611 → 578 (−5%) | 375 → 331 | 69.3 → 52.9 (−24%) |
-  | Qwen3.5 | 30.5 → 26.4 | 881 → 731 (−17%) | 311 → 246 | 88.9 → 71.7 (−19%) |
-  | Gemma 4 | 58.9 → 49.8 | 382 → 338 (−12%) | 679 → 543 | 41.1 → 27.9 (−32%) |
+  | Qwen3.5 | 30.5 → 26.4 | 881 → 731 (−17%) | 311 → 246 | 89.0 → 56.5 (−37%) |
+  | Gemma 4 | 58.9 → 49.8 | 382 → 249 (−35%) | 679 → 543 | 41.1 → 27.9 (−32%) |
 
-  Prefill is compute-bound, so it loses more speed (−12% to −21%) than decode, but it also saves more energy per token.
+  Prefill is compute-bound, so it loses more speed (−12% to −21%) than decode; it saves 21–37% energy per token, decode 5–35%.
+
+  *Corrected 2026-10-16:* the LFM and Gemma decode and the Qwen pp2048 hot values were 357, 338 and 71.7 before. The old steady-window rule (GPU > 50% of its peak) caught only the short start-up power spike above a throttled plateau, so throttled rows were measured 10–25% too high. Fixed in `analyze.py` (D-063); `report.md` is regenerated.
 - **Where the saving comes from** (`figs/decode_j_per_token_breakdown.png`): DRAM and DCS+AMCC energy per token are the same cool and hot. The bytes per token don't change, and neither does their cost per byte (calibration: 30.8 vs 31.5 pJ/B). All of the saving is GPU energy, from lower clock and voltage. So quantization (fewer bytes) and thermal/DVFS state (cheaper compute per byte moved) act on *different* parts of decode energy.
 - **Agent tasks: real, but smaller and concentrated in long tasks.**
   - All 120 cool/hot pairs (same model, task, repeat; 3 repeats) produced *identical* output tokens, steps and outcomes. So the difference is only the hardware state.

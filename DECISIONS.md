@@ -330,3 +330,15 @@ Campaign `results/2026-10-15_ac_campaign/`: findings are in `notes.md`, tables a
 - Energy is now corrected per sample by display state. The paired cool/hot result is also reported on display-off-only pairs.
 - Proposed for future runs: keep the display in one state on purpose (`caffeinate -u` pulses, or external-display/lid policy decided up front), and record DISP in every result.
 - Follow-up (2026-10-15 21:34): `caffeinate -u` pulses every 20 s did not turn the display back on (it stayed off from ~21:34 to the end). The lid was probably closed or the screen locked. Decide the display/lid policy before the next unattended run.
+
+## N. Campaign re-run at brightness 0 (2026-10-16)
+
+Campaign `results/2026-10-16_ac_campaign_bright0/`: findings are in `notes.md`, tables and charts in `report.md`.
+
+**D-061 · follow-up.** With the backlight at brightness 0, IOReport `DISP` stays ≈ 0.01 W all night and the display confound disappears (120/120 pairs "off"). The cool-idle floor was 1.94 W, below the 2.75 W "display off" floor of 2026-10-15; the reason for that 0.8 W difference isn't known. **Proposed policy:** run unattended campaigns at brightness 0, and record the cool-idle floor per session (absolute cPSTR shifts by floor × time between sessions).
+
+**D-062 · NOTE + PROPOSED.** Run-validity check on clock state. From 01:18 to ~02:45, the same tasks with identical tokens decoded 20–25% slower at lower GPU power, with thermal state 0 and no logged power events. The cause is unknown. Across nights, task decode speed differed by ~10–12% while llama-bench decode was identical.
+- Proposed: every task row records per-step decode tok/s (already in `trace`). Analysis flags runs whose median decode tok/s departs > 10% from the per-model session reference. Flagged runs are reported separately, not silently pooled.
+- Corollary for the study: J/token and J/task depend on the GPU clock state the OS chooses, not only on heat. Report the measured tok/s next to every energy number.
+
+**D-063 · NOTE (bug fix).** `analyze.trace()` steady window: when the GPU > 50%-of-max window is under 2 s (a start-up power spike above a throttled plateau), it falls back to 50% of the p90 GPU power. Before the fix, throttled bench rows were measured on the spike only: 10–25% too-high J/token, or a ZeroDivisionError (2026-10-16 C1 Gemma). Unthrottled rows are unchanged. Both campaign reports are regenerated, and 2026-10-15 `notes.md` §3 is corrected.
