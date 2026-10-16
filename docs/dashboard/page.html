@@ -16,6 +16,7 @@
 .eb-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--cds-gap-sm); }
 .eb-sec h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
 .eb-sec-note { margin: 0; color: var(--color-fg-muted); max-width: 70ch; line-height: 1.5; }
+.eb-grid-wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)) !important; }
 .eb-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
 .eb-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); align-content: start; min-width: 0; }
 .eb-card h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
@@ -194,6 +195,20 @@
     </div>
     <p class="eb-sec-note">Peak physical footprint of the llama-server process (D-033) at 8K context with the context nearly full, weights loaded without mmap and no host prompt cache (D-034 flags). The dashed lines mark the 4 GB budget and its 10% headroom limit (3.6 GB). Task and decode numbers are cool runs from the selected night.</p>
     <div class="eb-legend" id="mem-legend" data-source="footprint"></div>
+    <div class="eb-grid eb-grid-wide">
+      <div class="eb-card">
+        <h3>Accuracy vs. energy, sized by memory</h3>
+        <p>Bubble area is peak footprint. Up and to the left is better; a dashed outline means the model is over 3.6 GB, so it has no 10% headroom in a 4 GB budget.</p>
+        <div class="eb-legend" id="tri-energy-key" data-source="mem" aria-label="Bubble size key"></div>
+        <div class="eb-chart eb-tall" id="tri-energy" data-source="mem"></div>
+      </div>
+      <div class="eb-card">
+        <h3>Accuracy vs. memory, sized by energy</h3>
+        <p>Bubble area and label: energy per successful task. Up and to the left is better; the shaded band is over the 4 GB budget.</p>
+        <div class="eb-legend" id="tri-memory-key" data-source="mem" aria-label="Bubble size key"></div>
+        <div class="eb-chart eb-tall" id="tri-memory" data-source="mem"></div>
+      </div>
+    </div>
     <div class="eb-grid">
       <div class="eb-card">
         <h3>Where the memory goes</h3>
@@ -399,7 +414,7 @@
           const b = bench.find(r => r.campaign === campaign && r.model === f.model && r.kind === 'decode tg256' && r.run === 'A3_cool_permodel_2');
           out.push({
             campaign, model: f.model, footprint_gb: f.footprint_gb,
-            success_rate: t ? t.success_rate : null, j_per_success: t ? t.j_per_success : null,
+            success_rate: t ? t.success_rate : null, j_per_success: t ? t.j_per_success : null, mean_j_task: t ? t.mean_j_task : null,
             decode_mj: b ? b.mj_cpstr : null, decode_tok_s: b ? b.tok_s : null
           });
         }
@@ -857,6 +872,73 @@
     }
   }
 
+
+  function drawTriple() {
+    const HEADROOM = 3.6, BUDGET = 4;
+    const views = [
+      { id: 'tri-energy', x: 'mean_j_task', xTitle: 'mean energy per task attempt, J (cPSTR)', xFmt: d3.format(','), size: 'footprint_gb', sizeFmt: v => fmt.r2(v) + ' GB', keys: [2, 4], keyFmt: v => v + ' GB' },
+      { id: 'tri-memory', x: 'footprint_gb', xTitle: 'peak memory footprint, GB', xFmt: d3.format('.1f'), size: 'j_per_success', sizeFmt: v => fmt.j(v) + ' J', keys: [500, 1000], keyFmt: v => d3.format(',')(v) + ' J' }
+    ];
+    for (const v of views) {
+      const box = document.getElementById(v.id);
+      if (!ready(box, 'mem')) continue;
+      const rows = dash.data('mem').data.filter(r => r.campaign === state.night && r.success_rate != null);
+      const xMax = v.x === 'footprint_gb' ? 4.5 : d3.max(rows, r => r[v.x]) * 1.25;
+      const x = d3.scaleLinear([0, xMax], [0, 1]).nice();
+      const y = d3.scaleLinear([0, 1], [0, 1]);
+      const f = frame(box, 360, x.ticks(5).map(v.xFmt), ['100%'], true, true);
+      x.range([0, f.iw]); y.range([f.ih, 0]);
+      const g = axes(f, x, y, { xTitle: v.xTitle, yTitle: 'success rate (10 tasks × 3)', yFmt: fmt.pct, xFmt: v.xFmt });
+      if (v.x === 'footprint_gb') {
+        g.insert('rect', ':first-child').attr('x', x(BUDGET)).attr('width', f.iw - x(BUDGET)).attr('y', 0).attr('height', f.ih).attr('fill', 'var(--cds-chart-grid)');
+        for (const b of [HEADROOM, BUDGET]) g.append('line').attr('x1', x(b)).attr('x2', x(b)).attr('y1', 0).attr('y2', f.ih).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+      }
+      const rMax = Math.max(12, Math.min(28, f.iw / 18));
+      const r = d3.scaleSqrt([0, d3.max(rows, d => d[v.size])], [0, rMax]);
+      const tip = tipFor(box);
+      const pts = rows.map(d => ({ ...d, px: x(d[v.x]), py: y(d.success_rate), pr: r(d[v.size]) })).sort((a, b) => b.pr - a.pr);
+      g.append('g').selectAll('circle').data(pts).join('circle')
+        .attr('cx', d => d.px).attr('cy', d => d.py).attr('r', d => d.pr)
+        .attr('fill', d => modelColor(d.model)).attr('fill-opacity', 0.55)
+        .attr('stroke', d => modelColor(d.model)).attr('stroke-width', 2)
+        .attr('stroke-dasharray', d => d.footprint_gb > HEADROOM ? '4 3' : null)
+        .on('pointermove', (ev, d) => tip.show(ev, [d.model, [fmt.pct(d.success_rate), 'success'], [fmt.j(d.mean_j_task) + ' J', 'per attempt'], [fmt.j(d.j_per_success) + ' J', 'per success'], [fmt.r2(d.footprint_gb) + ' GB', 'peak footprint']]))
+        .on('pointerleave', () => tip.hide());
+      // labels: try right, left, above, below; keep the first spot clear of every bubble, earlier label and the plot edge
+      const placed = [];
+      const hits = (b) => pts.some(o => {
+        const cx = Math.max(b.x0, Math.min(o.px, b.x1)), cy = Math.max(b.y0, Math.min(o.py, b.y1));
+        return (cx - o.px) ** 2 + (cy - o.py) ** 2 < (o.pr + 2) ** 2;
+      }) || placed.some(q => b.x0 < q.x1 && b.x1 > q.x0 && b.y0 < q.y1 && b.y1 > q.y0) || b.x0 < 0 || b.x1 > f.iw || b.y0 < 0 || b.y1 > f.ih;
+      const lab = g.append('g').style('pointer-events', 'none');
+      for (const d of [...pts].sort((a, b) => a.px - b.px)) {
+        const t = lab.append('text').style('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg)')
+          .text(d.model.split(/[- ]/)[0] + ' · ' + v.sizeFmt(d[v.size]));
+        const w = t.node().getComputedTextLength(), h = 14;
+        const cands = [
+          [d.px + d.pr + 6, d.py + 4, 'start'], [d.px - d.pr - 6, d.py + 4, 'end'],
+          [d.px, d.py - d.pr - 6, 'middle'], [d.px, d.py + d.pr + 14, 'middle'],
+          [d.px + d.pr * 0.7 + 4, d.py - d.pr * 0.7 - 4, 'start'], [d.px - d.pr * 0.7 - 4, d.py + d.pr * 0.7 + 14, 'end']
+        ];
+        const box = ([x, y, a]) => { const x0 = a === 'start' ? x : a === 'end' ? x - w : x - w / 2; return { x0, x1: x0 + w, y0: y - h + 3, y1: y + 3 }; };
+        const inside = b => b.x0 >= 0 && b.x1 <= f.iw && b.y0 >= 0 && b.y1 <= f.ih;
+        const c = cands.find(c => !hits(box(c))) || cands.find(c => inside(box(c))) || cands[0];
+        t.attr('x', c[0]).attr('y', c[1]).attr('text-anchor', c[2]);
+        placed.push(box(c));
+      }
+      // size key above the plot, outside the data area
+      const keyEl = document.getElementById(v.id + '-key');
+      keyEl.replaceChildren();
+      for (const k of v.keys) {
+        const rr = r(k), span = document.createElement('span');
+        const sv = d3.create('svg').attr('width', 2 * rr + 2).attr('height', 2 * rr + 2).attr('viewBox', `${-rr - 1} ${-rr - 1} ${2 * rr + 2} ${2 * rr + 2}`);
+        sv.append('circle').attr('r', rr).attr('fill', 'none').attr('stroke', 'var(--color-fg-muted)');
+        span.append(sv.node(), document.createTextNode(v.keyFmt(k)));
+        keyEl.appendChild(span);
+      }
+    }
+  }
+
   function drawPairs() {
     const box = document.getElementById('pairs-scatter');
     if (ready(box, 'pair_points')) {
@@ -915,7 +997,7 @@
 
   function draw() {
     syncSeg(); fillText(); drawProgress(); drawDecisions(); drawCalib(); drawDecode(); drawBreakdown(); drawPrefill();
-    drawSoak(); drawAccEnergy(); drawJSuccess(); drawHeat(); drawMemory(); drawPairs(); drawClock();
+    drawSoak(); drawAccEnergy(); drawJSuccess(); drawHeat(); drawMemory(); drawTriple(); drawPairs(); drawClock();
   }
 
   let linked = false;
