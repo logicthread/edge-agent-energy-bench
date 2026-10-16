@@ -1,1 +1,50 @@
-[{"id": "D-054/D-058", "status": "proposed", "title": "Energy metric: cPSTR", "summary": "System power (SMC PSTR) above a cool-idle floor; keeps hot-chip leakage, removes display."}, {"id": "D-057", "status": "proposed", "title": "Thermal state is a variable", "summary": "Report thermal state and die temperature with every energy number; compare models within one condition."}, {"id": "D-059", "status": "proposed", "title": "Cooldown before each model", "summary": "Fixed run order heats later models on the fanless Air; cool down per model or randomize order."}, {"id": "D-061", "status": "proposed", "title": "Brightness 0 for unattended runs", "summary": "Removes the ~1 W display confound; record the idle floor per session."}, {"id": "D-062", "status": "proposed", "title": "Clock-state run check", "summary": "Flag runs whose median decode tok/s departs >10% from the session reference; report them separately."}, {"id": "D-063", "status": "done", "title": "Steady-window fix", "summary": "Throttled bench rows now measured on the plateau, not the start-up spike."}, {"id": "D-036", "status": "open", "title": "External power meter", "summary": "Validate software energy probes against an inline meter."}, {"id": "D-029a", "status": "open", "title": "Thinking mode", "summary": "Decide thinking vs. non-thinking configuration across models."}]
+[
+ {
+  "id": "D-054/D-058",
+  "status": "proposed",
+  "title": "Energy metric: cPSTR",
+  "summary": "System power (SMC PSTR) above a cool-idle floor; keeps hot-chip leakage, removes display."
+ },
+ {
+  "id": "D-057",
+  "status": "proposed",
+  "title": "Thermal state is a variable",
+  "summary": "Report thermal state and die temperature with every energy number; compare models within one condition."
+ },
+ {
+  "id": "D-059",
+  "status": "proposed",
+  "title": "Cooldown before each model",
+  "summary": "Fixed run order heats later models on the fanless Air; cool down per model or randomize order."
+ },
+ {
+  "id": "D-061",
+  "status": "proposed",
+  "title": "Brightness 0 for unattended runs",
+  "summary": "Removes the ~1 W display confound; record the idle floor per session."
+ },
+ {
+  "id": "D-062",
+  "status": "proposed",
+  "title": "Clock-state run check",
+  "summary": "Flag runs whose median decode tok/s departs >10% from the session reference; report them separately."
+ },
+ {
+  "id": "D-063",
+  "status": "done",
+  "title": "Steady-window fix",
+  "summary": "Throttled bench rows now measured on the plateau, not the start-up spike."
+ },
+ {
+  "id": "D-036",
+  "status": "open",
+  "title": "External power meter",
+  "summary": "Validate software energy probes against an inline meter."
+ },
+ {
+  "id": "D-029a",
+  "status": "open",
+  "title": "Thinking mode",
+  "summary": "Decide thinking vs. non-thinking configuration across models."
+ }
+]
