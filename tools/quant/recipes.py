@@ -17,8 +17,8 @@ MODELS = {
     "gemma": dict(src=M("gemma-4-E2B_q4_0-it.gguf"), ref=M("gemma-4-E2B_q4_0-it.gguf"), requant=True,
                   ref_label="vendor QAT Q4_0 GGUF (deployed model)"),
     "lfm": dict(src=S("LFM2.5-2.6B-BF16.gguf"), ref=S("LFM2.5-2.6B-BF16.gguf"), ref_label="BF16"),
-    "granite": dict(src=S("granite-4.0-h-micro-bf16.gguf"), ref=S("granite-4.0-h-micro-bf16.gguf"), ref_label="BF16"),
-    "qwen": dict(src=S("Qwen3.5-4B-Q8_0.gguf"), ref=S("Qwen3.5-4B-Q8_0.gguf"), ref_label="Q8_0 (unsloth; BF16 download too slow)"),
+    "granite": dict(src=S("granite-4.0-h-micro-Q8_0.gguf"), ref=S("granite-4.0-h-micro-Q8_0.gguf"), ref_label="vendor Q8_0 (bf16 download too slow)", requant=True),
+    "qwen": dict(src=S("Qwen3.5-4B-Q8_0.gguf"), ref=S("Qwen3.5-4B-Q8_0.gguf"), ref_label="Q8_0 (unsloth; BF16 download too slow)", requant=True),
 }
 
 

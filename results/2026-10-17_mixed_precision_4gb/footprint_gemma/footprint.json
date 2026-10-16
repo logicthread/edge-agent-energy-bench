@@ -1,0 +1,94 @@
+[
+ {
+  "model": "ple_q3k.gguf",
+  "config": "d065",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0 -ot ^token_embd\\.weight=MTL0",
+  "file_gib": 2.265,
+  "after_load_gib": 2.775,
+  "footprint_end_gib": 2.844,
+  "footprint_gib": 2.844,
+  "rss_peak_gib": 2.956,
+  "requests": [
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256,
+    "content_sha": "2ee2e4d286f6b3d3"
+   },
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256,
+    "content_sha": "593fcb809243d55d"
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "ple_q4_0.gguf",
+  "config": "d065",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0 -ot ^token_embd\\.weight=MTL0",
+  "file_gib": 2.556,
+  "after_load_gib": 3.065,
+  "footprint_end_gib": 3.124,
+  "footprint_gib": 3.134,
+  "rss_peak_gib": 3.239,
+  "requests": [
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256,
+    "content_sha": "f96e44e9741421af"
+   },
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256,
+    "content_sha": "593fcb809243d55d"
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "ple_q4k.gguf",
+  "config": "d065",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0 -ot ^token_embd\\.weight=MTL0",
+  "file_gib": 2.556,
+  "after_load_gib": 3.07,
+  "footprint_end_gib": 3.161,
+  "footprint_gib": 3.166,
+  "rss_peak_gib": 3.199,
+  "requests": [
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256,
+    "content_sha": "f96e44e9741421af"
+   },
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256,
+    "content_sha": "593fcb809243d55d"
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "ple_q5k.gguf",
+  "config": "d065",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0 -ot ^token_embd\\.weight=MTL0",
+  "file_gib": 2.829,
+  "after_load_gib": 3.339,
+  "footprint_end_gib": 3.4,
+  "footprint_gib": 3.413,
+  "rss_peak_gib": 3.52,
+  "requests": [
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256,
+    "content_sha": "f96e44e9741421af"
+   },
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256,
+    "content_sha": "593fcb809243d55d"
+   }
+  ],
+  "ctx": 8192
+ }
+]

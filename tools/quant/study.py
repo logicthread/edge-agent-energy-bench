@@ -28,7 +28,7 @@ SETS = {"wiki": ("wiki_eval.txt", 512, 24), "agent": ("agent_eval.txt", 1024, 12
 
 
 def sh(cmd, log=None):
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
     if log:
         open(log, "w").write(" ".join(cmd) + "\n\n" + r.stdout + r.stderr)
     if r.returncode != 0:
@@ -154,6 +154,8 @@ def run(model, name):
         print(json.dumps(row), flush=True)
         with open(os.path.join(RUN, "kl.jsonl"), "a") as f:
             f.write(json.dumps(row) + "\n")
+    if name.startswith("p") and not rec.get("existing"):
+        os.remove(g)  # sensitivity probes are only needed for their KL rows (rebuildable)
 
 
 if __name__ == "__main__":

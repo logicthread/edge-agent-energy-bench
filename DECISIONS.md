@@ -346,3 +346,19 @@ Campaign `results/2026-10-16_ac_campaign_bright0/`: findings are in `notes.md`, 
 **D-064 · NOTE + OPEN.** First D-033 footprint measurement (`results/2026-10-16_memory_footprint/`). At 8K context, nearly full, with D-034 flags: LFM2.5 2.12 GB, Granite 2.48, Qwen3.5 3.92, Gemma 4 E2B 4.00 (10⁹ bytes).
 - **Open: define the budget unit.** Is "4 GB" 4×10⁹ bytes or 4 GiB? It decides whether Qwen3.5 and Gemma 4 E2B count as 4 GB models. With 10% headroom (rule 6), only LFM2.5 and Granite qualify under either unit.
 - **Note:** the campaigns ran with llama-server's default host prompt cache (`--cache-ram` 8 GiB), so task-run RSS reached 6.0 GB. Future energy runs should use the D-034 flags so energy and memory refer to the same configuration.
+
+## O. Mixed-precision study for the 4 GB tier (2026-10-17)
+
+Run folder `results/2026-10-17_mixed_precision_4gb/` (tools in `tools/quant/`). User request: different layers at different precision, quantization chosen to match a common memory size, 4 GB tier first; energy recorded but tagged `battery_not_full` (full-battery runs to follow from the user).
+
+**D-065 · NOTE + PROPOSED.** All four models tie the output head to `token_embd`. llama.cpp then holds two copies: one in a CPU buffer for the embedding lookup and one on the GPU for the output matmul. Adding `-ot "^token_embd\.weight=MTL0"` to the D-034 flags puts the lookup on the GPU and the duplicate disappears for LFM2.5, Granite and Qwen3.5 (Gemma's head stays a separate copy). Measured peak footprint (8K ctx, near full): LFM2.5 2.100 → 1.905 GB, Granite 2.491 → 2.300, **Qwen3.5 3.919 → 3.386**, Gemma 4.013 → 4.001. Generated text is byte-identical with and without the flag. Pure runtime placement, no weight change. **Proposed:** make it part of the fixed server flags (call the set D-034+D-065). The pattern must be anchored: unanchored, it also matches Gemma's `per_layer_token_embd`.
+
+**D-066 · NOTE.** The Hub link ran at ~0.75–2 MB/s (all connections together), so Granite and Qwen use their **Q8_0** GGUFs (vendor / unsloth) as quantization source and KL reference, not BF16. Re-quantizing from Q8_0 adds Q8_0's own small error, and KL vs a Q8_0 reference reads Q8_0 tensors as lossless. LFM2.5 uses its BF16 GGUF. Gemma's squeeze re-quantizes only the per-layer-embedding table (PLE) of the vendor QAT GGUF. Every QAT tensor stays bit-identical (llama-quantize copies tensors whose type doesn't change), and the reference is the vendor GGUF itself. Source files are pinned with sha256 in `models/src/sources.json`.
+
+**D-067 · NOTE.** Proxy metrics for recipe ranking: KL divergence and top-1 agreement vs the reference (llama-perplexity) on two held-out sets per model:
+- wikitext-2 test: ctx 512, 24 chunks.
+- The 40 agent transcripts of 2026-10-16 cool repeat 1, rebuilt from the traces and rendered with each model's own chat template: ctx 1024, 12 chunks.
+
+Each set gives ~6.1K scored tokens. Calibration (imatrix) uses wikitext-2 train only. The agent transcripts are never used for calibration, because calibrating on the task suite would leak into the success metric.
+
+**D-068 · NOTE.** Recipe energy runs (`tools/quant/energy.py`) run with the D-034+D-065 flags, after a cooldown, on the charger with the battery below 100%. Every row is tagged `battery_not_full`. These numbers aren't comparable to the 2026-10-15/16 campaigns (different flags and power state); compare recipes only within this run.

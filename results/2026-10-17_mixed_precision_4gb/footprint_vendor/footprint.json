@@ -1,0 +1,186 @@
+[
+ {
+  "model": "lfm2.5-2.6b-qad-q4_0",
+  "config": "d034",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0",
+  "file_gib": 1.484,
+  "after_load_gib": 1.93,
+  "footprint_end_gib": 1.956,
+  "footprint_gib": 1.956,
+  "rss_peak_gib": 2.005,
+  "requests": [
+   {
+    "prompt_tokens": 7182,
+    "gen_tokens": 256,
+    "content_sha": "ad07e2c8cc44c17d"
+   },
+   {
+    "prompt_tokens": 7181,
+    "gen_tokens": 256,
+    "content_sha": "7c97172637827c4c"
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "lfm2.5-2.6b-qad-q4_0",
+  "config": "d065",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0 -ot ^token_embd\\.weight=MTL0",
+  "file_gib": 1.484,
+  "after_load_gib": 1.73,
+  "footprint_end_gib": 1.772,
+  "footprint_gib": 1.774,
+  "rss_peak_gib": 1.789,
+  "requests": [
+   {
+    "prompt_tokens": 7182,
+    "gen_tokens": 256,
+    "content_sha": "ad07e2c8cc44c17d"
+   },
+   {
+    "prompt_tokens": 7181,
+    "gen_tokens": 256,
+    "content_sha": "7c97172637827c4c"
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "gemma-4-e2b-it-qat-q4_0",
+  "config": "d034",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0",
+  "file_gib": 3.119,
+  "after_load_gib": 3.655,
+  "footprint_end_gib": 3.736,
+  "footprint_gib": 3.737,
+  "rss_peak_gib": 1.945,
+  "requests": [
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256,
+    "content_sha": "f96e44e9741421af"
+   },
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256,
+    "content_sha": "593fcb809243d55d"
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "gemma-4-e2b-it-qat-q4_0",
+  "config": "d065",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0 -ot ^token_embd\\.weight=MTL0",
+  "file_gib": 3.119,
+  "after_load_gib": 3.654,
+  "footprint_end_gib": 3.726,
+  "footprint_gib": 3.726,
+  "rss_peak_gib": 2.31,
+  "requests": [
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256,
+    "content_sha": "f96e44e9741421af"
+   },
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256,
+    "content_sha": "593fcb809243d55d"
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "qwen3.5-4b-q4_k_m",
+  "config": "d034",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0",
+  "file_gib": 2.553,
+  "after_load_gib": 3.51,
+  "footprint_end_gib": 3.649,
+  "footprint_gib": 3.65,
+  "rss_peak_gib": 3.015,
+  "requests": [
+   {
+    "prompt_tokens": 7334,
+    "gen_tokens": 256,
+    "content_sha": "d2ae852f0aaa4c89"
+   },
+   {
+    "prompt_tokens": 7334,
+    "gen_tokens": 256,
+    "content_sha": "593fcb809243d55d"
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "qwen3.5-4b-q4_k_m",
+  "config": "d065",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0 -ot ^token_embd\\.weight=MTL0",
+  "file_gib": 2.553,
+  "after_load_gib": 2.993,
+  "footprint_end_gib": 3.152,
+  "footprint_gib": 3.153,
+  "rss_peak_gib": 3.097,
+  "requests": [
+   {
+    "prompt_tokens": 7334,
+    "gen_tokens": 256,
+    "content_sha": "d2ae852f0aaa4c89"
+   },
+   {
+    "prompt_tokens": 7334,
+    "gen_tokens": 256,
+    "content_sha": "593fcb809243d55d"
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "granite-4.0-h-micro-q4_0",
+  "config": "d034",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0",
+  "file_gib": 1.728,
+  "after_load_gib": 2.14,
+  "footprint_end_gib": 2.176,
+  "footprint_gib": 2.32,
+  "rss_peak_gib": 2.105,
+  "requests": [
+   {
+    "prompt_tokens": 7326,
+    "gen_tokens": 256,
+    "content_sha": "d2ae852f0aaa4c89"
+   },
+   {
+    "prompt_tokens": 7326,
+    "gen_tokens": 256,
+    "content_sha": "593fcb809243d55d"
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "granite-4.0-h-micro-q4_0",
+  "config": "d065",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0 -ot ^token_embd\\.weight=MTL0",
+  "file_gib": 1.728,
+  "after_load_gib": 1.975,
+  "footprint_end_gib": 1.999,
+  "footprint_gib": 2.142,
+  "rss_peak_gib": 2.166,
+  "requests": [
+   {
+    "prompt_tokens": 7326,
+    "gen_tokens": 256,
+    "content_sha": "d2ae852f0aaa4c89"
+   },
+   {
+    "prompt_tokens": 7326,
+    "gen_tokens": 256,
+    "content_sha": "593fcb809243d55d"
+   }
+  ],
+  "ctx": 8192
+ }
+]
