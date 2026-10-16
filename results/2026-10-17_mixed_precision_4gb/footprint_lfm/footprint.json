@@ -1,0 +1,71 @@
+[
+ {
+  "model": "ks_fill36.gguf",
+  "config": "d065",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0 -ot ^token_embd\\.weight=MTL0",
+  "file_gib": 3.031,
+  "after_load_gib": 3.296,
+  "footprint_end_gib": 3.315,
+  "footprint_gib": 3.318,
+  "rss_peak_gib": 3.262,
+  "requests": [
+   {
+    "prompt_tokens": 7182,
+    "gen_tokens": 256,
+    "content_sha": "ad07e2c8cc44c17d"
+   },
+   {
+    "prompt_tokens": 7181,
+    "gen_tokens": 256,
+    "content_sha": "7c97172637827c4c"
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "u_q6k.gguf",
+  "config": "d065",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0 -ot ^token_embd\\.weight=MTL0",
+  "file_gib": 2.069,
+  "after_load_gib": 2.304,
+  "footprint_end_gib": 2.325,
+  "footprint_gib": 2.329,
+  "rss_peak_gib": 2.378,
+  "requests": [
+   {
+    "prompt_tokens": 7182,
+    "gen_tokens": 256,
+    "content_sha": "ad07e2c8cc44c17d"
+   },
+   {
+    "prompt_tokens": 7181,
+    "gen_tokens": 256,
+    "content_sha": "7c97172637827c4c"
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "u_q8.gguf",
+  "config": "d065",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0 -ot ^token_embd\\.weight=MTL0",
+  "file_gib": 2.677,
+  "after_load_gib": 2.913,
+  "footprint_end_gib": 2.93,
+  "footprint_gib": 2.935,
+  "rss_peak_gib": 2.982,
+  "requests": [
+   {
+    "prompt_tokens": 7182,
+    "gen_tokens": 256,
+    "content_sha": "ad07e2c8cc44c17d"
+   },
+   {
+    "prompt_tokens": 7181,
+    "gen_tokens": 256,
+    "content_sha": "7c97172637827c4c"
+   }
+  ],
+  "ctx": 8192
+ }
+]

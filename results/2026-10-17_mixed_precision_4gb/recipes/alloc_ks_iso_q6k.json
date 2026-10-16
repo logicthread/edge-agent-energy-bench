@@ -1,0 +1,661 @@
+{
+ "model": "lfm",
+ "name": "ks_iso_q6k",
+ "base": "q8_0",
+ "target": "iso:u_q6k",
+ "target_bytes": 2213376163.84,
+ "dry_bytes": 2211467755.52,
+ "label": "knapsack iso:u_q6k (q5_k 25%, q6_k 62%, q8_0 13%)",
+ "types": [
+  "q3_k",
+  "q4_k",
+  "q5_k",
+  "q6_k",
+  "q8_0"
+ ],
+ "state": {
+  "embed_head": "q6_k",
+  "b00.ffn_gate_up": "q8_0",
+  "b01.ffn_gate_up": "q6_k",
+  "b02.ffn_gate_up": "q8_0",
+  "b03.ffn_gate_up": "q6_k",
+  "b04.ffn_gate_up": "q6_k",
+  "b05.ffn_gate_up": "q8_0",
+  "b06.ffn_gate_up": "q6_k",
+  "b07.ffn_gate_up": "q6_k",
+  "b08.ffn_gate_up": "q6_k",
+  "b09.ffn_gate_up": "q6_k",
+  "b10.ffn_gate_up": "q6_k",
+  "b11.ffn_gate_up": "q6_k",
+  "b12.ffn_gate_up": "q6_k",
+  "b13.ffn_gate_up": "q6_k",
+  "b14.ffn_gate_up": "q5_k",
+  "b15.ffn_gate_up": "q5_k",
+  "b16.ffn_gate_up": "q6_k",
+  "b17.ffn_gate_up": "q6_k",
+  "b18.ffn_gate_up": "q5_k",
+  "b19.ffn_gate_up": "q5_k",
+  "b20.ffn_gate_up": "q6_k",
+  "b21.ffn_gate_up": "q6_k",
+  "b22.ffn_gate_up": "q5_k",
+  "b23.ffn_gate_up": "q6_k",
+  "b24.ffn_gate_up": "q6_k",
+  "b25.ffn_gate_up": "q5_k",
+  "b26.ffn_gate_up": "q5_k",
+  "b27.ffn_gate_up": "q5_k",
+  "b28.ffn_gate_up": "q5_k",
+  "b29.ffn_gate_up": "q5_k",
+  "b00.ffn_down": "q8_0",
+  "b01.ffn_down": "q8_0",
+  "b02.ffn_down": "q8_0",
+  "b03.ffn_down": "q6_k",
+  "b04.ffn_down": "q6_k",
+  "b05.ffn_down": "q8_0",
+  "b06.ffn_down": "q6_k",
+  "b07.ffn_down": "q6_k",
+  "b08.ffn_down": "q6_k",
+  "b09.ffn_down": "q6_k",
+  "b10.ffn_down": "q6_k",
+  "b11.ffn_down": "q6_k",
+  "b12.ffn_down": "q6_k",
+  "b13.ffn_down": "q6_k",
+  "b14.ffn_down": "q5_k",
+  "b15.ffn_down": "q5_k",
+  "b16.ffn_down": "q6_k",
+  "b17.ffn_down": "q6_k",
+  "b18.ffn_down": "q5_k",
+  "b19.ffn_down": "q5_k",
+  "b20.ffn_down": "q6_k",
+  "b21.ffn_down": "q6_k",
+  "b22.ffn_down": "q6_k",
+  "b23.ffn_down": "q6_k",
+  "b24.ffn_down": "q6_k",
+  "b25.ffn_down": "q5_k",
+  "b26.ffn_down": "q5_k",
+  "b27.ffn_down": "q5_k",
+  "b28.ffn_down": "q5_k",
+  "b29.ffn_down": "q5_k",
+  "b02.mixer": "q8_0",
+  "b05.mixer": "q8_0",
+  "b09.mixer": "q8_0",
+  "b13.mixer": "q8_0",
+  "b17.mixer": "q8_0",
+  "b21.mixer": "q8_0",
+  "b24.mixer": "q8_0",
+  "b27.mixer": "q6_k",
+  "b00.mixer": "q8_0",
+  "b01.mixer": "q8_0",
+  "b03.mixer": "q8_0",
+  "b04.mixer": "q8_0",
+  "b06.mixer": "q6_k",
+  "b07.mixer": "q6_k",
+  "b08.mixer": "q6_k",
+  "b10.mixer": "q6_k",
+  "b11.mixer": "q6_k",
+  "b12.mixer": "q6_k",
+  "b14.mixer": "q6_k",
+  "b15.mixer": "q6_k",
+  "b16.mixer": "q6_k",
+  "b18.mixer": "q6_k",
+  "b19.mixer": "q6_k",
+  "b20.mixer": "q6_k",
+  "b22.mixer": "q6_k",
+  "b23.mixer": "q6_k",
+  "b25.mixer": "q6_k",
+  "b26.mixer": "q5_k",
+  "b28.mixer": "q5_k",
+  "b29.mixer": "q6_k"
+ },
+ "sensitivity": {
+  "embed_head": 0.078459,
+  "b00.ffn_gate_up": 0.021359196350104075,
+  "b01.ffn_gate_up": 0.017684221432626202,
+  "b02.ffn_gate_up": 0.025994303134789645,
+  "b03.ffn_gate_up": 0.013464454639110232,
+  "b04.ffn_gate_up": 0.014776476841242142,
+  "b05.ffn_gate_up": 0.01926098185564409,
+  "b06.ffn_gate_up": 0.009761036772280976,
+  "b07.ffn_gate_up": 0.008412184597270988,
+  "b08.ffn_gate_up": 0.00857336131026218,
+  "b09.ffn_gate_up": 0.012285895507011752,
+  "b10.ffn_gate_up": 0.004073176208397284,
+  "b11.ffn_gate_up": 0.0036301225742699154,
+  "b12.ffn_gate_up": 0.004818162689485524,
+  "b13.ffn_gate_up": 0.007955638794861553,
+  "b14.ffn_gate_up": 0.0020562793768265242,
+  "b15.ffn_gate_up": 0.001873588125223388,
+  "b16.ffn_gate_up": 0.003090071189790383,
+  "b17.ffn_gate_up": 0.007456793221621849,
+  "b18.ffn_gate_up": 0.0023935835838782243,
+  "b19.ffn_gate_up": 0.0023789974560057187,
+  "b20.ffn_gate_up": 0.0048940105544225555,
+  "b21.ffn_gate_up": 0.01016944835271114,
+  "b22.ffn_gate_up": 0.0027338050165044256,
+  "b23.ffn_gate_up": 0.0034372210331560242,
+  "b24.ffn_gate_up": 0.0036282993082858515,
+  "b25.ffn_gate_up": 0.0018509796270210035,
+  "b26.ffn_gate_up": 0.0015559751907995704,
+  "b27.ffn_gate_up": 0.002518659630384963,
+  "b28.ffn_gate_up": 0.0015344606521876247,
+  "b29.ffn_gate_up": 0.0018506149738241903,
+  "b00.ffn_down": 0.012344496148428238,
+  "b01.ffn_down": 0.010220553235465836,
+  "b02.ffn_down": 0.015023344964330708,
+  "b03.ffn_down": 0.007781749168309561,
+  "b04.ffn_down": 0.008540029243804575,
+  "b05.ffn_down": 0.011131838128862285,
+  "b06.ffn_down": 0.005641367721192459,
+  "b07.ffn_down": 0.0048618018514714895,
+  "b08.ffn_down": 0.004954953545014791,
+  "b09.ffn_down": 0.007100603753078911,
+  "b10.ffn_down": 0.002354082391128204,
+  "b11.ffn_down": 0.0020980206091030682,
+  "b12.ffn_down": 0.0027846455357186176,
+  "b13.ffn_down": 0.004597942303244766,
+  "b14.ffn_down": 0.0011884217192096632,
+  "b15.ffn_down": 0.0010828357498313976,
+  "b16.ffn_down": 0.0017858992106016473,
+  "b17.ffn_down": 0.004309635704223872,
+  "b18.ffn_down": 0.0013833658742493757,
+  "b19.ffn_down": 0.0013749358567341453,
+  "b20.ffn_down": 0.002828481626797818,
+  "b21.ffn_down": 0.00587740821161892,
+  "b22.ffn_down": 0.0015799960327921349,
+  "b23.ffn_down": 0.0019865336274641405,
+  "b24.ffn_down": 0.0020969668569136637,
+  "b25.ffn_down": 0.0010697692226827897,
+  "b26.ffn_down": 0.0008992721184372465,
+  "b27.ffn_down": 0.0014556532744424801,
+  "b28.ffn_down": 0.0008868378426022813,
+  "b29.ffn_down": 0.0010695584722449087,
+  "b02.mixer": 0.04085766596679847,
+  "b05.mixer": 0.030274278128165744,
+  "b09.mixer": 0.019310885624652788,
+  "b13.mixer": 0.012504618059867327,
+  "b17.mixer": 0.01172053603640404,
+  "b21.mixer": 0.015984268618672588,
+  "b24.mixer": 0.005702935770072873,
+  "b27.mixer": 0.003958811795366164,
+  "b00.mixer": 0.014709089970576504,
+  "b01.mixer": 0.01217830483171848,
+  "b03.mixer": 0.009272346742130755,
+  "b04.mixer": 0.01017587570914913,
+  "b06.mixer": 0.006721974260463548,
+  "b07.mixer": 0.0057930821957050795,
+  "b08.mixer": 0.0059040771382904405,
+  "b10.mixer": 0.0028050079381865597,
+  "b11.mixer": 0.0024998974059666254,
+  "b12.mixer": 0.003318045647919339,
+  "b14.mixer": 0.001416064437191943,
+  "b15.mixer": 0.0012902534276098966,
+  "b16.mixer": 0.0021279890123717905,
+  "b18.mixer": 0.0016483502333264615,
+  "b19.mixer": 0.0016383054421422664,
+  "b20.mixer": 0.0033702785620771548,
+  "b22.mixer": 0.001882644987697819,
+  "b23.mixer": 0.0023670550425556407,
+  "b25.mixer": 0.0012746840012743932,
+  "b26.mixer": 0.0010715280995740417,
+  "b28.mixer": 0.0010567120325773538,
+  "b29.mixer": 0.0012744328814947882
+ },
+ "params": {
+  "embed_head": 262144000,
+  "b00.ffn_gate_up": 44040192,
+  "b00.ffn_down": 22020096,
+  "b00.mixer": 16777216,
+  "b01.ffn_gate_up": 44040192,
+  "b01.ffn_down": 22020096,
+  "b01.mixer": 16777216,
+  "b02.ffn_gate_up": 44040192,
+  "b02.ffn_down": 22020096,
+  "b02.mixer": 10485760,
+  "b03.ffn_gate_up": 44040192,
+  "b03.ffn_down": 22020096,
+  "b03.mixer": 16777216,
+  "b04.ffn_gate_up": 44040192,
+  "b04.ffn_down": 22020096,
+  "b04.mixer": 16777216,
+  "b05.ffn_gate_up": 44040192,
+  "b05.ffn_down": 22020096,
+  "b05.mixer": 10485760,
+  "b06.ffn_gate_up": 44040192,
+  "b06.ffn_down": 22020096,
+  "b06.mixer": 16777216,
+  "b07.ffn_gate_up": 44040192,
+  "b07.ffn_down": 22020096,
+  "b07.mixer": 16777216,
+  "b08.ffn_gate_up": 44040192,
+  "b08.ffn_down": 22020096,
+  "b08.mixer": 16777216,
+  "b09.ffn_gate_up": 44040192,
+  "b09.ffn_down": 22020096,
+  "b09.mixer": 10485760,
+  "b10.ffn_gate_up": 44040192,
+  "b10.ffn_down": 22020096,
+  "b10.mixer": 16777216,
+  "b11.ffn_gate_up": 44040192,
+  "b11.ffn_down": 22020096,
+  "b11.mixer": 16777216,
+  "b12.ffn_gate_up": 44040192,
+  "b12.ffn_down": 22020096,
+  "b12.mixer": 16777216,
+  "b13.ffn_gate_up": 44040192,
+  "b13.ffn_down": 22020096,
+  "b13.mixer": 10485760,
+  "b14.ffn_gate_up": 44040192,
+  "b14.ffn_down": 22020096,
+  "b14.mixer": 16777216,
+  "b15.ffn_gate_up": 44040192,
+  "b15.ffn_down": 22020096,
+  "b15.mixer": 16777216,
+  "b16.ffn_gate_up": 44040192,
+  "b16.ffn_down": 22020096,
+  "b16.mixer": 16777216,
+  "b17.ffn_gate_up": 44040192,
+  "b17.ffn_down": 22020096,
+  "b17.mixer": 10485760,
+  "b18.ffn_gate_up": 44040192,
+  "b18.ffn_down": 22020096,
+  "b18.mixer": 16777216,
+  "b19.ffn_gate_up": 44040192,
+  "b19.ffn_down": 22020096,
+  "b19.mixer": 16777216,
+  "b20.ffn_gate_up": 44040192,
+  "b20.ffn_down": 22020096,
+  "b20.mixer": 16777216,
+  "b21.ffn_gate_up": 44040192,
+  "b21.ffn_down": 22020096,
+  "b21.mixer": 10485760,
+  "b22.ffn_gate_up": 44040192,
+  "b22.ffn_down": 22020096,
+  "b22.mixer": 16777216,
+  "b23.ffn_gate_up": 44040192,
+  "b23.ffn_down": 22020096,
+  "b23.mixer": 16777216,
+  "b24.ffn_gate_up": 44040192,
+  "b24.ffn_down": 22020096,
+  "b24.mixer": 10485760,
+  "b25.ffn_gate_up": 44040192,
+  "b25.ffn_down": 22020096,
+  "b25.mixer": 16777216,
+  "b26.ffn_gate_up": 44040192,
+  "b26.ffn_down": 22020096,
+  "b26.mixer": 16777216,
+  "b27.ffn_gate_up": 44040192,
+  "b27.ffn_down": 22020096,
+  "b27.mixer": 10485760,
+  "b28.ffn_gate_up": 44040192,
+  "b28.ffn_down": 22020096,
+  "b28.mixer": 16777216,
+  "b29.ffn_gate_up": 44040192,
+  "b29.ffn_down": 22020096,
+  "b29.mixer": 16777216
+ },
+ "tt": [
+  [
+   "^token_embd\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.0\\.ffn_(gate|up)\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.1\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.2\\.ffn_(gate|up)\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.3\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.4\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.5\\.ffn_(gate|up)\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.6\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.7\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.8\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.9\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.10\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.11\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.12\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.13\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.14\\.ffn_(gate|up)\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.15\\.ffn_(gate|up)\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.16\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.17\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.18\\.ffn_(gate|up)\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.19\\.ffn_(gate|up)\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.20\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.21\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.22\\.ffn_(gate|up)\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.23\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.24\\.ffn_(gate|up)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.25\\.ffn_(gate|up)\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.26\\.ffn_(gate|up)\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.27\\.ffn_(gate|up)\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.28\\.ffn_(gate|up)\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.29\\.ffn_(gate|up)\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.0\\.ffn_down\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.1\\.ffn_down\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.2\\.ffn_down\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.3\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.4\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.5\\.ffn_down\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.6\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.7\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.8\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.9\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.10\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.11\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.12\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.13\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.14\\.ffn_down\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.15\\.ffn_down\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.16\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.17\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.18\\.ffn_down\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.19\\.ffn_down\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.20\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.21\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.22\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.23\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.24\\.ffn_down\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.25\\.ffn_down\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.26\\.ffn_down\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.27\\.ffn_down\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.28\\.ffn_down\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.29\\.ffn_down\\.weight$",
+   "q5_k"
+  ],
+  [
+   "^blk\\.2\\.attn_(q|k|v|output)\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.5\\.attn_(q|k|v|output)\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.9\\.attn_(q|k|v|output)\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.13\\.attn_(q|k|v|output)\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.17\\.attn_(q|k|v|output)\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.21\\.attn_(q|k|v|output)\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.24\\.attn_(q|k|v|output)\\.weight$",
+   "q8_0"
+  ],
+  [
+   "^blk\\.27\\.attn_(q|k|v|output)\\.weight$",
+   "q6_k"
+  ],
+  [
+   "^blk\\.0\\.shortconv\\.(in|out)_proj",
+   "q8_0"
+  ],
+  [
+   "^blk\\.1\\.shortconv\\.(in|out)_proj",
+   "q8_0"
+  ],
+  [
+   "^blk\\.3\\.shortconv\\.(in|out)_proj",
+   "q8_0"
+  ],
+  [
+   "^blk\\.4\\.shortconv\\.(in|out)_proj",
+   "q8_0"
+  ],
+  [
+   "^blk\\.6\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.7\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.8\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.10\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.11\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.12\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.14\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.15\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.16\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.18\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.19\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.20\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.22\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.23\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.25\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ],
+  [
+   "^blk\\.26\\.shortconv\\.(in|out)_proj",
+   "q5_k"
+  ],
+  [
+   "^blk\\.28\\.shortconv\\.(in|out)_proj",
+   "q5_k"
+  ],
+  [
+   "^blk\\.29\\.shortconv\\.(in|out)_proj",
+   "q6_k"
+  ]
+ ]
+}

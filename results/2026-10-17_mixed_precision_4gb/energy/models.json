@@ -154,6 +154,32 @@
   ]
  },
  {
+  "id": "lfm__ks_iso_vendor",
+  "inherit": "lfm2.5-2.6b-qad-q4_0",
+  "path": "/Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/work/quant/lfm/ks_iso_vendor.gguf",
+  "quant": "BF16 -> knapsack at vendor QAD size (PTQ, imatrix)",
+  "recipe": "ks_iso_vendor",
+  "track": "study",
+  "server_args": [
+   "--load-mode",
+   "none",
+   "--cache-ram",
+   "0",
+   "--fit",
+   "off",
+   "-fa",
+   "on",
+   "-ctk",
+   "f16",
+   "-ctv",
+   "f16",
+   "--cache-reuse",
+   "0",
+   "-ot",
+   "^token_embd\\.weight=MTL0"
+  ]
+ },
+ {
   "id": "lfm__u_q6k",
   "inherit": "lfm2.5-2.6b-qad-q4_0",
   "path": "/Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/work/quant/lfm/u_q6k.gguf",
