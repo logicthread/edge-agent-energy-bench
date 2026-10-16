@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Peak memory footprint of llama-server per model (D-033), at 8K context with the context nearly full.
 
-usage: python3 tools/energy_calib/footprint.py <out_dir>
+usage: python3 tools/energy_calib/footprint.py <out_dir> [configs] [model ...]
+  configs   comma list (default as_run,d034); model = manifest id or a path to any .gguf (default: manifest)
 
 For each model, two server configs:
   as_run    the flags the 2026-10-15/16 campaigns used (harness defaults: mmap'd weights, default prompt cache)
   d034      the proposed fixed flags (D-034): --load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16
+  d065      d034 + token_embd placed on the GPU (-ot): with tied embeddings llama.cpp otherwise keeps a CPU copy for
+            the lookup and a GPU copy for the output head (D-065)
 Workload: one ~7.5K-token prompt + 256 generated tokens, then a second, different ~7.5K-token prompt (fills the
 prompt cache in as_run). Recorded per run:
   footprint_gib   ri_lifetime_max_phys_footprint from proc_pid_rusage(RUSAGE_INFO_V6), read just before exit
@@ -13,7 +16,7 @@ prompt cache in as_run). Recorded per run:
   rss_peak_gib    peak RSS sampled with ps every 0.2 s (what the campaigns logged)
   after_load_gib  phys_footprint right after the server became healthy
 """
-import ctypes, json, os, subprocess, sys, threading, time, urllib.request
+import ctypes, hashlib, json, os, subprocess, sys, threading, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -25,6 +28,7 @@ CONFIGS = {
     "as_run": [],
     "d034": ["--load-mode", "none", "--cache-ram", "0", "--fit", "off", "-fa", "on", "-ctk", "f16", "-ctv", "f16", "--cache-reuse", "0"],
 }
+CONFIGS["d065"] = CONFIGS["d034"] + ["-ot", r"^token_embd\.weight=MTL0"]
 
 libc = ctypes.CDLL("/usr/lib/libSystem.B.dylib")
 RUSAGE_INFO_V6 = 6
@@ -72,7 +76,8 @@ def make_prompt(seed, target):
 
 
 def run(mid, cfg):
-    m = MODELS[mid]
+    m = MODELS.get(mid) or {"path": os.path.abspath(mid), "bytes": os.path.getsize(mid)}
+    mid = mid if mid in MODELS else os.path.basename(mid)
     cmd = [SERVER, "-m", m["path"], "-c", str(CTX), "--host", "127.0.0.1", "--port", str(PORT), "-ngl", "99", "-np", "1",
            "--seed", "0"] + CONFIGS[cfg]
     log = open(os.path.join(OUT, f"server-{mid}-{cfg}.log"), "w")
@@ -98,7 +103,8 @@ def run(mid, cfg):
     for seed in (1, 2):
         prompt, n = make_prompt(seed, CTX - 256 - 400)
         r = post("/completion", {"prompt": prompt, "n_predict": 256, "temperature": 0, "seed": 0, "cache_prompt": True})
-        out.append(dict(prompt_tokens=r.get("tokens_evaluated", n), gen_tokens=r.get("tokens_predicted")))
+        out.append(dict(prompt_tokens=r.get("tokens_evaluated", n), gen_tokens=r.get("tokens_predicted"),
+                        content_sha=hashlib.sha256(r.get("content", "").encode()).hexdigest()[:16]))
     cur, life = rusage(p.pid)
     stop.set(); th.join(2)
     p.terminate(); p.wait(30); log.close()
@@ -111,9 +117,11 @@ def run(mid, cfg):
 if __name__ == "__main__":
     OUT = sys.argv[1]
     os.makedirs(OUT, exist_ok=True)
+    cfgs = sys.argv[2].split(",") if len(sys.argv) > 2 else ["as_run", "d034"]
+    mids = sys.argv[3:] or list(MODELS)
     rows = []
-    for mid in MODELS:
-        for cfg in CONFIGS:
+    for mid in mids:
+        for cfg in cfgs:
             r = run(mid, cfg)
             print(json.dumps(r), flush=True)
             rows.append(r)

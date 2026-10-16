@@ -12,3 +12,8 @@ tools/energy_calib/calib
 .venv/
 results/**/server-*.log
 .playwright-mcp/
+work/
+!models/src/
+models/src/*
+!models/src/fetch.py
+!models/src/sources.json

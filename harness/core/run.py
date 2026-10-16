@@ -16,7 +16,7 @@ import sys
 import time
 
 from harness.agents.loop import run_attempt
-from harness.core.config import REPO, load_models
+from harness.core.config import REPO, load_extra_models, load_models
 from harness.core import report
 from harness.tasks.llm.personal_files import TASKS
 
@@ -49,9 +49,13 @@ def main(argv=None):
     ap.add_argument("--max-steps", type=int, default=20)
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--backend", default="llamacpp", choices=["llamacpp"])
+    ap.add_argument("--models-file", default=None, help="JSON list of extra model entries (see config.load_extra_models)")
+    ap.add_argument("--tag", action="append", default=[], help="free-form tag stored on every row (repeatable)")
     a = ap.parse_args(argv)
 
     models = load_models()
+    if a.models_file:
+        models += load_extra_models(a.models_file, models)
     if a.models != "all":
         want = set(a.models.split(","))
         models = [m for m in models if m["id"] in want]
@@ -96,7 +100,8 @@ def main(argv=None):
                        "device": dev, **be.info(), "model_id": m["id"], "family": m["family"], "repo": m["repo"],
                        "revision": m.get("revision"), "file": m.get("file"), "file_bytes": m.get("bytes"),
                        "sha256": m.get("sha256"), "quant": m["quant"], "track": m["track"], "ctx": m["ctx"],
-                       "gen": m["gen"], "max_steps": a.max_steps, "repeat": r, "server_peak_rss_gib": peak,
+                       "gen": m["gen"], "server_args": m.get("server_args", []), "recipe": m.get("recipe"),
+                       "tags": a.tag, "max_steps": a.max_steps, "repeat": r, "server_peak_rss_gib": peak,
                        "energy": None, "t_start_epoch": t_start, "t_end_epoch": t_end, **res}
                 with open(path, "a") as f:
                     f.write(json.dumps(rec) + "\n")
