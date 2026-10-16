@@ -223,17 +223,24 @@ def trace(path, chans):
         if r > best:
             best, lag = r, k
     # steady window: GPU > 50% of max, drop first 1 s of each burst
+    def steady(ref):
+        win, burst_t0 = [], None
+        for i, s in enumerate(ts):
+            on = s.get("GPU", 0) > 0.5 * ref
+            if on and burst_t0 is None:
+                burst_t0 = s["_t"]
+            if not on:
+                burst_t0 = None
+            if on and s["_t"] - burst_t0 >= 1.0:
+                win.append(i)
+        return win
     gmax = max(s.get("GPU", 0) for s in ts)
-    win, burst_t0 = [], None
-    for i, s in enumerate(ts):
-        on = s.get("GPU", 0) > 0.5 * gmax
-        if on and burst_t0 is None:
-            burst_t0 = s["_t"]
-        if not on:
-            burst_t0 = None
-        if on and s["_t"] - burst_t0 >= 1.0:
-            win.append(i)
+    win = steady(gmax)
     tot = sum(ts[i]["_dt"] for i in win)
+    if tot < 2.0:  # a short start-up spike above a throttled plateau (2026-10-16 C1 Gemma): use p90 instead of max
+        g = sorted(s.get("GPU", 0) for s in ts)
+        win = steady(g[int(0.9 * (len(g) - 1))])
+        tot = sum(ts[i]["_dt"] for i in win)
     mean = {c: sum(ts[i].get(c, 0) * ts[i]["_dt"] for i in win) / tot for c in chans + ["_sum"]}
     pv = [(ys[i + lag], ts[i]["_dt"]) for i in win if i + lag < len(ys) and not math.isnan(ys[i + lag])]
     mean["_pstr"] = sum(a * b for a, b in pv) / sum(b for _, b in pv) if pv else NAN

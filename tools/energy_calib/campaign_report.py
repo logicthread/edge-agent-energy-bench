@@ -309,8 +309,10 @@ def main():
         r["disp_on"] = dv[len(dv) // 2] > DISP_ON_W
         r["cJ_pstr"] = r["J_pstr"] - (p_on if r["disp_on"] else p_off) / r["tps"]
     md.append(f"**Energy floors (cPSTR):** display on P0_on = {p_on:.2f} W (n={n_on} cool idle phases), display off P0_off = {p_off:.2f} W "
-              f"(n={n_off}); backlight ≈ {p_on - p_off:.2f} W. The display toggled on/off during the unattended run despite caffeinate, so "
-              "every trace sample subtracts the floor matching its own display state (IOReport DISP > 0.05 W = on). cPSTR = system energy "
+              f"(n={n_off}); backlight ≈ {p_on - p_off:.2f} W. "
+              + ("The display toggled on/off during the unattended run despite caffeinate, so " if p_on - p_off > 0.1 else
+                 "The display state makes no measurable difference here (backlight off / brightness 0); the rule is kept for consistency: ")
+              + "every trace sample subtracts the floor matching its own display state (IOReport DISP > 0.05 W = on). cPSTR = system energy "
               "above the cool-idle floor, display removed, hot-chip leakage kept. Tables also give raw PSTR and own-idle Δ.\n")
 
     # --- calibration repeatability
