@@ -30,6 +30,12 @@
   "summary": "Flag runs whose median decode tok/s departs >10% from the session reference; report them separately."
  },
  {
+  "id": "D-064",
+  "status": "open",
+  "title": "Memory budget unit",
+  "summary": "Is 4 GB 4×10⁹ bytes or 4 GiB? Decides whether Qwen3.5 (3.92 GB) and Gemma 4 E2B (4.00 GB) count as 4 GB models."
+ },
+ {
   "id": "D-063",
   "status": "done",
   "title": "Steady-window fix",
