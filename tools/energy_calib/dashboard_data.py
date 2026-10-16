@@ -16,6 +16,7 @@ import analyze as A  # noqa: E402
 import campaign_report as CR  # noqa: E402
 
 CAMPAIGNS = [("2026-10-15", "2026-10-15_ac_campaign"), ("2026-10-16", "2026-10-16_ac_campaign_bright0")]
+FOOTPRINT_RUN = "2026-10-16_memory_footprint"
 MODEL_NAME = {"lfm2.5-2.6b-qad-q4_0": "LFM2.5-2.6B", "granite-4.0-h-micro-q4_0": "Granite-4.0-H-Micro",
               "qwen3.5-4b-q4_k_m": "Qwen3.5-4B", "gemma-4-e2b-it-qat-q4_0": "Gemma 4 E2B"}
 
@@ -105,7 +106,24 @@ def build():
             soak.append(dict(campaign=cid, chunk=c["chunk"], minutes=round(((c["t_start_epoch"] + c["t_end_epoch"]) / 2 - t0) / 60, 2),
                              tok_s=round(c["avg_ts"], 2), w_above_floor=round(p, 2), mj_per_tok=round(1e3 * p / c["avg_ts"], 1),
                              tmax_c=round(max(s.get("_tmax") or 0 for s in w), 1), therm=max(s.get("_therm", 0) for s in w)))
-    return dict(calibration=calib, bench=bench, task_summary=tsum, attempts=att, soak=soak)
+    # memory: peak phys_footprint per model (footprint.py, D-033/D-034 flags) + peak RSS the task runs logged
+    fp = json.load(open(os.path.join(ROOT, "results", FOOTPRINT_RUN, "footprint.json")))
+    rss = {}
+    for cid, folder in CAMPAIGNS:
+        for sub in ("A2_cool_tasks", "C2_hot_tasks"):
+            for line in open(os.path.join(ROOT, "results", folder, sub, "attempts.jsonl")):
+                a = json.loads(line)
+                rss[a["model_id"]] = max(rss.get(a["model_id"], 0), a["server_peak_rss_gib"] or 0)
+    mem = []
+    for r in fp:
+        if r["config"] != "d034" or "error" in r:
+            continue
+        as_run = next(x for x in fp if x["model"] == r["model"] and x["config"] == "as_run")
+        mem.append(dict(model=MODEL_NAME[r["model"]], file_gb=round(r["file_gib"] * 2 ** 30 / 1e9, 3),
+                        footprint_gb=round(r["footprint_gib"] * 2 ** 30 / 1e9, 3), after_load_gb=round(r["after_load_gib"] * 2 ** 30 / 1e9, 3),
+                        as_run_footprint_gb=round(as_run["footprint_gib"] * 2 ** 30 / 1e9, 3),
+                        task_rss_peak_gb=round(rss[r["model"]] * 2 ** 30 / 1e9, 3), ctx=r["ctx"], flags=r["flags"]))
+    return dict(calibration=calib, bench=bench, task_summary=tsum, attempts=att, soak=soak, footprint=mem)
 
 
 if __name__ == "__main__":

@@ -57,6 +57,14 @@
  },
  {
   "order": 8,
+  "step": "Peak memory footprint per model (D-033 metric)",
+  "state": "done",
+  "date": "2026-10-16",
+  "detail": "8K context, nearly full: LFM2.5 2.1 GB, Granite 2.5, Qwen3.5 3.9, Gemma 4.0. Only LFM2.5 and Granite fit 4 GB with 10% headroom",
+  "where": "results/2026-10-16_memory_footprint"
+ },
+ {
+  "order": 9,
   "step": "Headline energy boundary (cPSTR)",
   "state": "pending",
   "date": "",
@@ -64,7 +72,7 @@
   "where": "DECISIONS.md §L, §M"
  },
  {
-  "order": 9,
+  "order": 10,
   "step": "Display policy and clock-state run check",
   "state": "pending",
   "date": "",
@@ -72,7 +80,7 @@
   "where": "DECISIONS.md §N"
  },
  {
-  "order": 10,
+  "order": 11,
   "step": "External power meter validation",
   "state": "open",
   "date": "",
@@ -80,7 +88,7 @@
   "where": "DECISIONS.md §J"
  },
  {
-  "order": 11,
+  "order": 12,
   "step": "Thinking-mode policy across models",
   "state": "open",
   "date": "",
@@ -88,7 +96,7 @@
   "where": "DECISIONS.md §K"
  },
  {
-  "order": 12,
+  "order": 13,
   "step": "Phase 1 vertical slice gate, then Phase 2 roster at 4/8/12 GB",
   "state": "next",
   "date": "",

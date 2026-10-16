@@ -1,0 +1,170 @@
+[
+ {
+  "model": "lfm2.5-2.6b-qad-q4_0",
+  "config": "as_run",
+  "flags": "(harness defaults)",
+  "file_gib": 1.484,
+  "after_load_gib": 0.235,
+  "footprint_end_gib": 0.4,
+  "footprint_gib": 0.4,
+  "rss_peak_gib": 1.836,
+  "requests": [
+   {
+    "prompt_tokens": 7182,
+    "gen_tokens": 256
+   },
+   {
+    "prompt_tokens": 7181,
+    "gen_tokens": 256
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "lfm2.5-2.6b-qad-q4_0",
+  "config": "d034",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0",
+  "file_gib": 1.484,
+  "after_load_gib": 1.929,
+  "footprint_end_gib": 1.97,
+  "footprint_gib": 1.97,
+  "rss_peak_gib": 1.99,
+  "requests": [
+   {
+    "prompt_tokens": 7182,
+    "gen_tokens": 256
+   },
+   {
+    "prompt_tokens": 7181,
+    "gen_tokens": 256
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "gemma-4-e2b-it-qat-q4_0",
+  "config": "as_run",
+  "flags": "(harness defaults)",
+  "file_gib": 3.119,
+  "after_load_gib": 0.153,
+  "footprint_end_gib": 0.271,
+  "footprint_gib": 0.277,
+  "rss_peak_gib": 3.505,
+  "requests": [
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256
+   },
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "gemma-4-e2b-it-qat-q4_0",
+  "config": "d034",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0",
+  "file_gib": 3.119,
+  "after_load_gib": 3.656,
+  "footprint_end_gib": 3.72,
+  "footprint_gib": 3.728,
+  "rss_peak_gib": 2.357,
+  "requests": [
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256
+   },
+   {
+    "prompt_tokens": 7335,
+    "gen_tokens": 256
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "qwen3.5-4b-q4_k_m",
+  "config": "as_run",
+  "flags": "(harness defaults)",
+  "file_gib": 2.553,
+  "after_load_gib": 0.428,
+  "footprint_end_gib": 0.841,
+  "footprint_gib": 0.939,
+  "rss_peak_gib": 3.544,
+  "requests": [
+   {
+    "prompt_tokens": 7334,
+    "gen_tokens": 256
+   },
+   {
+    "prompt_tokens": 7334,
+    "gen_tokens": 256
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "qwen3.5-4b-q4_k_m",
+  "config": "d034",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0",
+  "file_gib": 2.553,
+  "after_load_gib": 3.51,
+  "footprint_end_gib": 3.547,
+  "footprint_gib": 3.646,
+  "rss_peak_gib": 3.377,
+  "requests": [
+   {
+    "prompt_tokens": 7334,
+    "gen_tokens": 256
+   },
+   {
+    "prompt_tokens": 7334,
+    "gen_tokens": 256
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "granite-4.0-h-micro-q4_0",
+  "config": "as_run",
+  "flags": "(harness defaults)",
+  "file_gib": 1.728,
+  "after_load_gib": 0.223,
+  "footprint_end_gib": 0.528,
+  "footprint_gib": 0.671,
+  "rss_peak_gib": 2.403,
+  "requests": [
+   {
+    "prompt_tokens": 7326,
+    "gen_tokens": 256
+   },
+   {
+    "prompt_tokens": 7326,
+    "gen_tokens": 256
+   }
+  ],
+  "ctx": 8192
+ },
+ {
+  "model": "granite-4.0-h-micro-q4_0",
+  "config": "d034",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0",
+  "file_gib": 1.728,
+  "after_load_gib": 2.133,
+  "footprint_end_gib": 2.161,
+  "footprint_gib": 2.308,
+  "rss_peak_gib": 2.318,
+  "requests": [
+   {
+    "prompt_tokens": 7326,
+    "gen_tokens": 256
+   },
+   {
+    "prompt_tokens": 7326,
+    "gen_tokens": 256
+   }
+  ],
+  "ctx": 8192
+ }
+]

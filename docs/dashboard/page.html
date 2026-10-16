@@ -64,7 +64,7 @@
     </p>
     <p class="eb-meta">MacBook Air M4 · 16 GB · macOS 15.5 · llama.cpp b11146 Metal · temperature 0 · on AC at 100%. Energy is SMC system power above the cool-idle floor (cPSTR) unless noted. Updated&nbsp;2026-10-16.</p>
     <nav class="eb-nav" aria-label="Sections">
-      <a href="#progress">Progress</a><a href="#calibration">Calibration</a><a href="#decode">Decode and prefill</a><a href="#soak">Sustained load</a><a href="#tasks">Agent tasks</a><a href="#thermal">Cool vs. hot</a><a href="#clock">Clock-state anomaly</a><a href="#decisions">Decisions</a>
+      <a href="#progress">Progress</a><a href="#calibration">Calibration</a><a href="#decode">Decode and prefill</a><a href="#soak">Sustained load</a><a href="#tasks">Agent tasks</a><a href="#memory">Memory footprint</a><a href="#thermal">Cool vs. hot</a><a href="#clock">Clock-state anomaly</a><a href="#decisions">Decisions</a>
     </nav>
   </header>
 
@@ -182,6 +182,54 @@
         <h3>Energy per task attempt, cool</h3>
         <p>Mean over 3 repeats, in joules. Long tasks dominate total energy.</p>
         <div class="eb-chart eb-tall" id="heatmap" data-source="heat"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="eb-sec" id="memory">
+    <div class="eb-sec-head">
+      <h2>Memory footprint</h2>
+      <div class="eb-seg" role="group" aria-label="Night"><button type="button" id="night-1-d" data-night="2026-10-15">Night 1 · max brightness</button><button type="button" id="night-2-d" data-night="2026-10-16">Night 2 · brightness 0</button></div>
+    </div>
+    <p class="eb-sec-note">Peak physical footprint of the llama-server process (D-033) at 8K context with the context nearly full, weights loaded without mmap and no host prompt cache (D-034 flags). The dashed lines mark the 4 GB budget and its 10% headroom limit (3.6 GB). Task and decode numbers are cool runs from the selected night.</p>
+    <div class="eb-legend" id="mem-legend" data-source="footprint"></div>
+    <div class="eb-grid">
+      <div class="eb-card">
+        <h3>Where the memory goes</h3>
+        <p>Model file, peak footprint under D-034, and the peak RSS the campaign task runs logged (mmap'd weights plus the default host prompt cache of up to 8 GiB). Dashed lines: 4 GB and 3.6 GB.</p>
+        <div class="eb-legend" id="membar-legend" data-source="footprint"></div>
+        <div class="eb-chart" id="mem-bars" data-source="footprint"></div>
+      </div>
+      <div class="eb-card">
+        <h3>Success rate vs. footprint</h3>
+        <p>Agent tasks, 30 attempts each.</p>
+        <div class="eb-chart" id="mem-success" data-source="mem"></div>
+      </div>
+      <div class="eb-card">
+        <h3>Energy per successful task vs. footprint</h3>
+        <p>Lower and further left is better.</p>
+        <div class="eb-chart" id="mem-jsucc" data-source="mem"></div>
+      </div>
+      <div class="eb-card">
+        <h3>Decode energy per token vs. footprint</h3>
+        <p>llama-bench tg256, cooldown before each model (run 2).</p>
+        <div class="eb-chart" id="mem-decode" data-source="mem"></div>
+      </div>
+      <div class="eb-card">
+        <h3>Decode speed vs. footprint</h3>
+        <p>Same runs. Tokens per second.</p>
+        <div class="eb-chart" id="mem-tps" data-source="mem"></div>
+      </div>
+      <div class="eb-card">
+        <h3>Footprint table</h3>
+        <p>GB = 10<sup>9</sup> bytes. Peak = D-034 footprint; mmap = footprint with the campaigns' mmap'd weights (not charged, so misleadingly small); Task RSS = peak the task runs logged.</p>
+        <div class="eb-tablewrap">
+          <table id="mem-table" data-source="footprint" data-row-key="model">
+            <thead><tr><th data-field="model">Model</th><th data-field="file_gb" class="num">File</th><th data-field="footprint_gb" class="num">Peak</th><th data-field="as_run_footprint_gb" class="num">mmap</th><th data-field="task_rss_peak_gb" class="num">Task RSS</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -336,6 +384,28 @@
           dram: r.mj_dram, gpu, other_soc: Math.max(0, r.mj_ioreport - r.mj_dram - gpu), rest: Math.max(0, r.mj_cpstr - r.mj_ioreport)
         };
       })
+  });
+
+
+  dash.calc('mem', {
+    inputs: ['footprint', 'task_summary', 'bench'],
+    title: 'Results vs. memory footprint',
+    description: 'Per night and model: peak footprint joined with cool task results and cool decode bench (cooldown-per-model run 2).',
+    fn: (footprint, task_summary, bench) => {
+      const out = [];
+      for (const campaign of ['2026-10-15', '2026-10-16']) {
+        for (const f of footprint) {
+          const t = task_summary.find(r => r.campaign === campaign && r.model === f.model && r.cond === 'cool');
+          const b = bench.find(r => r.campaign === campaign && r.model === f.model && r.kind === 'decode tg256' && r.run === 'A3_cool_permodel_2');
+          out.push({
+            campaign, model: f.model, footprint_gb: f.footprint_gb,
+            success_rate: t ? t.success_rate : null, j_per_success: t ? t.j_per_success : null,
+            decode_mj: b ? b.mj_cpstr : null, decode_tok_s: b ? b.tok_s : null
+          });
+        }
+      }
+      return out;
+    }
   });
 
   // ---------- shared helpers
@@ -715,6 +785,78 @@
       .text(r => fmt.j(r.mean_j) + (r.passes === r.attempts ? ' ✓' : r.passes === 0 ? ' ✗' : ''));
   }
 
+
+  function drawMemory() {
+    legend(document.getElementById('mem-legend'), MODELS.map(m => ({ label: m, color: modelColor(m), path: sym(m, 60) })));
+    const parts = [
+      { k: 'file_gb', label: 'model file', color: 'var(--cds-chart-muted)' },
+      { k: 'footprint_gb', label: 'peak footprint (D-034)', color: dash.colors[0] },
+      { k: 'task_rss_peak_gb', label: 'task-run RSS peak (as run)', color: dash.colors[4] }
+    ];
+    legend(document.getElementById('membar-legend'), parts.map(p => ({ label: p.label, color: p.color, path: d3.symbol(d3.symbolSquare, 60)() })));
+    const BUDGET = 4, HEADROOM = 3.6;
+    // grouped bars
+    const bbox = document.getElementById('mem-bars');
+    if (ready(bbox, 'footprint')) {
+      const rows = dash.data('footprint').data;
+      const y = d3.scaleLinear([0, Math.max(BUDGET, d3.max(rows, r => r.task_rss_peak_gb)) * 1.08], [0, 1]).nice();
+      const f = frame(bbox, 290, ['Gemma'], y.ticks(5).map(String), false, true);
+      const x0 = d3.scaleBand(MODELS, [0, f.iw]).paddingInner(0.25).paddingOuter(0.1);
+      const x1 = d3.scaleBand(parts.map(p => p.k), [0, x0.bandwidth()]).padding(0.1);
+      y.range([f.ih, 0]);
+      const g = axes(f, x0, y, { yTitle: 'GB', xAxis: d3.axisBottom(x0).tickFormat(m => m.split(/[- ]/)[0]).tickSizeOuter(0) });
+      for (const v of [BUDGET, HEADROOM]) {
+        g.insert('line', ':first-child').attr('x1', 0).attr('x2', f.iw).attr('y1', y(v)).attr('y2', y(v)).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+      }
+      const tip = tipFor(bbox);
+      const bw = Math.min(28, x1.bandwidth());
+      for (const r of rows) for (const p of parts) {
+        g.append('rect').attr('x', x0(r.model) + x1(p.k) + (x1.bandwidth() - bw) / 2).attr('width', bw)
+          .attr('y', y(r[p.k])).attr('height', f.ih - y(r[p.k])).attr('rx', 4).attr('fill', p.color)
+          .on('pointermove', ev => tip.show(ev, [r.model, [fmt.r2(r[p.k]) + ' GB', p.label]]))
+          .on('pointerleave', () => tip.hide());
+      }
+    }
+    // scatters vs footprint
+    const specs = [
+      ['mem-success', 'success_rate', 'success rate', fmt.pct, true],
+      ['mem-jsucc', 'j_per_success', 'J per success', fmt.j, false],
+      ['mem-decode', 'decode_mj', 'decode mJ per token', fmt.j, false],
+      ['mem-tps', 'decode_tok_s', 'decode tok/s', fmt.d1, false]
+    ];
+    for (const [id, field, title, fm, pct] of specs) {
+      const box = document.getElementById(id);
+      if (!ready(box, 'mem')) continue;
+      const rows = dash.data('mem').data.filter(r => r.campaign === state.night && r[field] != null);
+      const x = d3.scaleLinear([0, 4.5], [0, 1]);
+      const y = pct ? d3.scaleLinear([0, 1], [0, 1]) : d3.scaleLinear([0, d3.max(rows, r => r[field]) * 1.15], [0, 1]).nice();
+      const f = frame(box, 260, ['4.5'], pct ? ['100%'] : y.ticks(5).map(d3.format(',')), true, true);
+      x.range([0, f.iw]); y.range([f.ih, 0]);
+      const g = axes(f, x, y, { xTitle: 'peak memory footprint, GB', yTitle: title, yFmt: pct ? fmt.pct : d3.format(','), xFmt: d3.format('.1f') });
+      g.insert('rect', ':first-child').attr('x', x(BUDGET)).attr('width', f.iw - x(BUDGET)).attr('y', 0).attr('height', f.ih).attr('fill', 'var(--cds-chart-grid)');
+      for (const v of [HEADROOM, BUDGET]) g.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', 0).attr('y2', f.ih).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+      g.append('text').attr('x', x(BUDGET) + 4).attr('y', 12).attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('> 4 GB');
+      const tip = tipFor(box);
+      g.append('g').selectAll('path').data(rows).join('path')
+        .attr('d', r => sym(r.model, 110)).attr('transform', r => `translate(${x(r.footprint_gb)},${y(r[field])})`)
+        .attr('fill', r => modelColor(r.model)).attr('stroke', 'var(--color-panel)').attr('stroke-width', 1.5)
+        .on('pointermove', (ev, r) => tip.show(ev, [r.model, [fm(r[field]), title], [fmt.r2(r.footprint_gb) + ' GB', 'peak footprint']]))
+        .on('pointerleave', () => tip.hide());
+    }
+    const tb = document.querySelector('#mem-table tbody');
+    tb.replaceChildren();
+    const fpd = dash.data('footprint');
+    if (fpd.status !== 'ok') return;
+    for (const r of [...fpd.data].sort((a, b) => a.footprint_gb - b.footprint_gb)) {
+      const tr = document.createElement('tr');
+      tr.dataset.key = r.model;
+      [r.model, fmt.r2(r.file_gb), fmt.r2(r.footprint_gb), fmt.r2(r.as_run_footprint_gb), fmt.r2(r.task_rss_peak_gb)].forEach((v, i) => {
+        const td = document.createElement('td'); td.textContent = v; td.className = i ? 'num' : 'nowrap'; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    }
+  }
+
   function drawPairs() {
     const box = document.getElementById('pairs-scatter');
     if (ready(box, 'pair_points')) {
@@ -773,7 +915,7 @@
 
   function draw() {
     syncSeg(); fillText(); drawProgress(); drawDecisions(); drawCalib(); drawDecode(); drawBreakdown(); drawPrefill();
-    drawSoak(); drawAccEnergy(); drawJSuccess(); drawHeat(); drawPairs(); drawClock();
+    drawSoak(); drawAccEnergy(); drawJSuccess(); drawHeat(); drawMemory(); drawPairs(); drawClock();
   }
 
   let linked = false;

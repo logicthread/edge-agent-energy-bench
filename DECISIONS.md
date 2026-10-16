@@ -342,3 +342,7 @@ Campaign `results/2026-10-16_ac_campaign_bright0/`: findings are in `notes.md`, 
 - Corollary for the study: J/token and J/task depend on the GPU clock state the OS chooses, not only on heat. Report the measured tok/s next to every energy number.
 
 **D-063 · NOTE (bug fix).** `analyze.trace()` steady window: when the GPU > 50%-of-max window is under 2 s (a start-up power spike above a throttled plateau), it falls back to 50% of the p90 GPU power. Before the fix, throttled bench rows were measured on the spike only: 10–25% too-high J/token, or a ZeroDivisionError (2026-10-16 C1 Gemma). Unthrottled rows are unchanged. Both campaign reports are regenerated, and 2026-10-15 `notes.md` §3 is corrected.
+
+**D-064 · NOTE + OPEN.** First D-033 footprint measurement (`results/2026-10-16_memory_footprint/`). At 8K context, nearly full, with D-034 flags: LFM2.5 2.12 GB, Granite 2.48, Qwen3.5 3.92, Gemma 4 E2B 4.00 (10⁹ bytes).
+- **Open: define the budget unit.** Is "4 GB" 4×10⁹ bytes or 4 GiB? It decides whether Qwen3.5 and Gemma 4 E2B count as 4 GB models. With 10% headroom (rule 6), only LFM2.5 and Granite qualify under either unit.
+- **Note:** the campaigns ran with llama-server's default host prompt cache (`--cache-ram` 8 GiB), so task-run RSS reached 6.0 GB. Future energy runs should use the D-034 flags so energy and memory refer to the same configuration.
