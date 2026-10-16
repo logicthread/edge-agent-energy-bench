@@ -349,7 +349,7 @@ Campaign `results/2026-10-16_ac_campaign_bright0/`: findings are in `notes.md`, 
 
 ## O. Mixed-precision study for the 4 GB tier (2026-10-17)
 
-Run folder `results/2026-10-17_mixed_precision_4gb/` (tools in `tools/quant/`). User request: different layers at different precision, quantization chosen to match a common memory size, 4 GB tier first; energy recorded but tagged `battery_not_full` (full-battery runs to follow from the user).
+Run folder `results/2026-10-17_mixed_precision_4gb/` (tools in `tools/quant/`). User request: different layers at different precision, quantization chosen to match a common memory size, 4 GB tier first; energy recorded on AC (battery reached 100% before the energy batch, so no battery tag).
 
 **D-065 · NOTE + PROPOSED.** All four models tie the output head to `token_embd`. llama.cpp then holds two copies: one in a CPU buffer for the embedding lookup and one on the GPU for the output matmul. Adding `-ot "^token_embd\.weight=MTL0"` to the D-034 flags puts the lookup on the GPU and the duplicate disappears for LFM2.5, Granite and Qwen3.5 (Gemma's head stays a separate copy). Measured peak footprint (8K ctx, near full): LFM2.5 2.100 → 1.905 GB, Granite 2.491 → 2.300, **Qwen3.5 3.919 → 3.386**, Gemma 4.013 → 4.001. Generated text is byte-identical with and without the flag. Pure runtime placement, no weight change. **Proposed:** make it part of the fixed server flags (call the set D-034+D-065). The pattern must be anchored: unanchored, it also matches Gemma's `per_layer_token_embd`.
 
@@ -361,4 +361,4 @@ Run folder `results/2026-10-17_mixed_precision_4gb/` (tools in `tools/quant/`). 
 
 Each set gives ~6.1K scored tokens. Calibration (imatrix) uses wikitext-2 train only. The agent transcripts are never used for calibration, because calibrating on the task suite would leak into the success metric.
 
-**D-068 · NOTE.** Recipe energy runs (`tools/quant/energy.py`) run with the D-034+D-065 flags, after a cooldown, on the charger with the battery below 100%. Every row is tagged `battery_not_full`. These numbers aren't comparable to the 2026-10-15/16 campaigns (different flags and power state); compare recipes only within this run.
+**D-068 · NOTE.** Recipe energy runs (`tools/quant/energy.py`) use the D-034+D-065 flags, with a cooldown before each model, on AC. The battery was already at 100% when the batch started (the user asked for no `battery_not_full` tag), and pmset state is logged per model in `conditions.txt`. These numbers aren't comparable to the 2026-10-15/16 campaigns (different server flags); compare recipes within this run only.
