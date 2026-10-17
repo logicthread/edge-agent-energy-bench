@@ -75,7 +75,7 @@ def bench_flags(m):
     for i, x in enumerate(a):
         if x == "-ot":
             out += ["-ot", f"'{a[i + 1]}'"]
-    return " ".join(["-fa", "1"] + out)
+    return " ".join(["-fa", "on"] + out)
 
 
 def run(d, models_file, ids, repeats, tags):

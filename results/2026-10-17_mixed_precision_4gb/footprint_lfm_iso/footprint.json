@@ -1,0 +1,25 @@
+[
+ {
+  "model": "ks_iso_vendor.gguf",
+  "config": "d065",
+  "flags": "--load-mode none --cache-ram 0 --fit off -fa on -ctk f16 -ctv f16 --cache-reuse 0 -ot ^token_embd\\.weight=MTL0",
+  "file_gib": 1.482,
+  "after_load_gib": 1.73,
+  "footprint_end_gib": 1.746,
+  "footprint_gib": 1.75,
+  "rss_peak_gib": 1.797,
+  "requests": [
+   {
+    "prompt_tokens": 7182,
+    "gen_tokens": 256,
+    "content_sha": "ad07e2c8cc44c17d"
+   },
+   {
+    "prompt_tokens": 7181,
+    "gen_tokens": 256,
+    "content_sha": "7c97172637827c4c"
+   }
+  ],
+  "ctx": 8192
+ }
+]
