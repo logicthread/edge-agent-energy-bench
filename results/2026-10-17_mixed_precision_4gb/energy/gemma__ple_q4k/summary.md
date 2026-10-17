@@ -4,7 +4,7 @@ Device: Mac16,12 / Apple M4 / macOS-15.5-arm64-arm-64bit-Mach-O. Runtime: llama.
 
 | Model | Track | Score | Easy | Medium | Hard | Failures | Avg steps | Decode tok/s (median) | Tokens in / out | Time (s) | Peak RSS (GiB) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| gemma__ple_q4k | study | **7/10** | 3/3 | 4/5 | 0/2 | wrong_outcome 3 | 7.0 | 43.3 | 55641 / 27227 | 639 | 3.362 |
+| gemma__ple_q4k | study | **7/10** | 3/3 | 4/5 | 0/2 | wrong_outcome 3 | 7.0 | 43.5 | 55641 / 27227 | 631 | 2.426 |
 
 ## Per task
 

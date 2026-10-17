@@ -4,7 +4,7 @@ Device: Mac16,12 / Apple M4 / macOS-15.5-arm64-arm-64bit-Mach-O. Runtime: llama.
 
 | Model | Track | Score | Easy | Medium | Hard | Failures | Avg steps | Decode tok/s (median) | Tokens in / out | Time (s) | Peak RSS (GiB) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| lfm__vendor | vendor-QAT/QAD | **7/10** | 3/3 | 3/5 | 1/2 | wrong_outcome 3 | 4.8 | 47.1 | 43584 / 13994 | 328 | 1.778 |
+| lfm__vendor | vendor-QAT/QAD | **7/10** | 3/3 | 3/5 | 1/2 | wrong_outcome 3 | 4.8 | 50.5 | 43584 / 13994 | 324 | 1.787 |
 
 ## Per task
 

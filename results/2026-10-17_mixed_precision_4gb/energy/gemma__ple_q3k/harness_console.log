@@ -2,16 +2,16 @@ run 2026-10-17_mixed_precision_4gb/energy/gemma__ple_q3k: 1 models x 10 tasks x 
 
 == gemma__ple_q3k  (vendor QAT Q4_0, PLE requantized Q6_K->Q3_K)  loading...
    loaded in 1.5s  runtime 0.5.0-dev (build 11146, commit 7fe450e19)
-   T01_march_invoices     r0  FAIL (wrong_outcome: missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-29_kite-cloud.)  steps=9  131.88s
-   T02_sort_by_type       r0  PASS  steps=11  105.99s
-   T03_bill_amount        r0  PASS  steps=3  11.86s
-   T04_make_structure     r0  PASS  steps=6  24.73s
-   T05_photo_rename       r0  PASS  steps=5  57.01s
-   T06_action_items       r0  PASS  steps=3  23.72s
-   T07_latest_resume      r0  PASS  steps=6  44.05s
-   T08_count_invoices     r0  FAIL (wrong_outcome: answer=1.0 expected=3)  steps=5  53.35s
-   T09_cafe_receipts      r0  FAIL (wrong_outcome: missing=['/Downloads/brew_cafe_invoice.pdf']; unexpected=['/Expenses/Food/brew_cafe_invoic)  steps=12  107.96s
-   T10_dedupe_photos      r0  PASS  steps=11  135.68s
+   T01_march_invoices     r0  FAIL (wrong_outcome: missing=['/Taxes/2026/2026-03-12_bluefin-telecom.pdf', '/Taxes/2026/2026-03-29_kite-cloud.)  steps=9  124.68s
+   T02_sort_by_type       r0  PASS  steps=11  97.66s
+   T03_bill_amount        r0  PASS  steps=3  11.38s
+   T04_make_structure     r0  PASS  steps=6  24.1s
+   T05_photo_rename       r0  PASS  steps=5  55.27s
+   T06_action_items       r0  PASS  steps=3  23.03s
+   T07_latest_resume      r0  PASS  steps=6  43.1s
+   T08_count_invoices     r0  FAIL (wrong_outcome: answer=1.0 expected=3)  steps=5  52.59s
+   T09_cafe_receipts      r0  FAIL (wrong_outcome: missing=['/Downloads/brew_cafe_invoice.pdf']; unexpected=['/Expenses/Food/brew_cafe_invoic)  steps=12  105.31s
+   T10_dedupe_photos      r0  PASS  steps=11  135.1s
 
 # Scores: run 2026-10-17_mixed_precision_4gb/energy/gemma__ple_q3k
 
@@ -19,7 +19,7 @@ Device: Mac16,12 / Apple M4 / macOS-15.5-arm64-arm-64bit-Mach-O. Runtime: llama.
 
 | Model | Track | Score | Easy | Medium | Hard | Failures | Avg steps | Decode tok/s (median) | Tokens in / out | Time (s) | Peak RSS (GiB) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| gemma__ple_q3k | study | **7/10** | 3/3 | 3/5 | 1/2 | wrong_outcome 3 | 7.1 | 42.8 | 57374 / 29489 | 696 | 3.08 |
+| gemma__ple_q3k | study | **7/10** | 3/3 | 3/5 | 1/2 | wrong_outcome 3 | 7.1 | 43.7 | 57374 / 29489 | 672 | 2.793 |
 
 ## Per task
 
