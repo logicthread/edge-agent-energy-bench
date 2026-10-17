@@ -1,17 +1,17 @@
 run 2026-10-17_mixed_precision_4gb/energy/gemma__vendor: 1 models x 10 tasks x 1 -> /Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/results/2026-10-17_mixed_precision_4gb/energy/gemma__vendor/attempts.jsonl
 
 == gemma__vendor  (vendor QAT Q4_0 (PLE Q6_K))  loading...
-   loaded in 2.0s  runtime 0.5.0-dev (build 11146, commit 7fe450e19)
-   T01_march_invoices     r0  FAIL (wrong_outcome: missing=['/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.p)  steps=6  84.16s
-   T02_sort_by_type       r0  PASS  steps=11  91.72s
-   T03_bill_amount        r0  PASS  steps=3  12.98s
-   T04_make_structure     r0  PASS  steps=6  23.82s
-   T05_photo_rename       r0  PASS  steps=5  56.92s
-   T06_action_items       r0  PASS  steps=3  25.26s
-   T07_latest_resume      r0  PASS  steps=6  43.78s
-   T08_count_invoices     r0  FAIL (wrong_outcome: answer=2.0 expected=3)  steps=8  77.62s
-   T09_cafe_receipts      r0  FAIL (wrong_outcome: missing=['/Downloads/brew_cafe_invoice.pdf', '/Expenses/Food/r_0925.pdf']; unexpected=['/D)  steps=11  106.84s
-   T10_dedupe_photos      r0  FAIL (wrong_outcome: missing=['/Pictures/Duplicates/goa_sunset (1).jpg']; unexpected=['/Pictures/goa_sunset (1))  steps=10  116.82s
+   loaded in 2.1s  runtime 0.5.0-dev (build 11146, commit 7fe450e19)
+   T01_march_invoices     r0  FAIL (wrong_outcome: missing=['/Taxes/2026/2026-03-04_acme-corp.pdf', '/Taxes/2026/2026-03-12_bluefin-telecom.p)  steps=6  82.05s
+   T02_sort_by_type       r0  PASS  steps=11  92.68s
+   T03_bill_amount        r0  PASS  steps=3  12.71s
+   T04_make_structure     r0  PASS  steps=6  23.22s
+   T05_photo_rename       r0  PASS  steps=5  55.61s
+   T06_action_items       r0  PASS  steps=3  24.9s
+   T07_latest_resume      r0  PASS  steps=6  42.92s
+   T08_count_invoices     r0  FAIL (wrong_outcome: answer=2.0 expected=3)  steps=8  76.72s
+   T09_cafe_receipts      r0  FAIL (wrong_outcome: missing=['/Downloads/brew_cafe_invoice.pdf', '/Expenses/Food/r_0925.pdf']; unexpected=['/D)  steps=11  105.15s
+   T10_dedupe_photos      r0  FAIL (wrong_outcome: missing=['/Pictures/Duplicates/goa_sunset (1).jpg']; unexpected=['/Pictures/goa_sunset (1))  steps=10  113.04s
 
 # Scores: run 2026-10-17_mixed_precision_4gb/energy/gemma__vendor
 
@@ -19,7 +19,7 @@ Device: Mac16,12 / Apple M4 / macOS-15.5-arm64-arm-64bit-Mach-O. Runtime: llama.
 
 | Model | Track | Score | Easy | Medium | Hard | Failures | Avg steps | Decode tok/s (median) | Tokens in / out | Time (s) | Peak RSS (GiB) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| gemma__vendor | vendor-QAT/QAD | **6/10** | 3/3 | 3/5 | 0/2 | wrong_outcome 4 | 6.9 | 41.8 | 53947 / 26919 | 640 | 2.23 |
+| gemma__vendor | vendor-QAT/QAD | **6/10** | 3/3 | 3/5 | 0/2 | wrong_outcome 4 | 6.9 | 42.5 | 53947 / 26919 | 629 | 2.582 |
 
 ## Per task
 
