@@ -42,8 +42,12 @@ def convert(m):
 
 
 def load(m, f):
+    import mlx.core as mx
     from mlx_lm import load as ld
     from transformers import AutoTokenizer
+    # Pin model memory (as mlx_lm.generate does): without it macOS paged out part of the mmapped bf16 weights under
+    # memory pressure and a 3-minute WikiText pass ran > 55 minutes (2026-10-19, slot 5 first attempt).
+    mx.set_wired_limit(mx.device_info()["max_recommended_working_set_size"])
     model, _ = ld(path_of(m, f))
     src, rev = C.model_dir(m)
     return AutoTokenizer.from_pretrained(src), model, rev
