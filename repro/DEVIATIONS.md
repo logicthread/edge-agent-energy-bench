@@ -32,10 +32,13 @@ repo's headline metric, D-054/D-058). Raw values reported, idle-subtracted kept 
 from IOReport DRAM energy and the repo's calibrated pJ/byte (2026-10-15/16 calibrations), over full decode rather
 than the first step only. Labelled as an estimate.
 
-**R-008 · Run order and isolation (an improvement the paper lists as future work).** Timed runs go one
-configuration at a time in a seeded random order, after a cooldown, with no other GPU or network job running
-(the paper's main runs overlapped model transfers). Quality passes have no energy measurement and may overlap
-downloads.
+**R-008 · Run order and isolation.** Timed runs go one configuration at a time, after a cooldown, with no other
+GPU or network job running (the paper's main runs overlapped model transfers). Quality passes have no energy
+measurement and may overlap downloads. **Correction (2026-10-18):** the slot runner calls run_perf.py with one
+configuration per job, so its seeded shuffle has nothing to shuffle; order is the fixed slot-plan order
+(bf16 before NF4 per model), like the paper's. Randomized order is not implemented yet.
+Cooldown note: in slot 3 the hottest SMC sensor read exactly 58.3 C at every check for three runs while the mean
+was 35 C (same as runs that passed), so those runs started cool but are flagged "cooldown not reached".
 
 **R-009 · Energy windows.** IOReport samples every ~0.27 s; one decode request is 2-4 s (8-15 samples), and PSTR
 (~1 Hz, ~2.7 s lag) is lag-corrected. The GPU channel is the paper-comparable number; PSTR is reported alongside.

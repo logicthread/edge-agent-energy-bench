@@ -89,6 +89,8 @@ def main():
         q[(d["model"], d["format"])] = d
     perf = {}
     for p in glob.glob(os.path.join(C.RUN, "perf", "*__*.json")):
+        if p.endswith("_pre.json"):
+            continue
         r = perf_row(p)
         perf[(r["model"], r["format"])] = r
     rows = []
