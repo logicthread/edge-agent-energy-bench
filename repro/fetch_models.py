@@ -6,7 +6,7 @@ Writes models/repro/<org>__<name>/ and models/repro/manifest.json (repo, revisio
 Large files are fetched as 64 MB HTTP range parts over N connections (the Hub link here runs at ~1 MB/s per
 connection); finished parts survive a restart. Gemma-3-1B (original + QAT) is gated and skipped for now (R-003).
 """
-import hashlib, json, os, subprocess, sys, urllib.request
+import hashlib, json, os, subprocess, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,11 +23,12 @@ def api(path):
 
 
 def curl(url, dst, rng=None):
-    for _ in range(20):
+    for i in range(200):  # the link drops for minutes at a time: back off instead of giving up
         cmd = ["curl", "-sSL", "--max-time", "900", "-o", dst + ".tmp", url] + (["-r", rng] if rng else [])
         if subprocess.run(cmd).returncode == 0:
             os.replace(dst + ".tmp", dst)
             return
+        time.sleep(min(60, 2 * (i + 1)))
     raise RuntimeError(f"failed: {url} {rng}")
 
 

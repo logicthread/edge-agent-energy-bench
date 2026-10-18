@@ -1,6 +1,5 @@
 """Shared loaders for the paper reproduction (Transformers on MPS)."""
 import json, os
-import torch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS_DIR = os.path.join(ROOT, "models", "repro")
@@ -21,6 +20,7 @@ def model_dir(short):
 
 def load(short, fmt):
     """Paper §2.2: bf16; bitsandbytes NF4 (double quant, bf16 compute); Transformers fine-grained FP8 (128x128)."""
+    import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     path, rev = model_dir(short)
     tok = AutoTokenizer.from_pretrained(path)
@@ -43,6 +43,7 @@ def load(short, fmt):
 
 def weight_bytes(m):
     """Resident weight + quantization-state storage (paper §3.1 'effective stored precision' numerator)."""
+    import torch
     n = sum(p.numel() * p.element_size() for p in m.parameters()) + sum(b.numel() * b.element_size() for b in m.buffers())
     for mod in m.modules():
         qs = getattr(getattr(mod, "weight", None), "quant_state", None)

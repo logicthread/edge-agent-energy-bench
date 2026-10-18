@@ -63,7 +63,12 @@ def main():
         batt = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout
         json.dump(dict(cooldown=cd, pmset=batt, start=time.strftime("%Y-%m-%dT%H:%M:%S%z")),
                   open(os.path.join(d, f"{m}__{f}_pre.json"), "w"), indent=1)
-        cmd = f"{ROOT}/.venv-repro/bin/python {HERE}/perf.py {m} {f} 2>>{d}/{m}__{f}.stderr.log"
+        if f.startswith("mlx-"):  # M4-native groups: same workload and output format, own runtime
+            cmd = f"{ROOT}/.venv-mlx/bin/python {HERE}/mlx_group.py perf {m} {f} 2>>{d}/{m}__{f}.stderr.log"
+        elif f.startswith("gguf-"):
+            cmd = f"{ROOT}/.venv-repro/bin/python {HERE}/llamacpp_group.py perf {m} {f} 2>>{d}/{m}__{f}.stderr.log"
+        else:
+            cmd = f"{ROOT}/.venv-repro/bin/python {HERE}/perf.py {m} {f} 2>>{d}/{m}__{f}.stderr.log"
         with open(tr, "w") as fh:
             rc = subprocess.run([CALIB, "run", cmd], stdout=fh, stderr=subprocess.STDOUT, env=ENV, cwd=ROOT).returncode
         print(f"[{time.strftime('%T')}] {m}:{f} rc={rc} cooldown={cd['reached']} tmax={cd['tmax']}", file=log, flush=True)

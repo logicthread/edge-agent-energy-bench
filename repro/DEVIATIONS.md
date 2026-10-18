@@ -39,3 +39,14 @@ downloads.
 
 **R-009 · Energy windows.** IOReport samples every ~0.27 s; one decode request is 2-4 s (8-15 samples), and PSTR
 (~1 Hz, ~2.7 s lag) is lag-corrected. The GPU channel is the paper-comparable number; PSTR is reported alongside.
+
+**R-010 · M4-native group X (MLX).** mlx 0.32.4 / mlx-lm 0.32.2 in `.venv-mlx` (it needs transformers 5.20.1;
+the paper's 4.57.1 stays in `.venv-repro`). Tokenization of every eval input was checked identical across the two
+environments for all five models (`repro/tok_check.py`: same sha256 of WikiText ids and ARC ids). Formats:
+bf16, 8-bit and 4-bit affine, group 64 (mlx-lm default), weight-only. Same protocol and code path as group T.
+
+**R-011 · M4-native group L (llama.cpp b11146).** BF16 GGUF from `convert_hf_to_gguf.py` at the same tag as the
+binaries; Q8_0 and Q4_K_M by llama-quantize without imatrix. Quality is WikiText only (strided, llama-perplexity
+`-c 512 --ppl-stride 256`, re-tokenized by llama.cpp from the decoded first 32,768 HF tokens) plus KL / top-1
+agreement vs the BF16 GGUF. No ARC: llama.cpp's multiple-choice mode needs its own binary task format. Timed runs go
+through llama-server (streamed tokens, cache_prompt off), so latency includes local HTTP.
