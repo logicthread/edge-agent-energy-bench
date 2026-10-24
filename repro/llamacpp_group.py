@@ -65,8 +65,10 @@ def quality(m):
     base = os.path.join(GG, f"{m}__BF16.kld")
     rows = {}
     for f in FMTS:
-        out = sh([os.path.join(BIN, "llama-perplexity"), "-m", gguf(m, f), "-f", txt, "-c", "512", "--ppl-stride", "256",
-                  "-ngl", "99"])
+        out = sh([os.path.join(BIN, "llama-perplexity"), "-m", gguf(m, f), "-f", txt, "-c", "384", "-b", "384",
+                  "--ppl-stride", "256", "-ngl", "99"])
+        # strided mode sets n_ctx = c * max(1, b // c) + stride / 2, so -c 384 -b 384 gives 512-token windows,
+        # stride 256, last 256 tokens of each window scored (plain -c 512 became a 3072 window and failed to decode)
         ppl = float(re.findall(r"Final estimate: PPL = ([\d.]+)", out)[-1]) if "Final estimate" in out else \
             float(re.findall(r"\[\d+\]([\d.]+)", out)[-1])
         ntok = re.search(r"tokenizing the input .*?\n.*?(\d+) tokens", out, re.S)
@@ -82,7 +84,7 @@ def quality(m):
         rows[f] = dict(ppl=ppl, nll=__import__("math").log(ppl), llama_tokens=int(ntok.group(1)) if ntok else None, **kl)
         res = dict(model=m, repo=C.BY_SHORT[m], revision=C.model_dir(m)[1], format=f"gguf-{f}", group="llamacpp",
                    weight_bytes=os.path.getsize(gguf(m, f)), n_params=None,
-                   wikitext=dict(ppl=ppl, nll=rows[f]["nll"], protocol="llama-perplexity -c 512 --ppl-stride 256",
+                   wikitext=dict(ppl=ppl, nll=rows[f]["nll"], protocol="llama-perplexity -c 384 -b 384 --ppl-stride 256 (512 window, stride 256)",
                                  llama_tokens=rows[f]["llama_tokens"]), kl_vs_bf16=kl, arc=None)
         json.dump(res, open(os.path.join(C.RUN, "quality", f"{m}__gguf-{f}.json"), "w"), indent=1)
         print(m, f, rows[f], flush=True)
@@ -126,6 +128,8 @@ def perf(m, fmt):
                           "--cache-reuse", "0", "-fa", "on"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         while True:
+            if p.poll() is not None or time.time() - t_load > 300:
+                raise RuntimeError(f"llama-server not healthy (rc={p.poll()}, {time.time() - t_load:.0f} s)")
             try:
                 if json.load(urllib.request.urlopen(f"http://127.0.0.1:{PORT}/health", timeout=2)).get("status") == "ok":
                     break

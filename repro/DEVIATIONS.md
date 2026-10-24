@@ -50,6 +50,6 @@ bf16, 8-bit and 4-bit affine, group 64 (mlx-lm default), weight-only. Same proto
 
 **R-011 · M4-native group L (llama.cpp b11146).** BF16 GGUF from `convert_hf_to_gguf.py` at the same tag as the
 binaries; Q8_0 and Q4_K_M by llama-quantize without imatrix. Quality is WikiText only (strided, llama-perplexity
-`-c 512 --ppl-stride 256`, re-tokenized by llama.cpp from the decoded first 32,768 HF tokens) plus KL / top-1
+`-c 384 -b 384 --ppl-stride 256`, which strided mode turns into 512-token windows with the last 256 tokens of each scored; plain `-c 512` became a 3072 window and failed to decode. Unlike the HF loop, the first 256 tokens of the first window are not scored and llama.cpp adds BOS, so absolute PPL is not comparable across groups (SmolLM3 BF16: 10.04 vs 9.78); compare within group only. Re-tokenized by llama.cpp from the decoded first 32,768 HF tokens) plus KL / top-1
 agreement vs the BF16 GGUF. No ARC: llama.cpp's multiple-choice mode needs its own binary task format. Timed runs go
 through llama-server (streamed tokens, cache_prompt off), so latency includes local HTTP.
