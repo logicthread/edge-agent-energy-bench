@@ -46,7 +46,9 @@ def jobs():
     # --- group X: M4-native MLX (bf16, 8-bit, 4-bit; mlx_lm defaults group 64)
     for m in MODELS:
         J.append(dict(id=f"X-convert-{m}", kind="quality", est=4 * SCALE[m], needs=[m, "mlx"],
-                      cmd=f"{PYX} {HERE}/mlx_group.py convert {m}", out=f"{W}/mlx/{m}__mlx-q4/config.json"))
+                      cmd=f"{PYX} {HERE}/mlx_group.py convert {m}", out=f"{W}/mlx/{m}__mlx-q4/config.json",
+                      # conversions are intermediates: also done once every MLX result for the model exists
+                      also=[f"{P}/{m}__{f}.json" for f in ("mlx-bf16", "mlx-q8", "mlx-q4")]))
         for f in ("mlx-bf16", "mlx-q8", "mlx-q4"):
             J.append(dict(id=f"X-quality-{m}-{f}", kind="quality", est=4 * SCALE[m], needs=[m, "mlx"],
                           cmd=f"{PYX} {HERE}/mlx_group.py quality {m} {f}", out=f"{Q}/{m}__{f}.json"))
@@ -101,8 +103,12 @@ def ready(j):
     return os.path.exists(script)
 
 
+def is_done(j):
+    return os.path.exists(j["out"]) or ("also" in j and all(os.path.exists(x) for x in j["also"]))
+
+
 def status_of(s):
-    done = sum(os.path.exists(j["out"]) for j in s)
+    done = sum(is_done(j) for j in s)
     return "done" if done == len(s) else f"{done}/{len(s)} jobs done"
 
 
@@ -129,7 +135,7 @@ def main():
                 continue
             print(f"[{time.strftime('%F %T')}] slot {i} start ({s[0]['kind']})", file=log, flush=True)
             for j in s:
-                if os.path.exists(j["out"]):
+                if is_done(j):
                     continue
                 if not ready(j):
                     print(f"[{time.strftime('%T')}]   skip {j['id']}: inputs not ready (download / env / script)", file=log, flush=True)
