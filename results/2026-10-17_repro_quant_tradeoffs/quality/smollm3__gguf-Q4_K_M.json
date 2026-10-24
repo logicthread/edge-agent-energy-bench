@@ -1,0 +1,20 @@
+{
+ "model": "smollm3",
+ "repo": "HuggingFaceTB/SmolLM3-3B",
+ "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+ "format": "gguf-Q4_K_M",
+ "group": "llamacpp",
+ "weight_bytes": 1915305440,
+ "n_params": null,
+ "wikitext": {
+  "ppl": 10.3474,
+  "nll": 2.3367352804239627,
+  "protocol": "llama-perplexity -c 384 -b 384 --ppl-stride 256 (512 window, stride 256)",
+  "llama_tokens": 32476
+ },
+ "kl_vs_bf16": {
+  "kld": 0.040229,
+  "top1_pct": 89.337
+ },
+ "arc": null
+}

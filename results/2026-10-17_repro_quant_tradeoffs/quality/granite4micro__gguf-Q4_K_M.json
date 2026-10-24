@@ -1,0 +1,20 @@
+{
+ "model": "granite4micro",
+ "repo": "ibm-granite/granite-4.0-micro",
+ "revision": "56111ae135df9c53a78c99028e7bc24035a9e979",
+ "format": "gguf-Q4_K_M",
+ "group": "llamacpp",
+ "weight_bytes": 2099502432,
+ "n_params": null,
+ "wikitext": {
+  "ppl": 12.2523,
+  "nll": 2.5057136744689936,
+  "protocol": "llama-perplexity -c 384 -b 384 --ppl-stride 256 (512 window, stride 256)",
+  "llama_tokens": 32768
+ },
+ "kl_vs_bf16": {
+  "kld": 0.156521,
+  "top1_pct": 83.064
+ },
+ "arc": null
+}
