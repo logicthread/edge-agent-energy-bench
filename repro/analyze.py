@@ -98,16 +98,22 @@ def main():
         if "error" in d:
             rows.append(dict(model=m, format=f, error=d["error"][:160]))
             continue
-        base = q.get((m, "bf16"))
-        r = dict(model=m, format=f, ppl=d["wikitext"]["ppl"], nll=d["wikitext"]["nll"], scored=d["wikitext"]["scored_tokens"],
-                 arc_acc_norm=d["arc"]["acc_norm"], arc_acc=d["arc"]["acc"],
+        gguf = f.startswith("gguf-")
+        # llama.cpp PPL uses its own windows/tokenization (DEVIATIONS R-011): compare within group, vs gguf-BF16
+        base = q.get((m, "gguf-BF16" if gguf else "bf16"))
+        arc = d.get("arc")
+        r = dict(model=m, format=f, ppl=d["wikitext"]["ppl"], nll=d["wikitext"]["nll"],
+                 scored=d["wikitext"].get("scored_tokens", d["wikitext"].get("llama_tokens")),
+                 arc_acc_norm=arc["acc_norm"] if arc else None, arc_acc=arc["acc"] if arc else None,
+                 kld=(d.get("kl_vs_bf16") or {}).get("kld"), top1_pct=(d.get("kl_vs_bf16") or {}).get("top1_pct"),
                  bits_per_param=8 * d["weight_bytes"] / d["n_params"] if d.get("n_params") else None)
         if base and "error" not in base:
             r["dppl"] = r["ppl"] - base["wikitext"]["ppl"]
             r["dnll"] = r["nll"] - base["wikitext"]["nll"]
-            diffs = [a["acc_norm"] - b["acc_norm"] for a, b in zip(d["arc"]["items"], base["arc"]["items"])]
-            r["arc_diff_pp"] = 100 * st.mean(diffs)
-            r["arc_diff_ci_pp"] = tuple(100 * x for x in boot(diffs))
+            if arc and base.get("arc"):
+                diffs = [a["acc_norm"] - b["acc_norm"] for a, b in zip(arc["items"], base["arc"]["items"])]
+                r["arc_diff_pp"] = 100 * st.mean(diffs)
+                r["arc_diff_ci_pp"] = tuple(100 * x for x in boot(diffs))
         r.update(perf.get((m, f), {}))
         rows.append(r)
     json.dump(rows, open(os.path.join(C.RUN, "summary.json"), "w"), indent=1, default=float)
@@ -121,7 +127,7 @@ def main():
             continue
         ci = r.get("arc_diff_ci_pp")
         out.append(f"| {r['model']} | {r['format']} | {fmtn(r['ppl'], '{:.4f}')} | {fmtn(r.get('dppl'), '{:+.4f}')} | "
-                   f"{100 * r['arc_acc_norm']:.2f} | {fmtn(r.get('arc_diff_pp'), '{:+.2f}')}"
+                   f"{fmtn(r['arc_acc_norm'] and 100 * r['arc_acc_norm'], '{:.2f}')} | {fmtn(r.get('arc_diff_pp'), '{:+.2f}')}"
                    f"{f' [{ci[0]:+.1f}, {ci[1]:+.1f}]' if ci else ''} | {fmtn(r.get('e_dec_gpu'))} | {fmtn(r.get('e_dec_pstr'))} | "
                    f"{fmtn(r.get('req_p50_ms'), '{:.1f}')} | {fmtn(r.get('ttft_p50_ms'), '{:.1f}')} | {fmtn(r.get('itl_p95_ms'), '{:.1f}')} | "
                    f"{fmtn(r.get('mps_peak_gib'), '{:.2f}')} | {fmtn(r.get('bits_per_param'), '{:.2f}')} |")
