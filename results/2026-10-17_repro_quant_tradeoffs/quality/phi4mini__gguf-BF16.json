@@ -1,0 +1,17 @@
+{
+ "model": "phi4mini",
+ "repo": "microsoft/Phi-4-mini-instruct",
+ "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+ "format": "gguf-BF16",
+ "group": "llamacpp",
+ "weight_bytes": 7680694080,
+ "n_params": null,
+ "wikitext": {
+  "ppl": 10.2665,
+  "nll": 2.3288861674134163,
+  "protocol": "llama-perplexity -c 384 -b 384 --ppl-stride 256 (512 window, stride 256)",
+  "llama_tokens": 32768
+ },
+ "kl_vs_bf16": {},
+ "arc": null
+}
