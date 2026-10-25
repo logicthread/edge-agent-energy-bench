@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "study": "uniform-quantization-agentic-200",
+  "mixed_layer_quantization": false,
+  "default_generation": {
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "thinking": "disabled_where_template_supports; record actual kwargs"
+  },
+  "protocol_note": "Greedy decoding is our controlled protocol, not necessarily a vendor-recommended configuration. Published scores from other datasets are not our measurements.",
+  "models": [
+    {
+      "id": "minicpm5-2b",
+      "repo": "openbmb/MiniCPM5-2B",
+      "revision": "f97400052a43d642bbc6e9975e2397e3ae6a6b52",
+      "model_type": "llama",
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "export_transformers_version": "5.6.2",
+      "auto_map": null,
+      "license": "apache-2.0",
+      "card_url": "https://huggingface.co/openbmb/MiniCPM5-2B",
+      "api_verified": true
+    },
+    {
+      "id": "lfm25-26b",
+      "repo": "LiquidAI/LFM2.5-2.6B",
+      "revision": "b212e75975bbda9676a94d3cb7b2ca25b65fed48",
+      "model_type": "lfm2",
+      "architectures": [
+        "Lfm2ForCausalLM"
+      ],
+      "export_transformers_version": "5.2.0",
+      "auto_map": null,
+      "license": "other",
+      "card_url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B",
+      "api_verified": true
+    },
+    {
+      "id": "granite42-3b",
+      "repo": "ibm-granite/granite-4.2-3b",
+      "revision": "4e9c275e232f10211ec88644d106a1f6a1b60e06",
+      "model_type": "granite",
+      "architectures": [
+        "GraniteForCausalLM"
+      ],
+      "export_transformers_version": "4.57.1",
+      "auto_map": null,
+      "license": "apache-2.0",
+      "card_url": "https://huggingface.co/ibm-granite/granite-4.2-3b",
+      "api_verified": true
+    },
+    {
+      "id": "nemotron3-nano-4b",
+      "repo": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+      "revision": "dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f",
+      "model_type": "nemotron_h",
+      "architectures": [
+        "NemotronHForCausalLM"
+      ],
+      "export_transformers_version": "4.53.0",
+      "auto_map": {
+        "AutoConfig": "configuration_nemotron_h.NemotronHConfig",
+        "AutoModelForCausalLM": "modeling_nemotron_h.NemotronHForCausalLM"
+      },
+      "license": "other",
+      "card_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+      "api_verified": true
+    },
+    {
+      "id": "qwen3-8b",
+      "repo": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "model_type": "qwen3",
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "export_transformers_version": "4.51.0",
+      "auto_map": null,
+      "license": "apache-2.0",
+      "card_url": "https://huggingface.co/Qwen/Qwen3-8B",
+      "api_verified": true
+    }
+  ]
+}

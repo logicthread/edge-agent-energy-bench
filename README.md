@@ -2,6 +2,19 @@
 
 ## Unified M4 and NVIDIA adapter
 
+The current study uses **uniform model quantization**; mixed-layer policy search
+is deferred. The new [agentic task benchmark](benchmarks/edge_tasks/README.md) is
+available as a frozen 200-task candidate, with exactly 50 tasks per category.
+Historical mixed-precision code/results remain research records, and the imported
+mixed-policy next-run draft is no longer the active execution plan.
+
+The active team roster is MiniCPM5-2B, LFM2.5-2.6B, Granite 4.2 3B, Nemotron 3 Nano
+4B and Qwen3-8B. Exact publisher revisions are pinned in
+[`configs/agentic-models.json`](configs/agentic-models.json). Follow the
+[current study instructions](docs/integration/CURRENT_STUDY.md) for the new task
+benchmark. Cached earlier models are labelled supplementary and are not substitutes
+for these checkpoints. The adapter-pilot commands below describe the imported study.
+
 This branch combines the M4 harness, the latest five-model reproduction, and the
 CUDA quantization/energy study. Our imported implementation, reports, figures and
 canonical raw measurements are under [`adapters/quant-frontier/`](adapters/quant-frontier/README.md).

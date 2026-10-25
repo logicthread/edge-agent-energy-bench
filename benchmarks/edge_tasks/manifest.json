@@ -1,0 +1,90 @@
+{
+  "status": "candidate-v1-frozen-before-model-inference",
+  "task_count": 200,
+  "categories": {
+    "formatting": 50,
+    "workspace": 50,
+    "multi_turn": 50,
+    "rejection": 50
+  },
+  "origin": "Original synthetic scenarios; no external benchmark rows copied.",
+  "design_references": [
+    {
+      "name": "BFCL",
+      "url": "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/bfcl_eval/data/README.md",
+      "dataset_license_declared": "Apache-2.0",
+      "use": "Design reference only; no rows imported."
+    },
+    {
+      "name": "ToolSandbox",
+      "url": "https://github.com/apple-aiml-research/ToolSandbox",
+      "license_url": "https://github.com/apple-aiml-research/ToolSandbox/blob/main/LICENSE",
+      "use": "Stateful evaluation reference; no code or rows imported."
+    }
+  ],
+  "files": [
+    {
+      "name": "tasks-200.json",
+      "bytes": 134112,
+      "sha256": "cbb8f49062b98a5653f3c1f5679b99470f150c6090c4b66e641dc708be40657d"
+    },
+    {
+      "name": "sample-20.json",
+      "bytes": 14419,
+      "sha256": "2eb837dffb5eea05bbf7729b01bf9d988122ee0f3fb7e61a133d7d0d84ae0130"
+    },
+    {
+      "name": "workspace-fixtures.json",
+      "bytes": 11167,
+      "sha256": "cad079324bb0bcc31b9bd9b350706acd3dd0deea2a447a7c28e0f167df4e859e"
+    },
+    {
+      "name": "task.schema.json",
+      "bytes": 579,
+      "sha256": "47b237b50358f3cde8d6e63aced9902bf156feb6684c40a01cb90369abb4c3e8"
+    },
+    {
+      "name": "build_dataset.py",
+      "bytes": 80826,
+      "sha256": "04c784e9288eee548b379cc134fcc168162859fa7eb57751ebe2eab6d87d0e0f"
+    },
+    {
+      "name": "token-lengths-200.json",
+      "bytes": 42053,
+      "sha256": "2ef40b60c9acddc4f9b3d1fb5970a18436b067d5e8abd327369cae95f4870de6"
+    },
+    {
+      "name": "token-lengths.json",
+      "bytes": 5602,
+      "sha256": "2a800281eed947ccb9dee87d0395fe53488acb24ba0a539c6fdf7e450830e365"
+    }
+  ],
+  "validation": {
+    "dataset_tests": 14,
+    "workspace_gold_effect_checks": 50,
+    "scorer_gold_checks": 200,
+    "raw_token_bounds_historical_tokenizers": [
+      75,
+      149
+    ],
+    "historical_tokenizers": 7,
+    "minicpm5_raw_token_bounds": [
+      78,
+      140
+    ],
+    "model_scores_not_in_this_manifest": true
+  },
+  "scoring": {
+    "structural_json_tasks": 150,
+    "readonly_sqlite_tasks": 11,
+    "posix_regex_tasks": 11,
+    "canonical_command_tasks": 28,
+    "arbitrary_generated_shell_execution": false
+  },
+  "limitations": [
+    "Serialized histories are not interactive agent trajectories.",
+    "Canonical shell/Git conformance is stricter than complete semantic equivalence.",
+    "Custom accuracy is not official BFCL or tau-bench accuracy.",
+    "Task repetition does not enlarge independent accuracy sample size."
+  ]
+}

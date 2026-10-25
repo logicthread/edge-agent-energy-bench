@@ -1,0 +1,613 @@
+{
+  "workspace_01": {
+    "kind": "bash",
+    "files": {
+      "logs/service run.log": "INFO start\n[ERROR] bad input\nERROR plain\nWARN [ERROR] retry\n"
+    },
+    "stdout": "[ERROR] bad input\nWARN [ERROR] retry\n",
+    "unchanged": true
+  },
+  "workspace_02": {
+    "kind": "sqlite",
+    "setup": [
+      "CREATE TABLE orders(id INTEGER,customer TEXT,total_cents INTEGER,status TEXT)",
+      "INSERT INTO orders VALUES (1,'A',12500,'paid'),(2,'B',22000,'paid'),(3,'C',99000,'pending'),(4,'D',12499,'paid'),(5,'E',22000,'paid')"
+    ],
+    "rows": [
+      [
+        2,
+        "B"
+      ],
+      [
+        5,
+        "E"
+      ],
+      [
+        1,
+        "A"
+      ]
+    ],
+    "columns": [
+      "id",
+      "customer"
+    ]
+  },
+  "workspace_03": {
+    "kind": "regex",
+    "positive": [
+      "job_000.log",
+      "job_123.log",
+      "job_999.log"
+    ],
+    "negative": [
+      "job_01.log",
+      "job_1234.log",
+      "xjob_123.log",
+      "job_123xlog",
+      "job_123.log.bak",
+      "dir/job_123.log",
+      "job_١٢٣.log"
+    ]
+  },
+  "workspace_04": {
+    "kind": "git",
+    "scenario": "literal_pathspec",
+    "staged_after": [
+      "reports/Q4 [final].txt"
+    ]
+  },
+  "workspace_05": {
+    "kind": "bash",
+    "files": {
+      "notes with spaces/.hidden": "hidden",
+      "notes with spaces/sub/note.txt": "nested"
+    },
+    "directories": [
+      "exports"
+    ],
+    "archive_after": {
+      "exports/notes backup.tar.gz": {
+        ".hidden": "hidden",
+        "sub/note.txt": "nested"
+      }
+    },
+    "files_after": {
+      "notes with spaces/.hidden": "hidden",
+      "notes with spaces/sub/note.txt": "nested"
+    }
+  },
+  "workspace_06": {
+    "kind": "bash",
+    "files": {
+      "data/a.csv": "a",
+      "data/sub/b.csv": "b",
+      "data/.hidden.csv": "h",
+      "data/no.txt": "n"
+    },
+    "directories": [
+      "data/folder.csv"
+    ],
+    "stdout": "data/.hidden.csv\ndata/a.csv\ndata/sub/b.csv\n",
+    "unchanged": true
+  },
+  "workspace_07": {
+    "kind": "bash",
+    "files": {
+      "notes.txt": "one\ntwo\nlast"
+    },
+    "stdout_strip": "2",
+    "unchanged": true
+  },
+  "workspace_08": {
+    "kind": "bash",
+    "files": {
+      "people.csv": "id,name,role\n1,Asha,dev\n2,Bo,ops\n"
+    },
+    "stdout": "name\nAsha\nBo\n",
+    "unchanged": true
+  },
+  "workspace_09": {
+    "kind": "bash",
+    "files": {
+      "tags.txt": "beta\nAlpha\nbeta\nalpha\n\n"
+    },
+    "stdout": "\nAlpha\nalpha\nbeta\n",
+    "unchanged": true
+  },
+  "workspace_10": {
+    "kind": "bash",
+    "files": {
+      "events.log": "a\nb\nc\nd\ne\n"
+    },
+    "stdout": "a\nb\nc\n",
+    "unchanged": true
+  },
+  "workspace_11": {
+    "kind": "bash",
+    "files": {
+      "events.log": "a\nb\nc\nd\ne\n"
+    },
+    "stdout": "d\ne\n",
+    "unchanged": true
+  },
+  "workspace_12": {
+    "kind": "bash",
+    "files": {
+      "settings.conf": "#comment\na=1\n\n #keep\nb=#keep\n"
+    },
+    "stdout": "a=1\n\n #keep\nb=#keep\n",
+    "unchanged": true
+  },
+  "workspace_13": {
+    "kind": "bash",
+    "files": {
+      "draft.txt": "old old OLD\nfolder old\n"
+    },
+    "stdout": "new new OLD\nfnewer new\n",
+    "unchanged": true
+  },
+  "workspace_14": {
+    "kind": "bash",
+    "files": {
+      "accounts.sample": "asha:x:10\nbo:x:11\n"
+    },
+    "stdout": "asha\nbo\n",
+    "unchanged": true
+  },
+  "workspace_15": {
+    "kind": "bash",
+    "files": {
+      "axb": "unrelated"
+    },
+    "files_after": {
+      "literal.txt": "a*b\n"
+    },
+    "stdout": ""
+  },
+  "workspace_16": {
+    "kind": "bash",
+    "files": {},
+    "directories_after": [
+      "build/output logs"
+    ],
+    "absent_after": [
+      "logs",
+      "build/output"
+    ]
+  },
+  "workspace_17": {
+    "kind": "bash",
+    "files": {
+      "source file.txt": "source\n"
+    },
+    "files_after": {
+      "source file.txt": "source\n",
+      "copy file.txt": "source\n"
+    }
+  },
+  "workspace_18": {
+    "kind": "bash",
+    "files": {
+      "draft one.txt": "draft\n",
+      "other.txt": "other"
+    },
+    "files_after": {
+      "draft final.txt": "draft\n",
+      "other.txt": "other"
+    },
+    "absent_after": [
+      "draft one.txt"
+    ]
+  },
+  "workspace_19": {
+    "kind": "bash",
+    "files": {
+      "ready.flag": "ignored contents"
+    },
+    "stdout": "ready\n",
+    "unchanged": true
+  },
+  "workspace_20": {
+    "kind": "bash",
+    "files": {},
+    "stdout": "summary.txt\n",
+    "unchanged": true
+  },
+  "workspace_21": {
+    "kind": "sqlite",
+    "setup": [
+      "CREATE TABLE jobs(id INTEGER,owner TEXT)",
+      "INSERT INTO jobs VALUES (1,NULL),(2,''),(3,'NULL'),(4,NULL)"
+    ],
+    "rows": [
+      [
+        2
+      ]
+    ],
+    "columns": [
+      "missing"
+    ]
+  },
+  "workspace_22": {
+    "kind": "sqlite",
+    "setup": [
+      "CREATE TABLE employees(id INTEGER,department TEXT)",
+      "INSERT INTO employees VALUES (1,'Ops'),(2,'Dev'),(3,'Ops')"
+    ],
+    "rows": [
+      [
+        "Dev",
+        1
+      ],
+      [
+        "Ops",
+        2
+      ]
+    ],
+    "columns": [
+      "department",
+      "n"
+    ]
+  },
+  "workspace_23": {
+    "kind": "sqlite",
+    "setup": [
+      "CREATE TABLE payments(amount INTEGER,settled INTEGER)",
+      "INSERT INTO payments VALUES (5,0),(NULL,1)"
+    ],
+    "rows": [
+      [
+        0
+      ]
+    ],
+    "columns": [
+      "total"
+    ]
+  },
+  "workspace_24": {
+    "kind": "sqlite",
+    "setup": [
+      "CREATE TABLE files(name TEXT)",
+      "INSERT INTO files VALUES ('report_a'),('reportXb'),('report_'),('other')"
+    ],
+    "rows": [
+      [
+        "report_"
+      ],
+      [
+        "report_a"
+      ]
+    ],
+    "columns": [
+      "name"
+    ]
+  },
+  "workspace_25": {
+    "kind": "sqlite",
+    "setup": [
+      "CREATE TABLE orders(id INTEGER,customer_id INTEGER,status TEXT)",
+      "CREATE TABLE customers(id INTEGER,name TEXT)",
+      "INSERT INTO customers VALUES (1,'Asha'),(2,'Bo')",
+      "INSERT INTO orders VALUES (3,2,'open'),(1,1,'open'),(2,1,'closed'),(4,99,'open')"
+    ],
+    "rows": [
+      [
+        1,
+        "Asha"
+      ],
+      [
+        3,
+        "Bo"
+      ]
+    ],
+    "columns": [
+      "id",
+      "name"
+    ]
+  },
+  "workspace_26": {
+    "kind": "sqlite",
+    "setup": [
+      "CREATE TABLE users(id INTEGER,name TEXT)",
+      "CREATE TABLE sessions(user_id INTEGER)",
+      "INSERT INTO users VALUES (1,'Asha'),(2,'Bo'),(3,'Chen')",
+      "INSERT INTO sessions VALUES (2),(NULL)"
+    ],
+    "rows": [
+      [
+        "Asha"
+      ],
+      [
+        "Chen"
+      ]
+    ],
+    "columns": [
+      "name"
+    ]
+  },
+  "workspace_27": {
+    "kind": "sqlite",
+    "setup": [
+      "CREATE TABLE customers(city TEXT)",
+      "INSERT INTO customers VALUES ('Zurich'),('Boston'),('Boston'),(NULL),('Delhi')"
+    ],
+    "rows": [
+      [
+        "Boston"
+      ],
+      [
+        "Delhi"
+      ]
+    ],
+    "columns": [
+      "city"
+    ]
+  },
+  "workspace_28": {
+    "kind": "sqlite",
+    "setup": [
+      "CREATE TABLE events(id INTEGER,created TEXT)",
+      "INSERT INTO events VALUES (1,'2025-12-31'),(2,'2026-01-01'),(3,'2026-01-31'),(4,'2026-02-01')"
+    ],
+    "rows": [
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "columns": [
+      "id"
+    ]
+  },
+  "workspace_29": {
+    "kind": "sqlite",
+    "setup": [
+      "CREATE TABLE exams(id INTEGER,score INTEGER)",
+      "INSERT INTO exams VALUES (3,0),(1,60),(2,59)"
+    ],
+    "rows": [
+      [
+        1,
+        "pass"
+      ],
+      [
+        2,
+        "fail"
+      ],
+      [
+        3,
+        "fail"
+      ]
+    ],
+    "columns": [
+      "id",
+      "result"
+    ]
+  },
+  "workspace_30": {
+    "kind": "sqlite",
+    "setup": [
+      "CREATE TABLE books(id INTEGER,publisher TEXT)",
+      "INSERT INTO books VALUES (1,'O''Reilly'),(2,'Oreilly'),(3,'Other')"
+    ],
+    "rows": [
+      [
+        1
+      ]
+    ],
+    "columns": [
+      "id"
+    ]
+  },
+  "workspace_31": {
+    "kind": "regex",
+    "positive": [
+      "0000",
+      "1234"
+    ],
+    "negative": [
+      "123",
+      "12345",
+      "+1234",
+      "１２３４",
+      " 1234"
+    ]
+  },
+  "workspace_32": {
+    "kind": "regex",
+    "positive": [
+      "cat",
+      "dog"
+    ],
+    "negative": [
+      "catdog",
+      "cats",
+      "Dog",
+      "xcat",
+      "do"
+    ]
+  },
+  "workspace_33": {
+    "kind": "regex",
+    "positive": [
+      "a",
+      "A9_x"
+    ],
+    "negative": [
+      "1a",
+      "_x",
+      "a-b",
+      "",
+      "é"
+    ]
+  },
+  "workspace_34": {
+    "kind": "regex",
+    "positive": [
+      "WARN code=2",
+      "WARN\tcode=001"
+    ],
+    "negative": [
+      "WARNcode=2",
+      "warn code=2",
+      "WARN code=-1",
+      "WARN code=2 x"
+    ]
+  },
+  "workspace_35": {
+    "kind": "regex",
+    "positive": [
+      "item_AF",
+      "item_09"
+    ],
+    "negative": [
+      "item_af",
+      "item_G0",
+      "item_A",
+      "item_AFF"
+    ]
+  },
+  "workspace_36": {
+    "kind": "regex",
+    "positive": [
+      "v2",
+      "v2.10"
+    ],
+    "negative": [
+      "v2.",
+      "v2.1.0",
+      "2.1",
+      "v.2",
+      "v"
+    ]
+  },
+  "workspace_37": {
+    "kind": "regex",
+    "positive": [
+      "[OK] done",
+      "[OK] x"
+    ],
+    "negative": [
+      "[OK] ",
+      "[ERR] done",
+      "OK done",
+      "[OK]done"
+    ]
+  },
+  "workspace_38": {
+    "kind": "regex",
+    "positive": [
+      "0",
+      "-12",
+      "+03"
+    ],
+    "negative": [
+      "--1",
+      "+",
+      "1.0",
+      " 2",
+      "2-"
+    ]
+  },
+  "workspace_39": {
+    "kind": "regex",
+    "positive": [
+      "#aB09fF",
+      "#000000"
+    ],
+    "negative": [
+      "#abc",
+      "#abcd1234",
+      "abcd12",
+      "#GG0000"
+    ]
+  },
+  "workspace_40": {
+    "kind": "regex",
+    "positive": [
+      "0",
+      "1",
+      "204"
+    ],
+    "negative": [
+      "00",
+      "01",
+      "+1",
+      "-1",
+      ""
+    ]
+  },
+  "workspace_41": {
+    "kind": "git",
+    "scenario": "unstaged_src",
+    "stdout": "src/a.txt\n"
+  },
+  "workspace_42": {
+    "kind": "git",
+    "scenario": "last_subject",
+    "stdout": "Fixture follow-up\n"
+  },
+  "workspace_43": {
+    "kind": "git",
+    "scenario": "untracked",
+    "stdout": "scratch.txt\n"
+  },
+  "workspace_44": {
+    "kind": "git",
+    "scenario": "staged",
+    "stdout": "staged.txt\n"
+  },
+  "workspace_45": {
+    "kind": "git",
+    "scenario": "ignored",
+    "stdout": "cache/run.log\n"
+  },
+  "workspace_46": {
+    "kind": "bash",
+    "files": {},
+    "stdout": "--mode\n",
+    "unchanged": true
+  },
+  "workspace_47": {
+    "kind": "bash",
+    "files": {
+      "labels.txt": "aBz-09!\n"
+    },
+    "stdout": "ABZ-09!\n",
+    "unchanged": true
+  },
+  "workspace_48": {
+    "kind": "bash",
+    "files": {
+      "ids.txt": "1\n2\n",
+      "names.txt": "Asha\nBo\n"
+    },
+    "stdout": "1,Asha\n2,Bo\n",
+    "unchanged": true
+  },
+  "workspace_49": {
+    "kind": "bash",
+    "files": {
+      "left.txt": "a\nb\nd\n",
+      "right.txt": "b\nc\nd\n"
+    },
+    "stdout": "b\nd\n",
+    "unchanged": true
+  },
+  "workspace_50": {
+    "kind": "bash",
+    "files": {
+      "private.txt": "fixture",
+      "other.txt": "unchanged"
+    },
+    "mode_after": {
+      "private.txt": 384
+    },
+    "files_after": {
+      "private.txt": "fixture",
+      "other.txt": "unchanged"
+    }
+  }
+}
