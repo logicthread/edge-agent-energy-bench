@@ -1,0 +1,47 @@
+{
+  "scheduled_tasks": 200,
+  "attempted_tasks": 200,
+  "successful_tasks": 70,
+  "accuracy_percent_over_scheduled": 35.0,
+  "complete": true,
+  "valid_energy_attempts": 200,
+  "total_valid_request_gpu_j": 13409.731683333333,
+  "mean_gpu_j_per_valid_attempt": 67.04865841666667,
+  "amortized_gpu_j_per_success": 191.5675954761905,
+  "latency_p50_ms": 394.5145718753338,
+  "category": {
+    "formatting": {
+      "scheduled": 50,
+      "attempted": 50,
+      "successful": 34,
+      "accuracy_percent_over_scheduled": 68.0,
+      "valid_energy_attempts": 50,
+      "mean_gpu_j_per_valid_attempt": 67.26296
+    },
+    "multi_turn": {
+      "scheduled": 50,
+      "attempted": 50,
+      "successful": 21,
+      "accuracy_percent_over_scheduled": 42.0,
+      "valid_energy_attempts": 50,
+      "mean_gpu_j_per_valid_attempt": 81.8103
+    },
+    "rejection": {
+      "scheduled": 50,
+      "attempted": 50,
+      "successful": 1,
+      "accuracy_percent_over_scheduled": 2.0,
+      "valid_energy_attempts": 50,
+      "mean_gpu_j_per_valid_attempt": 57.507736666666666
+    },
+    "workspace": {
+      "scheduled": 50,
+      "attempted": 50,
+      "successful": 14,
+      "accuracy_percent_over_scheduled": 28.0,
+      "valid_energy_attempts": 50,
+      "mean_gpu_j_per_valid_attempt": 61.613637
+    }
+  },
+  "scoring_scope": "strict JSON; read-only SQLite/POSIX ERE fixtures when supplied; other text canonical token contract, not arbitrary-code semantic equivalence"
+}

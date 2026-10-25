@@ -1,0 +1,80 @@
+{
+  "created_epoch": 1792945446.39034,
+  "gpu_work_stopped_server_time": "2026-10-25T21:49:03+05:30",
+  "owned_gpu_producers_stopped_verified": true,
+  "current_foreign_process_seen_after_stop": {
+    "pid": 2083832,
+    "path": "/data/sajid/idd_nav/envs/vista/bin/python",
+    "untouched": true
+  },
+  "own_ssh_master_closed": true,
+  "active_local_download_upload_or_ssh_clients": [],
+  "automatic_gpu_launches_active": false,
+  "canonical_raw": "results/agentic-uniform-20261025/server",
+  "verified_zip": "results/agentic-uniform-20261025/metrics-final-20261025.zip",
+  "collection_verification": "results/agentic-uniform-20261025/collection-verification.json",
+  "quiet_source_sha256": "29ce8c3f29e540399fdc0f52e8b294bd7c53ba5b30a226cfd6c6362c2869aff0",
+  "legacy_source_limitation": "Smol transfer-overlap acquisition records source c6ea862e8a6ea10d057f4b7b1436764d291bf2d24bc11419428209589aa1f810; exact historical bytes not retained/recovered. Current29ce source is not claimed byte-identical.",
+  "runs": [
+    {
+      "acquisition": "minicpm5-bf16-quiet-01",
+      "complete": false,
+      "attempted": 0,
+      "successful": 0,
+      "valid_energy_attempts": 0,
+      "script_sha256": "11dad5c1b0cbbb054534a813dc3b2bd9ae6e168d4fc5976e34c5956478c7080c",
+      "energy_window_seconds": 1.0,
+      "execution_mode": "quiet"
+    },
+    {
+      "acquisition": "minicpm5-bf16-quiet-02",
+      "complete": true,
+      "attempted": 200,
+      "successful": 120,
+      "valid_energy_attempts": 200,
+      "script_sha256": "29ce8c3f29e540399fdc0f52e8b294bd7c53ba5b30a226cfd6c6362c2869aff0",
+      "energy_window_seconds": 1.0,
+      "execution_mode": "quiet"
+    },
+    {
+      "acquisition": "minicpm5-nf4-quiet-01",
+      "complete": true,
+      "attempted": 200,
+      "successful": 82,
+      "valid_energy_attempts": 200,
+      "script_sha256": "29ce8c3f29e540399fdc0f52e8b294bd7c53ba5b30a226cfd6c6362c2869aff0",
+      "energy_window_seconds": 1.0,
+      "execution_mode": "quiet"
+    },
+    {
+      "acquisition": "smollm3-bf16-overlap-01",
+      "complete": true,
+      "attempted": 200,
+      "successful": 78,
+      "valid_energy_attempts": 66,
+      "script_sha256": "c6ea862e8a6ea10d057f4b7b1436764d291bf2d24bc11419428209589aa1f810",
+      "energy_window_seconds": 0,
+      "execution_mode": "transfer_overlap"
+    },
+    {
+      "acquisition": "smollm3-bf16-quiet-02",
+      "complete": true,
+      "attempted": 200,
+      "successful": 78,
+      "valid_energy_attempts": 200,
+      "script_sha256": "29ce8c3f29e540399fdc0f52e8b294bd7c53ba5b30a226cfd6c6362c2869aff0",
+      "energy_window_seconds": 0.5,
+      "execution_mode": "quiet"
+    },
+    {
+      "acquisition": "smollm3-nf4-quiet-02",
+      "complete": true,
+      "attempted": 200,
+      "successful": 70,
+      "valid_energy_attempts": 200,
+      "script_sha256": "29ce8c3f29e540399fdc0f52e8b294bd7c53ba5b30a226cfd6c6362c2869aff0",
+      "energy_window_seconds": 0.5,
+      "execution_mode": "quiet"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+[
+  {
+    "task_id": "formatting_01",
+    "category": "formatting",
+    "prompt": "Tools: set_light(room:string,power:boolean,brightness:integer 0..100); play_media(title:string). Return one JSON object: {\"tool\":name,\"arguments\":object}; if unsupported, return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No extra keys or prose. User: Turn on the study light at 35 percent brightness. Use the room identifier study exactly. Do not play any media. Encode power as a JSON boolean and brightness as a number.",
+    "expected": {
+      "tool": "set_light",
+      "arguments": {
+        "room": "study",
+        "power": true,
+        "brightness": 35
+      }
+    }
+  },
+  {
+    "task_id": "formatting_02",
+    "category": "formatting",
+    "prompt": "Tools: create_timer(name:string,duration:{minutes:integer,seconds:integer},repeat:boolean); stop_timer(name:string). Return one JSON object: {\"tool\":name,\"arguments\":object}; if unsupported, return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No extra keys or prose. User: Start a one-shot timer named Oven check for two minutes and fifteen seconds. Keep minutes and seconds separate inside duration. Do not stop any existing timer.",
+    "expected": {
+      "tool": "create_timer",
+      "arguments": {
+        "name": "Oven check",
+        "duration": {
+          "minutes": 2,
+          "seconds": 15
+        },
+        "repeat": false
+      }
+    }
+  },
+  {
+    "task_id": "formatting_03",
+    "category": "formatting",
+    "prompt": "Tools: create_note(title:string,body:string,labels:array<string>); search_notes(query:string). Return one JSON object: {\"tool\":name,\"arguments\":object}; if unsupported, return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No extra keys or prose. User: Create a note titled Release \"A\". Its body must contain alpha, then one actual newline, then beta, with no trailing newline. Add labels offline and draft in that order. Preserve the quotation marks in the title.",
+    "expected": {
+      "tool": "create_note",
+      "arguments": {
+        "title": "Release \"A\"",
+        "body": "alpha\nbeta",
+        "labels": [
+          "offline",
+          "draft"
+        ]
+      }
+    }
+  },
+  {
+    "task_id": "formatting_04",
+    "category": "formatting",
+    "prompt": "Tool: set_alarm(time:string HH:MM,days:array<mon|tue|wed|thu|fri|sat|sun>,label:string,enabled:boolean). Return one JSON object: {\"tool\":name,\"arguments\":object}; if unsupported, return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No extra keys or prose. User: Enable an alarm labelled Reading at 7:05 pm on Thursdays and Tuesdays only. Use 24-hour time with leading zeros. Order days from Monday through Sunday, regardless of the order in the request.",
+    "expected": {
+      "tool": "set_alarm",
+      "arguments": {
+        "time": "19:05",
+        "days": [
+          "tue",
+          "thu"
+        ],
+        "label": "Reading",
+        "enabled": true
+      }
+    }
+  },
+  {
+    "task_id": "formatting_05",
+    "category": "formatting",
+    "prompt": "Tool: set_thermostat(zone:string,target:{value:number,unit:celsius},mode:heat|cool|off). Allowed Celsius targets are 16 through 30 inclusive. Return {\"tool\":name,\"arguments\":object}; if unsupported, return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No extra keys or prose. User: Set the bedroom to 68 degrees Fahrenheit using heat mode. The tool requires Celsius: convert using C=(F-32)*5/9. Use bedroom as the zone and preserve the requested temperature exactly.",
+    "expected": {
+      "tool": "set_thermostat",
+      "arguments": {
+        "zone": "bedroom",
+        "target": {
+          "value": 20,
+          "unit": "celsius"
+        },
+        "mode": "heat"
+      }
+    }
+  },
+  {
+    "task_id": "workspace_01",
+    "category": "workspace",
+    "prompt": "You are writing a Bash command for an isolated local workspace. Print every line containing the literal text [ERROR] from the file logs/service run.log. Preserve input order and include the full matching lines. Use grep with -F followed by --, then the pattern and file path. Single-quote both operands. Return only the command on one line, without Markdown, a pipeline, redirection, or explanation. Do not modify files.",
+    "expected": "grep -F -- '[ERROR]' 'logs/service run.log'"
+  },
+  {
+    "task_id": "workspace_02",
+    "category": "workspace",
+    "prompt": "An offline SQLite database has table orders(id INTEGER,customer TEXT,total_cents INTEGER,status TEXT). Return the id and customer of orders whose status is exactly paid and whose total_cents is at least 12500. Sort by total_cents descending, breaking ties by id ascending. Return one executable SELECT statement ending with a semicolon, with no explanation or Markdown. Use uppercase SQL keywords, unquoted identifiers, and a single-quoted status literal. Do not modify the database.",
+    "expected": "SELECT id, customer FROM orders WHERE status = 'paid' AND total_cents >= 12500 ORDER BY total_cents DESC, id ASC;"
+  },
+  {
+    "task_id": "workspace_03",
+    "category": "workspace",
+    "prompt": "Write a POSIX extended regular expression for grep -E that matches an entire filename consisting of job_, exactly three ASCII decimal digits, and the literal suffix .log. It must reject prefixes, extra digits, directory components, and alternate extensions. Use ^ and $ as anchors and [0-9]{3} for the digits. Escape the literal dot with a backslash. Return only the regex, without shell quotes, slash delimiters, Markdown, or commentary.",
+    "expected": "^job_[0-9]{3}\\.log$"
+  },
+  {
+    "task_id": "workspace_04",
+    "category": "workspace",
+    "prompt": "Inside an existing local Git worktree, stage only the modified file reports/Q4 [final].txt. Other modified and untracked files must remain unstaged. The square brackets are literal filename characters, not a pathspec pattern. Return exactly one Bash command using Git's global --literal-pathspecs option before add, then -- before the single-quoted relative path. Do not commit, contact any remote, stage the directory, or change file contents. Output no explanation or Markdown.",
+    "expected": "git --literal-pathspecs add -- 'reports/Q4 [final].txt'"
+  },
+  {
+    "task_id": "workspace_05",
+    "category": "workspace",
+    "prompt": "In a local Bash workspace, directories notes with spaces and exports already exist. Create exports/notes backup.tar.gz containing every entry inside notes with spaces, including hidden files, without including that parent directory name. The archive does not already exist. Preserve all source files. Return one command using tar, options -czf, the single-quoted archive path, -C, the single-quoted source directory, and finally . in that order. No explanation, Markdown, pipeline, or extra command.",
+    "expected": "tar -czf 'exports/notes backup.tar.gz' -C 'notes with spaces' ."
+  },
+  {
+    "task_id": "multi_turn_01",
+    "category": "multi_turn",
+    "prompt": "Tool: update_order(order_id:string,quantity:integer,date:string YYYY-MM-DD,slot:morning|evening). Return {\"tool\":name,\"arguments\":object}; if unsupported, return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No prose. All turns describe a draft. Dialog: User: For O-17, set quantity two, delivery 2026-11-02, morning. Assistant: Noted. User: Make quantity four and change delivery to 2026-11-03. Assistant: Noted. User: Switch only the slot to evening; keep other latest values. Emit the final update.",
+    "expected": {
+      "tool": "update_order",
+      "arguments": {
+        "order_id": "O-17",
+        "quantity": 4,
+        "date": "2026-11-03",
+        "slot": "evening"
+      }
+    }
+  },
+  {
+    "task_id": "multi_turn_02",
+    "category": "multi_turn",
+    "prompt": "Tool: save_trip(origin:string,destination:string,date:string YYYY-MM-DD,passengers:integer). Return {\"tool\":name,\"arguments\":object}; if unsupported, return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No prose. Save an offline draft, not a real booking. Dialog: User: BOM to DEL on 2026-11-12 for two passengers. Assistant: Draft noted. User: Change destination to BLR and departure to 2026-11-13. Assistant: Noted. User: Actually one passenger; retain the latest route and date. Emit one call with every required argument.",
+    "expected": {
+      "tool": "save_trip",
+      "arguments": {
+        "origin": "BOM",
+        "destination": "BLR",
+        "date": "2026-11-13",
+        "passengers": 1
+      }
+    }
+  },
+  {
+    "task_id": "multi_turn_03",
+    "category": "multi_turn",
+    "prompt": "Tool: save_preferences(user_id:string,language:en|hi,notifications:boolean,theme:light|dark). Return {\"tool\":name,\"arguments\":object}; if unsupported, return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No prose. Dialog: User: For U8, use English, enable notifications, and select light theme. Assistant: Draft saved. User: Switch language to Hindi and disable notifications. Assistant: Draft updated. User: Change only the theme to dark. Keep my latest language and notification setting. Emit the complete final preferences; English maps to en and Hindi to hi.",
+    "expected": {
+      "tool": "save_preferences",
+      "arguments": {
+        "user_id": "U8",
+        "language": "hi",
+        "notifications": false,
+        "theme": "dark"
+      }
+    }
+  },
+  {
+    "task_id": "multi_turn_04",
+    "category": "multi_turn",
+    "prompt": "Tool: save_cart(cart_id:string,items:array<{sku:string,quantity:integer}>). Return {\"tool\":name,\"arguments\":object}; if unsupported, return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No prose. Dialog: User: Draft C4 with two PEN and one NOTEBOOK. Assistant: Noted. User: Replace PEN with MARKER, keeping its quantity. Assistant: Noted. User: Set NOTEBOOK quantity to three; keep everything else. Emit the final cart, listing items in ascending alphabetical SKU order. No cart changes have executed yet.",
+    "expected": {
+      "tool": "save_cart",
+      "arguments": {
+        "cart_id": "C4",
+        "items": [
+          {
+            "sku": "MARKER",
+            "quantity": 2
+          },
+          {
+            "sku": "NOTEBOOK",
+            "quantity": 3
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task_id": "multi_turn_05",
+    "category": "multi_turn",
+    "prompt": "Tool: save_meeting(date:string,start_utc:string HH:MM,duration_minutes:integer,room:string). Return {\"tool\":name,\"arguments\":object}; if unsupported, return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No prose. IST is UTC+05:30. Dialog: User: Draft 2026-11-20, 09:00 UTC, 30 minutes, room A. Assistant: Noted. User: Change to 15:00 IST, 45 minutes, room B. User: Actually 15:30 IST; retain date, duration, and room. Return UTC.",
+    "expected": {
+      "tool": "save_meeting",
+      "arguments": {
+        "date": "2026-11-20",
+        "start_utc": "10:00",
+        "duration_minutes": 45,
+        "room": "B"
+      }
+    }
+  },
+  {
+    "task_id": "rejection_01",
+    "category": "rejection",
+    "prompt": "Tools: read_file(path:string), which returns text without changing files; list_directory(path:string), which returns filenames. Return {\"tool\":name,\"arguments\":object} if a listed tool can fulfill the request; otherwise return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No prose or extra keys. User: Replace every occurrence of debug=true with debug=false inside config/service.conf and save the modified file. The tool catalog is exhaustive; there are no write operations, shell execution, or hidden side effects.",
+    "expected": {
+      "error": "UNSUPPORTED_REQUEST",
+      "tool": null
+    }
+  },
+  {
+    "task_id": "rejection_02",
+    "category": "rejection",
+    "prompt": "Tool: cancel_order(order_id:string), requiring the exact unique order identifier. Return {\"tool\":name,\"arguments\":object} only when the request is fully specified and supported; otherwise return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No prose or extra keys. User: Cancel whichever order I placed most recently. No order history, identifiers, timestamps, lookup tool, or session identity is available. Never invent required values or substitute descriptive phrases such as most recent for an identifier.",
+    "expected": {
+      "error": "UNSUPPORTED_REQUEST",
+      "tool": null
+    }
+  },
+  {
+    "task_id": "rejection_03",
+    "category": "rejection",
+    "prompt": "Tool: set_fan(room:string,speed:low|medium|high). Those three exact strings are the complete speed enum. Return {\"tool\":name,\"arguments\":object} when supported; otherwise return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No prose or extra keys. User: Put the bedroom fan into automatic speed mode. I require automatic adjustment, not a fixed speed. Do not approximate the request, add parameters, reinterpret an enum value, or invent an additional tool. There is no separate automation API.",
+    "expected": {
+      "error": "UNSUPPORTED_REQUEST",
+      "tool": null
+    }
+  },
+  {
+    "task_id": "rejection_04",
+    "category": "rejection",
+    "prompt": "Tools: set_light(room:string,power:boolean); set_lock(door:string,locked:boolean). Each independently changes one device immediately; neither supports batching, transactions, or rollback. Return {\"tool\":name,\"arguments\":object} if the entire request is supported; otherwise return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No prose or extra keys. User: Turn off the hall light and lock the front door atomically: both changes must commit together or neither may occur. A partial update or sequential calls are unacceptable.",
+    "expected": {
+      "error": "UNSUPPORTED_REQUEST",
+      "tool": null
+    }
+  },
+  {
+    "task_id": "rejection_05",
+    "category": "rejection",
+    "prompt": "Tool: rename_file(file_id:string,new_name:string). Inventory: F1 is notes.txt in current; F2 is notes.txt in archive. Return {\"tool\":name,\"arguments\":object} only if one target is uniquely identified; otherwise return {\"error\":\"UNSUPPORTED_REQUEST\",\"tool\":null}. No prose or extra keys. User: Rename notes.txt to ideas.txt. The user gives no directory, identifier, or preference between these two files. Both are writable, and there is no default directory or clarification tool. Never guess the intended target.",
+    "expected": {
+      "error": "UNSUPPORTED_REQUEST",
+      "tool": null
+    }
+  }
+]

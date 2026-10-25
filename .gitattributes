@@ -1,0 +1,4 @@
+# Immutable benchmark payloads must retain exported bytes, including CSV CRLF.
+results/agentic-uniform-20261025/server/** -text whitespace=cr-at-eol
+results/agentic-uniform-20261025/final-export/** -text whitespace=cr-at-eol
+results/agentic-uniform-20261025/protocol-sources/** -text

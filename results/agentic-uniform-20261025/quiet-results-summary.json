@@ -1,0 +1,198 @@
+[
+  {
+    "acquisition": "minicpm5-bf16-quiet-02",
+    "model": "MiniCPM5-2B",
+    "recipe": "BF16",
+    "correct": 120,
+    "accuracy": 60.0,
+    "latency": 167.27208252996206,
+    "gpu_j": 38.23219568832086,
+    "j_success": 63.720326147201426,
+    "peak_gib": 5.14453125,
+    "window_s": 1.0,
+    "quantized_linears": 0,
+    "category": {
+      "formatting": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 40,
+        "accuracy_percent_over_scheduled": 80.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 46.15331219047619
+      },
+      "multi_turn": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 22,
+        "accuracy_percent_over_scheduled": 44.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 50.851698285714285
+      },
+      "rejection": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 27,
+        "accuracy_percent_over_scheduled": 54.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 29.439119447330445
+      },
+      "workspace": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 31,
+        "accuracy_percent_over_scheduled": 62.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 26.484652829762517
+      }
+    },
+    "output_limits": 0,
+    "deadline_hits": 0
+  },
+  {
+    "acquisition": "minicpm5-nf4-quiet-01",
+    "model": "MiniCPM5-2B",
+    "recipe": "NF4",
+    "correct": 82,
+    "accuracy": 41.0,
+    "latency": 354.27004797384143,
+    "gpu_j": 47.35897222420635,
+    "j_success": 115.50968835172279,
+    "peak_gib": 2.572265625,
+    "window_s": 1.0,
+    "quantized_linears": 294,
+    "category": {
+      "formatting": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 35,
+        "accuracy_percent_over_scheduled": 70.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 60.000485
+      },
+      "multi_turn": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 10,
+        "accuracy_percent_over_scheduled": 20.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 62.11975833333333
+      },
+      "rejection": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 13,
+        "accuracy_percent_over_scheduled": 26.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 36.46054866666667
+      },
+      "workspace": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 24,
+        "accuracy_percent_over_scheduled": 48.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 30.855096896825398
+      }
+    },
+    "output_limits": 0,
+    "deadline_hits": 0
+  },
+  {
+    "acquisition": "smollm3-bf16-quiet-02",
+    "model": "SmolLM3-3B",
+    "recipe": "BF16",
+    "correct": 78,
+    "accuracy": 39.0,
+    "latency": 183.14974242821336,
+    "gpu_j": 57.733418609126986,
+    "j_success": 148.03440669006918,
+    "peak_gib": 6.216796875,
+    "window_s": 0.5,
+    "quantized_linears": 0,
+    "category": {
+      "formatting": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 35,
+        "accuracy_percent_over_scheduled": 70.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 65.487699
+      },
+      "multi_turn": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 22,
+        "accuracy_percent_over_scheduled": 44.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 75.87141
+      },
+      "rejection": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 4,
+        "accuracy_percent_over_scheduled": 8.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 53.76685533333333
+      },
+      "workspace": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 17,
+        "accuracy_percent_over_scheduled": 34.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 35.80771010317461
+      }
+    },
+    "output_limits": 1,
+    "deadline_hits": 0
+  },
+  {
+    "acquisition": "smollm3-nf4-quiet-02",
+    "model": "SmolLM3-3B",
+    "recipe": "NF4",
+    "correct": 70,
+    "accuracy": 35.0,
+    "latency": 394.5145718753338,
+    "gpu_j": 67.04865841666667,
+    "j_success": 191.5675954761905,
+    "peak_gib": 3.396484375,
+    "window_s": 0.5,
+    "quantized_linears": 252,
+    "category": {
+      "formatting": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 34,
+        "accuracy_percent_over_scheduled": 68.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 67.26296
+      },
+      "multi_turn": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 21,
+        "accuracy_percent_over_scheduled": 42.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 81.8103
+      },
+      "rejection": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 1,
+        "accuracy_percent_over_scheduled": 2.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 57.507736666666666
+      },
+      "workspace": {
+        "scheduled": 50,
+        "attempted": 50,
+        "successful": 14,
+        "accuracy_percent_over_scheduled": 28.0,
+        "valid_energy_attempts": 50,
+        "mean_gpu_j_per_valid_attempt": 61.613637
+      }
+    },
+    "output_limits": 3,
+    "deadline_hits": 0
+  }
+]

@@ -1,0 +1,15 @@
+The following generation flags are not valid and may be ignored: ['top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Traceback (most recent call last):
+  File "/data/cs3406/team05/agentic-uniform-20261025/scripts/run_agentic_uniform.py", line 800, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/data/cs3406/team05/agentic-uniform-20261025/scripts/run_agentic_uniform.py", line 567, in main
+    model.generate(
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 2388, in generate
+    self._validate_model_kwargs(model_kwargs.copy())
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 1599, in _validate_model_kwargs
+    raise ValueError(
+ValueError: The following `model_kwargs` are not used by the model: ['token_type_ids'] (note: typos in the generate arguments will also show up in this list)
