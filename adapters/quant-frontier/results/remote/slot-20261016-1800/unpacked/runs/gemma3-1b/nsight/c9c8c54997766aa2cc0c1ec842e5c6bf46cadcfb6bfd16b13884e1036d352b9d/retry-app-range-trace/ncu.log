@@ -1,0 +1,64 @@
+PROFILE_STAGE epoch=1792156186.320940 read_spec
+PROFILE_STAGE epoch=1792156186.349912 backend_init_begin
+PROFILE_STAGE epoch=1792156187.233354 backend_init_end
+PROFILE_STAGE epoch=1792156187.233525 model_load_begin
+`torch_dtype` is deprecated! Use `dtype` instead!
+PROFILE_STAGE epoch=1792156188.971201 model_load_end; encode_begin
+PROFILE_STAGE epoch=1792156189.254983 encode_end
+PROFILE_STAGE epoch=1792156189.255017 warmup_0_begin
+Timeout (0:00:15)!
+Thread 0x000072e5ea63e840 (most recent call first):
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/integrations/sdpa_attention.py", line 96 in sdpa_attention_forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 327 in forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 172 in wrapped_func
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784 in _call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773 in _wrapped_call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 382 in forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 172 in wrapped_func
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784 in _call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773 in _wrapped_call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 94 in __call__
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 570 in forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1064 in wrapper
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784 in _call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773 in _wrapped_call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 658 in forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 918 in wrapper
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784 in _call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773 in _wrapped_call_impl
+  File "/data/cs3406/team05/quant-frontier/src/quant_frontier/backend.py", line 234 in _forward
+  File "/data/cs3406/team05/quant-frontier/src/quant_frontier/backend.py", line 283 in generate
+  File "/data/cs3406/team05/quant-frontier/scripts/nsight_workload.py", line 64 in main
+  File "/data/cs3406/team05/quant-frontier/scripts/nsight_workload.py", line 120 in <module>
+PROFILE_STAGE epoch=1792156202.457162 warmup_0_end
+PROFILE_STAGE epoch=1792156202.457183 warmup_1_begin
+Timeout (0:00:15)!
+Thread 0x000072e5ea63e840 (most recent call first):
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 212 in apply_rotary_pos_emb
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 316 in forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 172 in wrapped_func
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784 in _call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773 in _wrapped_call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 382 in forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 172 in wrapped_func
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784 in _call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773 in _wrapped_call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 94 in __call__
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 570 in forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1064 in wrapper
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784 in _call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773 in _wrapped_call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 658 in forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 918 in wrapper
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784 in _call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773 in _wrapped_call_impl
+  File "/data/cs3406/team05/quant-frontier/src/quant_frontier/backend.py", line 234 in _forward
+  File "/data/cs3406/team05/quant-frontier/src/quant_frontier/backend.py", line 283 in generate
+  File "/data/cs3406/team05/quant-frontier/scripts/nsight_workload.py", line 64 in main
+  File "/data/cs3406/team05/quant-frontier/scripts/nsight_workload.py", line 120 in <module>
+PROFILE_STAGE epoch=1792156217.383113 warmup_1_end
+PROFILE_STAGE epoch=1792156217.383299 prefill_begin
+PROFILE_STAGE epoch=1792156217.629288 prefill_end
+PROFILE_STAGE epoch=1792156217.629360 profiler_start_begin
+PROFILE_STAGE epoch=1792156217.629378 profiler_start_end
+PROFILE_STAGE epoch=1792156217.629381 decode_begin

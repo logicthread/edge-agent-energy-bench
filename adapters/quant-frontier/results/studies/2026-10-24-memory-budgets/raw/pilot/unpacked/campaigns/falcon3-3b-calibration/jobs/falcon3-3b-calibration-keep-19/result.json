@@ -1,0 +1,3133 @@
+{
+  "task_id": "4a9e0456bd00f064e521f63927066b301b7d49929924c110c592e19331823939",
+  "status": "complete",
+  "no_performance_or_energy": false,
+  "shared_calibration_verified": false,
+  "phase_memory": {
+    "load": {
+      "started_epoch": 1792845537.654441,
+      "finished_epoch": 1792845541.8043911,
+      "allocator_peak_bytes": 3130251264,
+      "allocator_peak_reserved_bytes": 3156213760,
+      "nvml_sampled_process_peak_bytes": 3584032768
+    },
+    "warmup": {
+      "started_epoch": 1792845542.2852309,
+      "finished_epoch": 1792845542.2854834,
+      "allocator_peak_bytes": 3026470400,
+      "allocator_peak_reserved_bytes": 3156213760,
+      "nvml_sampled_process_peak_bytes": null
+    },
+    "performance": {
+      "started_epoch": 1792845542.2854903,
+      "skipped": true,
+      "finished_epoch": 1792845542.2857304,
+      "allocator_peak_bytes": 3026470400,
+      "allocator_peak_reserved_bytes": 3156213760,
+      "nvml_sampled_process_peak_bytes": null
+    },
+    "amplified_prefill": {
+      "started_epoch": 1792845542.2857347,
+      "skipped": true,
+      "finished_epoch": 1792845542.2867913,
+      "allocator_peak_bytes": 3026470400,
+      "allocator_peak_reserved_bytes": 3156213760,
+      "nvml_sampled_process_peak_bytes": null
+    },
+    "ppl": {
+      "started_epoch": 1792845542.2867959,
+      "finished_epoch": 1792845542.7805288,
+      "allocator_peak_bytes": 3707014656,
+      "allocator_peak_reserved_bytes": 3967811584,
+      "nvml_sampled_process_peak_bytes": 4408213504
+    },
+    "arc": {
+      "started_epoch": 1792845542.7805352,
+      "skipped": true,
+      "finished_epoch": 1792845542.7806857,
+      "allocator_peak_bytes": 3035907584,
+      "allocator_peak_reserved_bytes": 3967811584,
+      "nvml_sampled_process_peak_bytes": null
+    }
+  },
+  "configuration": {
+    "model": {
+      "id": "falcon3-3b",
+      "repo": "tiiuae/Falcon3-3B-Instruct",
+      "family": "falcon3-3b",
+      "lineage": "original",
+      "group": "proposal",
+      "variant_note": "Proposal does not specify Base/Instruct; Instruct is the explicit pilot selection.",
+      "revision": "411bb94318f94f7a5735b77109f456b1e74b42a1",
+      "weights_sha256": "6626a4e778b58bbaa21a7f184d44dec1f13386bf6306ab65e89b360ac4c76fdd",
+      "tokenizer_sha256": "fc64a77582918c66dab092b726702efae88cdd9b7614ec92a1f57b20a4661234"
+    },
+    "device": {
+      "device": "cuda:0",
+      "uuid": "67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+      "name": "NVIDIA RTX PRO 5000 Blackwell",
+      "compute_capability": [
+        12,
+        0
+      ],
+      "total_bytes": 50754289664,
+      "cuda_runtime": "12.8",
+      "native_bf16": true
+    },
+    "runtime": {
+      "python": "3.12.12",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.1",
+      "bitsandbytes": "0.48.1",
+      "accelerate": "1.10.1",
+      "nvidia-ml-py": "13.580.82",
+      "numpy": "2.2.6",
+      "huggingface-hub": "0.35.3"
+    },
+    "recipe": {
+      "id": "nf4",
+      "compute_dtype": "bfloat16",
+      "weight_format": "NF4",
+      "nominal_bits": 4,
+      "block_size": 64,
+      "double_quant": true,
+      "library": "bitsandbytes",
+      "activation_precision": "bfloat16",
+      "keep_modules": [
+        "model.layers.19"
+      ],
+      "policy_id": "keep-block-19",
+      "policy_scope": "NF4_or_BF16_linear_modules; embeddings_norms_output_head_preserved"
+    },
+    "workload": {
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64
+    },
+    "quality_protocol": {
+      "max_tokens": 2048,
+      "stride": 256,
+      "arc_limit": 0,
+      "arc_primary": "acc_norm",
+      "batch_size": 1,
+      "batching_protocol": "fixed_batch_right_padding_explicit_positions_unscored_duplicate_fillers_v2"
+    },
+    "data_sha256": "bc16fc65021b135c8e6a14dce92ff6acb485abcbac90b9633190b68b7acb0e63",
+    "evaluation_stage": "calibration",
+    "allow_shared_calibration": false,
+    "allowed_foreign_pid_births": {},
+    "corpus": {
+      "path": "/data/cs3406/team05/quant-frontier/artifacts/mixed-precision-calibration/calibration-train.txt",
+      "sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+      "split": "train"
+    },
+    "applied_policy_hash": "053cffff9f1c65aba77ffb117667b82dcf41d03fbc79c3d7d64090139156e108",
+    "cache_policy": "fresh_cache_per_request; weights_only_quantization",
+    "source_digest": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+    "execution_mode": "mixed_precision_calibration_explicit_slot"
+  },
+  "configuration_id": "4381405a0d0cc09fc5f7c2b2ba15dba5cfbd44b91d25c237bb46f7faf4d21c38",
+  "energy_probe": {
+    "source": "nvmlDeviceGetTotalEnergyConsumption",
+    "domain": "gpu_device",
+    "unit": "J",
+    "counter_unit": "mJ",
+    "available": true,
+    "uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+    "validated_against_external_meter": false
+  },
+  "admission": {
+    "estimated_bytes": 8117850888,
+    "estimated_kv_bytes": 51904512,
+    "estimated_quality_logits_bytes": 536870912,
+    "quality_forward_batch_size": 1,
+    "conservative": true
+  },
+  "load_seconds": 4.149813508614898,
+  "applied_policy": {
+    "policy_id": "keep-block-19",
+    "requested_keep_modules": [
+      "model.layers.19"
+    ],
+    "resolved_kept_linear_modules": [
+      "model.layers.19.mlp.down_proj",
+      "model.layers.19.mlp.gate_proj",
+      "model.layers.19.mlp.up_proj",
+      "model.layers.19.self_attn.k_proj",
+      "model.layers.19.self_attn.o_proj",
+      "model.layers.19.self_attn.q_proj",
+      "model.layers.19.self_attn.v_proj"
+    ],
+    "default_protected_linear_modules": [
+      "lm_head"
+    ],
+    "protected_embedding_norm_modules": [
+      "model.embed_tokens",
+      "model.layers.0.input_layernorm",
+      "model.layers.0.post_attention_layernorm",
+      "model.layers.1.input_layernorm",
+      "model.layers.1.post_attention_layernorm",
+      "model.layers.10.input_layernorm",
+      "model.layers.10.post_attention_layernorm",
+      "model.layers.11.input_layernorm",
+      "model.layers.11.post_attention_layernorm",
+      "model.layers.12.input_layernorm",
+      "model.layers.12.post_attention_layernorm",
+      "model.layers.13.input_layernorm",
+      "model.layers.13.post_attention_layernorm",
+      "model.layers.14.input_layernorm",
+      "model.layers.14.post_attention_layernorm",
+      "model.layers.15.input_layernorm",
+      "model.layers.15.post_attention_layernorm",
+      "model.layers.16.input_layernorm",
+      "model.layers.16.post_attention_layernorm",
+      "model.layers.17.input_layernorm",
+      "model.layers.17.post_attention_layernorm",
+      "model.layers.18.input_layernorm",
+      "model.layers.18.post_attention_layernorm",
+      "model.layers.19.input_layernorm",
+      "model.layers.19.post_attention_layernorm",
+      "model.layers.2.input_layernorm",
+      "model.layers.2.post_attention_layernorm",
+      "model.layers.20.input_layernorm",
+      "model.layers.20.post_attention_layernorm",
+      "model.layers.21.input_layernorm",
+      "model.layers.21.post_attention_layernorm",
+      "model.layers.3.input_layernorm",
+      "model.layers.3.post_attention_layernorm",
+      "model.layers.4.input_layernorm",
+      "model.layers.4.post_attention_layernorm",
+      "model.layers.5.input_layernorm",
+      "model.layers.5.post_attention_layernorm",
+      "model.layers.6.input_layernorm",
+      "model.layers.6.post_attention_layernorm",
+      "model.layers.7.input_layernorm",
+      "model.layers.7.post_attention_layernorm",
+      "model.layers.8.input_layernorm",
+      "model.layers.8.post_attention_layernorm",
+      "model.layers.9.input_layernorm",
+      "model.layers.9.post_attention_layernorm",
+      "model.norm"
+    ],
+    "linear_module_inventory": [
+      {
+        "name": "lm_head",
+        "class": "torch.nn.modules.linear.Linear",
+        "weight_dtype": "torch.bfloat16",
+        "assigned_format": "bf16",
+        "original_weight_shape": [
+          131072,
+          3072
+        ],
+        "bf16_weight_bytes": 805306368,
+        "weight_and_quant_metadata_bytes": 805306368
+      },
+      {
+        "name": "model.layers.0.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.0.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.0.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.0.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.0.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.0.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.0.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.1.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.1.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.1.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.1.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.1.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.1.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.1.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.10.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.10.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.10.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.10.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.10.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.10.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.10.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.11.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.11.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.11.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.11.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.11.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.11.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.11.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.12.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.12.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.12.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.12.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.12.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.12.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.12.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.13.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.13.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.13.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.13.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.13.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.13.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.13.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.14.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.14.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.14.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.14.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.14.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.14.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.14.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.15.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.15.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.15.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.15.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.15.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.15.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.15.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.16.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.16.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.16.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.16.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.16.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.16.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.16.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.17.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.17.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.17.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.17.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.17.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.17.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.17.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.18.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.18.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.18.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.18.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.18.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.18.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.18.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.19.mlp.down_proj",
+        "class": "torch.nn.modules.linear.Linear",
+        "weight_dtype": "torch.bfloat16",
+        "assigned_format": "bf16",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 56623104
+      },
+      {
+        "name": "model.layers.19.mlp.gate_proj",
+        "class": "torch.nn.modules.linear.Linear",
+        "weight_dtype": "torch.bfloat16",
+        "assigned_format": "bf16",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 56623104
+      },
+      {
+        "name": "model.layers.19.mlp.up_proj",
+        "class": "torch.nn.modules.linear.Linear",
+        "weight_dtype": "torch.bfloat16",
+        "assigned_format": "bf16",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 56623104
+      },
+      {
+        "name": "model.layers.19.self_attn.k_proj",
+        "class": "torch.nn.modules.linear.Linear",
+        "weight_dtype": "torch.bfloat16",
+        "assigned_format": "bf16",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 6291456
+      },
+      {
+        "name": "model.layers.19.self_attn.o_proj",
+        "class": "torch.nn.modules.linear.Linear",
+        "weight_dtype": "torch.bfloat16",
+        "assigned_format": "bf16",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 18874368
+      },
+      {
+        "name": "model.layers.19.self_attn.q_proj",
+        "class": "torch.nn.modules.linear.Linear",
+        "weight_dtype": "torch.bfloat16",
+        "assigned_format": "bf16",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 18874368
+      },
+      {
+        "name": "model.layers.19.self_attn.v_proj",
+        "class": "torch.nn.modules.linear.Linear",
+        "weight_dtype": "torch.bfloat16",
+        "assigned_format": "bf16",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 6291456
+      },
+      {
+        "name": "model.layers.2.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.2.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.2.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.2.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.2.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.2.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.2.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.20.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.20.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.20.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.20.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.20.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.20.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.20.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.21.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.21.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.21.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.21.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.21.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.21.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.21.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.3.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.3.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.3.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.3.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.3.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.3.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.3.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.4.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.4.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.4.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.4.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.4.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.4.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.4.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.5.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.5.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.5.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.5.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.5.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.5.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.5.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.6.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.6.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.6.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.6.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.6.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.6.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.6.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.7.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.7.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.7.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.7.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.7.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.7.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.7.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.8.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.8.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.8.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.8.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.8.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.8.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.8.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.9.mlp.down_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          9216
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.9.mlp.gate_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.9.mlp.up_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          9216,
+          3072
+        ],
+        "bf16_weight_bytes": 56623104,
+        "weight_and_quant_metadata_bytes": 14606148
+      },
+      {
+        "name": "model.layers.9.self_attn.k_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      },
+      {
+        "name": "model.layers.9.self_attn.o_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.9.self_attn.q_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          3072,
+          3072
+        ],
+        "bf16_weight_bytes": 18874368,
+        "weight_and_quant_metadata_bytes": 4869444
+      },
+      {
+        "name": "model.layers.9.self_attn.v_proj",
+        "class": "bitsandbytes.nn.modules.Linear4bit",
+        "weight_dtype": "torch.uint8",
+        "assigned_format": "nf4",
+        "original_weight_shape": [
+          1024,
+          3072
+        ],
+        "bf16_weight_bytes": 6291456,
+        "weight_and_quant_metadata_bytes": 1623876
+      }
+    ],
+    "module_class_dtype_hash": "1188ffc4371bb3b4b4703adeec7ff46a3fe76112f63dc4fb421f3a62439c8830",
+    "verified": true,
+    "policy_hash": "053cffff9f1c65aba77ffb117667b82dcf41d03fbc79c3d7d64090139156e108"
+  },
+  "amplified_prefill": {
+    "skipped": true,
+    "reason": "calibration_no_performance",
+    "input_tokens": 0,
+    "energy": {
+      "raw_j": null,
+      "dynamic_j": null,
+      "valid": false
+    }
+  },
+  "quality": {
+    "ppl": {
+      "nll_sum": 5191.196716308594,
+      "scored_tokens": 2047,
+      "nll": 2.5360023040100605,
+      "ppl": 12.62908268670367,
+      "blocks": [
+        {
+          "begin": 0,
+          "end": 512,
+          "first_target": 1,
+          "nll_sum": 1198.283447265625,
+          "tokens": 511
+        },
+        {
+          "begin": 256,
+          "end": 768,
+          "first_target": 512,
+          "nll_sum": 487.07513427734375,
+          "tokens": 256
+        },
+        {
+          "begin": 512,
+          "end": 1024,
+          "first_target": 768,
+          "nll_sum": 815.4340209960938,
+          "tokens": 256
+        },
+        {
+          "begin": 768,
+          "end": 1280,
+          "first_target": 1024,
+          "nll_sum": 689.233642578125,
+          "tokens": 256
+        },
+        {
+          "begin": 1024,
+          "end": 1536,
+          "first_target": 1280,
+          "nll_sum": 602.4532470703125,
+          "tokens": 256
+        },
+        {
+          "begin": 1280,
+          "end": 1792,
+          "first_target": 1536,
+          "nll_sum": 574.449462890625,
+          "tokens": 256
+        },
+        {
+          "begin": 1536,
+          "end": 2048,
+          "first_target": 1792,
+          "nll_sum": 824.2677612304688,
+          "tokens": 256
+        }
+      ],
+      "token_ids_sha256": "dba678138a78464f30b22cd699e9bf25bf82aa7359c7dbac5ad775b303599b02",
+      "forward_batches": [
+        {
+          "actual_batch_size": 1,
+          "sequence_length": 512,
+          "real_rows": 1,
+          "filler_rows": 0,
+          "filler_scored_tokens": 0,
+          "real_row_lengths": [
+            512
+          ],
+          "row_target_counts": [
+            511
+          ],
+          "real_token_ids_sha256": "e6fbcdd9ff4cf8049971dacc816d53cd9ae65ab85b961bd2d707d4c3120795b5",
+          "attention_mask_sha256": "b8ec708a69ba8ae31e72fa8152fb2e495874b9b3e55f5690b55e683c3c1568d5",
+          "position_ids_sha256": "535be0cb59a4caeb7f2cf291a0d3a45d3ab9bfdaa1d6db24c514e6216a2ef14a",
+          "shifted_target_mask_sha256": "008c9c4294a46945d23d8aba048d0326e8234840365cb8981bbd19286d7d2546",
+          "padding_side": "right",
+          "filler_policy": "duplicate_first_real_row_unscored"
+        },
+        {
+          "actual_batch_size": 1,
+          "sequence_length": 512,
+          "real_rows": 1,
+          "filler_rows": 0,
+          "filler_scored_tokens": 0,
+          "real_row_lengths": [
+            512
+          ],
+          "row_target_counts": [
+            256
+          ],
+          "real_token_ids_sha256": "275cf4899b5f9998f9c5af0071a5d12b3d90d1b3e3acb745576fb9eaa295e6c4",
+          "attention_mask_sha256": "b8ec708a69ba8ae31e72fa8152fb2e495874b9b3e55f5690b55e683c3c1568d5",
+          "position_ids_sha256": "535be0cb59a4caeb7f2cf291a0d3a45d3ab9bfdaa1d6db24c514e6216a2ef14a",
+          "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+          "padding_side": "right",
+          "filler_policy": "duplicate_first_real_row_unscored"
+        },
+        {
+          "actual_batch_size": 1,
+          "sequence_length": 512,
+          "real_rows": 1,
+          "filler_rows": 0,
+          "filler_scored_tokens": 0,
+          "real_row_lengths": [
+            512
+          ],
+          "row_target_counts": [
+            256
+          ],
+          "real_token_ids_sha256": "a2a661a99db799df7799d1c9c319d310b0c4329328aad8fad7494b0593c4827c",
+          "attention_mask_sha256": "b8ec708a69ba8ae31e72fa8152fb2e495874b9b3e55f5690b55e683c3c1568d5",
+          "position_ids_sha256": "535be0cb59a4caeb7f2cf291a0d3a45d3ab9bfdaa1d6db24c514e6216a2ef14a",
+          "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+          "padding_side": "right",
+          "filler_policy": "duplicate_first_real_row_unscored"
+        },
+        {
+          "actual_batch_size": 1,
+          "sequence_length": 512,
+          "real_rows": 1,
+          "filler_rows": 0,
+          "filler_scored_tokens": 0,
+          "real_row_lengths": [
+            512
+          ],
+          "row_target_counts": [
+            256
+          ],
+          "real_token_ids_sha256": "f79720fd3f47126189af2148e4b712e2fedf311f828e5a6fd87c4569bba58de4",
+          "attention_mask_sha256": "b8ec708a69ba8ae31e72fa8152fb2e495874b9b3e55f5690b55e683c3c1568d5",
+          "position_ids_sha256": "535be0cb59a4caeb7f2cf291a0d3a45d3ab9bfdaa1d6db24c514e6216a2ef14a",
+          "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+          "padding_side": "right",
+          "filler_policy": "duplicate_first_real_row_unscored"
+        },
+        {
+          "actual_batch_size": 1,
+          "sequence_length": 512,
+          "real_rows": 1,
+          "filler_rows": 0,
+          "filler_scored_tokens": 0,
+          "real_row_lengths": [
+            512
+          ],
+          "row_target_counts": [
+            256
+          ],
+          "real_token_ids_sha256": "c1ff6b58f8f2679ea603a16d68f6761f4f157b6ad9dca6bfa42f405929c92b71",
+          "attention_mask_sha256": "b8ec708a69ba8ae31e72fa8152fb2e495874b9b3e55f5690b55e683c3c1568d5",
+          "position_ids_sha256": "535be0cb59a4caeb7f2cf291a0d3a45d3ab9bfdaa1d6db24c514e6216a2ef14a",
+          "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+          "padding_side": "right",
+          "filler_policy": "duplicate_first_real_row_unscored"
+        },
+        {
+          "actual_batch_size": 1,
+          "sequence_length": 512,
+          "real_rows": 1,
+          "filler_rows": 0,
+          "filler_scored_tokens": 0,
+          "real_row_lengths": [
+            512
+          ],
+          "row_target_counts": [
+            256
+          ],
+          "real_token_ids_sha256": "08c00de522ede7860e7ead95790a8fb357d4c7a473b05e352d7a70da4559d4fb",
+          "attention_mask_sha256": "b8ec708a69ba8ae31e72fa8152fb2e495874b9b3e55f5690b55e683c3c1568d5",
+          "position_ids_sha256": "535be0cb59a4caeb7f2cf291a0d3a45d3ab9bfdaa1d6db24c514e6216a2ef14a",
+          "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+          "padding_side": "right",
+          "filler_policy": "duplicate_first_real_row_unscored"
+        },
+        {
+          "actual_batch_size": 1,
+          "sequence_length": 512,
+          "real_rows": 1,
+          "filler_rows": 0,
+          "filler_scored_tokens": 0,
+          "real_row_lengths": [
+            512
+          ],
+          "row_target_counts": [
+            256
+          ],
+          "real_token_ids_sha256": "68e2f2398fa58cfdbf3f69b695bfda636b1a8285cbe98942b76de5010412c1d4",
+          "attention_mask_sha256": "b8ec708a69ba8ae31e72fa8152fb2e495874b9b3e55f5690b55e683c3c1568d5",
+          "position_ids_sha256": "535be0cb59a4caeb7f2cf291a0d3a45d3ab9bfdaa1d6db24c514e6216a2ef14a",
+          "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+          "padding_side": "right",
+          "filler_policy": "duplicate_first_real_row_unscored"
+        }
+      ],
+      "actual_forward_batch_sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "batching_protocol": "fixed_batch_right_padding_explicit_positions_unscored_duplicate_fillers_v2"
+    },
+    "arc": {
+      "skipped": true,
+      "reason": "calibration_train_only",
+      "acc": null,
+      "acc_norm": null,
+      "items": [],
+      "item_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "actual_forward_batch_sizes": [],
+      "forward_batches": []
+    }
+  },
+  "nvml_memory_samples": [
+    {
+      "epoch": 1792845537.6543872,
+      "finished_epoch": 1792845537.655103,
+      "phase": "initialization",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845537.7131188,
+      "finished_epoch": 1792845537.717171,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845537.7672987,
+      "finished_epoch": 1792845537.7680979,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845537.8182507,
+      "finished_epoch": 1792845537.8195205,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845537.8701887,
+      "finished_epoch": 1792845537.871399,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845537.9221144,
+      "finished_epoch": 1792845537.9227781,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845537.9731226,
+      "finished_epoch": 1792845537.9738564,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.0393562,
+      "finished_epoch": 1792845538.0425706,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.0932498,
+      "finished_epoch": 1792845538.0935566,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.1445982,
+      "finished_epoch": 1792845538.1447232,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.2182374,
+      "finished_epoch": 1792845538.2184274,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.2688828,
+      "finished_epoch": 1792845538.269018,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.3198047,
+      "finished_epoch": 1792845538.3199408,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.370435,
+      "finished_epoch": 1792845538.3705583,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.4214447,
+      "finished_epoch": 1792845538.4215593,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.576871,
+      "finished_epoch": 1792845538.5771325,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.6735246,
+      "finished_epoch": 1792845538.673698,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.7254732,
+      "finished_epoch": 1792845538.725616,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.7769132,
+      "finished_epoch": 1792845538.7770314,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.832164,
+      "finished_epoch": 1792845538.8323443,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845538.9512558,
+      "finished_epoch": 1792845538.9514358,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.0605624,
+      "finished_epoch": 1792845539.0607376,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.1119006,
+      "finished_epoch": 1792845539.1120563,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.1642992,
+      "finished_epoch": 1792845539.1644468,
+      "phase": "load",
+      "memory_bytes": 350224384,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.2145145,
+      "finished_epoch": 1792845539.2146506,
+      "phase": "load",
+      "memory_bytes": 3177185280,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.2647157,
+      "finished_epoch": 1792845539.2648268,
+      "phase": "load",
+      "memory_bytes": 3177185280,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.3148723,
+      "finished_epoch": 1792845539.3149889,
+      "phase": "load",
+      "memory_bytes": 3179282432,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.3650575,
+      "finished_epoch": 1792845539.3652742,
+      "phase": "load",
+      "memory_bytes": 3256877056,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.4153419,
+      "finished_epoch": 1792845539.4154773,
+      "phase": "load",
+      "memory_bytes": 3256877056,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.4655485,
+      "finished_epoch": 1792845539.465684,
+      "phase": "load",
+      "memory_bytes": 3258974208,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.5157514,
+      "finished_epoch": 1792845539.515877,
+      "phase": "load",
+      "memory_bytes": 3258974208,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.5659444,
+      "finished_epoch": 1792845539.5660508,
+      "phase": "load",
+      "memory_bytes": 3261071360,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.6164422,
+      "finished_epoch": 1792845539.616574,
+      "phase": "load",
+      "memory_bytes": 3261071360,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.6666481,
+      "finished_epoch": 1792845539.6668007,
+      "phase": "load",
+      "memory_bytes": 3261071360,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.7186732,
+      "finished_epoch": 1792845539.7188375,
+      "phase": "load",
+      "memory_bytes": 3263168512,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.7689862,
+      "finished_epoch": 1792845539.7691822,
+      "phase": "load",
+      "memory_bytes": 3263168512,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.8193293,
+      "finished_epoch": 1792845539.8194804,
+      "phase": "load",
+      "memory_bytes": 3263168512,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.8695457,
+      "finished_epoch": 1792845539.8697307,
+      "phase": "load",
+      "memory_bytes": 3263168512,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.9198105,
+      "finished_epoch": 1792845539.919959,
+      "phase": "load",
+      "memory_bytes": 3265265664,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845539.9700384,
+      "finished_epoch": 1792845539.9702072,
+      "phase": "load",
+      "memory_bytes": 3265265664,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.0203688,
+      "finished_epoch": 1792845540.0205774,
+      "phase": "load",
+      "memory_bytes": 3267362816,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.0707347,
+      "finished_epoch": 1792845540.0708563,
+      "phase": "load",
+      "memory_bytes": 3267362816,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.121001,
+      "finished_epoch": 1792845540.1211262,
+      "phase": "load",
+      "memory_bytes": 3269459968,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.1712713,
+      "finished_epoch": 1792845540.1713815,
+      "phase": "load",
+      "memory_bytes": 3269459968,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.2215264,
+      "finished_epoch": 1792845540.2216563,
+      "phase": "load",
+      "memory_bytes": 3271557120,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.2718055,
+      "finished_epoch": 1792845540.2719235,
+      "phase": "load",
+      "memory_bytes": 3271557120,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.3220434,
+      "finished_epoch": 1792845540.322158,
+      "phase": "load",
+      "memory_bytes": 3273654272,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.3723018,
+      "finished_epoch": 1792845540.372412,
+      "phase": "load",
+      "memory_bytes": 3273654272,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.4225767,
+      "finished_epoch": 1792845540.4226997,
+      "phase": "load",
+      "memory_bytes": 3275751424,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.4728715,
+      "finished_epoch": 1792845540.472996,
+      "phase": "load",
+      "memory_bytes": 3275751424,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.5231447,
+      "finished_epoch": 1792845540.5232809,
+      "phase": "load",
+      "memory_bytes": 3275751424,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.5734136,
+      "finished_epoch": 1792845540.5735517,
+      "phase": "load",
+      "memory_bytes": 3275751424,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.623682,
+      "finished_epoch": 1792845540.6237967,
+      "phase": "load",
+      "memory_bytes": 3277848576,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.6739554,
+      "finished_epoch": 1792845540.6740694,
+      "phase": "load",
+      "memory_bytes": 3277848576,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.7242064,
+      "finished_epoch": 1792845540.7243204,
+      "phase": "load",
+      "memory_bytes": 3279945728,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.7744622,
+      "finished_epoch": 1792845540.7745962,
+      "phase": "load",
+      "memory_bytes": 3279945728,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.824725,
+      "finished_epoch": 1792845540.824844,
+      "phase": "load",
+      "memory_bytes": 3282042880,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.8749776,
+      "finished_epoch": 1792845540.8750956,
+      "phase": "load",
+      "memory_bytes": 3282042880,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.9252505,
+      "finished_epoch": 1792845540.9254005,
+      "phase": "load",
+      "memory_bytes": 3284140032,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845540.9755983,
+      "finished_epoch": 1792845540.975758,
+      "phase": "load",
+      "memory_bytes": 3284140032,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.025834,
+      "finished_epoch": 1792845541.0259943,
+      "phase": "load",
+      "memory_bytes": 3286237184,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.0761452,
+      "finished_epoch": 1792845541.076348,
+      "phase": "load",
+      "memory_bytes": 3286237184,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.1265407,
+      "finished_epoch": 1792845541.126899,
+      "phase": "load",
+      "memory_bytes": 3286237184,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.177057,
+      "finished_epoch": 1792845541.1771994,
+      "phase": "load",
+      "memory_bytes": 3286237184,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.2273452,
+      "finished_epoch": 1792845541.2274742,
+      "phase": "load",
+      "memory_bytes": 3288334336,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.2776542,
+      "finished_epoch": 1792845541.2777748,
+      "phase": "load",
+      "memory_bytes": 3288334336,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.327928,
+      "finished_epoch": 1792845541.328057,
+      "phase": "load",
+      "memory_bytes": 3290431488,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.4489095,
+      "finished_epoch": 1792845541.4497223,
+      "phase": "load",
+      "memory_bytes": 3290431488,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.499797,
+      "finished_epoch": 1792845541.499916,
+      "phase": "load",
+      "memory_bytes": 3290431488,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.550117,
+      "finished_epoch": 1792845541.550262,
+      "phase": "load",
+      "memory_bytes": 3290431488,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.600396,
+      "finished_epoch": 1792845541.6005282,
+      "phase": "load",
+      "memory_bytes": 3493855232,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.650696,
+      "finished_epoch": 1792845541.650812,
+      "phase": "load",
+      "memory_bytes": 3508535296,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.7009635,
+      "finished_epoch": 1792845541.7010927,
+      "phase": "load",
+      "memory_bytes": 3581935616,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.7512326,
+      "finished_epoch": 1792845541.751357,
+      "phase": "load",
+      "memory_bytes": 3581935616,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.8015058,
+      "finished_epoch": 1792845541.8041694,
+      "phase": "load",
+      "memory_bytes": 3584032768,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.8543477,
+      "finished_epoch": 1792845541.8545644,
+      "phase": "load",
+      "memory_bytes": 3584032768,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.9047275,
+      "finished_epoch": 1792845541.9049075,
+      "phase": "load",
+      "memory_bytes": 3584032768,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845541.9550362,
+      "finished_epoch": 1792845541.9551725,
+      "phase": "load",
+      "memory_bytes": 3584032768,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.0053265,
+      "finished_epoch": 1792845542.0055141,
+      "phase": "load",
+      "memory_bytes": 3584032768,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.0555944,
+      "finished_epoch": 1792845542.0557659,
+      "phase": "load",
+      "memory_bytes": 3584032768,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.1059206,
+      "finished_epoch": 1792845542.1060991,
+      "phase": "load",
+      "memory_bytes": 3584032768,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.1562395,
+      "finished_epoch": 1792845542.1564276,
+      "phase": "load",
+      "memory_bytes": 3584032768,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.2066052,
+      "finished_epoch": 1792845542.206794,
+      "phase": "load",
+      "memory_bytes": 3584032768,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.256875,
+      "finished_epoch": 1792845542.257052,
+      "phase": "load",
+      "memory_bytes": 3584032768,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.3071938,
+      "finished_epoch": 1792845542.3073761,
+      "phase": "ppl",
+      "memory_bytes": 3584032768,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.3575785,
+      "finished_epoch": 1792845542.3577597,
+      "phase": "ppl",
+      "memory_bytes": 3584032768,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.407936,
+      "finished_epoch": 1792845542.4081135,
+      "phase": "ppl",
+      "memory_bytes": 3594518528,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.458254,
+      "finished_epoch": 1792845542.4584062,
+      "phase": "ppl",
+      "memory_bytes": 3596615680,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.508576,
+      "finished_epoch": 1792845542.50876,
+      "phase": "ppl",
+      "memory_bytes": 3596615680,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.5588374,
+      "finished_epoch": 1792845542.558997,
+      "phase": "ppl",
+      "memory_bytes": 3596615680,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.6091554,
+      "finished_epoch": 1792845542.609292,
+      "phase": "ppl",
+      "memory_bytes": 4137680896,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.6594965,
+      "finished_epoch": 1792845542.6596918,
+      "phase": "ppl",
+      "memory_bytes": 4408213504,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.7098525,
+      "finished_epoch": 1792845542.7100098,
+      "phase": "ppl",
+      "memory_bytes": 4408213504,
+      "other_pids": []
+    },
+    {
+      "epoch": 1792845542.7601218,
+      "finished_epoch": 1792845542.760257,
+      "phase": "ppl",
+      "memory_bytes": 4408213504,
+      "other_pids": []
+    }
+  ],
+  "memory_poll_interval_seconds": 0.05,
+  "quality_batch_verified": true,
+  "measurements": [],
+  "idle_watts": null,
+  "memory": {
+    "allocator_peak_bytes": 3707014656,
+    "allocator_peak_reserved_bytes": 3967811584,
+    "nvml_sampled_process_peak_bytes": 4408213504
+  },
+  "weights": {
+    "resident_weight_and_quant_metadata_bytes": 3023996940,
+    "original_parameter_count": 3227655168,
+    "effective_bits_per_weight": 7.495216886812117,
+    "quantized_parameter_names": [
+      "model.layers.0.self_attn.q_proj.weight",
+      "model.layers.0.self_attn.k_proj.weight",
+      "model.layers.0.self_attn.v_proj.weight",
+      "model.layers.0.self_attn.o_proj.weight",
+      "model.layers.0.mlp.gate_proj.weight",
+      "model.layers.0.mlp.up_proj.weight",
+      "model.layers.0.mlp.down_proj.weight",
+      "model.layers.1.self_attn.q_proj.weight",
+      "model.layers.1.self_attn.k_proj.weight",
+      "model.layers.1.self_attn.v_proj.weight",
+      "model.layers.1.self_attn.o_proj.weight",
+      "model.layers.1.mlp.gate_proj.weight",
+      "model.layers.1.mlp.up_proj.weight",
+      "model.layers.1.mlp.down_proj.weight",
+      "model.layers.2.self_attn.q_proj.weight",
+      "model.layers.2.self_attn.k_proj.weight",
+      "model.layers.2.self_attn.v_proj.weight",
+      "model.layers.2.self_attn.o_proj.weight",
+      "model.layers.2.mlp.gate_proj.weight",
+      "model.layers.2.mlp.up_proj.weight",
+      "model.layers.2.mlp.down_proj.weight",
+      "model.layers.3.self_attn.q_proj.weight",
+      "model.layers.3.self_attn.k_proj.weight",
+      "model.layers.3.self_attn.v_proj.weight",
+      "model.layers.3.self_attn.o_proj.weight",
+      "model.layers.3.mlp.gate_proj.weight",
+      "model.layers.3.mlp.up_proj.weight",
+      "model.layers.3.mlp.down_proj.weight",
+      "model.layers.4.self_attn.q_proj.weight",
+      "model.layers.4.self_attn.k_proj.weight",
+      "model.layers.4.self_attn.v_proj.weight",
+      "model.layers.4.self_attn.o_proj.weight",
+      "model.layers.4.mlp.gate_proj.weight",
+      "model.layers.4.mlp.up_proj.weight",
+      "model.layers.4.mlp.down_proj.weight",
+      "model.layers.5.self_attn.q_proj.weight",
+      "model.layers.5.self_attn.k_proj.weight",
+      "model.layers.5.self_attn.v_proj.weight",
+      "model.layers.5.self_attn.o_proj.weight",
+      "model.layers.5.mlp.gate_proj.weight",
+      "model.layers.5.mlp.up_proj.weight",
+      "model.layers.5.mlp.down_proj.weight",
+      "model.layers.6.self_attn.q_proj.weight",
+      "model.layers.6.self_attn.k_proj.weight",
+      "model.layers.6.self_attn.v_proj.weight",
+      "model.layers.6.self_attn.o_proj.weight",
+      "model.layers.6.mlp.gate_proj.weight",
+      "model.layers.6.mlp.up_proj.weight",
+      "model.layers.6.mlp.down_proj.weight",
+      "model.layers.7.self_attn.q_proj.weight",
+      "model.layers.7.self_attn.k_proj.weight",
+      "model.layers.7.self_attn.v_proj.weight",
+      "model.layers.7.self_attn.o_proj.weight",
+      "model.layers.7.mlp.gate_proj.weight",
+      "model.layers.7.mlp.up_proj.weight",
+      "model.layers.7.mlp.down_proj.weight",
+      "model.layers.8.self_attn.q_proj.weight",
+      "model.layers.8.self_attn.k_proj.weight",
+      "model.layers.8.self_attn.v_proj.weight",
+      "model.layers.8.self_attn.o_proj.weight",
+      "model.layers.8.mlp.gate_proj.weight",
+      "model.layers.8.mlp.up_proj.weight",
+      "model.layers.8.mlp.down_proj.weight",
+      "model.layers.9.self_attn.q_proj.weight",
+      "model.layers.9.self_attn.k_proj.weight",
+      "model.layers.9.self_attn.v_proj.weight",
+      "model.layers.9.self_attn.o_proj.weight",
+      "model.layers.9.mlp.gate_proj.weight",
+      "model.layers.9.mlp.up_proj.weight",
+      "model.layers.9.mlp.down_proj.weight",
+      "model.layers.10.self_attn.q_proj.weight",
+      "model.layers.10.self_attn.k_proj.weight",
+      "model.layers.10.self_attn.v_proj.weight",
+      "model.layers.10.self_attn.o_proj.weight",
+      "model.layers.10.mlp.gate_proj.weight",
+      "model.layers.10.mlp.up_proj.weight",
+      "model.layers.10.mlp.down_proj.weight",
+      "model.layers.11.self_attn.q_proj.weight",
+      "model.layers.11.self_attn.k_proj.weight",
+      "model.layers.11.self_attn.v_proj.weight",
+      "model.layers.11.self_attn.o_proj.weight",
+      "model.layers.11.mlp.gate_proj.weight",
+      "model.layers.11.mlp.up_proj.weight",
+      "model.layers.11.mlp.down_proj.weight",
+      "model.layers.12.self_attn.q_proj.weight",
+      "model.layers.12.self_attn.k_proj.weight",
+      "model.layers.12.self_attn.v_proj.weight",
+      "model.layers.12.self_attn.o_proj.weight",
+      "model.layers.12.mlp.gate_proj.weight",
+      "model.layers.12.mlp.up_proj.weight",
+      "model.layers.12.mlp.down_proj.weight",
+      "model.layers.13.self_attn.q_proj.weight",
+      "model.layers.13.self_attn.k_proj.weight",
+      "model.layers.13.self_attn.v_proj.weight",
+      "model.layers.13.self_attn.o_proj.weight",
+      "model.layers.13.mlp.gate_proj.weight",
+      "model.layers.13.mlp.up_proj.weight",
+      "model.layers.13.mlp.down_proj.weight",
+      "model.layers.14.self_attn.q_proj.weight",
+      "model.layers.14.self_attn.k_proj.weight",
+      "model.layers.14.self_attn.v_proj.weight",
+      "model.layers.14.self_attn.o_proj.weight",
+      "model.layers.14.mlp.gate_proj.weight",
+      "model.layers.14.mlp.up_proj.weight",
+      "model.layers.14.mlp.down_proj.weight",
+      "model.layers.15.self_attn.q_proj.weight",
+      "model.layers.15.self_attn.k_proj.weight",
+      "model.layers.15.self_attn.v_proj.weight",
+      "model.layers.15.self_attn.o_proj.weight",
+      "model.layers.15.mlp.gate_proj.weight",
+      "model.layers.15.mlp.up_proj.weight",
+      "model.layers.15.mlp.down_proj.weight",
+      "model.layers.16.self_attn.q_proj.weight",
+      "model.layers.16.self_attn.k_proj.weight",
+      "model.layers.16.self_attn.v_proj.weight",
+      "model.layers.16.self_attn.o_proj.weight",
+      "model.layers.16.mlp.gate_proj.weight",
+      "model.layers.16.mlp.up_proj.weight",
+      "model.layers.16.mlp.down_proj.weight",
+      "model.layers.17.self_attn.q_proj.weight",
+      "model.layers.17.self_attn.k_proj.weight",
+      "model.layers.17.self_attn.v_proj.weight",
+      "model.layers.17.self_attn.o_proj.weight",
+      "model.layers.17.mlp.gate_proj.weight",
+      "model.layers.17.mlp.up_proj.weight",
+      "model.layers.17.mlp.down_proj.weight",
+      "model.layers.18.self_attn.q_proj.weight",
+      "model.layers.18.self_attn.k_proj.weight",
+      "model.layers.18.self_attn.v_proj.weight",
+      "model.layers.18.self_attn.o_proj.weight",
+      "model.layers.18.mlp.gate_proj.weight",
+      "model.layers.18.mlp.up_proj.weight",
+      "model.layers.18.mlp.down_proj.weight",
+      "model.layers.20.self_attn.q_proj.weight",
+      "model.layers.20.self_attn.k_proj.weight",
+      "model.layers.20.self_attn.v_proj.weight",
+      "model.layers.20.self_attn.o_proj.weight",
+      "model.layers.20.mlp.gate_proj.weight",
+      "model.layers.20.mlp.up_proj.weight",
+      "model.layers.20.mlp.down_proj.weight",
+      "model.layers.21.self_attn.q_proj.weight",
+      "model.layers.21.self_attn.k_proj.weight",
+      "model.layers.21.self_attn.v_proj.weight",
+      "model.layers.21.self_attn.o_proj.weight",
+      "model.layers.21.mlp.gate_proj.weight",
+      "model.layers.21.mlp.up_proj.weight",
+      "model.layers.21.mlp.down_proj.weight"
+    ]
+  },
+  "energy_isolated": true,
+  "process_isolation": {
+    "before": [],
+    "after": [],
+    "sampled_during": [],
+    "isolation_known": true
+  }
+}

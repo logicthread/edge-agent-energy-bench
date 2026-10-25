@@ -1,0 +1,157 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,graphicx,array,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{4pt}
+\title{Memory-Constrained Mixed-Precision LLM Inference\\\large GPU Energy, Quality, Latency and Memory: 24 October 2026 Supplement}
+\author{Repository benchmark study}\date{Final collected replication summary}
+\begin{document}\maketitle\vspace{-12mm}
+\begin{abstract}
+We study whether blockwise NF4/BF16 policies offer useful measured tradeoffs under accelerator-memory budgets. Seven proposal checkpoints complete fresh sensitivity screens, separate training-development evaluation and frozen heldout assessment. The initial analysis contains 56 eligible heldout acquisitions. NF4 reduces observed serving memory in 7 of seven checkpoint comparisons, while generation-request energy decreases in 5 and latency decreases in 0. These counts describe this workload and individual initial acquisitions. Repeated acquisitions, where available, are summarized separately without multiplying the accuracy sample size. No global optimization or deployment feasibility under smaller allocator caps is inferred.
+\end{abstract}
+\section{Research question and experimental design}
+The adapter identifies the accelerator and asks: which measured precision policies remain nondominated in quality loss, GPU energy and latency subject to an observed memory budget? The accelerator is an NVIDIA RTX PRO 5000 Blackwell with approximately 48 GiB physical memory. Each worker declares a 12 GiB self-limit; an administrative quota was not independently established. Official reporting budgets are 5, 6, 8, 10, 12 GiB. Finer bins locate feasibility transitions; all are posthoc filters rather than separately enforced allocation caps.
+
+\textbf{Models.} Falcon3-3B, SmolLM3-3B, Gemma3-1B original and vendor-QAT, Qwen3-4B, Phi4-mini and Granite4-micro retain pinned checkpoint, tokenizer and corpus identities. Absolute perplexity is interpreted only within the same checkpoint and protocol.
+
+\textbf{Search.} Starting from NF4, restore one decoder block at a time to BF16. Rank each block by reduction in TRAIN negative log-likelihood per added static weight byte. Assemble prefixes retaining 4/8/12/16 BF16 blocks. Validate all four on disjoint TRAIN-derived development text; this stage verifies completion and evidence rather than reranking or pruning them. Freeze the policy roster before TEST. Evaluate fresh BF16/NF4 controls, four ranked policies and predeclared first-four/last-four heuristics; identical policies are deduplicated. Block interactions are checked by evaluating combined policies, not by summing layer energy or latency.
+
+\textbf{Protocol.} Batch 1, 512-token prompts and 64 generated tokens; two warmups and ten measured generation requests per acquisition. WikiText-2 heldout scoring uses 32,768 corpus tokens, 32,767 targets and stride 256. ARC-Easy uses the same 128 items per checkpoint. Metrics are matched to a fresh same-checkpoint BF16 reference, device/runtime, source, tokens and workload. GPU energy covers the backend generation request, excluding outer host/service overhead. It is not whole-server energy or externally calibrated power.
+\clearpage
+\section{Initial controls and measured tradeoffs}
+\begin{center}\small
+\begin{tabular}{llrrrrr}\toprule
+Checkpoint & Format & PPL & ARC\% & Serve GiB & J/out-token & p50 ms\\\midrule
+Falcon3 3B & BF16 & 10.648 & 75.00 & 6.549 & 1.833 & 449.7 \\
+Falcon3 3B & NF4 & 11.017 & 76.56 & 3.248 & 1.356 & 594.6 \\
+SmolLM3 3B & BF16 & 9.780 & 80.47 & 6.256 & 2.077 & 526.1 \\
+SmolLM3 3B & NF4 & 10.419 & 71.88 & 3.404 & 2.032 & 890.8 \\
+Gemma3 1B & BF16 & 32.290 & 70.31 & 2.340 & 1.244 & 685.0 \\
+Gemma3 1B & NF4 & 39.026 & 66.41 & 1.408 & 1.566 & 1025.5 \\
+Gemma3 vendor QAT & BF16 & 37.084 & 67.19 & 2.340 & 1.276 & 681.4 \\
+Gemma3 vendor QAT & NF4 & 40.042 & 62.50 & 1.408 & 1.586 & 1007.7 \\
+Qwen3 4B & BF16 & 14.507 & 81.25 & 8.096 & 2.842 & 710.7 \\
+Qwen3 4B & NF4 & 15.636 & 75.00 & 4.289 & 2.574 & 1084.1 \\
+Phi4 mini & BF16 & 10.341 & 85.94 & 7.736 & 2.571 & 597.3 \\
+Phi4 mini & NF4 & 11.551 & 82.81 & 4.100 & 2.175 & 770.2 \\
+Granite4 micro & BF16 & 11.970 & 79.69 & 6.830 & 2.247 & 570.3 \\
+Granite4 micro & NF4 & 12.527 & 77.34 & 3.680 & 2.171 & 926.0 \\
+\bottomrule\end{tabular}\end{center}
+\textit{Table 1.} Initial uniform controls; ARC is normalized continuation-likelihood accuracy. Memory is the maximum of allocator peak, allocator-reserved peak and sampled process peak during the generation phase. Each row represents one initial acquisition, not ten independent model evaluations.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+NF4 relative to same BF16 & Memory\% & Energy\% & Latency\% & $\Delta$PPL\\\midrule
+Falcon3 3B & -50.4 & -26.0 & +32.2 & +0.369 \\
+SmolLM3 3B & -45.6 & -2.2 & +69.3 & +0.640 \\
+Gemma3 1B & -39.8 & +25.9 & +49.7 & +6.736 \\
+Gemma3 vendor QAT & -39.8 & +24.3 & +47.9 & +2.958 \\
+Qwen3 4B & -47.0 & -9.4 & +52.5 & +1.130 \\
+Phi4 mini & -47.0 & -15.4 & +29.0 & +1.210 \\
+Granite4 micro & -46.1 & -3.4 & +62.4 & +0.558 \\
+\bottomrule\end{tabular}\end{center}
+Reduced weight traffic and storage do not guarantee faster inference: low-bit unpacking, extra kernels and scheduling overhead can offset bandwidth savings. The measured evidence supports selecting an empirical frontier rather than assuming that the smallest format is always the lowest-energy or fastest choice. Apparent small differences require independent repetitions before strong claims.
+
+Mixed candidates retain additional BF16 blocks to exchange memory for quality. Their combined outcomes need not follow additive single-block predictions. The initial CSV retains every policy ID and its exact kept-block list; these assignments are architecture-specific.
+\clearpage
+\section{Quality--energy relationships}
+\begin{center}\includegraphics[width=\linewidth,height=.37\textheight,keepaspectratio]{figures/quality-energy-nll.pdf}\end{center}
+\textit{Figure 1.} Each panel pairs energy with NLL change against that checkpoint's fresh BF16 reference. Labels identify fixed policies, not a globally optimal bit assignment. A negative change is a descriptive observation, not evidence of statistically better generalization.
+\begin{center}\includegraphics[width=\linewidth,height=.37\textheight,keepaspectratio]{figures/quality-energy-arc.pdf}\end{center}
+\textit{Figure 2.} Energy versus normalized ARC accuracy on 128 items. Repeated use of the same examples does not increase unique accuracy sample size. Separate ARC and NLL frontiers can disagree; their objectives should be chosen for the intended application.
+\clearpage
+\section{Memory budgets and deployment interpretation}
+\begin{center}\includegraphics[width=\linewidth,height=.31\textheight,keepaspectratio]{figures/serving-memory.pdf}\end{center}
+\textit{Figure 3.} Serving-phase peaks for uniform controls and the training-ranked eight-block policy. Initialization, PPL evaluation, ARC evaluation and whole-worker high-water marks are separate CSV fields. Reserved buffers and 50 ms nominal NVML polling affect measured peaks; brief unsampled transients remain possible.
+
+\begin{center}\scriptsize
+\begin{tabular}{lrrrrrrrrr}\toprule
+Observed serving fits /8 policies &1.5&2&3&4&5&6&8&10&12\\\midrule
+Falcon3 3B & 0 & 0 & 0 & 4 & 5 & 7 & 8 & 8 & 8 \\
+SmolLM3 3B & 0 & 0 & 0 & 6 & 7 & 7 & 8 & 8 & 8 \\
+Gemma3 1B & 1 & 7 & 8 & 8 & 8 & 8 & 8 & 8 & 8 \\
+Gemma3 vendor QAT & 1 & 6 & 8 & 8 & 8 & 8 & 8 & 8 & 8 \\
+Qwen3 4B & 0 & 0 & 0 & 0 & 6 & 7 & 7 & 8 & 8 \\
+Phi4 mini & 0 & 0 & 0 & 0 & 5 & 7 & 8 & 8 & 8 \\
+Granite4 micro & 0 & 0 & 0 & 6 & 7 & 7 & 8 & 8 & 8 \\
+\bottomrule\end{tabular}\end{center}
+The table applies the same posthoc filters to observed initial serving peaks. The complete analyzed budget grid is 1.5, 1.75, 2, 2.25, 2.5, 3, 3.5, 4, 4.5, 5, 6, 8, 10, 12GiB. Counts identify where these small models cross useful thresholds; larger budgets can become nonbinding for this workload.
+
+A configuration fitting a serving-memory threshold may still need more memory while loading or evaluating quality. This study does not establish successful initialization under each smaller cap. Repeated-policy frontiers, when available, use the maximum observed serving peak across that policy's acquisitions. Batch/context changes require new measurements.
+
+Empirical NLL frontiers minimize matched-baseline NLL change, GPU joules/output-token and request p50 among feasible measured candidates. ARC frontiers maximize normalized accuracy while minimizing energy and latency, with identical item/token/protocol identities. Point-estimate frontier membership is sensitive to measurement noise and is not a proof over all possible block assignments.
+\clearpage
+\section{Repeated acquisitions and uncertainty}
+Final summary contains 103 eligible performance acquisitions across 56 configuration policies. Representative uniform and ranked-eight policies follow; all policies remain in the CSV.
+\begin{center}\scriptsize\begin{tabular}{lrrrr}\toprule Policy & $n$ & J/token mean [min,max] & p50 ms mean [min,max] & Max serveGiB\\\midrule
+Falcon3 3B / BF16 & 3 & 1.905 [1.833,1.977] & 450.9 [449.7,453.2] & 6.549 \\
+Falcon3 3B / NF4 & 3 & 1.541 [1.356,1.688] & 599.2 [594.6,601.7] & 3.248 \\
+Falcon3 3B / ranked 8 & 3 & 1.771 [1.737,1.835] & 529.2 [525.3,534.9] & 4.455 \\
+SmolLM3 3B / BF16 & 3 & 2.207 [2.077,2.293] & 526.9 [526.1,527.3] & 6.256 \\
+SmolLM3 3B / NF4 & 3 & 2.120 [2.032,2.173] & 888.1 [882.6,890.9] & 3.404 \\
+SmolLM3 3B / ranked 8 & 3 & 2.173 [2.165,2.179] & 825.9 [822.7,827.5] & 3.387 \\
+Gemma3 1B / BF16 & 2 & 1.341 [1.244,1.438] & 684.3 [683.7,685.0] & 2.340 \\
+Gemma3 1B / NF4 & 2 & 1.657 [1.566,1.748] & 1026.0 [1025.5,1026.4] & 1.408 \\
+Gemma3 1B / ranked 8 & 2 & 1.589 [1.578,1.599] & 951.6 [935.2,968.0] & 1.697 \\
+Gemma3 vendor QAT / BF16 & 2 & 1.314 [1.276,1.353] & 689.3 [681.4,697.1] & 2.340 \\
+Gemma3 vendor QAT / NF4 & 2 & 1.633 [1.586,1.681] & 1022.4 [1007.7,1037.1] & 1.408 \\
+Gemma3 vendor QAT / ranked 8 & 2 & 1.623 [1.618,1.627] & 951.2 [948.5,953.8] & 1.693 \\
+Qwen3 4B / BF16 & 1 & 2.842 [2.842,2.842] & 710.7 [710.7,710.7] & 8.096 \\
+Qwen3 4B / NF4 & 1 & 2.574 [2.574,2.574] & 1084.1 [1084.1,1084.1] & 4.289 \\
+Qwen3 4B / ranked 8 & 1 & 2.857 [2.857,2.857] & 1012.8 [1012.8,1012.8] & 4.275 \\
+Phi4 mini / BF16 & 1 & 2.571 [2.571,2.571] & 597.3 [597.3,597.3] & 7.736 \\
+Phi4 mini / NF4 & 1 & 2.175 [2.175,2.175] & 770.2 [770.2,770.2] & 4.100 \\
+Phi4 mini / ranked 8 & 1 & 2.406 [2.406,2.406] & 740.6 [740.6,740.6] & 4.465 \\
+Granite4 micro / BF16 & 1 & 2.247 [2.247,2.247] & 570.3 [570.3,570.3] & 6.830 \\
+Granite4 micro / NF4 & 1 & 2.171 [2.171,2.171] & 926.0 [926.0,926.0] & 3.680 \\
+Granite4 micro / ranked 8 & 1 & 2.350 [2.350,2.350] & 872.5 [872.5,872.5] & 3.660 \\
+\bottomrule\end{tabular}\end{center}
+The integrity filter excludes 1 heldout acquisition(s); the excluded-acquisitions CSV retains each campaign, job and reason. The final vendor-QAT last-four heuristic acquisition is excluded because cleanup/isolation was unverified after an unrelated GPU process appeared after 19:38 IST. Further GPU expansion, including a proposed native-B1 Qwen repetition, stopped. No foreign process was terminated. The retained vendor-QAT last-four policy therefore has 1 eligible acquisition(s). 
+
+An acquisition is a fresh process/model load with its own matched campaign BF16 reference. Ten requests within it characterize performance variation; repetitions of the same 128 ARC examples do not turn them into a larger test set. Energy and latency ranges below are observed across acquisitions, not confidence intervals. Unequal replication counts and only two or three acquisitions do not justify formal significance or confidence-bound dominance claims.
+
+The final replication table is keyed by full configuration and source identity. Old-source and native-B1 source forks remain separate; campaign-local BF16 differences are calculated before aggregation. A policy with only its initial acquisition remains explicitly count1. The retained per-acquisition records permit later resampling and additional independent sessions without replacing the original measurements.
+\clearpage
+\section{Kernel diagnostics, limitations and reproducibility}
+\begin{center}\includegraphics[width=.85\linewidth,height=.29\textheight,keepaspectratio]{figures/nsight-first-decode-dram.pdf}\end{center}
+\textit{Figure 4.} Separate Falcon Nsight Compute diagnostics measure DRAM reads plus writes for one first decode step after a 512-token prefill. This is not average traffic over the whole generation.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Falcon policy & First-decode GB/token & Systems kernel calls & Summed GPU ms\\\midrule
+Uniform BF16 & 5.722 & 59,116 & 417.74 \\
+Uniform NF4 & 2.203 & 78,982 & 293.49 \\
+Mixed: ranked 8 BF16 blocks & 3.499 & 71,758 & 339.55 \\
+\bottomrule\end{tabular}\end{center}
+Systems traces the full prefill plus 63 decode steps after warmup. Summed GPU kernel duration can overlap across streams and is not request latency. NVTX wall ranges include host gaps. App-range replay spans also contain launch and instrumentation gaps: their byte/time ratio is not a hardware-memory-bandwidth measurement. Clocks/caches were uncontrolled. Profiler timings and energy never enter benchmark frontiers; separately labeled reference metrics come from exact hash-matched unprofiled records.
+
+\textbf{Quality and QAT.} PPL/NLL are computable loss proxies, complemented by application-relevant accuracy. 128 ARC items are sufficient for a pilot but too small to resolve many close policies; expand the heldout task set and report paired outcomes. Vendor Gemma QAT targeted Q4\_0; applying NF4 is a transfer experiment, not a same-data/same-compute controlled PTQ--QAT training comparison. It does not identify a causal benefit of QAT.
+
+\textbf{Traceability.} Source 44f4dc0a02f8 serves Qwen3 4B, Phi4 mini, Granite4 micro. Source 61b9e6c9d668 serves Falcon3 3B, SmolLM3 3B, Gemma3 1B, Gemma3 vendor QAT. The native-B1 fork supports unpadded single-example quality for Qwen/Phi/Granite and rejects larger evaluation batches; its baselines are never pooled with the earlier source. The original main implementation and earlier historical data are unchanged. The Gemma-extension raw archive retains 38 unsupported/skipped old-source Qwen calibration attempts; they are excluded from successful frontiers. Raw JSONL, immutable plans/freezes, job specifications, transport/member hashes, eligibility audits and diagnostic native reports retain failure and identity evidence. This PDF is a local CPU rendering; its input/source/figure hashes accompany the document.
+
+\textbf{Next steps.} Repeat close configurations across independent bookings; evaluate longer-context/batched serving and larger accuracy sets; test local block swaps and additional supported bit widths. Separately enforce smaller admission caps before claiming deployability. Compare target-specific kernels across hardware only after preserving equivalent workload and metric scope.
+\clearpage
+\section{Internal M4 reference and the next search experiment}
+The teammate's \emph{Edge Agent Energy Benchmark} progress report (19 October 2026, sections 4--5) is a related internal study, not an additional acquisition in this dataset. Its main M4 roster comprises LFM2.5, Qwen3.5, Gemma4E2B and Granite-H; these are different checkpoints from this supplement. Its separate reproduction overlaps five of our checkpoints. Reported findings below remain attributed to that document rather than independently revalidated here.
+
+\textbf{A useful search comparison.} The teammate assigns Q3--Q8, and sometimes F16, per tensor group or block using sensitivity and a byte-budget knapsack. At matched bytes, the report describes approximately 29--51\% reductions in agent-text KL for some LFM2.5 and Qwen3.5 comparisons; Granite shows small or absent gains, including a worse mixed result at one size. The result motivates matched-memory controls and workload-representative calibration rather than assuming every mixed recipe improves quality. The teammate's teacher is BF16 for LFM2.5 but Q8 for some other models, so absolute KL is not comparable across those teachers.
+
+\begin{center}\small
+\begin{tabular}{p{.20\linewidth}p{.35\linewidth}p{.35\linewidth}}\toprule
+Dimension & Teammate's reported M4 study & This supplement\\\midrule
+Memory & Process physical footprint near 8K context, decimal GB; common 4 GB budget with headroom & Generation-phase GPU peak at 512-token input, GiB; 12 GiB self-limit and posthoc bins\\
+Energy & IOReport GPU decode channels; separate SMC whole-system energy above an idle floor for agent tasks & NVML absolute GPU-device energy over a backend generation request\\
+Runtime & Metal/llama.cpp, MLX, or PyTorch MPS; bitsandbytes 0.50.2 for reproduction & CUDA backend; bitsandbytes 0.48.1\\
+Quality/search & Teacher KL and top-1 agreement, agent transcripts/tasks, multi-choice knapsack & TRAIN NLL sensitivity, NF4/BF16 ranked prefixes, TEST PPL and 128-item ARC\\\bottomrule
+\end{tabular}\end{center}
+
+These different measurement scopes prevent a shared cross-hardware Pareto frontier or a direct bar-chart comparison of raw energy values. GB and GiB also differ in scale. The M4 report's approximately 195--313\% NF4 decode-energy increases are qualitative evidence that implementation choices matter, not evidence isolating physical hardware as the cause. Device, runtime, kernels, versions, energy scope and power state vary together.
+
+The document reports a DRAM-channel calibration near 31 pJ/byte and explicitly leaves external-meter validation open. That reported coefficient is not external validation and cannot be transferred to the NVIDIA counters. Multiplying this supplement's profiled DRAM bytes by that M4 coefficient would not yield a validated GPU-energy estimate.
+
+\textbf{Proposed follow-up, not work completed today.} Extend the present search with representative agent TRAIN transcripts and same-checkpoint BF16 teacher KL, alongside NLL and top-1 agreement. Include matched-byte uniform and heuristic controls. Compare a multi-choice, hardware-supported precision allocator with ranked-prefix and local-swap baselines; verify the combined policy's actual serving and initialization peaks. Freeze candidate policies before heldout agent tasks and measure end-to-end success, latency and correctly scoped energy directly. Predicted additive KL or static file bytes should guide proposals, not substitute for measured combined-policy quality or deployment memory.
+
+No teacher-KL screen, knapsack optimizer or agent-task benchmark was executed in this allocation. The exact internal source document and extracted-text hashes are recorded in the build manifest; its results remain separate from the collected GPU tables.
+
+\end{document}

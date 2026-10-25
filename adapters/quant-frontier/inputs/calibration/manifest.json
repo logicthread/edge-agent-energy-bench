@@ -1,0 +1,125 @@
+{
+  "dataset": "Salesforce/wikitext",
+  "configuration": "wikitext-2-raw-v1",
+  "source_split": "train",
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "source_url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+  "dataset_card": "https://huggingface.co/datasets/Salesforce/wikitext",
+  "dataset_card_license_labels": [
+    "cc-by-sa-3.0",
+    "gfdl"
+  ],
+  "parquet_bytes": 6357543,
+  "parquet_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+  "source_rows": 36718,
+  "detected_articles": 629,
+  "full_train_text": {
+    "path": "wikitext2-official-train.txt",
+    "bytes": 10951562,
+    "sha256": "c58d555a94ada0882d1e8c0b3dc7ba68e1c269da5ad9e7a057300245d130c4e8"
+  },
+  "extraction": "UTF-8; source text rows joined with newline; no tokenization or normalization before article selection",
+  "split_rule": "Hash complete article text with fixed prefix; hash modulo5 equals0 for development, otherwise calibration; take first64/16 by assignment hash",
+  "partition_scope": "Both derivatives use only the official TRAIN split; development is not the official validation or test split",
+  "disjoint_source_rows": true,
+  "disjoint_complete_article_hashes": true,
+  "disjoint_n_grams_claimed": false,
+  "shared_generic_phrases_or_headings_possible": true,
+  "tokenization_check": "tokenizers.Tokenizer.encode(add_special_tokens=False); full token IDs hashed as uint32 little-endian",
+  "search_uses_test_or_ARC": false,
+  "test_data_used_for_preparation_or_split_selection": false,
+  "cached_test_file_sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83",
+  "derivative_hashes_differ_from_cached_test": true,
+  "artifacts": {
+    "calibration-train.txt": {
+      "bytes": 1131216,
+      "sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+      "documents": 64,
+      "characters": 1128899,
+      "whitespace_words": 213050,
+      "tokenizers": {
+        "falcon3-3b": {
+          "tokens": 290836,
+          "tokenizer_sha256": "96c1b62711ea59cb36cf4ab46cc551fc64b2168ac0a288448026088fb9ec7f4a",
+          "token_ids_uint32_le_sha256": "4233588553eb4312046833ea389a187833cafab9d13c1581733f139e849277fd"
+        },
+        "gemma3-1b": {
+          "tokens": 254698,
+          "tokenizer_sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+          "token_ids_uint32_le_sha256": "0dfd0f33c09d3bebbd76895837f0e4d8cb585d25e18391067b8b88b40d069cca"
+        },
+        "gemma3-1b-qat": {
+          "tokens": 254698,
+          "tokenizer_sha256": "7d4046bf0505a327dd5a0abbb427ecd4fc82f99c2ceaa170bc61ecde12809b0c",
+          "token_ids_uint32_le_sha256": "0dfd0f33c09d3bebbd76895837f0e4d8cb585d25e18391067b8b88b40d069cca"
+        },
+        "granite4-micro": {
+          "tokens": 251665,
+          "tokenizer_sha256": "e2bad66439538cb4d5a7580680932432ed9ece9d3b8577e675512bdf11599253",
+          "token_ids_uint32_le_sha256": "ded6a4b837f982f85b9e47a6a9518c1d33f4bf2ea7a63c8daa8626175b5d4e57"
+        },
+        "phi4-mini": {
+          "tokens": 249522,
+          "tokenizer_sha256": "382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea",
+          "token_ids_uint32_le_sha256": "febaa2202d3254078b370c5b3b1729be7ac0e6cacafa40e94d3ee3b0feb42ad9"
+        },
+        "qwen3-4b": {
+          "tokens": 260449,
+          "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "token_ids_uint32_le_sha256": "90b3e537f8ef21a3329c457f0aead8a4d893ea71f97da0430c9bac1e737c8ce8"
+        },
+        "smollm3-3b": {
+          "tokens": 251366,
+          "tokenizer_sha256": "7b6a500b662a34eb3f0374db856ba4ad7de4c81040571d78dc0d357238930005",
+          "token_ids_uint32_le_sha256": "f5db7a2a99ebe5f2e62dcd0ffbec52876026881bbf40814b8b28c2f9cbece204"
+        }
+      }
+    },
+    "development-train.txt": {
+      "bytes": 242009,
+      "sha256": "9b8a5ef4a032075e76fa2b7ff12c4960a2a2dd29137066864daf3f8978d25c18",
+      "documents": 16,
+      "characters": 241200,
+      "whitespace_words": 45557,
+      "tokenizers": {
+        "falcon3-3b": {
+          "tokens": 62448,
+          "tokenizer_sha256": "96c1b62711ea59cb36cf4ab46cc551fc64b2168ac0a288448026088fb9ec7f4a",
+          "token_ids_uint32_le_sha256": "795e50e141e46dc776fdddeb4786dfdd386f6cf4d1be3a325966ef5797970a76"
+        },
+        "gemma3-1b": {
+          "tokens": 53754,
+          "tokenizer_sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795",
+          "token_ids_uint32_le_sha256": "b8c329bd7bc4e580e297bf42bc49168770633f853b9bf885159e256b295adf4f"
+        },
+        "gemma3-1b-qat": {
+          "tokens": 53754,
+          "tokenizer_sha256": "7d4046bf0505a327dd5a0abbb427ecd4fc82f99c2ceaa170bc61ecde12809b0c",
+          "token_ids_uint32_le_sha256": "b8c329bd7bc4e580e297bf42bc49168770633f853b9bf885159e256b295adf4f"
+        },
+        "granite4-micro": {
+          "tokens": 53545,
+          "tokenizer_sha256": "e2bad66439538cb4d5a7580680932432ed9ece9d3b8577e675512bdf11599253",
+          "token_ids_uint32_le_sha256": "c3f2f4ce304e79031ff0ed3e54994f1f2e759885c30652149d0c524df6fb0644"
+        },
+        "phi4-mini": {
+          "tokens": 52826,
+          "tokenizer_sha256": "382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea",
+          "token_ids_uint32_le_sha256": "8afc6c3344065a934300563c4c560468dc25b23fd11d4a5325490453cbb59f86"
+        },
+        "qwen3-4b": {
+          "tokens": 54723,
+          "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "token_ids_uint32_le_sha256": "7ccf0850ee509c027d926fe478855c0d205ab03d82b971a777942108d84fe19c"
+        },
+        "smollm3-3b": {
+          "tokens": 53521,
+          "tokenizer_sha256": "7b6a500b662a34eb3f0374db856ba4ad7de4c81040571d78dc0d357238930005",
+          "token_ids_uint32_le_sha256": "75a9952b852580214e5fa7a00ea9838786e58138fa48f11679d465ba21a50c9b"
+        }
+      }
+    }
+  },
+  "preparation_script_sha256": "35718ca8e2bb7032d649591f9ae233b26cb8edead0f16d554e7f13ca9da6b40b",
+  "gpu_used": false
+}

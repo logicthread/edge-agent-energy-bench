@@ -1,0 +1,202 @@
+{
+  "model": "phi4-mini",
+  "selection_status": "training_proposals_require_development_and_combined_memory_validation",
+  "calibration_corpus_sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+  "selection_uses_heldout_test": false,
+  "shared_TRAIN_calibration_rows": 0,
+  "calibration_energy_or_serving_performance_claimed": false,
+  "final_selection_frozen": false,
+  "baseline_BF16_task": "194a41d3b93c80056882cac480a5103365c4f1327332ace03daa09dda8a91e88",
+  "baseline_NF4_task": "0be3bfff7e6e2bb8db0d695b6364ca2222453cc982d9c0f25a41f98ad9d2a7b6",
+  "calibration_identity": "eec6bd7234868701a226329f267572c7469c81e5ad17e400b4f8ade7f5e1a449",
+  "inventory_decoder_blocks": 32,
+  "single_blocks_observed": 32,
+  "all_blocks_screened": true,
+  "block_cost_definition": "BF16 weight bytes minus observed NF4 packed weight+quantization metadata bytes in baseline module inventory; not runtime peak",
+  "cross_module_metadata_storage_may_be_shared": true,
+  "deployment_peak_prediction": "Not inferred from calibration high-water marks; serving and full heldout memory require actual later measurements",
+  "candidate_method": "Ranked prefixes with4/8/12/16 BF16 blocks, independently development-validated; partial screening is exploratory, not an exhaustive optimum",
+  "excluded_rows": [],
+  "candidate_policies": [
+    {
+      "policy_id": "phi4-mini-train-prefix-4-b947bf7d0b",
+      "posthoc_deployment_budget_grid_GiB": [
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "kept_block_count": 4,
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.3",
+          "model.layers.31",
+          "model.layers.30",
+          "model.layers.8"
+        ],
+        "policy_id": "phi4-mini-train-prefix-4-b947bf7d0b"
+      },
+      "actual_admission_cap_GiB": 12.0,
+      "predicted_weight_increment_bytes": 597572544,
+      "baseline_NF4_calibration_worker_peak_GiB": 4.515625,
+      "baseline_memory_scope": "Calibration load+training NLL only; serving, ARC and full heldout quality are not measured by this peak",
+      "predicted_deployment_peak_GiB": null,
+      "deployment_memory_validated": false,
+      "measured_combined_policy": false,
+      "requires_training_development_validation": true,
+      "hard_admission_under_requested_budget_validated": false
+    },
+    {
+      "policy_id": "phi4-mini-train-prefix-8-4d164e1256",
+      "posthoc_deployment_budget_grid_GiB": [
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "kept_block_count": 8,
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.3",
+          "model.layers.31",
+          "model.layers.30",
+          "model.layers.8",
+          "model.layers.11",
+          "model.layers.16",
+          "model.layers.25",
+          "model.layers.28"
+        ],
+        "policy_id": "phi4-mini-train-prefix-8-4d164e1256"
+      },
+      "actual_admission_cap_GiB": 12.0,
+      "predicted_weight_increment_bytes": 1195145088,
+      "baseline_NF4_calibration_worker_peak_GiB": 4.515625,
+      "baseline_memory_scope": "Calibration load+training NLL only; serving, ARC and full heldout quality are not measured by this peak",
+      "predicted_deployment_peak_GiB": null,
+      "deployment_memory_validated": false,
+      "measured_combined_policy": false,
+      "requires_training_development_validation": true,
+      "hard_admission_under_requested_budget_validated": false
+    },
+    {
+      "policy_id": "phi4-mini-train-prefix-12-e8443a6223",
+      "posthoc_deployment_budget_grid_GiB": [
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "kept_block_count": 12,
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.3",
+          "model.layers.31",
+          "model.layers.30",
+          "model.layers.8",
+          "model.layers.11",
+          "model.layers.16",
+          "model.layers.25",
+          "model.layers.28",
+          "model.layers.24",
+          "model.layers.21",
+          "model.layers.1",
+          "model.layers.0"
+        ],
+        "policy_id": "phi4-mini-train-prefix-12-e8443a6223"
+      },
+      "actual_admission_cap_GiB": 12.0,
+      "predicted_weight_increment_bytes": 1792717632,
+      "baseline_NF4_calibration_worker_peak_GiB": 4.515625,
+      "baseline_memory_scope": "Calibration load+training NLL only; serving, ARC and full heldout quality are not measured by this peak",
+      "predicted_deployment_peak_GiB": null,
+      "deployment_memory_validated": false,
+      "measured_combined_policy": false,
+      "requires_training_development_validation": true,
+      "hard_admission_under_requested_budget_validated": false
+    },
+    {
+      "policy_id": "phi4-mini-train-prefix-16-81b47b478e",
+      "posthoc_deployment_budget_grid_GiB": [
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "kept_block_count": 16,
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.3",
+          "model.layers.31",
+          "model.layers.30",
+          "model.layers.8",
+          "model.layers.11",
+          "model.layers.16",
+          "model.layers.25",
+          "model.layers.28",
+          "model.layers.24",
+          "model.layers.21",
+          "model.layers.1",
+          "model.layers.0",
+          "model.layers.12",
+          "model.layers.7",
+          "model.layers.26",
+          "model.layers.23"
+        ],
+        "policy_id": "phi4-mini-train-prefix-16-81b47b478e"
+      },
+      "actual_admission_cap_GiB": 12.0,
+      "predicted_weight_increment_bytes": 2390290176,
+      "baseline_NF4_calibration_worker_peak_GiB": 4.515625,
+      "baseline_memory_scope": "Calibration load+training NLL only; serving, ARC and full heldout quality are not measured by this peak",
+      "predicted_deployment_peak_GiB": null,
+      "deployment_memory_validated": false,
+      "measured_combined_policy": false,
+      "requires_training_development_validation": true,
+      "hard_admission_under_requested_budget_validated": false
+    }
+  ],
+  "input_specification_sha256": {
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-bf16/spec.json": "c9ad7b316394aea735d42a886bb3e23c7dafcc7a1505711641b5eaa1a812c2c7",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-00/spec.json": "48909fe93c4258503ddda91c20267826b2a8f0e3485d1914f318ed64f5210566",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-01/spec.json": "aeefbdda7e43630f5259e9794dc8a05c97c74d8ab6cf44833f69c3f34a2b9e34",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-02/spec.json": "fe2bca88dc92619f7af6347b6b1ad5b3e6480a15251003fa23021ef3be166008",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-03/spec.json": "f8cff4c2d6d6fef15fee1c437e3d3a0e2e3f833b5a63b5409a92b3255c714ead",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-04/spec.json": "08bd3b0ba11c9c11b2b3f028eefde4d60df3deb71a7d6589d9d1587dfdff7c92",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-05/spec.json": "3fc7dab6d31172e76b16620216426229ea44352dc5006318c9ae13f28a164843",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-06/spec.json": "18aac28ed0dd0b0b3228a12ec253ccd82a5ce852d187cefee71d789e8d25dab4",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-07/spec.json": "1dc6a02b9e5d462aa81d78ecb278213fda17807803f323289f55de9e9112eb72",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-08/spec.json": "a8a9a92852acb89f61473e50ecd3a5af71146168a1433421e42f653db2bf6eeb",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-09/spec.json": "3a063a7f1126987bef9ad4dbbf5e2616099b58e0c7f09f5704f86aa25697da94",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-10/spec.json": "4945c4282734db7265b686523712d7a79fb6451a0522bde45186988f2efcbe2b",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-11/spec.json": "967122ea9b88117be82f9799934e074ee1859320594005f95a2cefc9b79aebf1",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-12/spec.json": "2a20f79ed0049e5ced387ad0f95bcd3737d532ffdbdedd8f97267371e8e01537",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-13/spec.json": "039390820b7b630322faed1361a62370084dc59ffdeb868c7eff808300149f5d",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-14/spec.json": "09f706a7c4d8d0c59cba3f704cde4f25807aac586e4dcb10b8b63944b89f7fa0",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-15/spec.json": "3a7952d0abb684dcd2053d9425b4a3ab0d6e3c136bb82f97f448dc6e0e18e716",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-16/spec.json": "cfb07e3d998140f0fa028692b62fc0e384598b4b3b8968a6bb57ea318d299831",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-17/spec.json": "b6040b3774dea468ecd530806b1e16a575f98ed854080263218d42bc2a66bbda",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-18/spec.json": "824bd3b048978651a09d572b9b7f0a22d8ab5446f957c0e88d8d1180a96d670b",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-19/spec.json": "5b8e30c7c6b6922382b84bbe2d59b7dcc2a3d7e6a9e308af237788665af84655",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-20/spec.json": "03988c347b3c708818285b5caa2f2a4462423cee0e1ba1721e0864a8d77bd6e5",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-21/spec.json": "a07c9191c954b7b9fce0bb834a10bbdd420ada2ff3018ab2d05bc88b5f913f17",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-22/spec.json": "904a6ff54acf6b8ffb87ac8935368c00dfb051c6e9f15f042e6d434d5f867285",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-23/spec.json": "03c7566e16fe4dedafadebe823feb6d2f845e0f89b5b62e3ee73dacc34ffa65b",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-24/spec.json": "2f602993919b41300d6950edb0954aab2dee38753ba388717dd832c0b411e29a",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-25/spec.json": "92cb3423265a5b4e94e0b7cd5f702d6cfaaa56e57591653a400f37aab45f241d",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-26/spec.json": "89728f69cd18a795271a8d9123083bde38bc90d4ae0601e9a78242c5f1cef5a5",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-27/spec.json": "6f78dbd66b553114a4bab545f3328b79f0f354a5d102766971a88b2a49764ba1",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-28/spec.json": "4bf6d931b8013e6ecaa1bec7bfb8cfd163124916568ab0b3aee83094fc95bc1d",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-29/spec.json": "5ed232ccb7976fed93617354ac631d19ff05981df6e35f08d26bbebb30738985",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-30/spec.json": "2b1bf3d914bad69a55966a5cb0f3bb614c8b289284bc72f3b9f172c501e9545b",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-keep-31/spec.json": "900a69a11384dd031cc253bd64bdd0de10ecda01693fd1ca45211acd2254bfa7",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/phi4-mini-calibration/jobs/phi4-mini-calibration-nf4/spec.json": "1a72acbaac15326d961857a1c721c7c20f9212d338a19477ab52780f1bd7f3b4"
+  }
+}

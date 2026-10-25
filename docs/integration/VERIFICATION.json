@@ -1,0 +1,34 @@
+{
+  "integration_tests": {
+    "passed": 21,
+    "command": "python3 -m unittest discover -s tests -v"
+  },
+  "imported_cuda_tests": {
+    "passed": 271,
+    "skipped": 1,
+    "command": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python -m pytest -q",
+    "working_directory": "adapters/quant-frontier",
+    "note": "Existing local environment used; no dependency/model payloads copied."
+  },
+  "ruff": "New integration files pass lint and formatting checks.",
+  "imported_files": 6053,
+  "imported_source_hashes": "All matched after copying; no original or frozen CUDA sources modified.",
+  "hardware_execution": "Not performed; local host has no NVIDIA device and Apple runtime/sensor checks require a Mac.",
+  "models_copied": false,
+  "dependency_bundles_copied": false,
+  "parent_gitignore": "Edited, intentionally uncommitted.",
+  "parent_agents_sha256": "438e5401a933c76df778caf6d015e13bdb4621c45c2b0d67775fc8c76a5cfd81",
+  "catalog": {
+    "cuda_retained_acquisitions": 103,
+    "m4_configurations": 40,
+    "total_observations": 143,
+    "pooled_pareto_frontier": false
+  },
+  "staging_checks": {
+    "staged_files_before_final_verification_update": 6218,
+    "no_weights_wheels_private_keys_or_native_profiler_binaries_staged": true,
+    "no_staged_file_over_50MB": true,
+    "new_code_diff_check": "passed",
+    "secret_pattern_scan": "No Hugging Face token or private-key blocks detected."
+  }
+}

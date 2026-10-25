@@ -1,0 +1,14 @@
+{
+  "status": "passed_for_retained_acquisitions",
+  "retained_repeat_acquisitions": 47,
+  "quarantined_repeat_acquisitions": 1,
+  "whole_batch_audit_status": "failed",
+  "whole_batch_checks": 31309,
+  "whole_batch_failure_count": 5,
+  "all_failures_confined_to_quarantined_record": true,
+  "failed_records": [
+    "gemma3-1b-qat-heldout-heuristic-last-4"
+  ],
+  "raw_batch_audit_sha256": "a97c749933310f98532da0c1cf95400e7d34c4238304c4296329ecb49df38692",
+  "note": "The full audit intentionally rejects the non-isolated cleanup-unverified row. Raw audit failures are preserved; no measurement or guard has been changed."
+}

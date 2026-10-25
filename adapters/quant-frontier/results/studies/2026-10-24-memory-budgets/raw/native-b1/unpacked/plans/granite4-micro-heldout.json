@@ -1,0 +1,332 @@
+{
+  "actual_admission_cap_GiB": 12,
+  "base_plan_provenance": {
+    "path": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/plans/granite4-micro-calibration.json",
+    "sha256": "d3692e4ee0daf122a58ff537eb6305c50ac0b4301f4c9a474fe3e24f471956de"
+  },
+  "base_specs": {
+    "granite4-micro": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/granite4-micro.json"
+  },
+  "builder_source_sha256": "a495b35df485c6aeac6baf2246617ee1a0eb44360be5f10d2dee6e4ac3777ab0",
+  "decoder_inventory": {
+    "all_blocks_screened": true,
+    "blocks": 40,
+    "canonical_prefix": "model.layers",
+    "single_block_probes_observed": 40
+  },
+  "deduplicated_policies": [],
+  "development_evidence_attached": true,
+  "heldout_execution_requires_development_receipt": true,
+  "heldout_quality_used_to_modify_policies": false,
+  "heldout_requires_isolated_gpu": true,
+  "jobs": [
+    {
+      "budget_seconds": 300,
+      "id": "granite4-micro-heldout-uniform-bf16",
+      "max_vram_gib": 12,
+      "model": "granite4-micro",
+      "policy_origins": [
+        "fresh-control-bf16"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "bf16",
+        "keep_modules": [],
+        "policy_id": "uniform-bf16"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "granite4-micro-heldout-uniform-nf4",
+      "max_vram_gib": 12,
+      "model": "granite4-micro",
+      "policy_origins": [
+        "fresh-control-nf4"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [],
+        "policy_id": "uniform-nf4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "granite4-micro-heldout-granite4-micro-train-prefix-4-7355af0067",
+      "max_vram_gib": 12,
+      "model": "granite4-micro",
+      "policy_origins": [
+        "training-ranked-4"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.22",
+          "model.layers.23",
+          "model.layers.24",
+          "model.layers.7"
+        ],
+        "policy_id": "granite4-micro-train-prefix-4-7355af0067"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "granite4-micro-heldout-granite4-micro-train-prefix-8-bf9e7f0862",
+      "max_vram_gib": 12,
+      "model": "granite4-micro",
+      "policy_origins": [
+        "training-ranked-8"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.14",
+          "model.layers.15",
+          "model.layers.22",
+          "model.layers.23",
+          "model.layers.24",
+          "model.layers.27",
+          "model.layers.34",
+          "model.layers.7"
+        ],
+        "policy_id": "granite4-micro-train-prefix-8-bf9e7f0862"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "granite4-micro-heldout-granite4-micro-train-prefix-12-bb27727345",
+      "max_vram_gib": 12,
+      "model": "granite4-micro",
+      "policy_origins": [
+        "training-ranked-12"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.10",
+          "model.layers.11",
+          "model.layers.14",
+          "model.layers.15",
+          "model.layers.17",
+          "model.layers.22",
+          "model.layers.23",
+          "model.layers.24",
+          "model.layers.27",
+          "model.layers.3",
+          "model.layers.34",
+          "model.layers.7"
+        ],
+        "policy_id": "granite4-micro-train-prefix-12-bb27727345"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "granite4-micro-heldout-granite4-micro-train-prefix-16-f4dd612735",
+      "max_vram_gib": 12,
+      "model": "granite4-micro",
+      "policy_origins": [
+        "training-ranked-16"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.10",
+          "model.layers.11",
+          "model.layers.14",
+          "model.layers.15",
+          "model.layers.17",
+          "model.layers.20",
+          "model.layers.22",
+          "model.layers.23",
+          "model.layers.24",
+          "model.layers.27",
+          "model.layers.3",
+          "model.layers.30",
+          "model.layers.34",
+          "model.layers.36",
+          "model.layers.4",
+          "model.layers.7"
+        ],
+        "policy_id": "granite4-micro-train-prefix-16-f4dd612735"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "granite4-micro-heldout-heuristic-first-4",
+      "max_vram_gib": 12,
+      "model": "granite4-micro",
+      "policy_origins": [
+        "predeclared-first-4-heuristic"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.0",
+          "model.layers.1",
+          "model.layers.2",
+          "model.layers.3"
+        ],
+        "policy_id": "heuristic-first-4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "granite4-micro-heldout-heuristic-last-4",
+      "max_vram_gib": 12,
+      "model": "granite4-micro",
+      "policy_origins": [
+        "predeclared-last-4-heuristic"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.36",
+          "model.layers.37",
+          "model.layers.38",
+          "model.layers.39"
+        ],
+        "policy_id": "heuristic-last-4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    }
+  ],
+  "memory_scope_note": "Serving-phase posthoc coverage is separate from loading, evaluator and full-worker peaks; no lower-cap admission is asserted",
+  "name": "granite4-micro-heldout-frozen-followup",
+  "plan_role": "heldout",
+  "portable_orchestrator_source_sha256": "faa05fe0f4276a86cec6271f9898ad7395e2e39701abb9197ef9ece535b68cf6",
+  "prepared_utc": "2026-10-24T13:40:18.507613+00:00",
+  "requested_deployment_budget_grid_GiB": [
+    5,
+    6,
+    8,
+    10,
+    12
+  ],
+  "requires_fresh_controls_within_this_plan": true,
+  "schema_version": 1,
+  "selection_evidence": [
+    {
+      "bytes": 16957,
+      "path": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/analysis/granite4-micro/candidate-policies.json",
+      "role": "training-candidate-proposal",
+      "sha256": "8ca388399ea99a13c2963778a8205df5764d574d9a581bef79adb2e4e115ab9d"
+    },
+    {
+      "bytes": 638434,
+      "path": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/granite4-micro-development/results.jsonl",
+      "role": "external-selection-or-development-evidence",
+      "sha256": "4dfa916064f0304c7d939a0e9d0f6a1e1525710fad7a7362075a9a895ea1ef29"
+    }
+  ],
+  "selection_uses_heldout_test": false,
+  "shared_train_calibration_requires_explicit_runtime_gate": true
+}

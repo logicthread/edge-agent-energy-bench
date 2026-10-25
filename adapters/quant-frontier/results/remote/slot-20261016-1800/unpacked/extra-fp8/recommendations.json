@@ -1,0 +1,48 @@
+{
+  "max_delta_ppl": 0.5,
+  "by_group": {
+    "bb3a2f58ae0c3a6c29d9815666fa491b1a9bbee91cc592941168f1e1e1cfa01d": {
+      "group_id": "bb3a2f58ae0c3a6c29d9815666fa491b1a9bbee91cc592941168f1e1e1cfa01d",
+      "configuration_id": "fd4623939d61ee3b72f9781b26cce7b52785c36a5535f064db688f5a5b231db8",
+      "model_id": "smollm3-3b",
+      "family": "smollm3-3b",
+      "lineage": "original",
+      "recipe": "bf16",
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64,
+      "baseline_dtype": "bf16",
+      "ppl": 9.782654867121945,
+      "delta_ppl": 0.0,
+      "delta_nll": 0.0,
+      "within_lineage_delta_ppl": 0.0,
+      "task_acc": 0.7890625,
+      "task_acc_norm": 0.796875,
+      "decode_j_per_token": 1.869216931215118,
+      "decode_tok_per_j": 0.5349833843790042,
+      "decode_j_per_token_ci95": [
+        1.8261746031838277,
+        1.894746031730421
+      ],
+      "prefill_j_per_input_token": 0.013317467730975413,
+      "ttft_p50_s": 0.02123888721689582,
+      "request_p50_s": 0.5263707600533962,
+      "itl_p95_s": 0.00799118634313345,
+      "peak_bytes": 6816202240,
+      "sampled_process_peak_bytes": 7379877888,
+      "effective_bits_per_weight": 16.0,
+      "quality_evaluation_batch_size": 1,
+      "quality_batch_matches_workload": true,
+      "quality_paired": true,
+      "frontier_member": true,
+      "task_accuracy_delta": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 128
+      }
+    }
+  }
+}

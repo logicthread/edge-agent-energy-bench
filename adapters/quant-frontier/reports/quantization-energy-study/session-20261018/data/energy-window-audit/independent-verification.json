@@ -1,0 +1,60 @@
+{
+  "archive_sha256": "ac2548ab28d73b9dd06702d1dcaf66694fde5da7d1adcd8709cb5f5546f4da7b",
+  "archive_bytes": 902768,
+  "archive_members_including_manifest": 67,
+  "payload_members": 66,
+  "all_archive_members_hashed_crc_verified_and_extracted_byte_identical": true,
+  "all_eight_original_jobs_source_run_helper_hashes_verified": true,
+  "all_24_blocks_eligible": true,
+  "total_requests": 270,
+  "total_output_tokens": 17280,
+  "duration_s_range": [
+    5.3151836059987545,
+    22.26485687121749
+  ],
+  "cycles_per_block": [
+    1,
+    2
+  ],
+  "outer_minus_inner_j_range": [
+    0.0,
+    50.75400000065565
+  ],
+  "outer_minus_inner_fraction_range": [
+    0.0,
+    0.02953394823872995
+  ],
+  "peak_gib_range": [
+    3.251953125,
+    6.564453125
+  ],
+  "temperature_c_range": [
+    37,
+    70
+  ],
+  "all_request_output_hashes_match_primary": true,
+  "all_block_and_loaded_configuration_isolation_verified": true,
+  "all_memory_peaks_within_12gib": true,
+  "collection_exit_proof": {
+    "purpose": "whole_request_counter_window_validation_only",
+    "finished_epoch": 1792346472.5603163,
+    "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+    "guardian_cleanup_verified": true,
+    "gpu_idle": true,
+    "gpu_idle_error": null,
+    "returncode": 0,
+    "collection_process_exit_verified": true
+  },
+  "smollm3-3b_outer_mean_vs_bf16_pct": {
+    "bf16": 0.0,
+    "nf4": -8.94657408138162,
+    "fp8_dynamic": 13.718521325596411,
+    "int8": 58.689674171680714
+  },
+  "falcon3-3b_outer_mean_vs_bf16_pct": {
+    "bf16": 0.0,
+    "nf4": -16.115216398125355,
+    "fp8_dynamic": 0.706043047894922,
+    "int8": 55.557139551110104
+  }
+}

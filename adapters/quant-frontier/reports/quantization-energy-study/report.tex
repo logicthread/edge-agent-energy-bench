@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,graphicx}
+\usepackage{caption,enumitem,placeins,pdflscape}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Energy, Accuracy, and Latency Tradeoffs of LLM Quantization},pdfauthor={Quant Frontier project},pdfsubject={Reproducible single-GPU pilot; measurements 16 October 2026}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\studyfigure}[3]{%
+  \begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{figures/#1.pdf}
+    \caption{#2}\label{#3}
+  \end{figure}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\input{tables/nf4_changes.tex}
+\input{tables/all_main_metrics.tex}
+\input{tables/quiet_metrics.tex}
+\input{tables/budget_choices.tex}
+\input{tables/model_revisions.tex}
+
+\title{\textbf{Energy, Accuracy, and Latency Tradeoffs\\of LLM Quantization}\\[0.4em]
+\large A Reproducible Pilot on NVIDIA RTX PRO 5000 Blackwell}
+\author{Quant Frontier project}
+\date{Report: 17 October 2026 \qquad Measurements: 16 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We evaluate a hardware-aware adapter that associates quantization quality with measured GPU energy, latency, and memory under a fixed inference protocol. The study contains fourteen main configurations: bf16 and NF4 for five proposal checkpoints and two Gemma checkpoints. A separate quiet experiment evaluates SmolLM3 with bf16, NF4, and dynamic FP8. Across the main experiment, NF4 reduces peak allocator memory by 30.9--54.9\%, but increases median request latency by 33.3--92.3\%. Decode energy decreases for four of seven checkpoints. Under the proposal's example budget of at most 0.5 additional perplexity, Falcon3 is the only original proposal checkpoint for which the tested NF4 configuration qualifies. Quiet SmolLM3 FP8 has a small perplexity increase of 0.0283, yet uses 11.8\% more decode energy and increases request latency by 169.1\% relative to its matched bf16 run. Native Nsight traces cover all seventeen configurations; ten have valid decode memory counters. These measurements show that memory savings do not reliably predict energy or latency gains for the tested implementations. The findings are limited to one GPU, batch size one, a short context, three repeats, and pilot evaluation subsets. They do not establish cross-hardware equivalence or a controlled same-data QAT advantage.
+\end{abstract}
+
+\textbf{Keywords:} LLM inference; quantization; GPU energy; NF4; FP8; Pareto frontier; perplexity.
+
+\section{Introduction and research scope}
+The project proposal asks how quantization changes the energy--accuracy frontier across Apple M4 and NVIDIA GB10, using five LLM families and multiple batch sizes~\cite{proposal}. This report presents an initial measured component of that plan on an available RTX PRO 5000 Blackwell. The GPU is neither of the proposal's target devices. Accordingly, the contribution is a reproducible adapter pilot and a set of conditional findings, rather than a completed cross-accelerator study.
+
+NF4 is a four-bit format introduced in QLoRA~\cite{qlora}; nominal storage precision alone does not specify deployment cost. Mixed-precision tensors, metadata, quantization operations, and the selected execution kernels affect the operating point. We therefore measure the deployed configuration and retain its quality and workload identity, rather than infer energy or speed from bit width.
+
+The evaluated adapter detects hardware, loads frozen offline artifacts, applies supported quantization, checks GPU-process isolation, and records raw counters and host timestamps. Accuracy evaluation, performance measurement, and profiling use separate passes linked by exact configuration identifiers. Energy here is the energy of a timed generation workload, not energy consumed while answering ARC questions.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Relationship between the proposal's research questions and this pilot.}
+\label{tab:rq}
+\begin{tabular}{@{}P{0.07\linewidth}P{0.39\linewidth}P{0.47\linewidth}@{}}
+\toprule
+RQ & Question & Evidence available here \\
+\midrule
+RQ1 & Which format minimizes energy within a quality budget, and does the choice change across hardware? & A choice among measured formats at B1/C512 on one GPU; no M4/GB10 comparison. \\
+RQ2 & Do energy and quality optima coincide? & Observed within-family tradeoffs and constrained choices; only a small precision ladder. \\
+RQ3 & How do batch size and quantization interact? & Not answered: only batch size one was measured. \\
+RQ4 & Does energy improvement track decode byte reduction? & Partial evidence from matched first-step DRAM captures; no causal bottleneck or full-decode attribution. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental design}
+\subsection{Hardware and software}
+The authorized two-hour allocation ran on 16 October 2026. All GPU execution ended before the 19:50 IST cutoff, leaving time to export results. The device reported compute capability 12.0 and approximately 48 GB of memory. A self-imposed 12 GiB process cap was used; the administrative quota was unknown. Execution used user-space tools without sudo.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Recorded environment and common protocol.}
+\label{tab:setup}
+\begin{tabular}{@{}P{0.31\linewidth}P{0.63\linewidth}@{}}
+\toprule
+Item & Value \\
+\midrule
+Accelerator / driver & RTX PRO 5000 Blackwell / 595.84 \\
+Runtime & Python 3.12.12; Torch 2.8.0+cu128; CUDA 12.8 \\
+Libraries & Transformers 4.57.1; bitsandbytes 0.48.1; Accelerate 1.10.1 \\
+Profiler versions & Nsight Systems 2026.1.3; Compute 2026.2.1 \\
+Performance workload & Batch 1; 512 input tokens; 64 generated tokens \\
+Warmup / repeats & Two 64-token warmups; three measured requests per configuration \\
+Language-model quality & WikiText-2 raw test; first 32,768 model-tokenized tokens; context 512; stride 256 \\
+Task quality & 128 ARC-Easy test items; deterministic hash ordering with selection seed zero \\
+Energy domain & NVML cumulative GPU-device energy; no external-meter calibration \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Models, recipes, and experiment groups}
+The proposal checkpoints are Qwen3-4B, Phi-4-mini-instruct, SmolLM3-3B, Falcon3-3B-Instruct, and Granite-4.0-micro. Falcon's Instruct variant is an explicit implementation choice because the proposal did not specify a variant. The added Gemma pair comprises \code{google/gemma-3-1b-it} and the vendor's Q4\_0-trained, unquantized QAT checkpoint~\cite{gemmamodel,gemmaqat}. Both use the original Gemma tokenizer.
+
+The main experiment evaluates bf16 and bitsandbytes NF4 for all seven checkpoints. NF4 uses double quantization and bfloat16 compute; eligible weights are quantized while other tensors retain higher precision. The quiet experiment evaluates SmolLM3 bf16, NF4, and Transformers fine-grained FP8 with dynamic activations and $128\!\times\!128$ weight blocks~\cite{fp8docs}. Thus, NF4 is a weight-quantization recipe, whereas the FP8 implementation also quantizes activations. No CPU offload or hidden workload reduction is used.
+
+\textbf{The experiment groups remain separate.} Main measurements overlap subsequent model transfers; quiet measurements use static artifacts. They also use different measured source versions, following profiler and FP8-accounting changes. All comparisons and frontier calculations preserve experiment, device/runtime, model family, data/tokenizer, workload, and source identity. Comparing the groups directly would mix execution conditions.
+
+\subsection{Evaluation and timing protocol}
+WikiText~\cite{wikitext} is evaluated with token-weighted negative log-likelihood in strided windows. Each predictable target is scored once; the first token is excluded, giving 32,767 scored tokens per configuration. Different tokenizers produce different corpus token sequences, so absolute PPL is not used to rank model families.
+
+ARC~\cite{arc} is evaluated by teacher-forced answer likelihood under a fixed plain \code{Question: ... Answer:} prompt. Each space-prefixed answer choice is encoded separately; raw and length-normalized likelihood accuracy are retained. The primary task score is \code{acc_norm}. This is a defined local protocol and is not assumed equivalent to a published leaderboard configuration or chat-template evaluation.
+
+Timed generation uses fresh caches, greedy token selection, and a forced output length that ignores EOS. The first token is emitted by prefill; the following 63 tokens form decode. Host token-ready synchronization is included in timing. Model loading, input tokenization, and input transfer precede the timed request. Accuracy and latency/energy are paired by configuration, not by identical generated answers.
+
+\section{Metrics and analysis}
+\subsection{Energy, latency, and memory}
+NVML exposes a cumulative energy counter in millijoules~\cite{nvml}. For repeat $r$, we compute
+\begin{equation}
+ E_{\mathrm{dec},r}=\frac{C_{\mathrm{end},r}-C_{\mathrm{prefill},r}}{1000},
+ \qquad
+ e_{\mathrm{dec}}=\frac{\sum_r E_{\mathrm{dec},r}}{\sum_r n_{\mathrm{dec},r}},
+ \qquad \eta=\frac{1}{e_{\mathrm{dec}}}.
+\end{equation}
+Here $e_{\mathrm{dec}}$ is raw GPU-device joules per decoded token and $\eta$ is tokens per joule. Idle-subtracted values are retained but do not replace raw energy in the reported frontier. Counter resets, unavailable counters, and non-advancing counters are invalid measurements rather than zero-energy successes.
+
+Thirty-four of the 51 short per-request prefill windows do not resolve a positive counter difference. Prefill energy therefore uses a separate amplified window containing repeated independent prefills; all seventeen amplified measurements are valid. These values are normalized per input token and must not be compared directly to decode joules per output token without accounting for their denominators.
+
+Request latency and TTFT are medians over three requests; ITL p95 pools the measured decode intervals. Memory includes resident weight/quantization storage, peak allocator memory, and separately sampled NVML process peaks. Effective stored precision is $8B_{\mathrm{weights+metadata}}/N_{\mathrm{original\ parameters}}$. Main NF4 effective precision is 5.02--7.72 bits per original parameter, reflecting higher-precision tensors and metadata; it is not uniformly four bits for the whole model.
+
+\subsection{Quality, budgets, and Pareto membership}
+For $N$ scored tokens, quality metrics are
+\begin{equation}
+ \mathrm{NLL}=-\frac{1}{N}\sum_{t=1}^{N}\log p(x_t\mid x_{<t}),\qquad
+ \mathrm{PPL}=\exp(\mathrm{NLL}).
+\end{equation}
+We report $\Delta\mathrm{PPL}=\mathrm{PPL}_q-\mathrm{PPL}_0$ and
+$\Delta\mathrm{NLL}=\log(\mathrm{PPL}_q/\mathrm{PPL}_0)$ against the original family's bf16 run. Gemma QAT also has a within-checkpoint bf16 comparison, separating added quantization loss from the checkpoint's pre-existing quality difference.
+
+The proposal's two-objective frontier minimizes $(\Delta\mathrm{NLL},e_{\mathrm{dec}})$. The adapter additionally minimizes request latency, using $(\Delta\mathrm{NLL},e_{\mathrm{dec}},L_{50})$. A point is dominated if another measured point is no worse on every included objective and strictly better on at least one. Both frontiers were independently recomputed for this report. Within a fixed baseline, PPL and NLL give the same dominance ordering. Using tokens/J instead of J/token with the objective direction reversed also leaves membership unchanged.
+
+For the example accuracy budget, the deployment choice is
+\begin{equation}
+q^*=\arg\min_{q\in\mathcal{Q}:\,\Delta\mathrm{PPL}(q)\leq0.5}e_{\mathrm{dec}}(q).
+\end{equation}
+A Pareto member need not meet this budget. Additional latency or memory constraints would define a different selection problem; the reported three-objective frontier does not include memory as an objective.
+
+Energy intervals resample the three repeat-level J/token observations. ARC intervals resample paired per-item correctness differences. Both use 1,000 bootstrap samples with seed zero. These are descriptive 95\% percentile intervals, without multiplicity adjustment; three energy repeats provide limited evidence about measurement stability.
+
+\section{Results}
+\subsection{Main NF4 tradeoffs}
+Table~\ref{tab:changes} and Figure~\ref{fig:overview} summarize NF4 relative to each checkpoint's own bf16 deployment. Every checkpoint has lower peak allocator memory and higher request latency. Four use less decode energy: SmolLM3, Falcon3, Phi, and Qwen. Gemma original, Gemma vendor QAT, and Granite consume more decode energy. The measurements therefore contradict a general speed or energy benefit for NF4 under this particular workload and software stack; they do not imply the same behavior for optimized alternative kernels.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Main NF4 changes. Percentage columns use each checkpoint's own bf16; $\Delta$PPL uses the original family bf16, including vendor QAT. Lower values are better.}
+\label{tab:changes}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Checkpoint & Energy (\%) & Latency (\%) & Peak memory (\%) & $\Delta$PPL \\
+\midrule
+\nfchangesrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\studyfigure{01_nf4_tradeoffs}{Main NF4 changes in decode energy, request latency, peak allocator memory, and relative PPL. The relative-PPL panel uses each checkpoint's own bf16; this differs from the common-baseline QAT $\Delta$PPL reported in Table~\ref{tab:changes}.}{fig:overview}
+
+\subsection{Quality budgets and the operating point}
+NF4's PPL increase is 0.374 for Falcon, 0.558 for Granite, 0.643 for SmolLM3, 1.210 for Phi, and 1.130 for Qwen. Among the five original proposal checkpoints, only Falcon NF4 meets the +0.5 budget. Its measured decode cost is 1.494 J/token versus 1.657 J/token for bf16, a 9.8\% reduction, accompanied by a 58.0\% request-latency increase. For the other four, bf16 is selected from the tested candidates. A small relaxation around Granite's budget boundary would not make NF4 energy-optimal, because its energy is also higher.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Energy-minimizing measured choices under $\Delta$PPL $\leq0.5$. Gemma is an additional family; its QAT candidates do not meet this common-baseline budget. No latency constraint is imposed.}
+\label{tab:budget}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Family & Choice & $\Delta$PPL & Decode J/token & Energy saving (\%) \\
+\midrule
+\budgetrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:quality} shows that the task probe supplies information beyond perplexity: Falcon's NF4 ARC score increases by one answer despite a PPL increase, while other checkpoints lose answers. The one-answer gain has a paired interval spanning zero and does not establish a general accuracy improvement. Likewise, a budget based only on PPL does not guarantee preservation of task accuracy.
+
+\studyfigure{02_quality_and_accuracy}{Main NF4 perplexity loss and paired ARC accuracy differences. Both panels use the original family bf16 baseline. The red line marks the +0.5 PPL budget; error bars describe the fixed 128-item pilot subset.}{fig:quality}
+\FloatBarrier
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{figures/10_quality_energy_frontiers.pdf}
+\caption{Proposal-aligned quality--energy frontiers for the main experiment. Dark outlines indicate recomputed two-objective membership; pale points are dominated. The red dashed line is the +0.5 PPL budget. Squares are vendor QAT Gemma; circles are original checkpoints. Each panel has independent axes and a matched family baseline.}
+\label{fig:proposalfrontier}
+\end{figure}
+\end{landscape}
+
+The measured two- and three-objective membership sets coincide for these configurations, but this is an empirical property of this small matrix, not a general equivalence. Figure~\ref{fig:proposalfrontier} displays the proposal-aligned quality--energy view; Appendix~\ref{app:diagnostics} provides the energy--latency projection. Energy and likelihood optima differ for several families, providing a restricted answer to RQ2. The available precision ladder is too short to locate a general optimal bit width.
+
+\subsection{Gemma original and vendor QAT}
+Original Gemma bf16 has PPL 32.292 and ARC accuracy 71.88\%; the vendor QAT checkpoint loaded in bf16 has PPL 37.091 and accuracy 67.19\%. Applying NF4 gives PPL 39.041 for the original checkpoint and 40.059 for vendor QAT (Figure~\ref{fig:gemma}). Although the QAT checkpoint's within-checkpoint quantization loss is smaller, its NF4 absolute PPL remains worse than original NF4 under this protocol.
+
+This comparison cannot isolate an effect of QAT training. The vendor model targets Q4\_0~\cite{gemmaqat,gemmamodel}, whereas the deployed quantizer is NF4, and identical continuation data/compute are unverified. Loading the vendor checkpoint in bf16 also does not undo its training. These are checkpoint-and-format transfer observations, not evidence that QAT generally improves or harms quality. A controlled comparison requires matched continuation data, initialization, training budget, tokenizer, and deployment format.
+
+\studyfigure{04_gemma_ptq_vendor_qat}{Gemma original and vendor QAT deployment measurements. Energy intervals are repeat-bootstrap estimates with only three observations. This is not a controlled same-data PTQ/QAT comparison.}{fig:gemma}
+
+\subsection{Quiet SmolLM3: bf16, NF4, and dynamic FP8}
+The quiet experiment isolates the three-format comparison from subsequent model transfers (Table~\ref{tab:quiet}). FP8's PPL increase is 0.0283, substantially smaller than NF4's 0.6427. However, FP8 increases decode energy from 1.869 to 2.091 J/token and request latency from 526.4 to 1,416.3 ms. It is dominated by bf16 on the recorded objectives of NLL loss, decode energy, and latency. NF4 saves 16.8\% decode energy but increases latency by 69.8\% and exceeds the +0.5 PPL budget.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Quiet SmolLM3 measurements. ARC is length-normalized likelihood accuracy.}
+\label{tab:quiet}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Recipe & PPL & $\Delta$PPL & ARC (\%) & J/token & Request (ms) & Peak (GiB) \\
+\midrule
+\quietrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+FP8 answers two additional ARC items correctly relative to bf16, a 1.5625 percentage-point change. This small pilot difference is not evidence of broad quality improvement. ARC is reported separately from the three-objective frontier; adding it as another objective could change membership and would require an explicit decision about evaluation uncertainty.
+
+\studyfigure{05_smollm3_three_formats}{The separate quiet three-format experiment. FP8 preserves likelihood closely and reduces memory/traffic, but the deployed implementation costs more energy and latency than bf16.}{fig:quiet}
+
+\subsection{Latency decomposition and memory traffic}
+NF4 increases both first-token and pooled p95 inter-token latency for the original checkpoints (Figure~\ref{fig:latency}). These synchronized host-visible measurements describe this adapter's token-ready path; they are not client-network latency or isolated kernel execution time.
+
+\studyfigure{06_prefill_decode_latency}{First-token and inter-token latency for original checkpoints in the main experiment. Both phases become slower with the tested NF4 implementation.}{fig:latency}
+
+Matched app-range captures show roughly 50\% less first-step DRAM traffic for Gemma NF4, 66.3\% less for quiet SmolLM3 NF4, and 44.3\% less for quiet SmolLM3 FP8 (Figure~\ref{fig:dram}). Nevertheless, Gemma NF4 and SmolLM3 FP8 consume more decode energy than their matched bf16 executions. Byte reduction is therefore insufficient to predict energy improvement in these observations.
+
+These data partially inform RQ4, but do not establish the dominant bottleneck. Dequantization, activation conversion, launch overhead, kernel efficiency, and power-state behavior are plausible explanations requiring further measurements. The report does not attribute the differences causally to any one mechanism. Counters cover the first cached decode step, while energy covers all 63 decode tokens; full-sequence counter coverage is needed for a stronger relationship.
+
+\studyfigure{07_nsight_dram_traffic}{First cached decode-step DRAM traffic from matched app-range captures. Blue denotes read bytes and orange write bytes. Panels compare only recipes within their own experiment and checkpoint.}{fig:dram}
+\FloatBarrier
+
+\section{Profiler interpretation and evidence quality}
+All seventeen configurations have native Nsight Systems traces and summary exports. Ten have verified Nsight Compute read/write counters: seven main captures and all three quiet captures. The missing main captures are Falcon NF4 and both precisions of Granite, Phi, and Qwen; their profiler timeouts do not remove the earlier unprofiled benchmark results.
+
+Nsight profiling can change execution and requires replay for some counter collections~\cite{nsight}. The matched DRAM figures use app-range replay of a labeled decode region. Falcon bf16 uses range replay and is retained in the data table, but excluded from matched app-range charts. Counter/native-report hashes and task/configuration joins are preserved for successful captures, including separate retries.
+
+Profiler latency and energy are excluded from the deployment frontier. Summed kernel activity, NVTX host wall spans, and profiled range durations have different meanings. In particular, DRAM bytes divided by a profiled range span includes interkernel and instrumentation gaps; it is not a measurement of sustained production memory bandwidth. The profiler captures do not measure hardware energy attributable to individual kernels.
+
+\section{Discussion: metrics and validity}
+\subsection{Are the accuracy metrics adequate?}
+PPL/\,$\Delta$PPL and paired ARC accuracy form a useful computable starting point: likelihood measures distributional fit, while a task probe can expose changes it does not summarize. They do not provide a complete measure of instruction-following or application utility. The fixed 128-item subset is especially coarse: one answer changes accuracy by 0.78125 percentage points.
+
+A fixed additive PPL budget also has different relative meaning at different baselines. We recommend retaining $\Delta$NLL and relative PPL increase alongside the proposal's $\Delta$PPL; adding larger task sets with a validated prompt/template protocol; and specifying task-accuracy tolerance together with a likelihood budget. PPL comparisons should remain within a tokenizer/model family. More energy repeats, independent sessions, and paired workload blocks are needed before treating small differences as stable rankings.
+
+The proposal's ``quality per joule'' requires a precise utility definition. Dividing ARC accuracy by generation J/token combines two different workload protocols and is not energy per correct ARC answer. The present report therefore uses quality-constrained energy selection and explicit Pareto objectives. An application-specific utility-per-joule result should measure correctness and energy on the same task execution and declare the utility function.
+
+\subsection{Threats to validity}
+\textbf{Execution and order.} Model transfers overlap main runs; quiet runs use static artifacts. Recipe execution order is not randomized. Thermal, clock, cache, and host-load drift are not eliminated by the process-isolation check. The two experiment groups cannot be treated as controlled replicates of each other.
+
+\textbf{Measurement domain.} NVML provides device energy, not whole-system energy, and was not externally calibrated during this slot. Validation claims made for an earlier harness in the proposal do not automatically validate this new GPU/runtime. Counter resolution invalidates many short prefill windows. The self-imposed memory cap and sampled process peaks do not establish a strict external CUDA allocation guarantee.
+
+\textbf{Statistical evidence.} Three repeats, one fixed prompt protocol, one corpus prefix, and 128 ARC items limit generalization. Existing bootstrap intervals are descriptive and unadjusted for multiple comparisons. PPL uncertainty and a complete multi-task accuracy profile are not estimated here. Frontier membership uses point estimates, without a confidence-aware dominance rule.
+
+\textbf{Scope and attribution.} Only B1/C512/64 is measured. Neither M4 nor GB10 is tested, so hardware portability and RQ3 remain open. Different kernels, quantization metadata, and unquantized tensors confound a simple nominal-bit-width explanation. Vendor QAT is not a matched-data intervention, and first-step traffic is not full-decode traffic.
+
+\section{Reproducibility and next experiments}
+The analysis loads seventeen canonical records, 51 request repeats, 3,213 token intervals, 2,176 ARC item results, 8,704 choice scores, and 2,159 corpus windows. Four preserved initial attempts are excluded from final comparisons; per-model copies are not counted twice. Aggregates are checked against raw records, and the report's tables are generated from CSV data. Original raw archives remain unchanged.
+
+The next study should prioritize: (1) controlled repeated quiet runs with randomized recipe order; (2) batches 1/4/16 and contexts 512/2048 with matching-batch quality checks; (3) optimized NF4/FP8 implementations and a broader precision ladder; (4) matched M4/GB10 runs, treating bf16 as the cleanest hardware comparison and labeling differing low-precision kernels; (5) full-decode counters and external energy validation; and (6) matched-data float-continuation, PTQ, and QAT variants using their intended deployment format.
+
+\section{Conclusion}
+The adapter pilot demonstrates that measured quality, energy, latency, and memory can be associated reproducibly for each frozen deployment configuration. NF4 consistently saves memory here, but consistently increases request latency and only sometimes reduces decode energy. A quality budget changes the selected operating point; a near-lossless FP8 likelihood result does not guarantee energy efficiency. These findings support measurement-driven format selection on the tested GPU and workload, while leaving cross-hardware behavior, batching effects, robust uncertainty, and controlled QAT benefits unresolved.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\clearpage
+\appendix
+
+\section{Complete measured configuration table}
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{3.2pt}
+\caption{All fourteen main configurations. Peak denotes allocator peak, not sampled total process memory. QAT $\Delta$PPL uses the original Gemma bf16 reference. Absolute PPL must not be ranked across families. Quiet measurements are listed separately in Table~\ref{tab:quiet}.}
+\label{tab:all}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Checkpoint & Recipe & PPL & $\Delta$PPL & ARC (\%) & J/token & Request ms & Peak GiB \\
+\midrule
+\allmainrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Additional diagnostics}\label{app:diagnostics}
+The following plots retain all point estimates and individual observations. Dark outlines in the energy--latency projections denote the independently checked three-objective frontier, not a purely two-dimensional energy--latency frontier. The variability plot shows observed ranges, not confidence intervals. Missing counters in the coverage chart are unavailable data, not zero-valued measurements.
+
+\studyfigure{03_pareto_projections}{Energy--latency projections of the main three-objective frontier. Quality is annotated because projection can hide a quality tradeoff.}{fig:threeobjectives}
+\studyfigure{08_repeat_variability}{All 51 unprofiled request measurements. Three observations per configuration make repeat variability visible but do not characterize long-run stability.}{fig:variability}
+\studyfigure{09_profiler_coverage}{Native profiler coverage: seventeen Systems captures and ten successful Compute counter profiles. Separate successful retries preserve their original failure or skip records.}{fig:coverage}
+\FloatBarrier
+
+\section{Artifact identities and build instructions}
+\begin{table}[htbp]
+\centering\small
+\caption{Frozen model repositories and revision prefixes. Full revisions and dataset revisions are in \code{data/registry.lock.json}.}
+\begin{tabular}{@{}P{0.24\linewidth}P{0.55\linewidth}P{0.16\linewidth}@{}}
+\toprule
+Checkpoint & Repository & Revision prefix \\
+\midrule
+\revisionrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+The main measured package source digest is
+\begin{quote}\small\nolinkurl{326a40288a43fc1c23ab30c455e1cfd0bb0f009ce287de91910a2b5371bbfb45}.\end{quote}
+The separate quiet experiment uses
+\begin{quote}\small\nolinkurl{29d1711ffe184d58f57ac61a1ede43e691b331c54e9a22ecc414c0388c903fc0}.\end{quote}
+The respective measured source archives are preserved in \code{dist/}. The raw results ZIP has SHA256
+\begin{quote}\small\nolinkurl{f48e3d698161fbf3d2b48bd3b17907d5d89a30443ed9657a41e47dc2790ef48b}.\end{quote}
+Its transport hash, ZIP CRC, and 502 member hashes were verified locally. The later presentation archive adds plots and reports and has its own checksum sidecar. PDF figures here are compact publication layouts regenerated from the same verified DataFrames, including a new two-objective frontier plot. Original analysis SVGs are also retained. The source archive excludes weights, credentials, and runtime installations.
+
+The raw schema's generic cache-policy string must not be used to infer tensor precision: the actual NF4 and FP8 recipes differ as described in Section~2.2. Original records are preserved rather than rewritten to hide that metadata limitation.
+
+From the repository root, the following refresh data-driven assets, validate their analysis hashes, recompute frontiers, and compile this document:
+\begin{verbatim}
+.venv/bin/python scripts/build_academic_report.py
+\end{verbatim}
+Within the self-contained report source directory, the already generated tables and figures can be compiled without Python or network access:
+\begin{verbatim}
+latexmk -pdf -interaction=nonstopmode -halt-on-error report.tex
+\end{verbatim}
+See \code{build-manifest.json} for report/data/figure hashes. LaTeX sources, bibliography, generated tables, vector figures, and aggregate CSV data accompany the PDF.
+
+\end{document}

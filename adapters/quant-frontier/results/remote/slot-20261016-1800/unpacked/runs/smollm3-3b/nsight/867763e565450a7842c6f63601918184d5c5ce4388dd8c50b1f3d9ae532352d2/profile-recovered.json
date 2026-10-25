@@ -1,0 +1,44 @@
+{
+  "task_id": "867763e565450a7842c6f63601918184d5c5ce4388dd8c50b1f3d9ae532352d2",
+  "model": "smollm3-3b",
+  "recipe": "nf4",
+  "purpose": "diagnostic_profile_only",
+  "nsys": {
+    "returncode": 0,
+    "seconds": 13.25064206123352,
+    "log": "nsys.log"
+  },
+  "nsys_stats": {
+    "returncode": 0,
+    "seconds": 0.5645010471343994,
+    "log": "nsys-stats.log"
+  },
+  "ncu": {
+    "returncode": 0,
+    "seconds": 68.17807197570801,
+    "log": "retry-app-range-long/ncu.log",
+    "method": "app-range; NVTX decode/; application-only; compile_threads=1",
+    "retried": true
+  },
+  "complete": true,
+  "original_ncu": {
+    "returncode": -1,
+    "seconds": 60.00918388366699,
+    "log": "ncu.log"
+  },
+  "decode_dram_read_bytes": 2022863616.0,
+  "decode_dram_write_bytes": 75992320.0,
+  "decode_dram_bytes_per_token": 2098855936.0,
+  "profiled_range_gpu_ns": 189583328.0,
+  "profiled_range_bandwidth_gb_s": 11.070888765071157,
+  "recovered_from_native_report": "retry-app-range-long/decode.ncu-rep",
+  "native_report_sha256": "17060c21521e0ebb6396a6cc5fc3fea382340afd6c77b49d150a64093ca98213",
+  "recovered_csv": "retry-app-range-long/decode-counters.csv",
+  "counter_csv_layout": "raw_wide_columns",
+  "recovery_does_not_execute_gpu": true,
+  "energy_and_latency_excluded_from_frontier": true,
+  "retry_profile": "retry-app-range-long/profile.json",
+  "replay_mode": "app-range",
+  "range_gpu_duration_contains_interkernel_gaps": true,
+  "method": "app-range; NVTX decode/; application-only; compile_threads=1"
+}

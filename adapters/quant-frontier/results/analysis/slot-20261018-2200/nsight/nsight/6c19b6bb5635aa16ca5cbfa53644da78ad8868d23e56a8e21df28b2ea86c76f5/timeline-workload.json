@@ -1,0 +1,34 @@
+{
+  "task_id": "6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5",
+  "purpose": "diagnostic_profile_only",
+  "phase": "all",
+  "recipe": {
+    "id": "int8",
+    "compute_dtype": "bfloat16",
+    "weight_format": "LLM.int8",
+    "nominal_bits": 8,
+    "outlier_threshold": 6.0
+  },
+  "workload": {
+    "batch_size": 1,
+    "context_length": 512,
+    "new_tokens": 64
+  },
+  "decode_steps_profiled": 63,
+  "decode_tokens_profiled": 63,
+  "decode_start_context": 512,
+  "weights_sha256": "020a9f4414d0b711371cea61db2b8b0a561e919acbfc7226581d9688ca669b94",
+  "device": {
+    "device": "cuda:0",
+    "uuid": "67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+    "name": "NVIDIA RTX PRO 5000 Blackwell",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "total_bytes": 50754289664,
+    "cuda_runtime": "12.8",
+    "native_bf16": true
+  },
+  "energy_and_latency_excluded_from_frontier": true
+}

@@ -1,0 +1,192 @@
+{
+  "model": "falcon3-3b",
+  "selection_status": "training_proposals_require_development_and_combined_memory_validation",
+  "calibration_corpus_sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+  "selection_uses_heldout_test": false,
+  "shared_TRAIN_calibration_rows": 0,
+  "calibration_energy_or_serving_performance_claimed": false,
+  "final_selection_frozen": false,
+  "baseline_BF16_task": "a539a9a47b82a04d1353451ff490a3b3d16fefe453814e24f656992bcfab08a2",
+  "baseline_NF4_task": "a9252e271a0b5b219cc80785cc7cfcdaeca1c752b81ebcd51c9c924f626d327a",
+  "calibration_identity": "36eadf5369146e68239342bae85fb20098601ae4050f625bb70832e540a78fd1",
+  "inventory_decoder_blocks": 22,
+  "single_blocks_observed": 22,
+  "all_blocks_screened": true,
+  "block_cost_definition": "BF16 weight bytes minus observed NF4 packed weight+quantization metadata bytes in baseline module inventory; not runtime peak",
+  "cross_module_metadata_storage_may_be_shared": true,
+  "deployment_peak_prediction": "Not inferred from calibration high-water marks; serving and full heldout memory require actual later measurements",
+  "candidate_method": "Ranked prefixes with4/8/12/16 BF16 blocks, independently development-validated; partial screening is exploratory, not an exhaustive optimum",
+  "excluded_rows": [],
+  "candidate_policies": [
+    {
+      "policy_id": "falcon3-3b-train-prefix-4-e0b3ec2534",
+      "posthoc_deployment_budget_grid_GiB": [
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "kept_block_count": 4,
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.21",
+          "model.layers.2",
+          "model.layers.13",
+          "model.layers.18"
+        ],
+        "policy_id": "falcon3-3b-train-prefix-4-e0b3ec2534"
+      },
+      "actual_admission_cap_GiB": 12.0,
+      "predicted_weight_increment_bytes": 653583504,
+      "baseline_NF4_calibration_worker_peak_GiB": 3.95703125,
+      "baseline_memory_scope": "Calibration load+training NLL only; serving, ARC and full heldout quality are not measured by this peak",
+      "predicted_deployment_peak_GiB": null,
+      "deployment_memory_validated": false,
+      "measured_combined_policy": false,
+      "requires_training_development_validation": true,
+      "hard_admission_under_requested_budget_validated": false
+    },
+    {
+      "policy_id": "falcon3-3b-train-prefix-8-eb6d4a7218",
+      "posthoc_deployment_budget_grid_GiB": [
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "kept_block_count": 8,
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.21",
+          "model.layers.2",
+          "model.layers.13",
+          "model.layers.18",
+          "model.layers.12",
+          "model.layers.9",
+          "model.layers.19",
+          "model.layers.7"
+        ],
+        "policy_id": "falcon3-3b-train-prefix-8-eb6d4a7218"
+      },
+      "actual_admission_cap_GiB": 12.0,
+      "predicted_weight_increment_bytes": 1307167008,
+      "baseline_NF4_calibration_worker_peak_GiB": 3.95703125,
+      "baseline_memory_scope": "Calibration load+training NLL only; serving, ARC and full heldout quality are not measured by this peak",
+      "predicted_deployment_peak_GiB": null,
+      "deployment_memory_validated": false,
+      "measured_combined_policy": false,
+      "requires_training_development_validation": true,
+      "hard_admission_under_requested_budget_validated": false
+    },
+    {
+      "policy_id": "falcon3-3b-train-prefix-12-5b2dbf46d8",
+      "posthoc_deployment_budget_grid_GiB": [
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "kept_block_count": 12,
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.21",
+          "model.layers.2",
+          "model.layers.13",
+          "model.layers.18",
+          "model.layers.12",
+          "model.layers.9",
+          "model.layers.19",
+          "model.layers.7",
+          "model.layers.16",
+          "model.layers.6",
+          "model.layers.17",
+          "model.layers.5"
+        ],
+        "policy_id": "falcon3-3b-train-prefix-12-5b2dbf46d8"
+      },
+      "actual_admission_cap_GiB": 12.0,
+      "predicted_weight_increment_bytes": 1960750512,
+      "baseline_NF4_calibration_worker_peak_GiB": 3.95703125,
+      "baseline_memory_scope": "Calibration load+training NLL only; serving, ARC and full heldout quality are not measured by this peak",
+      "predicted_deployment_peak_GiB": null,
+      "deployment_memory_validated": false,
+      "measured_combined_policy": false,
+      "requires_training_development_validation": true,
+      "hard_admission_under_requested_budget_validated": false
+    },
+    {
+      "policy_id": "falcon3-3b-train-prefix-16-c7c9801489",
+      "posthoc_deployment_budget_grid_GiB": [
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "kept_block_count": 16,
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.21",
+          "model.layers.2",
+          "model.layers.13",
+          "model.layers.18",
+          "model.layers.12",
+          "model.layers.9",
+          "model.layers.19",
+          "model.layers.7",
+          "model.layers.16",
+          "model.layers.6",
+          "model.layers.17",
+          "model.layers.5",
+          "model.layers.15",
+          "model.layers.14",
+          "model.layers.11",
+          "model.layers.3"
+        ],
+        "policy_id": "falcon3-3b-train-prefix-16-c7c9801489"
+      },
+      "actual_admission_cap_GiB": 12.0,
+      "predicted_weight_increment_bytes": 2614334016,
+      "baseline_NF4_calibration_worker_peak_GiB": 3.95703125,
+      "baseline_memory_scope": "Calibration load+training NLL only; serving, ARC and full heldout quality are not measured by this peak",
+      "predicted_deployment_peak_GiB": null,
+      "deployment_memory_validated": false,
+      "measured_combined_policy": false,
+      "requires_training_development_validation": true,
+      "hard_admission_under_requested_budget_validated": false
+    }
+  ],
+  "input_specification_sha256": {
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-bf16/spec.json": "7b7e3651025cbe9fd41ca341244b539c5b002e6f1c1744eee1a11b27ef703b2c",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-00/spec.json": "5ee214121e5dd751850177e45f68f120b155f72ba56880dece714c30085e6ffd",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-01/spec.json": "353f4f20fc09ec621be5189147cb3260ad669e0aa4650b382a3d8ad7cf71c1e4",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-02/spec.json": "cfd96903c8f3983aec19bbb0a092d52ca95d9e24a7558c752909126081a31aec",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-03/spec.json": "6f7b63d1a05e9645367b1a78705086938e21e4ba394c7ea6bf5ef88fb66351a8",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-04/spec.json": "585880d318cacb8bb635c43d07cc2f3308e81554ad1fe6db79e47468a24f1151",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-05/spec.json": "baa8ed7b72857c41ab1cd5acf4b100d2eda2f99f540751aa9f9f3189dd91e4ae",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-06/spec.json": "59df8359de6b6983955ee317888b5d33d1aa2670f0941d032c8183c1c0a3569d",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-07/spec.json": "bfe50d210852a85ab8ba7f5b69398b5d9d2f7c62b476b549c9a6c28574ef94b7",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-08/spec.json": "26fc1f60d5d62af95ceba3318a5fc7da46297199742b92d0051e7c04ed5af9f1",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-09/spec.json": "471a7438a3d6e05acd1e665e92da05fa767e9ad730463cee1c777f530288ceee",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-10/spec.json": "0f296914f34cc689db2a65cd086e3dbc907339020d9b9233862371d21144dbd1",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-11/spec.json": "ce8714a59db0a47824a51a82c0018d739ea1a15e8d236a4045f1497ff0824f6d",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-12/spec.json": "b3c786939b10d5790d2e8ae04e61c1a8be2b35a5f690c5e5d26d7b14cca40688",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-13/spec.json": "d6dd25c09adcda9577a40e353518028f73805bbde434b2ecb546d02adfa9d52f",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-14/spec.json": "751ed6b4bc88b8a58565dfd6dc77b56aa0ebd932776eb1e0511b531a47e8b004",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-15/spec.json": "8ae0a9856e016dbb014b0484d203069d4d5787db65da05dba542190e603b5564",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-16/spec.json": "1ee1735b9a06fe25a64390bc8c230ff4486bbecf502d4409080baa262f846101",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-17/spec.json": "f556c4faa8a7807c955ba6d59debb8376ef18f0e2292f8f89b0b27364c8c8b94",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-18/spec.json": "f6015947a97739487e27f23528f5a8fd138cf542e231648fb10dc0c5798ea511",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-19/spec.json": "c772e3b82813b4e461759725e2c4eb776afd2ea2aafc885aafa5f3f502cceab7",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-20/spec.json": "fc72dff02f0f670e11a50dacd46e0897aef54b2868513e99389f560113273ff7",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-21/spec.json": "b782a641e80cfd26cda51c81c7388240716750b8f080b10cd82e03b360b159c5",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-nf4/spec.json": "f01be8d646fbdc699d599bc9b83831a5d6517c02904dcc2073d01a60b385f45a"
+  }
+}

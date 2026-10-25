@@ -1,0 +1,45 @@
+{
+  "task_id": "c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d",
+  "model": "gemma3-1b",
+  "recipe": "bf16",
+  "purpose": "diagnostic_profile_only",
+  "nsys": {
+    "returncode": 0,
+    "seconds": 8.985997676849365,
+    "log": "nsys.log"
+  },
+  "nsys_stats": {
+    "returncode": 0,
+    "seconds": 0.7660605907440186,
+    "log": "nsys-stats.log"
+  },
+  "ncu": {
+    "returncode": 0,
+    "seconds": 82.61144232749939,
+    "log": "retry-app-range-no-debug/ncu.log",
+    "method": "app-range; NVTX decode/; application-only; compile_threads=1",
+    "retried": true
+  },
+  "complete": true,
+  "original_ncu": {
+    "returncode": -1,
+    "seconds": 60.01239562034607,
+    "log": "ncu.log"
+  },
+  "decode_dram_read_bytes": 2021081600.0,
+  "decode_dram_write_bytes": 48759808.0,
+  "decode_dram_bytes_per_token": 2069841408.0,
+  "profiled_range_gpu_ns": 185462816.0,
+  "profiled_range_bandwidth_gb_s": 11.160411842339329,
+  "method": "app-range; NVTX decode/; application-only; compile_threads=1",
+  "replay_mode": "app-range",
+  "recovered_from_native_report": "retry-app-range-no-debug/decode.ncu-rep",
+  "native_report_sha256": "5a89c5bdbea4c9baee249ebe514c9113e03bd81cb15b8e36f2e6f0fac04e627f",
+  "recovered_csv": "retry-app-range-no-debug/decode-counters.csv",
+  "counter_csv_layout": "raw_wide_columns",
+  "recovery_does_not_execute_gpu": true,
+  "energy_and_latency_excluded_from_frontier": true,
+  "retry_profile": "retry-app-range-no-debug/profile.json",
+  "range_gpu_duration_contains_interkernel_gaps": true,
+  "debug_trace_enabled": false
+}

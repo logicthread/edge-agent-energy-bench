@@ -1,0 +1,185 @@
+{
+  "task_id": "46c6657db5e72ca99c1f681abc3f7619483e494d9da66fd23cfee254aea2341e",
+  "config": {
+    "schema_version": 1,
+    "name": "b1-c512-matched-quality",
+    "backend": "hf",
+    "baseline_policy": "native_bf16_required",
+    "workloads": [
+      {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    ],
+    "repeats": 10,
+    "warmup_requests": 2,
+    "idle_seconds": 1.0,
+    "energy_prefill_min_seconds": 2.0,
+    "energy_prefill_max_requests": 100,
+    "quality": {
+      "max_tokens": 32768,
+      "stride": 256,
+      "arc_limit": 128,
+      "arc_primary": "acc_norm",
+      "batch_size": 1
+    },
+    "pairs": [
+      {
+        "models": [
+          "smollm3-3b"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "fp8_dynamic",
+          "int8"
+        ]
+      },
+      {
+        "models": [
+          "falcon3-3b"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "fp8_dynamic",
+          "int8"
+        ]
+      }
+    ],
+    "exploratory_performance_only": false,
+    "quality_warning": null
+  },
+  "artifact": {
+    "ready": true,
+    "spec": {
+      "id": "falcon3-3b",
+      "repo": "tiiuae/Falcon3-3B-Instruct",
+      "family": "falcon3-3b",
+      "lineage": "original",
+      "group": "proposal",
+      "variant_note": "Proposal does not specify Base/Instruct; Instruct is the explicit pilot selection."
+    },
+    "revision": "411bb94318f94f7a5735b77109f456b1e74b42a1",
+    "model_path": "models/falcon3-3b",
+    "tokenizer_path": "models/falcon3-3b",
+    "tokenizer_revision": "411bb94318f94f7a5735b77109f456b1e74b42a1",
+    "tokenizer_files": [
+      {
+        "path": "models/falcon3-3b/special_tokens_map.json",
+        "bytes": 826,
+        "sha256": "1d14eedf90af206dde753809a93b13ff59c5bbc424f3e54c02bca1a26b982f37"
+      },
+      {
+        "path": "models/falcon3-3b/tokenizer.json",
+        "bytes": 9780754,
+        "sha256": "96c1b62711ea59cb36cf4ab46cc551fc64b2168ac0a288448026088fb9ec7f4a"
+      },
+      {
+        "path": "models/falcon3-3b/tokenizer_config.json",
+        "bytes": 364623,
+        "sha256": "2e6f9ee711000ac383a007148159f3b9d8b23bf32efc593f1156c6ba65cddaef"
+      }
+    ],
+    "weight_bytes": 6455333640,
+    "weights_sha256": "6626a4e778b58bbaa21a7f184d44dec1f13386bf6306ab65e89b360ac4c76fdd",
+    "tokenizer_sha256": "fc64a77582918c66dab092b726702efae88cdd9b7614ec92a1f57b20a4661234",
+    "files": [
+      {
+        "path": "models/falcon3-3b/config.json",
+        "bytes": 658,
+        "sha256": "086ad14ee022bd8c7d0bff64fc49d96d8fc5051b467ecbef64bf97a192708e0c"
+      },
+      {
+        "path": "models/falcon3-3b/generation_config.json",
+        "bytes": 113,
+        "sha256": "615d05e2d3d650048a367a891cf42aaac3bd1be6964ca17089f8020b2058258e"
+      },
+      {
+        "path": "models/falcon3-3b/model-00001-of-00002.safetensors",
+        "bytes": 4989378032,
+        "sha256": "b0261aecc98e33719615247a518212fcf04b5b6bc6d68418b16749d188791530"
+      },
+      {
+        "path": "models/falcon3-3b/model-00002-of-00002.safetensors",
+        "bytes": 1465955608,
+        "sha256": "e8e19c04768a02c436944cc4033b7de66273c0d485e0f2e790f8f456583ce9da"
+      },
+      {
+        "path": "models/falcon3-3b/model.safetensors.index.json",
+        "bytes": 16519,
+        "sha256": "2ccf3d1aa160f138400ea162f595051f3f0fa7c72bcfe51f6cee116202cb265c"
+      },
+      {
+        "path": "models/falcon3-3b/special_tokens_map.json",
+        "bytes": 826,
+        "sha256": "1d14eedf90af206dde753809a93b13ff59c5bbc424f3e54c02bca1a26b982f37"
+      },
+      {
+        "path": "models/falcon3-3b/tokenizer.json",
+        "bytes": 9780754,
+        "sha256": "96c1b62711ea59cb36cf4ab46cc551fc64b2168ac0a288448026088fb9ec7f4a"
+      },
+      {
+        "path": "models/falcon3-3b/tokenizer_config.json",
+        "bytes": 364623,
+        "sha256": "2e6f9ee711000ac383a007148159f3b9d8b23bf32efc593f1156c6ba65cddaef"
+      }
+    ]
+  },
+  "data": {
+    "ready": true,
+    "datasets": {
+      "wikitext": {
+        "repo": "Salesforce/wikitext",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3"
+      },
+      "arc": {
+        "repo": "allenai/ai2_arc",
+        "revision": "210d026faf9955653af8916fad021475a3f00453"
+      }
+    },
+    "files": [
+      {
+        "path": "data/arc-easy-test.json",
+        "bytes": 812266,
+        "sha256": "f1ee3f3845cb197b05692638c9f2d5aa559aa7bffb8a145f19bedcdbd8b4d44e"
+      },
+      {
+        "path": "data/wikitext2-test.txt",
+        "bytes": 1296370,
+        "sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83"
+      }
+    ],
+    "sha256": "6041446a11b52537916f2c2a5d380b80021e8e0005e9e539c331ca4ba2cd3b9d",
+    "arc_order": "sha256(seed=0,id)",
+    "wikitext_join": "two_newlines_without_stripping"
+  },
+  "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+  "recipe": {
+    "id": "nf4",
+    "keep_modules": [
+      "model.layers.0",
+      "model.layers.1",
+      "model.layers.2",
+      "model.layers.3"
+    ],
+    "policy_id": "heuristic-first-4"
+  },
+  "workload": {
+    "batch_size": 1,
+    "context_length": 512,
+    "new_tokens": 64
+  },
+  "max_vram_gib": 12,
+  "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+  "device_index": 0,
+  "budget_seconds": 290,
+  "source_digest": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+  "execution_mode": "mixed_precision_heldout_explicit_slot",
+  "evaluation_stage": "heldout",
+  "corpus_path": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800/data/wikitext2-test.txt",
+  "corpus_sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83",
+  "corpus_split": "test"
+}

@@ -1,0 +1,36 @@
+{
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=3",
+    "145.99997735023499",
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "/data/cs3406/team05/quant-frontier/campaign-code/batch-quality/src/quant_frontier/profiler_guard.py",
+    "--status",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/batch-followup/collection-guard.json",
+    "--deadline-epoch",
+    "1792347097.6621573",
+    "--gpu-uuid",
+    "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+    "--",
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "/data/cs3406/team05/quant-frontier/scripts/profile_batch_followup.py",
+    "--session",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200",
+    "--campaign",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/campaigns/batch-quality",
+    "--absolute-end-epoch",
+    "1792347090.6621573",
+    "--_bounded",
+    "--systems-only"
+  ],
+  "hard_end_epoch": 1792347104.6621573,
+  "source_digest": "690b225115704baf78e7f360ebb84335a1157a3ec675c580290d19f06d0e0fc6",
+  "python_executable": "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+  "package_root": "/data/cs3406/team05/quant-frontier/campaign-code/batch-quality/src/quant_frontier",
+  "locks_inherited_by_guardian": [
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/controller.lock",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostic.lock",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/campaigns/batch-quality/controller.lock"
+  ]
+}

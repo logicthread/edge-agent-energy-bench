@@ -1,0 +1,270 @@
+{
+  "purpose": "Exact local HF worker encoding identities; calibration data unchanged",
+  "api": "transformers.AutoTokenizer.encode(truncation=False,add_special_tokens=flag)",
+  "special_token_modes": [
+    false,
+    true
+  ],
+  "models": {
+    "falcon3-3b": {
+      "tokenizer_class": "PreTrainedTokenizerFast",
+      "tokenizer_files_sha256": {
+        "tokenizer_config.json": "2e6f9ee711000ac383a007148159f3b9d8b23bf32efc593f1156c6ba65cddaef",
+        "tokenizer.json": "96c1b62711ea59cb36cf4ab46cc551fc64b2168ac0a288448026088fb9ec7f4a",
+        "special_tokens_map.json": "1d14eedf90af206dde753809a93b13ff59c5bbc424f3e54c02bca1a26b982f37"
+      },
+      "artifacts": {
+        "calibration-train.txt": {
+          "bytes": 1131216,
+          "sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+          "add_special_tokens": {
+            "false": {
+              "token_count": 290836,
+              "first_4_token_ids": [
+                2226,
+                2052,
+                18597,
+                2096
+              ],
+              "prefixes": {
+                "2048": {
+                  "token_count": 2048,
+                  "canonical_json_sha256": "dba678138a78464f30b22cd699e9bf25bf82aa7359c7dbac5ad775b303599b02"
+                },
+                "4096": {
+                  "token_count": 4096,
+                  "canonical_json_sha256": "8c212d3c5dd738a8511757643ce8fa12a775481043a3c33898211daade5889f3"
+                },
+                "8192": {
+                  "token_count": 8192,
+                  "canonical_json_sha256": "af65abf96e9d879e55161884af84feb86f3a1b1061828218b2abf78d6394687a"
+                },
+                "16384": {
+                  "token_count": 16384,
+                  "canonical_json_sha256": "65afd999972d2a9c054562b4606cc54498683ef22dbf07a36e3dc0e3e2415e0a"
+                }
+              }
+            },
+            "true": {
+              "token_count": 290836,
+              "first_4_token_ids": [
+                2226,
+                2052,
+                18597,
+                2096
+              ],
+              "prefixes": {
+                "2048": {
+                  "token_count": 2048,
+                  "canonical_json_sha256": "dba678138a78464f30b22cd699e9bf25bf82aa7359c7dbac5ad775b303599b02"
+                },
+                "4096": {
+                  "token_count": 4096,
+                  "canonical_json_sha256": "8c212d3c5dd738a8511757643ce8fa12a775481043a3c33898211daade5889f3"
+                },
+                "8192": {
+                  "token_count": 8192,
+                  "canonical_json_sha256": "af65abf96e9d879e55161884af84feb86f3a1b1061828218b2abf78d6394687a"
+                },
+                "16384": {
+                  "token_count": 16384,
+                  "canonical_json_sha256": "65afd999972d2a9c054562b4606cc54498683ef22dbf07a36e3dc0e3e2415e0a"
+                }
+              }
+            }
+          }
+        },
+        "development-train.txt": {
+          "bytes": 242009,
+          "sha256": "9b8a5ef4a032075e76fa2b7ff12c4960a2a2dd29137066864daf3f8978d25c18",
+          "add_special_tokens": {
+            "false": {
+              "token_count": 62448,
+              "first_4_token_ids": [
+                2226,
+                2052,
+                2427,
+                88768
+              ],
+              "prefixes": {
+                "2048": {
+                  "token_count": 2048,
+                  "canonical_json_sha256": "af8178371749d898832b2878f73affb504613b948653345075fdeb237980a431"
+                },
+                "4096": {
+                  "token_count": 4096,
+                  "canonical_json_sha256": "3a965894bd34ee5fa68f8f816c3dbf9afe1f159a0c0bce43c4fdbcebedf9c2a4"
+                },
+                "8192": {
+                  "token_count": 8192,
+                  "canonical_json_sha256": "1adb7b01a4a16f280ad5c18d0bf33358b99394b2ca411dfe41dde65171f91128"
+                },
+                "16384": {
+                  "token_count": 16384,
+                  "canonical_json_sha256": "cbf06e5d889dc0c5643fa5ae9f7fac4e37cd4f2402a0088198449ff7fc754966"
+                }
+              }
+            },
+            "true": {
+              "token_count": 62448,
+              "first_4_token_ids": [
+                2226,
+                2052,
+                2427,
+                88768
+              ],
+              "prefixes": {
+                "2048": {
+                  "token_count": 2048,
+                  "canonical_json_sha256": "af8178371749d898832b2878f73affb504613b948653345075fdeb237980a431"
+                },
+                "4096": {
+                  "token_count": 4096,
+                  "canonical_json_sha256": "3a965894bd34ee5fa68f8f816c3dbf9afe1f159a0c0bce43c4fdbcebedf9c2a4"
+                },
+                "8192": {
+                  "token_count": 8192,
+                  "canonical_json_sha256": "1adb7b01a4a16f280ad5c18d0bf33358b99394b2ca411dfe41dde65171f91128"
+                },
+                "16384": {
+                  "token_count": 16384,
+                  "canonical_json_sha256": "cbf06e5d889dc0c5643fa5ae9f7fac4e37cd4f2402a0088198449ff7fc754966"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "smollm3-3b": {
+      "tokenizer_class": "PreTrainedTokenizerFast",
+      "tokenizer_files_sha256": {
+        "tokenizer_config.json": "59a64b39f05ee0acf7479bbccf99a44d9e481c1a4a494eb03838ae3c35eb29be",
+        "tokenizer.json": "7b6a500b662a34eb3f0374db856ba4ad7de4c81040571d78dc0d357238930005",
+        "special_tokens_map.json": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515"
+      },
+      "artifacts": {
+        "calibration-train.txt": {
+          "bytes": 1131216,
+          "sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+          "add_special_tokens": {
+            "false": {
+              "token_count": 251366,
+              "first_4_token_ids": [
+                284,
+                8569,
+                22530,
+                17664
+              ],
+              "prefixes": {
+                "2048": {
+                  "token_count": 2048,
+                  "canonical_json_sha256": "915d51523f343b488ffc8e36c8b3fc3a9ca2198a465ec107f5a0df3479901584"
+                },
+                "4096": {
+                  "token_count": 4096,
+                  "canonical_json_sha256": "5adc37d875a0d14de7d4aef01f3cfc6a5556ff4ef2103d1a626e661b17dd020b"
+                },
+                "8192": {
+                  "token_count": 8192,
+                  "canonical_json_sha256": "b421239fc65f718093840dd2e6508d42f82c0c812259ce31f5be416e332c5555"
+                },
+                "16384": {
+                  "token_count": 16384,
+                  "canonical_json_sha256": "8812499e2c7549aa1de6a3febdb297ab54647c58c51348889941616d78f0f773"
+                }
+              }
+            },
+            "true": {
+              "token_count": 251366,
+              "first_4_token_ids": [
+                284,
+                8569,
+                22530,
+                17664
+              ],
+              "prefixes": {
+                "2048": {
+                  "token_count": 2048,
+                  "canonical_json_sha256": "915d51523f343b488ffc8e36c8b3fc3a9ca2198a465ec107f5a0df3479901584"
+                },
+                "4096": {
+                  "token_count": 4096,
+                  "canonical_json_sha256": "5adc37d875a0d14de7d4aef01f3cfc6a5556ff4ef2103d1a626e661b17dd020b"
+                },
+                "8192": {
+                  "token_count": 8192,
+                  "canonical_json_sha256": "b421239fc65f718093840dd2e6508d42f82c0c812259ce31f5be416e332c5555"
+                },
+                "16384": {
+                  "token_count": 16384,
+                  "canonical_json_sha256": "8812499e2c7549aa1de6a3febdb297ab54647c58c51348889941616d78f0f773"
+                }
+              }
+            }
+          }
+        },
+        "development-train.txt": {
+          "bytes": 242009,
+          "sha256": "9b8a5ef4a032075e76fa2b7ff12c4960a2a2dd29137066864daf3f8978d25c18",
+          "add_special_tokens": {
+            "false": {
+              "token_count": 53521,
+              "first_4_token_ids": [
+                284,
+                578,
+                8817,
+                30223
+              ],
+              "prefixes": {
+                "2048": {
+                  "token_count": 2048,
+                  "canonical_json_sha256": "5c7e94c3d10abe741abefd812ca1d4cd9ef543ea725855ad415b157bae0a1785"
+                },
+                "4096": {
+                  "token_count": 4096,
+                  "canonical_json_sha256": "ecad15ae1484c7207b1e33a151a1c79cf12776d68bf110769525518664d7b491"
+                },
+                "8192": {
+                  "token_count": 8192,
+                  "canonical_json_sha256": "678e472c466997d3f92b5698061b4b838451301c68ad4013ee622b8670cf509c"
+                },
+                "16384": {
+                  "token_count": 16384,
+                  "canonical_json_sha256": "479442682514c2039b5967c8e0858be36eb1beaef84d8521ab5b0d30c9ba8e9e"
+                }
+              }
+            },
+            "true": {
+              "token_count": 53521,
+              "first_4_token_ids": [
+                284,
+                578,
+                8817,
+                30223
+              ],
+              "prefixes": {
+                "2048": {
+                  "token_count": 2048,
+                  "canonical_json_sha256": "5c7e94c3d10abe741abefd812ca1d4cd9ef543ea725855ad415b157bae0a1785"
+                },
+                "4096": {
+                  "token_count": 4096,
+                  "canonical_json_sha256": "ecad15ae1484c7207b1e33a151a1c79cf12776d68bf110769525518664d7b491"
+                },
+                "8192": {
+                  "token_count": 8192,
+                  "canonical_json_sha256": "678e472c466997d3f92b5698061b4b838451301c68ad4013ee622b8670cf509c"
+                },
+                "16384": {
+                  "token_count": 16384,
+                  "canonical_json_sha256": "479442682514c2039b5967c8e0858be36eb1beaef84d8521ab5b0d30c9ba8e9e"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

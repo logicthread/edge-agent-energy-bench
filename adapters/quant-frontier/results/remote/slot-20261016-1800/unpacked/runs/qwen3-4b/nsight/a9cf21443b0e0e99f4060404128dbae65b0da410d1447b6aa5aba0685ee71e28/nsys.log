@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/data/cs3406/team05/quant-frontier/scripts/nsight_workload.py", line 120, in <module>
+    main()
+  File "/data/cs3406/team05/quant-frontier/scripts/nsight_workload.py", line 43, in main
+    raise RuntimeError(f"Profiling requires an idle assigned GPU: {other}")
+RuntimeError: Profiling requires an idle assigned GPU: [4134769]
+Processing events...
+Generated:
+	No reports were generated

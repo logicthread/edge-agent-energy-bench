@@ -1,0 +1,76 @@
+{
+  "updated_at_utc": "2026-10-16T14:19:49.343410+00:00",
+  "host": "team05@10.4.25.63",
+  "sudo_allowed": false,
+  "GPU": "NVIDIA RTX PRO5000 Blackwell",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "physical_vram_mib": 48935,
+  "self_imposed_process_vram_gib": 12,
+  "administrative_vram_quota": null,
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "transformers": "4.57.1",
+  "source_digest": "326a40288a43fc1c23ab30c455e1cfd0bb0f009ce287de91910a2b5371bbfb45",
+  "contributors_guide_preserved_sha256": "438e5401a933c76df778caf6d015e13bdb4621c45c2b0d67775fc8c76a5cfd81",
+  "slot_date": "2026-10-16",
+  "slot_IST": "18:00-20:00",
+  "GPU_cutoff_IST": "19:50",
+  "quality_protocol": {
+    "max_tokens": 32768,
+    "stride": 256,
+    "arc_limit": 128,
+    "arc_primary": "acc_norm",
+    "batch_size": 1
+  },
+  "profile_and_benchmark_passes_separate": true,
+  "energy_domain": "GPU device, no external calibration",
+  "execution_mode": "concurrent_model_transfers",
+  "QAT_caveat": "Vendor Q4_0-trained checkpoint tested with NF4; same continuation data/compute unverified",
+  "deployment_fixes": [
+    "Explicit CUDA12.8 choice for truncated Blackwell display; full GPU name probe added",
+    "SSH background launch detached correctly before GPU jobs started",
+    "Private temporary directory and compatible NCU range flags; first Gemma attempts retained and rerun under shared updated source digest"
+  ],
+  "measurement_state": "all planned primary and supplemental configurations complete",
+  "main_complete": 14,
+  "supplemental_complete": 3,
+  "measured_experiments": {
+    "main": {
+      "configurations_complete": 14,
+      "source_digest": "326a40288a43fc1c23ab30c455e1cfd0bb0f009ce287de91910a2b5371bbfb45",
+      "execution_mode": "concurrent_model_transfers",
+      "source_archive": "dist/slot-20261016-measured-code.tar.gz"
+    },
+    "supplemental": {
+      "configurations_complete": 3,
+      "source_digest": "29d1711ffe184d58f57ac61a1ede43e691b331c54e9a22ecc414c0388c903fc0",
+      "execution_mode": "static_artifacts",
+      "source_archive": "dist/slot-20261016-fp8-measured-code.tar.gz",
+      "run_subdirectory": "extra-fp8"
+    }
+  },
+  "main_systems_complete": 14,
+  "main_compute_complete": 7,
+  "supplemental_compute_complete": 3,
+  "tests_passed": 85,
+  "profiler_cleanup_verified": true,
+  "cached_models_validated": 7,
+  "supplemental_systems_complete": 3,
+  "all_systems_complete": 17,
+  "all_compute_complete": 10,
+  "diagnostic_state": "All 17 Systems captures complete; 10 Compute captures complete, 7 main Compute timeouts retained",
+  "gpu_execution_finished": true,
+  "final_raw_export": {
+    "bytes": 79908432,
+    "sha256": "f48e3d698161fbf3d2b48bd3b17907d5d89a30443ed9657a41e47dc2790ef48b",
+    "member_hashes_verified": 502,
+    "crc_verified": true,
+    "local_path": "results/remote/slot-20261016-1800/metrics.zip"
+  },
+  "gpu_cleanup_observation": "No GPU compute processes or team05 benchmark/profiler workers at 19:49:16 IST",
+  "final_reporting": "17 exact identity joins; 17 Systems native traces; 10 Compute native/CSV counter calculations verified; two Nsight PNGs visually checked; primary and supplemental separately analyzed",
+  "current_packaging_source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe"
+}

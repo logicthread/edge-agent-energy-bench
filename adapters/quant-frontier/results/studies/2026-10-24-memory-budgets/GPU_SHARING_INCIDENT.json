@@ -1,0 +1,23 @@
+{
+  "state": "benchmarking_stopped_on_foreign_gpu_activity",
+  "affected_campaign": "gemma3-1b-qat-rep02",
+  "affected_job": "gemma3-1b-qat-heldout-heuristic-last-4",
+  "foreign_gpu_pid": 616280,
+  "foreign_gpu_pid_birth_ticks": 424507188,
+  "export_gpu_snapshot": {
+    "method": "nvml",
+    "uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+    "pids": [
+      616280
+    ],
+    "epoch": 1792851090.8536658,
+    "foreign_gpu_does_not_block_raw_export": true
+  },
+  "owned_producers_stopped": true,
+  "no_raw_measurements_modified": true,
+  "additional_native_repetitions_launched": false,
+  "foreign_process_terminated": false,
+  "final_guard_cleanup_verified": false,
+  "retained_heldout_acquisitions": 103,
+  "excluded_heldout_acquisitions": 1
+}

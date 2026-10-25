@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "models": [
+    {"id": "qwen3-4b", "repo": "Qwen/Qwen3-4B", "family": "qwen3-4b", "lineage": "original", "group": "proposal", "tokenizer_repo": "Qwen/Qwen3-4B", "chat_kwargs": {"enable_thinking": false}},
+    {"id": "phi4-mini", "repo": "microsoft/Phi-4-mini-instruct", "family": "phi4-mini", "lineage": "original", "group": "proposal"},
+    {"id": "smollm3-3b", "repo": "HuggingFaceTB/SmolLM3-3B", "family": "smollm3-3b", "lineage": "original", "group": "proposal"},
+    {"id": "falcon3-3b", "repo": "tiiuae/Falcon3-3B-Instruct", "family": "falcon3-3b", "lineage": "original", "group": "proposal", "variant_note": "Proposal does not specify Base/Instruct; Instruct is the explicit pilot selection."},
+    {"id": "granite4-micro", "repo": "ibm-granite/granite-4.0-micro", "family": "granite4-micro", "lineage": "original", "group": "proposal"},
+    {"id": "gemma3-1b", "repo": "google/gemma-3-1b-it", "family": "gemma3-1b", "lineage": "original", "group": "qat", "gated": true},
+    {"id": "gemma3-1b-qat", "repo": "google/gemma-3-1b-it-qat-q4_0-unquantized", "family": "gemma3-1b", "lineage": "vendor_qat", "group": "qat", "gated": true, "tokenizer_repo": "google/gemma-3-1b-it", "qat_target": "Q4_0"}
+  ]
+}

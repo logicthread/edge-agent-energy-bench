@@ -1,0 +1,24 @@
+{
+  "planner_sha256": "84a840d8352c869434e0a8bb5b17e634fb51fc84542cf184cd1d659877c2f828",
+  "previous_variability_sha256": "d5615c0352970ac424ec9c80b201115c3050f67d36bc0645de501de8623bc386",
+  "data_files": [
+    {
+      "path": "shared-inputs/wikitext2-test.txt",
+      "sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83"
+    },
+    {
+      "path": "shared-inputs/arc-easy-test.json",
+      "sha256": "f1ee3f3845cb197b05692638c9f2d5aa559aa7bffb8a145f19bedcdbd8b4d44e"
+    }
+  ],
+  "policy_plan_hashes": {
+    "falcon3-3b": "da91e6576a2faad8c987fde09147b0f70066a0c9eeb680f2599cd4d71f5f78e1",
+    "smollm3-3b": "bbe6bc71eea7543629e4789f61c6b4d5634b3d54be88ecf2671b8bdb842149d0",
+    "qwen3-4b": "34d327853203813c99a386b2466437b36e5c30122b6de4c1233be82796d8ca41",
+    "phi4-mini": "0d5fc6c4106a411a00d63e84e6b40f11bc5aa460b4cb67bd6567bd625805ab1c",
+    "granite4-micro": "d8fc35231493fc874e99fc189e75c7d3745d2356bfad4b5366446dbe8a55e448",
+    "gemma3-1b": "b046185a9bb2358f21985c1bde34f4633419f53ef8254d60915da9d189a0c28d",
+    "gemma3-1b-qat": "85fed88df087192ffbb5d486228160d6041f8572357a0610b5698b3a0abb0879"
+  },
+  "source_snapshot_note": "Local M4 git snapshot is October15; October19 raw reproduction/mixed-study exports remain requested."
+}

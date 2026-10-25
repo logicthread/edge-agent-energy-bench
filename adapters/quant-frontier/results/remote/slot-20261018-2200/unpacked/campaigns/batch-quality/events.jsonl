@@ -1,0 +1,6 @@
+{"event": "phase_start", "phase": {"name": "b1-c512-matched-quality", "context": 512, "batch": 1, "models": ["smollm3-3b", "falcon3-3b"], "recipes": ["bf16", "nf4", "fp8_dynamic", "int8"], "matched_quality_batch": true, "budget_seconds": 900, "job_seconds": 240, "execution_mode": "quiet_cached_matched_batch_quality"}, "epoch": 1792343182.5396094}
+{"event": "phase_end", "phase": "b1-c512-matched-quality", "epoch": 1792343490.6794655}
+{"event": "phase_start", "phase": {"name": "b4-c512-matched-quality", "context": 512, "batch": 4, "models": ["smollm3-3b", "falcon3-3b"], "recipes": ["bf16", "nf4", "fp8_dynamic", "int8"], "matched_quality_batch": true, "budget_seconds": 900, "job_seconds": 240, "execution_mode": "quiet_cached_matched_batch_quality"}, "epoch": 1792343490.690031}
+{"event": "phase_end", "phase": "b4-c512-matched-quality", "epoch": 1792343749.3222525}
+{"event": "phase_start", "phase": {"name": "b16-c512-matched-quality", "context": 512, "batch": 16, "models": ["smollm3-3b", "falcon3-3b"], "recipes": ["bf16", "nf4", "fp8_dynamic", "int8"], "matched_quality_batch": true, "budget_seconds": 900, "job_seconds": 240, "execution_mode": "quiet_cached_matched_batch_quality"}, "epoch": 1792343749.3334503}
+{"event": "phase_end", "phase": "b16-c512-matched-quality", "epoch": 1792344024.232869}

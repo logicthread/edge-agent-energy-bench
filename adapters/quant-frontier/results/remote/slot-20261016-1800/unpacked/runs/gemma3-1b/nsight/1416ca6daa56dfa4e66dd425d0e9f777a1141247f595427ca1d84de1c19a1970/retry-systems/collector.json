@@ -1,0 +1,27 @@
+{
+  "folder": "results/slot-20261016-1800/runs/gemma3-1b/nsight/1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970",
+  "retry": "results/slot-20261016-1800/runs/gemma3-1b/nsight/1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970/retry-systems",
+  "task_id": "1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970",
+  "returncode": 0,
+  "seconds": 12.004424333572388,
+  "command": [
+    "nsys",
+    "profile",
+    "--trace=cuda,nvtx",
+    "--sample=none",
+    "--cpuctxsw=none",
+    "--capture-range=cudaProfilerApi",
+    "--capture-range-end=stop",
+    "--force-overwrite=true",
+    "--output",
+    "results/slot-20261016-1800/runs/gemma3-1b/nsight/1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970/retry-systems/timeline",
+    ".venv/bin/python",
+    "scripts/nsight_workload.py",
+    "--spec",
+    "results/slot-20261016-1800/runs/gemma3-1b/jobs/1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970.json",
+    "--phase",
+    "all",
+    "--output",
+    "results/slot-20261016-1800/runs/gemma3-1b/nsight/1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970/retry-systems/timeline-workload.json"
+  ]
+}

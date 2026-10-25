@@ -1,0 +1,50 @@
+{
+  "base_spec_path": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/granite4-micro.json",
+  "base_spec_sha256": "48ee3a31a6d8ffeb0cf6836000e28948b44dc497cf043987caf2e50cc654f628",
+  "runtime": {
+    "python": "3.12.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "bitsandbytes": "0.48.1",
+    "accelerate": "1.10.1",
+    "nvidia-ml-py": "13.580.82",
+    "numpy": "2.2.6",
+    "huggingface-hub": "0.35.3"
+  },
+  "source_digest": "44f4dc0a02f8ff79a557c5eb12017e1d3115e16668e36a3e9d83903150d812e9",
+  "corpus_sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83",
+  "corpus_split": "test",
+  "job": {
+    "budget_seconds": 300,
+    "id": "granite4-micro-heldout-granite4-micro-train-prefix-4-7355af0067",
+    "max_vram_gib": 12,
+    "model": "granite4-micro",
+    "policy_origins": [
+      "training-ranked-4"
+    ],
+    "quality": {
+      "arc_limit": 128,
+      "batch_size": 1,
+      "max_tokens": 32768,
+      "stride": 256
+    },
+    "recipe": {
+      "id": "nf4",
+      "keep_modules": [
+        "model.layers.22",
+        "model.layers.23",
+        "model.layers.24",
+        "model.layers.7"
+      ],
+      "policy_id": "granite4-micro-train-prefix-4-7355af0067"
+    },
+    "repeats": 10,
+    "stage": "heldout",
+    "warmup_requests": 2,
+    "workload": {
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64
+    }
+  }
+}

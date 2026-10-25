@@ -1,0 +1,10 @@
+{
+  "pid": 979969,
+  "epoch": 1792346648.514296,
+  "command": [
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "-u",
+    "-c",
+    "\nimport hashlib,json,os,pathlib,subprocess,time\nroot=pathlib.Path('/data/cs3406/team05/quant-frontier');s=root/'results/slot-20261018-2200'\nassert hashlib.sha256((root/'scripts/profile_batch_followup.py').read_bytes()).hexdigest()=='0d41e1a657ce74c46fd61b100617fc2bba57f4c8c83e0dbdb565b238329ce376'\nwhile time.time()<1792347200:\n p=pathlib.Path('/proc/978554')\n if not p.exists():break\n try:\n  if p.joinpath('stat').read_text().rsplit(')',1)[1].split()[0]=='Z':break\n except FileNotFoundError:break\n time.sleep(2)\nelse:raise RuntimeError('Precision parent still active; no B4 diagnostic admitted')\ng=json.loads((s/'diagnostics/precision-followup/collection-guard.json').read_text());assert g['cleanup_verified'] and not g.get('surviving_processes') and not g.get('surviving_gpu_pids')\nimport pynvml as nv\nnv.nvmlInit()\ntry:assert not nv.nvmlDeviceGetComputeRunningProcesses(nv.nvmlDeviceGetHandleByIndex(0))\nfinally:nv.nvmlShutdown()\nassert time.time()+95<1792347300\ncommand=[str(root/'.venv/bin/python'),'-u',str(root/'scripts/profile_batch_followup.py'),'--session',str(s),'--campaign',str(s/'campaigns/batch-quality'),'--absolute-end-epoch','1792347300','--systems-only']\nwith (s/'batch-profile-launch.log').open('w') as log:\n p=subprocess.Popen(command,cwd=root,env=dict(os.environ,PYTHONPATH=str(root/'campaign-code/batch-quality/src')),stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,start_new_session=True)\nrecord={'pid':p.pid,'epoch':time.time(),'command':command,'systems_only':True,'ncu_not_requested_reason':'remaining_time_budget','helper_sha256':'0d41e1a657ce74c46fd61b100617fc2bba57f4c8c83e0dbdb565b238329ce376'}\n(s/'detached-launch-batch-profile.json').write_text(json.dumps(record,indent=2)+'\\n')\nprint(json.dumps(record),flush=True)\n"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "purpose": "diagnostic_profile_only",
+  "energy_and_latency_excluded_from_frontier": true,
+  "source_phase": "runs/b1-c512-priority",
+  "source_run_sha256": "51f6dbde33edc575e0bb06346a663327412530d280cf51ff5d605cd0ed0d6f09",
+  "source_signature": "3454096d1f0ab6bca0adb1596f71c6254db7ee2f457b33364568d56e4101e6db",
+  "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe",
+  "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+  "selected_cases": [
+    [
+      "smollm3-3b",
+      "int8"
+    ],
+    [
+      "smollm3-3b",
+      "fp8_dynamic"
+    ],
+    [
+      "falcon3-3b",
+      "bf16"
+    ],
+    [
+      "falcon3-3b",
+      "nf4"
+    ],
+    [
+      "falcon3-3b",
+      "int8"
+    ],
+    [
+      "falcon3-3b",
+      "fp8_dynamic"
+    ]
+  ],
+  "points": [
+    {
+      "task_id": "6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5",
+      "configuration_id": "a570475844735e16d45f20cdac150528a87df9b3c66856e27df506b93ff8453e",
+      "job_spec_sha256": "98691058739a9ad34fb719bfdaefda8540170a5b64ee8359cdb66d9c39d3c8d7",
+      "source_row_sha256": "441bc4c11c07b2c8820b995078dd01007d57b8dc99a941fe6e294827418d1720"
+    },
+    {
+      "task_id": "621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3",
+      "configuration_id": "323dc67593b49f47c7bca1dc1199611e4f8ae27dcb9bf80bb2d3a8f137bb0657",
+      "job_spec_sha256": "810f5d90d8f8d6ce915846ffe39e79b471ebe81620aa7dbaa388af99f8fd13a1",
+      "source_row_sha256": "927f360161bbe78e27d79422d79827037f80eeef39516208758208f743e2bbae"
+    },
+    {
+      "task_id": "fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85",
+      "configuration_id": "6ee05724dae42854b1e5a64f28dc63ad8489a9d79e2042795c7502ae61633ccd",
+      "job_spec_sha256": "811bf375ba6b44377010c4d5e659ac123264e9618a158c0d47a105adf86316cc",
+      "source_row_sha256": "7a75f1395419530e23bb3d0a8ae0c2f863e3727efd78a9d4e43d7dfe3d18266f"
+    },
+    {
+      "task_id": "396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7",
+      "configuration_id": "7ccde0f79b5e2f4428ecf3abb3ac8e50ee831b4a66e023098772e0f2973b2bd6",
+      "job_spec_sha256": "066b3c048bdc89d24e9a9f3813148813b90d4fd2cb1f6169d035dd996fe442f2",
+      "source_row_sha256": "3481795ab7c570bee0aaf1737f38ef3fcd771dcfddebac9ece1fee5173646109"
+    },
+    {
+      "task_id": "afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab",
+      "configuration_id": "114f8d23476eb93aeab4f969aea3fbc0767cdc61671e310ae21b740923d6357f",
+      "job_spec_sha256": "9858934eb167f37c14cab345a2dc0a86a4c02c1e55754f353b605c216141aac6",
+      "source_row_sha256": "562336643e0a10ba2c0978a59b9da6c0824df75bebe4084090d2e78ba9be9521"
+    },
+    {
+      "task_id": "a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c",
+      "configuration_id": "521c8137e05962b55163c64f3fdea93baa0b85adaf175f5ff1d423a5c67a7baa",
+      "job_spec_sha256": "3614ef97f939629d261e7caa9b2292093f03cc458ce74b3d87d596273fa09bfa",
+      "source_row_sha256": "92c2e5aaae4fe8b28c3cc21877061ba842c6c17c826c92fdf4353b72481f6bd0"
+    }
+  ]
+}

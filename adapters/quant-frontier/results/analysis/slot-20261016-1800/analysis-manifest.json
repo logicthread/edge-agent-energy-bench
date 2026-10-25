@@ -1,0 +1,62 @@
+{
+  "session": "/home/doink/pai/results/remote/slot-20261016-1800/unpacked",
+  "versions": {
+    "pandas": "3.0.6",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.6"
+  },
+  "rows": {
+    "configurations": 17,
+    "raw_records": 17,
+    "repeats": 51,
+    "token_latencies": 3213,
+    "arc_items": 2176,
+    "arc_choices": 8704,
+    "ppl_windows": 2159,
+    "prefill_windows": 17,
+    "nsight": 17,
+    "kernels": 689,
+    "transfers": 29,
+    "phases": 34,
+    "historical_attempts": 4,
+    "paired_changes": 9
+  },
+  "input_sha256": {
+    "results/remote/slot-20261016-1800/unpacked/nsight-summary.csv": "3066e9001a1f75f96dffe06da0c290fe906a3382f3be0701c623ccf832f55246",
+    "results/remote/slot-20261016-1800/unpacked/nsight-kernels.csv": "23c6b0daaa619984d70048976e6bb31f2ef0ef0157fe8393d84f0a13529ff225",
+    "results/remote/slot-20261016-1800/unpacked/nsight-transfers.csv": "0e29acce39f5e9bf8dfcd2df0b6c5d92441154fcf28087e42e2fe1580ab562a3",
+    "results/remote/slot-20261016-1800/unpacked/nsight-phases.csv": "d87133ec9533cc295d13f3a4aefad994873458851abc49849cd2974a5d50816c",
+    "results/remote/slot-20261016-1800/unpacked/results.jsonl": "4e2a18556094848d399a4f65fae02d7d355003c5346302c76f60494ea8aa3dd5",
+    "results/remote/slot-20261016-1800/unpacked/points.json": "929b7d33842db29b2940f286f19600af52ea44b8d509486afe39700f68c90b0b",
+    "results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight-summary.csv": "4eff908a5be3d6d05d0dcd38da14748e8b91c6e9b60e148955ea804fa6812544",
+    "results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight-kernels.csv": "09438cd10de210b0c7cc79adaa8c42630abcd99f2693bd6b5137ef337d31deb0",
+    "results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight-transfers.csv": "b77f9adc203c6afd1e21f2f6e0567d25eff56fc0bd6acac931fcd49fa8a66750",
+    "results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight-phases.csv": "a39b29f86968b786bbe3d2281e4b99704e7f8aef8dafde0725b5bee2b55ff91f",
+    "results/remote/slot-20261016-1800/unpacked/extra-fp8/results.jsonl": "f4b79d68447a1264310e9b9066ff6bdaa18b80d4f1f6aec5fffebf82ef7603dd",
+    "results/remote/slot-20261016-1800/unpacked/extra-fp8/points.json": "09990628df54ce45bbc29bf32a3f1e73f8ae03f79d9a1c0c8d26819765f4a419",
+    "results/remote/slot-20261016-1800/unpacked/attempts/gemma3-1b-initial/results.jsonl": "0966ed203aa9da57362501c123417ed723efb972c5b85c11728c1bf0043f3ef3",
+    "results/remote/slot-20261016-1800/unpacked/attempts/gemma3-1b-qat-initial/results.jsonl": "bcbd267006099d0e432bfd9abb4101033ae459593f872b7e096cf6469c738916"
+  },
+  "figure_sha256": {
+    "01_nf4_tradeoffs.png": "72990585fd0533980360138ef095410726af41653a4105b110ee8d270fbd7fca",
+    "01_nf4_tradeoffs.svg": "e1cda8a8d9f54b3e30bcab61c956ea5e61f085b775b21f10af769f46e2ebfab0",
+    "02_quality_and_accuracy.png": "71a3aac9fafdd5487cda06cee9a55cbce5ad2ab44a388f0c50e48ca5c7957e97",
+    "02_quality_and_accuracy.svg": "6c4409ad7b9e086f4958b6245ade2cdecd72a3ca37ecf3ac3d762f71628bca0c",
+    "03_pareto_projections.png": "48aeed9135e80346997b93b83dc307d14b7e3d44387cd5488c9b4ff7a6c849d1",
+    "03_pareto_projections.svg": "a03031860bf6d1e76f146777c9ead8082ce19a48af3c5df66cdcc81fb025a275",
+    "04_gemma_ptq_vendor_qat.png": "0ef6b075b9974171dc245861f95b5f9367d4ef8014d0c6a9caa44927a015faad",
+    "04_gemma_ptq_vendor_qat.svg": "bb21a4a22d90975f402b955982a3e88ad58c4f4a844530ed97d4338f84c730ae",
+    "05_smollm3_three_formats.png": "e5c88b8a7a8ebe3efe8396f85e38b6a74d80d3684d59dca42207b1f46769f509",
+    "05_smollm3_three_formats.svg": "26ad7c880d0f4f234a78cf172f76d269f344b9e18f0cf00dd84cbb42ee82ee12",
+    "06_prefill_decode_latency.png": "91538d98981e9052200b8d7cb63968cc84eb5f0b02922c8d57dfeec2fec0360f",
+    "06_prefill_decode_latency.svg": "f768a01d1a69491ab0e9bc8ae587c97cc7819cd518bde33672d97bcef6a8f10e",
+    "07_nsight_dram_traffic.png": "623c07eb89a8f15a08053657f03e83d1a99562b2519c379ee64a91afc721284a",
+    "07_nsight_dram_traffic.svg": "99ffdd6a994411d86087847f1554531ddd98b2d4e794f8b391a971d21e47f31b",
+    "08_repeat_variability.png": "93d418000c40875fd79cd01e4de660d6ebee261831ff94d9823deaeae375538b",
+    "08_repeat_variability.svg": "bc4b52490d40e33fafc977930a5a0e6b566da98a87c6496ffc1fc4ae5e0ded94",
+    "09_profiler_coverage.png": "77c15265dfe974935fcf8b3879a1902b9da8c4b09b5a999b401a3ceaa2211b70",
+    "09_profiler_coverage.svg": "cf04227f37cafbb06326f839edc1991079ec8559ba1a69104306309f7a1758fe"
+  },
+  "script_sha256": "0dcb3f1bf8277955c40e281f4167d995dbbdb0d251773291c62996a1400aafb7",
+  "scope": "Canonical main and quiet FP8 results; historical attempts separated; exact ID joins; original artifacts unchanged"
+}

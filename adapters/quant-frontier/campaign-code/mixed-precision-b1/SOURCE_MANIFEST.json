@@ -1,0 +1,40 @@
+{
+  "purpose": "Frozen native no-padding B1 evaluation extension only; fresh matching baselines required",
+  "parent_source_digest": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+  "source_digest": "44f4dc0a02f8ff79a557c5eb12017e1d3115e16668e36a3e9d83903150d812e9",
+  "changed_modules": [
+    "backend.py",
+    "evaluation.py"
+  ],
+  "new_family_allowlist": [
+    "qwen3",
+    "phi3",
+    "granitemoehybrid"
+  ],
+  "new_route_scope": "Exactly one real row and batch_size=1; no padding/fillers or explicit attention/position overrides; native _forward",
+  "protocol_change": "Declared batching protocol includes native no-padding B1 alternative; per-forward metadata identifies route and actual shapes",
+  "verification": {
+    "cpu_torch_tests": 12,
+    "cpu_test_file": "tests/test_native_b1_quality.py",
+    "ruff": "passed",
+    "gpu_validation": "pending"
+  },
+  "files": {
+    "__init__.py": "05b571d441b0277868fd072cf17dc099b1932b6740bc732cba6c0444e97b72bf",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "analysis.py": "d5c57bab54f79ee97d8985b25fec16d0ba8dafeb85c380ba3ddcb26da304d5be",
+    "backend.py": "92a4f81d617672e9f1e91b3a7e12a504e7cffcb918cd306edf548af52bfaecb6",
+    "cli.py": "ba82a23fc105b3b19dfd197ff0928a03bbb4f810aedce03ff9781c88d7a902b7",
+    "common.py": "5299551c5f45ada3983565a6f44883db4c50fe2ca1a08d45035f8414830c0a0c",
+    "device.py": "66c44e66203cf5e72afb9ac7482431e46f112d9219e2eaa20f356e22ecadc3d3",
+    "energy.py": "f286d66e139416fa7ab4c4b9cf1c71dc75845c7ba63a8c6f92b4688ee10c7c0e",
+    "evaluation.py": "71cfe8b4467ccf8ea014f5f4645439a1498ea7792fbc8a0ca945d5b009d30ab7",
+    "exporting.py": "891a22781e737d1ca1f90cf112ae2d4cf659b8dca33a4257a366f04780923ba3",
+    "metrics.py": "f4b265cccc322bc82284ceff1ab284bcc78bd1fd61bdd5210f74fccc39196763",
+    "profiler_guard.py": "c308b72d11e0ed36ff30c707f6ef810710c74e945460f674ba87fc6e260ebd01",
+    "profiling.py": "4b617176124ef4183b6311d5f641c75ca08b194efd0fd7a6db99939b453dba8b",
+    "runner.py": "0fd25991bc7c023f693bd91dc212e75a09844bd6765095879625314a60c3e853",
+    "slot.py": "176df537194248f355a8c5f95915d245c9d6a178b92aa2695f5d5ce8a49cfa68",
+    "staging.py": "baaaac8ea16b2f40d188a565da69e0b2e0c81054d481c99ec8624bd8d56fd2ef"
+  }
+}

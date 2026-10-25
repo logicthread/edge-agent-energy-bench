@@ -1,0 +1,2100 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-18T17:11:53.438428+00:00",
+  "raw_root": "results/remote/slot-20261018-2200/unpacked",
+  "archive_sha256": "bd258758bfd8cb29e0bfcd734fc2b600d2905685eab072469cceafba67d40969",
+  "audit_scope": "Local CPU parsing and hashes; no GPU, SSH, or native-tool re-import executed.",
+  "all_checks_passed": true,
+  "bundle_files_verified": 306,
+  "checks": [
+    {
+      "check": "downloaded_archive_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "downloaded_archive_size",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "archive_crc",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:SESSION_20261018.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:artifact-manifest.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:artifact-verification.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:configs/b1-c2048-priority.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:configs/b1-c512-priority.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:configs/b1-c512-remaining.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:configs/exploratory-b16-c512.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:configs/exploratory-b4-c512.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:controller-bootstrap.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:controller-guard.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:controller-identity.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:controller.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:detached-launch.bootstrap.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:detached-launch.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/jobs/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/jobs/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/decode-counters.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/decode-workload.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/decode.ncu-rep",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/ncu-execution.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/ncu-guard.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/ncu.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/nsys-execution.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/nsys-guard.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/nsys-stats-execution.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/nsys-stats-guard.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/nsys-stats.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/nsys.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/profile.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline-summary_cuda_gpu_kern_sum.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline-summary_cuda_gpu_mem_time_sum.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline-summary_nvtx_sum.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline-workload.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline.nsys-rep",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/decode-counters.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/decode-workload.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/decode.ncu-rep",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/ncu-execution.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/ncu-guard.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/ncu.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/nsys-execution.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/nsys-guard.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/nsys-stats-execution.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/nsys-stats-guard.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/nsys-stats.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/nsys.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/profile.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline-summary_cuda_gpu_kern_sum.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline-summary_cuda_gpu_mem_time_sum.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline-summary_nvtx_sum.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline-workload.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline.nsys-rep",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/profiles.jsonl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/nsight/summary.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:diagnostics/smollm3-3b/results.jsonl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:events.jsonl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:followup-deployment.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:launcher.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:points.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:points.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:recommendations.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:results.jsonl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:run-audit.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/0230c980d95a89d3d57b0a27b914805ab9bef2d12b5fedf5eaeeb9b63ef9e884.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/0230c980d95a89d3d57b0a27b914805ab9bef2d12b5fedf5eaeeb9b63ef9e884.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/0230c980d95a89d3d57b0a27b914805ab9bef2d12b5fedf5eaeeb9b63ef9e884.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/0230c980d95a89d3d57b0a27b914805ab9bef2d12b5fedf5eaeeb9b63ef9e884.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/0230c980d95a89d3d57b0a27b914805ab9bef2d12b5fedf5eaeeb9b63ef9e884.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/0beb8b99800731e49fc363fba4952ce0623abe3d896b064439a02b1dd612a73e.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/0beb8b99800731e49fc363fba4952ce0623abe3d896b064439a02b1dd612a73e.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/0beb8b99800731e49fc363fba4952ce0623abe3d896b064439a02b1dd612a73e.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/0beb8b99800731e49fc363fba4952ce0623abe3d896b064439a02b1dd612a73e.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/0beb8b99800731e49fc363fba4952ce0623abe3d896b064439a02b1dd612a73e.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/54f41bcc8072ec07d761c664b35622e63082518417cfa28b14f25ff542611f10.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/54f41bcc8072ec07d761c664b35622e63082518417cfa28b14f25ff542611f10.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/54f41bcc8072ec07d761c664b35622e63082518417cfa28b14f25ff542611f10.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/54f41bcc8072ec07d761c664b35622e63082518417cfa28b14f25ff542611f10.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/54f41bcc8072ec07d761c664b35622e63082518417cfa28b14f25ff542611f10.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/600b95e506200a527336e15b997d6a301a6a0fe5e5f0fe1260cd1df070c4f38c.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/600b95e506200a527336e15b997d6a301a6a0fe5e5f0fe1260cd1df070c4f38c.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/600b95e506200a527336e15b997d6a301a6a0fe5e5f0fe1260cd1df070c4f38c.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/600b95e506200a527336e15b997d6a301a6a0fe5e5f0fe1260cd1df070c4f38c.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/600b95e506200a527336e15b997d6a301a6a0fe5e5f0fe1260cd1df070c4f38c.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/7f854ed7c5a04e3a1a48a78e50808a6929c3cfbfc3c6c011158a2ef020877925.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/7f854ed7c5a04e3a1a48a78e50808a6929c3cfbfc3c6c011158a2ef020877925.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/7f854ed7c5a04e3a1a48a78e50808a6929c3cfbfc3c6c011158a2ef020877925.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/7f854ed7c5a04e3a1a48a78e50808a6929c3cfbfc3c6c011158a2ef020877925.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/7f854ed7c5a04e3a1a48a78e50808a6929c3cfbfc3c6c011158a2ef020877925.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/8535229afde314b0be402e20c24eb29281232fb4fbfd91f84c5ed36f7a2d2bdd.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/8535229afde314b0be402e20c24eb29281232fb4fbfd91f84c5ed36f7a2d2bdd.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/8535229afde314b0be402e20c24eb29281232fb4fbfd91f84c5ed36f7a2d2bdd.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/8535229afde314b0be402e20c24eb29281232fb4fbfd91f84c5ed36f7a2d2bdd.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/jobs/8535229afde314b0be402e20c24eb29281232fb4fbfd91f84c5ed36f7a2d2bdd.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/points.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/points.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/recommendations.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/results.jsonl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/run.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c2048-priority/summary.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/jobs/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/points.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/points.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/recommendations.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/results.jsonl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/run.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-priority/summary.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/005c919801016cef8c74c4fe889b1df9d0b50b3e6c4484edd4697ae78487acf2.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/005c919801016cef8c74c4fe889b1df9d0b50b3e6c4484edd4697ae78487acf2.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/005c919801016cef8c74c4fe889b1df9d0b50b3e6c4484edd4697ae78487acf2.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/005c919801016cef8c74c4fe889b1df9d0b50b3e6c4484edd4697ae78487acf2.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/005c919801016cef8c74c4fe889b1df9d0b50b3e6c4484edd4697ae78487acf2.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/1329797c46fc64f0861e127239c2929d2d723d8aa396e0baad553f3aa6f7be2c.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/1329797c46fc64f0861e127239c2929d2d723d8aa396e0baad553f3aa6f7be2c.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/1329797c46fc64f0861e127239c2929d2d723d8aa396e0baad553f3aa6f7be2c.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/1329797c46fc64f0861e127239c2929d2d723d8aa396e0baad553f3aa6f7be2c.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/1329797c46fc64f0861e127239c2929d2d723d8aa396e0baad553f3aa6f7be2c.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/3e632b939faf9c434111a5d1d5ff8d3c42eb63787a60192c867c624da44fccac.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/3e632b939faf9c434111a5d1d5ff8d3c42eb63787a60192c867c624da44fccac.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/3e632b939faf9c434111a5d1d5ff8d3c42eb63787a60192c867c624da44fccac.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/3e632b939faf9c434111a5d1d5ff8d3c42eb63787a60192c867c624da44fccac.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/3e632b939faf9c434111a5d1d5ff8d3c42eb63787a60192c867c624da44fccac.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/3ee5ce769e85c4467c1ce2fe9617b8e6130470177a3f206a3e66943d6d4e4a6c.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/3ee5ce769e85c4467c1ce2fe9617b8e6130470177a3f206a3e66943d6d4e4a6c.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/3ee5ce769e85c4467c1ce2fe9617b8e6130470177a3f206a3e66943d6d4e4a6c.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/3ee5ce769e85c4467c1ce2fe9617b8e6130470177a3f206a3e66943d6d4e4a6c.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/3ee5ce769e85c4467c1ce2fe9617b8e6130470177a3f206a3e66943d6d4e4a6c.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/4886d4b3b97f9dfdd074d5ce5797cb9ef33700acaf26f2e7d20580383f495c1e.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/4886d4b3b97f9dfdd074d5ce5797cb9ef33700acaf26f2e7d20580383f495c1e.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/4886d4b3b97f9dfdd074d5ce5797cb9ef33700acaf26f2e7d20580383f495c1e.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/4886d4b3b97f9dfdd074d5ce5797cb9ef33700acaf26f2e7d20580383f495c1e.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/4886d4b3b97f9dfdd074d5ce5797cb9ef33700acaf26f2e7d20580383f495c1e.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/503b17cc3cccf9aac9fa837e4b94ae9c6d96ff65afbee5f08f33a04a7fcf1435.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/503b17cc3cccf9aac9fa837e4b94ae9c6d96ff65afbee5f08f33a04a7fcf1435.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/503b17cc3cccf9aac9fa837e4b94ae9c6d96ff65afbee5f08f33a04a7fcf1435.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/503b17cc3cccf9aac9fa837e4b94ae9c6d96ff65afbee5f08f33a04a7fcf1435.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/503b17cc3cccf9aac9fa837e4b94ae9c6d96ff65afbee5f08f33a04a7fcf1435.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/54e4e9facf5365337d6d219473708a57aa12a5da122f30895ec6ca6a3a1f1335.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/54e4e9facf5365337d6d219473708a57aa12a5da122f30895ec6ca6a3a1f1335.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/54e4e9facf5365337d6d219473708a57aa12a5da122f30895ec6ca6a3a1f1335.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/54e4e9facf5365337d6d219473708a57aa12a5da122f30895ec6ca6a3a1f1335.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/54e4e9facf5365337d6d219473708a57aa12a5da122f30895ec6ca6a3a1f1335.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/5e0b186d239316a13b17b9012cf715d5ff0019a07ef0ee17a63513df099eba0c.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/5e0b186d239316a13b17b9012cf715d5ff0019a07ef0ee17a63513df099eba0c.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/5e0b186d239316a13b17b9012cf715d5ff0019a07ef0ee17a63513df099eba0c.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/5e0b186d239316a13b17b9012cf715d5ff0019a07ef0ee17a63513df099eba0c.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/5e0b186d239316a13b17b9012cf715d5ff0019a07ef0ee17a63513df099eba0c.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/60f6fefe46368c3a84cc3e6e6e21a861165b7135ceb7e0c108b14453a5e779a8.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/60f6fefe46368c3a84cc3e6e6e21a861165b7135ceb7e0c108b14453a5e779a8.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/60f6fefe46368c3a84cc3e6e6e21a861165b7135ceb7e0c108b14453a5e779a8.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/60f6fefe46368c3a84cc3e6e6e21a861165b7135ceb7e0c108b14453a5e779a8.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/60f6fefe46368c3a84cc3e6e6e21a861165b7135ceb7e0c108b14453a5e779a8.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/670d5a7a5e4c3c22b9be723e2a0b9da5bc791ae661f7558e2f3a237ed1398133.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/670d5a7a5e4c3c22b9be723e2a0b9da5bc791ae661f7558e2f3a237ed1398133.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/670d5a7a5e4c3c22b9be723e2a0b9da5bc791ae661f7558e2f3a237ed1398133.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/670d5a7a5e4c3c22b9be723e2a0b9da5bc791ae661f7558e2f3a237ed1398133.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/670d5a7a5e4c3c22b9be723e2a0b9da5bc791ae661f7558e2f3a237ed1398133.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/68819b6750d35190269af90e372b4cbbdfec5eaffa4f27f52d8e762c5fede8fc.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/68819b6750d35190269af90e372b4cbbdfec5eaffa4f27f52d8e762c5fede8fc.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/68819b6750d35190269af90e372b4cbbdfec5eaffa4f27f52d8e762c5fede8fc.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/68819b6750d35190269af90e372b4cbbdfec5eaffa4f27f52d8e762c5fede8fc.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/68819b6750d35190269af90e372b4cbbdfec5eaffa4f27f52d8e762c5fede8fc.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/717acc5b281ca5d6f26ea9a9f0704eb7201ac115cb3a0db76af49e5253aba42e.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/717acc5b281ca5d6f26ea9a9f0704eb7201ac115cb3a0db76af49e5253aba42e.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/717acc5b281ca5d6f26ea9a9f0704eb7201ac115cb3a0db76af49e5253aba42e.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/717acc5b281ca5d6f26ea9a9f0704eb7201ac115cb3a0db76af49e5253aba42e.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/717acc5b281ca5d6f26ea9a9f0704eb7201ac115cb3a0db76af49e5253aba42e.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/74856c39b3170682120514c3bc37cdccf35b0873915ae1669e985c7f62d9302a.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/74856c39b3170682120514c3bc37cdccf35b0873915ae1669e985c7f62d9302a.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/74856c39b3170682120514c3bc37cdccf35b0873915ae1669e985c7f62d9302a.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/74856c39b3170682120514c3bc37cdccf35b0873915ae1669e985c7f62d9302a.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/74856c39b3170682120514c3bc37cdccf35b0873915ae1669e985c7f62d9302a.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/75a208117bab9a8d075c48c2481bbdbb730960663a9c41c6dc272d76e98be645.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/75a208117bab9a8d075c48c2481bbdbb730960663a9c41c6dc272d76e98be645.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/75a208117bab9a8d075c48c2481bbdbb730960663a9c41c6dc272d76e98be645.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/75a208117bab9a8d075c48c2481bbdbb730960663a9c41c6dc272d76e98be645.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/75a208117bab9a8d075c48c2481bbdbb730960663a9c41c6dc272d76e98be645.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/8adb23ad538528faada8cb95663f609b841fd93fe3230412bf952375cdea77c9.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/8adb23ad538528faada8cb95663f609b841fd93fe3230412bf952375cdea77c9.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/8adb23ad538528faada8cb95663f609b841fd93fe3230412bf952375cdea77c9.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/8adb23ad538528faada8cb95663f609b841fd93fe3230412bf952375cdea77c9.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/8adb23ad538528faada8cb95663f609b841fd93fe3230412bf952375cdea77c9.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ad744b01cbd36687523d6d55561ee7d26bda77ab2f2cbed7d7d939fb87c7032d.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ad744b01cbd36687523d6d55561ee7d26bda77ab2f2cbed7d7d939fb87c7032d.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ad744b01cbd36687523d6d55561ee7d26bda77ab2f2cbed7d7d939fb87c7032d.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ad744b01cbd36687523d6d55561ee7d26bda77ab2f2cbed7d7d939fb87c7032d.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ad744b01cbd36687523d6d55561ee7d26bda77ab2f2cbed7d7d939fb87c7032d.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/d5e545dc4952e6e7ac75edca81ee1c8d424c0b27085930caa38474124d3aa7eb.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/d5e545dc4952e6e7ac75edca81ee1c8d424c0b27085930caa38474124d3aa7eb.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/d5e545dc4952e6e7ac75edca81ee1c8d424c0b27085930caa38474124d3aa7eb.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/d5e545dc4952e6e7ac75edca81ee1c8d424c0b27085930caa38474124d3aa7eb.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/d5e545dc4952e6e7ac75edca81ee1c8d424c0b27085930caa38474124d3aa7eb.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ec8848319e3761978623953458d4170566f003eb04dea15c9f3d7e55211d41e4.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ec8848319e3761978623953458d4170566f003eb04dea15c9f3d7e55211d41e4.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ec8848319e3761978623953458d4170566f003eb04dea15c9f3d7e55211d41e4.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ec8848319e3761978623953458d4170566f003eb04dea15c9f3d7e55211d41e4.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ec8848319e3761978623953458d4170566f003eb04dea15c9f3d7e55211d41e4.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ef6d8c26826e5952f406ce59b97a95dc295529832ab8d3b0ea1cec2418d811c0.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ef6d8c26826e5952f406ce59b97a95dc295529832ab8d3b0ea1cec2418d811c0.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ef6d8c26826e5952f406ce59b97a95dc295529832ab8d3b0ea1cec2418d811c0.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ef6d8c26826e5952f406ce59b97a95dc295529832ab8d3b0ea1cec2418d811c0.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/ef6d8c26826e5952f406ce59b97a95dc295529832ab8d3b0ea1cec2418d811c0.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/fd453c8c871bf3a1f827fe43e4e97504988634a5f9b8db47690b0a83307d771b.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/fd453c8c871bf3a1f827fe43e4e97504988634a5f9b8db47690b0a83307d771b.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/fd453c8c871bf3a1f827fe43e4e97504988634a5f9b8db47690b0a83307d771b.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/fd453c8c871bf3a1f827fe43e4e97504988634a5f9b8db47690b0a83307d771b.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/jobs/fd453c8c871bf3a1f827fe43e4e97504988634a5f9b8db47690b0a83307d771b.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/points.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/points.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/recommendations.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/results.jsonl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/run.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/b1-c512-remaining/summary.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/90af4cc4c0a2f399e04788f382d06ca484ae3d40cceb07cd86bd0ca29efa0421.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/90af4cc4c0a2f399e04788f382d06ca484ae3d40cceb07cd86bd0ca29efa0421.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/90af4cc4c0a2f399e04788f382d06ca484ae3d40cceb07cd86bd0ca29efa0421.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/90af4cc4c0a2f399e04788f382d06ca484ae3d40cceb07cd86bd0ca29efa0421.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/90af4cc4c0a2f399e04788f382d06ca484ae3d40cceb07cd86bd0ca29efa0421.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/aaab03e4f94ede227084230fe8f20619d2eebe32a8dc396cce358f23ae3e13d1.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/aaab03e4f94ede227084230fe8f20619d2eebe32a8dc396cce358f23ae3e13d1.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/aaab03e4f94ede227084230fe8f20619d2eebe32a8dc396cce358f23ae3e13d1.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/aaab03e4f94ede227084230fe8f20619d2eebe32a8dc396cce358f23ae3e13d1.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/aaab03e4f94ede227084230fe8f20619d2eebe32a8dc396cce358f23ae3e13d1.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/c9bfc8a3f8a6cf7349010e6efb2980cebda2a4d18908847855a88276a19fb94b.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/c9bfc8a3f8a6cf7349010e6efb2980cebda2a4d18908847855a88276a19fb94b.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/c9bfc8a3f8a6cf7349010e6efb2980cebda2a4d18908847855a88276a19fb94b.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/c9bfc8a3f8a6cf7349010e6efb2980cebda2a4d18908847855a88276a19fb94b.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/c9bfc8a3f8a6cf7349010e6efb2980cebda2a4d18908847855a88276a19fb94b.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/e835927450d647e17561473503db35d67b22e8ca5326ba1bd3b3450f4d5c7fac.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/e835927450d647e17561473503db35d67b22e8ca5326ba1bd3b3450f4d5c7fac.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/e835927450d647e17561473503db35d67b22e8ca5326ba1bd3b3450f4d5c7fac.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/e835927450d647e17561473503db35d67b22e8ca5326ba1bd3b3450f4d5c7fac.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/jobs/e835927450d647e17561473503db35d67b22e8ca5326ba1bd3b3450f4d5c7fac.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/points.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/points.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/recommendations.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/results.jsonl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/run.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b16-c512/summary.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/33d68601de7e3c39a2190f12648e74293c282a55e4505f8f8fee675a8f2a5216.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/33d68601de7e3c39a2190f12648e74293c282a55e4505f8f8fee675a8f2a5216.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/33d68601de7e3c39a2190f12648e74293c282a55e4505f8f8fee675a8f2a5216.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/33d68601de7e3c39a2190f12648e74293c282a55e4505f8f8fee675a8f2a5216.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/33d68601de7e3c39a2190f12648e74293c282a55e4505f8f8fee675a8f2a5216.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/8cfffc72cb697387e8147ec00fc93ec0d086fa4b893e6cac08ecfbfe2030a812.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/8cfffc72cb697387e8147ec00fc93ec0d086fa4b893e6cac08ecfbfe2030a812.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/8cfffc72cb697387e8147ec00fc93ec0d086fa4b893e6cac08ecfbfe2030a812.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/8cfffc72cb697387e8147ec00fc93ec0d086fa4b893e6cac08ecfbfe2030a812.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/8cfffc72cb697387e8147ec00fc93ec0d086fa4b893e6cac08ecfbfe2030a812.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/c683ed6fb03d14e2d5a11456068e6c73a3afcfafa1cc9c18f56753c79f61aaf1.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/c683ed6fb03d14e2d5a11456068e6c73a3afcfafa1cc9c18f56753c79f61aaf1.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/c683ed6fb03d14e2d5a11456068e6c73a3afcfafa1cc9c18f56753c79f61aaf1.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/c683ed6fb03d14e2d5a11456068e6c73a3afcfafa1cc9c18f56753c79f61aaf1.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/c683ed6fb03d14e2d5a11456068e6c73a3afcfafa1cc9c18f56753c79f61aaf1.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/d9444cda96a58597a1a342f860df1b9b5e97a82fcb96891794cfcbcca107a983.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/d9444cda96a58597a1a342f860df1b9b5e97a82fcb96891794cfcbcca107a983.log",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/d9444cda96a58597a1a342f860df1b9b5e97a82fcb96891794cfcbcca107a983.result.checkpoint.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/d9444cda96a58597a1a342f860df1b9b5e97a82fcb96891794cfcbcca107a983.result.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/jobs/d9444cda96a58597a1a342f860df1b9b5e97a82fcb96891794cfcbcca107a983.result.ppl.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/points.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/points.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/recommendations.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/results.jsonl",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/run.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:runs/exploratory-b4-c512/summary.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:status.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:summary.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bundle_file:watchdog.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:copied_production_row",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:copied_job_bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:job_spec_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:source_package_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:profiling_source_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:guardian_source_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:workload_source_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:configuration_id",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:isolated_production",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:diagnostics_excluded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:same_warmup",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:nsys_success",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:nsys_guard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:ncu_success",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:ncu_guard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:nsys_stats_success",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:nsys_stats_guard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:app_range_method",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:systems_capture_method",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:decode-workload.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:timeline-workload.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:native_ncu_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:counter_csv_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:one_range_and_units",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:counter_values",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "bf16:production_repeats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:copied_production_row",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:copied_job_bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:job_spec_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:source_package_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:profiling_source_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:guardian_source_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:workload_source_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:configuration_id",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:isolated_production",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:diagnostics_excluded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:same_warmup",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:nsys_success",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:nsys_guard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:ncu_success",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:ncu_guard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:nsys_stats_success",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:nsys_stats_guard",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:app_range_method",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:systems_capture_method",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:decode-workload.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:timeline-workload.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:native_ncu_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:counter_csv_sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:one_range_and_units",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:counter_values",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nf4:production_repeats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "exactly_bf16_nf4",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "source_package_sha256": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe",
+  "summaries": [
+    {
+      "recipe": "bf16",
+      "task_id": "13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332",
+      "configuration_id": "b279a160d1e675038182b26c4ac0ed83e5e70244224953a691a5e0c17799bfe6",
+      "dram_read_bytes_per_profiled_decode_token": 6182018304.0,
+      "dram_write_bytes_per_profiled_decode_token": 39911680.0,
+      "dram_bytes_per_profiled_decode_token": 6221929984.0,
+      "ncu_range_span_ms_diagnostic_only": 139.621216,
+      "nsys_kernel_instances_full_request": 90084,
+      "nsys_kernel_gpu_sum_ms_full_request": 485.464064,
+      "nsys_unique_kernel_symbols": 37,
+      "nsys_prefill_nvtx_wall_ms": 22.732736,
+      "nsys_decode_nvtx_wall_ms": 658.032517,
+      "nsys_memory_operation_instances": 64,
+      "nsys_memory_operation_gpu_sum_ms": 0.023904,
+      "unprofiled_decode_j_per_token": 1.9219999999990538,
+      "unprofiled_decode_mean_ms_per_request": 505.7599374093116,
+      "unprofiled_decode_median_ms_per_request": 505.0497055053711,
+      "unprofiled_decode_aggregate_average_watts": 239.41398090996972,
+      "unprofiled_request_median_ms": 526.3410229235888,
+      "unprofiled_request_mean_j": 123.25610000006854,
+      "unprofiled_total_request_j_per_output_token": 1.925876562501071,
+      "unprofiled_decode_energy_cv_percent": 7.875671592625376,
+      "unprofiled_prefill_energy_valid_repeats": 1,
+      "unprofiled_decode_energy_valid_repeats": 10,
+      "idle_watts": 56.299019451667874,
+      "idle_estimate_j_per_decode_token": 0.4519648976838279,
+      "temperature_min_c": 33,
+      "temperature_max_c": 37,
+      "resident_weight_and_quant_metadata_bytes": 6150197248,
+      "effective_bits_per_weight": 16.0,
+      "ppl": 9.782654867121945,
+      "arc_acc_norm": 0.796875,
+      "native_ncu_sha256": "9e65ba7b7036e03a7ff228c2ff29a05c81da7c72b15148a834dfb6bda4a573ab",
+      "native_systems_sha256": "3cd1b04b19734c665357171ca25b14816721d1375bac43a1369e2fa7ac6c60b8"
+    },
+    {
+      "recipe": "nf4",
+      "task_id": "ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a",
+      "configuration_id": "f508b0aee58163c8e37934ce8a3ae20ba31d6c53ba37ff529198773700e7afad",
+      "dram_read_bytes_per_profiled_decode_token": 2020498688.0,
+      "dram_write_bytes_per_profiled_decode_token": 75619584.0,
+      "dram_bytes_per_profiled_decode_token": 2096118272.0,
+      "ncu_range_span_ms_diagnostic_only": 152.675232,
+      "nsys_kernel_instances_full_request": 122592,
+      "nsys_kernel_gpu_sum_ms_full_request": 362.856046,
+      "nsys_unique_kernel_symbols": 40,
+      "nsys_prefill_nvtx_wall_ms": 28.712591,
+      "nsys_decode_nvtx_wall_ms": 1167.735002,
+      "nsys_memory_operation_instances": 64,
+      "nsys_memory_operation_gpu_sum_ms": 0.02944,
+      "unprofiled_decode_j_per_token": 1.7231063492063965,
+      "unprofiled_decode_mean_ms_per_request": 866.2510781083256,
+      "unprofiled_decode_median_ms_per_request": 861.9643619749695,
+      "unprofiled_decode_aggregate_average_watts": 125.31666943152477,
+      "unprofiled_request_median_ms": 888.9188955072314,
+      "unprofiled_request_mean_j": 112.3012000001967,
+      "unprofiled_total_request_j_per_output_token": 1.7547062500030735,
+      "unprofiled_decode_energy_cv_percent": 6.587004579010783,
+      "unprofiled_prefill_energy_valid_repeats": 3,
+      "unprofiled_decode_energy_valid_repeats": 10,
+      "idle_watts": 58.592221540206666,
+      "idle_estimate_j_per_decode_token": 0.8056440488566012,
+      "temperature_min_c": 41,
+      "temperature_max_c": 43,
+      "resident_weight_and_quant_metadata_bytes": 1976679664,
+      "effective_bits_per_weight": 5.142416307750915,
+      "ppl": 10.425392792689534,
+      "arc_acc_norm": 0.71875,
+      "native_ncu_sha256": "5a28538e721d832cf6155474b9fb4571fa72c2809f77ac74b1f53a1da75762f0",
+      "native_systems_sha256": "5a66347e7a32b848ccd294d2dd2183cabdc7c9e55e74264ada366bd256637ee7"
+    }
+  ],
+  "nf4_change_percent_vs_bf16": {
+    "dram_read_bytes_per_profiled_decode_token": -67.3165204526706,
+    "dram_write_bytes_per_profiled_decode_token": 89.46730380680543,
+    "dram_bytes_per_profiled_decode_token": -66.31080263856597,
+    "ncu_range_span_ms_diagnostic_only": 9.349593402767663,
+    "nsys_kernel_instances_full_request": 36.08631943519383,
+    "nsys_kernel_gpu_sum_ms_full_request": -25.255838092271233,
+    "nsys_unique_kernel_symbols": 8.108108108108114,
+    "nsys_prefill_nvtx_wall_ms": 26.305038689579654,
+    "nsys_decode_nvtx_wall_ms": 77.4585558968661,
+    "nsys_memory_operation_instances": 0.0,
+    "nsys_memory_operation_gpu_sum_ms": 23.15930388219545,
+    "unprofiled_decode_j_per_token": -10.348264869550217,
+    "unprofiled_decode_mean_ms_per_request": 71.27712458712769,
+    "unprofiled_decode_median_ms_per_request": 70.66921385736808,
+    "unprofiled_decode_aggregate_average_watts": -47.6569125348409,
+    "unprofiled_request_median_ms": 68.88649312753256,
+    "unprofiled_request_mean_j": -8.887917109064581,
+    "unprofiled_total_request_j_per_output_token": -8.887917109064581,
+    "unprofiled_decode_energy_cv_percent": -16.362630138377988,
+    "unprofiled_prefill_energy_valid_repeats": 200.0,
+    "unprofiled_decode_energy_valid_repeats": 0.0,
+    "idle_watts": 4.073254047537156,
+    "idle_estimate_j_per_decode_token": 78.25367699687811,
+    "temperature_min_c": 24.242424242424242,
+    "temperature_max_c": 16.216216216216207,
+    "resident_weight_and_quant_metadata_bytes": -67.85989807655677,
+    "effective_bits_per_weight": -67.85989807655677,
+    "ppl": 6.570178896198575,
+    "arc_acc_norm": -9.80392156862745
+  },
+  "commands": [
+    {
+      "recipe": "bf16",
+      "tool": "nsys",
+      "command": [
+        "/usr/local/bin/nsys",
+        "profile",
+        "--trace=cuda,nvtx",
+        "--sample=none",
+        "--cpuctxsw=none",
+        "--capture-range=cudaProfilerApi",
+        "--capture-range-end=stop",
+        "--force-overwrite=true",
+        "--output",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline",
+        "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+        "scripts/nsight_workload.py",
+        "--spec",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/jobs/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332.json",
+        "--phase=all",
+        "--output",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline-workload.json"
+      ],
+      "started_epoch": 1792342885.3377368,
+      "finished_epoch": 1792342892.9807556
+    },
+    {
+      "recipe": "bf16",
+      "tool": "ncu",
+      "command": [
+        "/opt/nvidia/nsight-compute/2026.2.1/ncu",
+        "--target-processes=application-only",
+        "--replay-mode=app-range",
+        "--nvtx",
+        "--nvtx-include=decode/",
+        "--cache-control=none",
+        "--clock-control=none",
+        "--disable-extra-suffixes",
+        "--import-sass=no",
+        "--apply-rules=no",
+        "--launch-count=1",
+        "--metrics",
+        "dram__bytes_op_read.sum,dram__bytes_op_write.sum,gpu__time_duration.sum",
+        "--page=raw",
+        "--print-units=base",
+        "--csv",
+        "--log-file",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/decode-counters.csv",
+        "--force-overwrite",
+        "--export",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/decode",
+        "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+        "scripts/nsight_workload.py",
+        "--spec",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/jobs/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332.json",
+        "--phase=decode",
+        "--output",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/decode-workload.json"
+      ],
+      "started_epoch": 1792342893.4997187,
+      "finished_epoch": 1792342948.8255816
+    },
+    {
+      "recipe": "bf16",
+      "tool": "nsys_stats",
+      "command": [
+        "/usr/local/bin/nsys",
+        "stats",
+        "--report=cuda_gpu_kern_sum,cuda_gpu_mem_time_sum,nvtx_sum",
+        "--format=csv",
+        "--output",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline-summary",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline.nsys-rep"
+      ],
+      "started_epoch": 1792342892.9809203,
+      "finished_epoch": 1792342893.4995537
+    },
+    {
+      "recipe": "nf4",
+      "tool": "nsys",
+      "command": [
+        "/usr/local/bin/nsys",
+        "profile",
+        "--trace=cuda,nvtx",
+        "--sample=none",
+        "--cpuctxsw=none",
+        "--capture-range=cudaProfilerApi",
+        "--capture-range-end=stop",
+        "--force-overwrite=true",
+        "--output",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline",
+        "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+        "scripts/nsight_workload.py",
+        "--spec",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/jobs/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a.json",
+        "--phase=all",
+        "--output",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline-workload.json"
+      ],
+      "started_epoch": 1792342948.828084,
+      "finished_epoch": 1792342961.4863048
+    },
+    {
+      "recipe": "nf4",
+      "tool": "ncu",
+      "command": [
+        "/opt/nvidia/nsight-compute/2026.2.1/ncu",
+        "--target-processes=application-only",
+        "--replay-mode=app-range",
+        "--nvtx",
+        "--nvtx-include=decode/",
+        "--cache-control=none",
+        "--clock-control=none",
+        "--disable-extra-suffixes",
+        "--import-sass=no",
+        "--apply-rules=no",
+        "--launch-count=1",
+        "--metrics",
+        "dram__bytes_op_read.sum,dram__bytes_op_write.sum,gpu__time_duration.sum",
+        "--page=raw",
+        "--print-units=base",
+        "--csv",
+        "--log-file",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/decode-counters.csv",
+        "--force-overwrite",
+        "--export",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/decode",
+        "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+        "scripts/nsight_workload.py",
+        "--spec",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/jobs/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a.json",
+        "--phase=decode",
+        "--output",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/decode-workload.json"
+      ],
+      "started_epoch": 1792342962.1036484,
+      "finished_epoch": 1792343033.3356223
+    },
+    {
+      "recipe": "nf4",
+      "tool": "nsys_stats",
+      "command": [
+        "/usr/local/bin/nsys",
+        "stats",
+        "--report=cuda_gpu_kern_sum,cuda_gpu_mem_time_sum,nvtx_sum",
+        "--format=csv",
+        "--output",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline-summary",
+        "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline.nsys-rep"
+      ],
+      "started_epoch": 1792342961.4864843,
+      "finished_epoch": 1792342962.1034768
+    }
+  ],
+  "limitations": [
+    "One NCU range per recipe; no counter repeat confidence interval.",
+    "NCU CSV warns of uncontrolled caches and unmodified clocks.",
+    "Systems summaries aggregate prefill plus 63 cached decode steps; no exported SQLite for per-phase kernel attribution.",
+    "Systems CSV-to-native correspondence is supported by bundle integrity and recorded stats command, not independently re-imported with NVIDIA tools here.",
+    "GPU-device energy is not validated against an external meter; short prefill deltas are often unresolved.",
+    "BF16 measured before NF4 at different GPU temperatures; these rows alone do not resolve order and thermal effects.",
+    "Lower DRAM traffic and additional kernels are measured; attribution of joules to DRAM, arithmetic, clocks or host gaps is an inference."
+  ]
+}

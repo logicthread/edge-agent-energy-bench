@@ -1,0 +1,45 @@
+{
+  "base_spec_path": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/falcon3-3b.json",
+  "base_spec_sha256": "aa08255b23b4a42a5d291d572001732ac7d6068bbd53a182a538ac240d101ce3",
+  "runtime": {
+    "python": "3.12.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "bitsandbytes": "0.48.1",
+    "accelerate": "1.10.1",
+    "nvidia-ml-py": "13.580.82",
+    "numpy": "2.2.6",
+    "huggingface-hub": "0.35.3"
+  },
+  "source_digest": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+  "corpus_sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83",
+  "corpus_split": "test",
+  "job": {
+    "budget_seconds": 300,
+    "id": "falcon3-3b-heldout-uniform-nf4",
+    "max_vram_gib": 12,
+    "model": "falcon3-3b",
+    "policy_origins": [
+      "fresh-control-nf4"
+    ],
+    "quality": {
+      "arc_limit": 128,
+      "batch_size": 1,
+      "max_tokens": 32768,
+      "stride": 256
+    },
+    "recipe": {
+      "id": "nf4",
+      "keep_modules": [],
+      "policy_id": "uniform-nf4"
+    },
+    "repeats": 10,
+    "stage": "heldout",
+    "warmup_requests": 2,
+    "workload": {
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64
+    }
+  }
+}

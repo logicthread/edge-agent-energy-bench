@@ -1,0 +1,160 @@
+{
+  "mode": "execute",
+  "config": {
+    "description": "Extension using same predeclared mixed search and cached proposal models after completed pilots; independent fresh ranking per checkpoint.",
+    "slot_start": "2026-10-24T18:00:00+05:30",
+    "allocation_end": "2026-10-24T20:00:00+05:30",
+    "gpu_stop": "2026-10-24T19:55:00+05:30",
+    "max_vram_gib": 12,
+    "device_index": 0,
+    "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+    "library_root": "/data/cs3406/team05/quant-frontier/campaign-code/mixed-precision/src",
+    "python_executable": "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "output_root": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension",
+    "models": [
+      {
+        "id": "gemma3-1b",
+        "num_blocks": 26,
+        "block_prefix": "model.layers",
+        "inventory_verified": true
+      },
+      {
+        "id": "gemma3-1b-qat",
+        "num_blocks": 26,
+        "block_prefix": "model.layers",
+        "inventory_verified": true
+      },
+      {
+        "id": "qwen3-4b",
+        "num_blocks": 36,
+        "block_prefix": "model.layers",
+        "inventory_verified": true
+      },
+      {
+        "id": "phi4-mini",
+        "num_blocks": 32,
+        "block_prefix": "model.layers",
+        "inventory_verified": true
+      },
+      {
+        "id": "granite4-micro",
+        "num_blocks": 40,
+        "block_prefix": "model.layers",
+        "inventory_verified": true
+      }
+    ],
+    "base_specs": {
+      "granite4-micro": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/granite4-micro.json",
+      "gemma3-1b-qat": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/gemma3-1b-qat.json",
+      "gemma3-1b": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/gemma3-1b.json",
+      "phi4-mini": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/phi4-mini.json",
+      "qwen3-4b": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/qwen3-4b.json"
+    },
+    "calibration": {
+      "path": "/data/cs3406/team05/quant-frontier/artifacts/mixed-precision-calibration/calibration-train.txt",
+      "sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+      "split": "train"
+    },
+    "development": {
+      "path": "/data/cs3406/team05/quant-frontier/artifacts/mixed-precision-calibration/development-train.txt",
+      "sha256": "9b8a5ef4a032075e76fa2b7ff12c4960a2a2dd29137066864daf3f8978d25c18",
+      "split": "train"
+    },
+    "budgets_gib": [
+      5,
+      6,
+      8,
+      10,
+      12
+    ],
+    "keep_counts": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "expected_source": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+    "project_root": "/data/cs3406/team05/quant-frontier",
+    "source_digest": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+    "estimated_job_seconds": {
+      "calibration": 12,
+      "development": 20,
+      "heldout": 60
+    },
+    "job_timeout_seconds": {
+      "calibration": 90,
+      "development": 120,
+      "heldout": 300
+    },
+    "stage_cleanup_reserve_seconds": 30
+  },
+  "started_utc": "2026-10-24T12:53:29.297197+00:00",
+  "models": [
+    {
+      "model": "gemma3-1b",
+      "status": "complete",
+      "stages": [
+        {
+          "stage": "calibration",
+          "campaign": "gemma3-1b-calibration",
+          "complete_jobs": 28,
+          "results": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/results.jsonl",
+          "results_sha256": "e39f81c60ba01ad2d55a1c8785cb526e20bcdf3cd4d98bc17fc6c4eb43379e94"
+        },
+        {
+          "stage": "development",
+          "campaign": "gemma3-1b-development",
+          "complete_jobs": 6,
+          "results": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-development/results.jsonl",
+          "results_sha256": "52c208843e5c8b809cca8f2f667046953fe94af8d53d14b91bd49b8352bcde0b"
+        },
+        {
+          "stage": "heldout",
+          "campaign": "gemma3-1b-heldout",
+          "complete_jobs": 8,
+          "results": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-heldout/results.jsonl",
+          "results_sha256": "cc19abf8868ff632b5e56c52541d34748e312754c2bc177bd9f093c93c210f2d"
+        }
+      ]
+    },
+    {
+      "model": "gemma3-1b-qat",
+      "status": "complete",
+      "stages": [
+        {
+          "stage": "calibration",
+          "campaign": "gemma3-1b-qat-calibration",
+          "complete_jobs": 28,
+          "results": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-qat-calibration/results.jsonl",
+          "results_sha256": "98293f94b2e7e8583a423dc5d5682265ede727bd45609d3115be3dedc209915e"
+        },
+        {
+          "stage": "development",
+          "campaign": "gemma3-1b-qat-development",
+          "complete_jobs": 6,
+          "results": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-qat-development/results.jsonl",
+          "results_sha256": "227a1c7b6bcfadef373bbc957eaa9352531c3a2a4e3a1b714a79db10c148b52f"
+        },
+        {
+          "stage": "heldout",
+          "campaign": "gemma3-1b-qat-heldout",
+          "complete_jobs": 8,
+          "results": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-qat-heldout/results.jsonl",
+          "results_sha256": "6a59b135770c7e682e0f5365560d47691d60c2d0ec207e7feddec48de264ddc8"
+        }
+      ]
+    },
+    {
+      "model": "qwen3-4b",
+      "status": "failed",
+      "stages": [],
+      "reason": "ValueError: Stage incomplete: qwen3-4b-calibration; remaining models stay unstarted"
+    }
+  ],
+  "failure": "ValueError: Stage incomplete: qwen3-4b-calibration; remaining models stay unstarted",
+  "unstarted_models": [
+    "phi4-mini",
+    "granite4-micro"
+  ],
+  "finished_utc": "2026-10-24T13:07:19.361560+00:00"
+}

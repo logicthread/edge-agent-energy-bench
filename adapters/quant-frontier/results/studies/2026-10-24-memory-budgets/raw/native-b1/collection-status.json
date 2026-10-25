@@ -1,0 +1,32 @@
+{
+  "state": "verified",
+  "collected_utc": "2026-10-24T13:46:07.569999+00:00",
+  "archive_sha256": "0ab1e8dbb97c954a2f707607a65d6b3fa5e3e5debf6fef962627ee8d8e872615",
+  "archive_bytes": 11483204,
+  "verified_payload_files": 1364,
+  "unpacked": "/home/doink/pai/results/studies/2026-10-24-memory-budgets/raw/native-b1/unpacked",
+  "remote_snapshot": {
+    "epoch": 1792849562.4717422,
+    "status": {
+      "state": "done",
+      "campaign": "granite4-micro-heldout",
+      "epoch": 1792849481.5029745,
+      "failure": null
+    },
+    "sidecar": {
+      "file": "metrics.zip",
+      "bytes": 11483204,
+      "sha256": "0ab1e8dbb97c954a2f707607a65d6b3fa5e3e5debf6fef962627ee8d8e872615"
+    },
+    "guard": {
+      "cleanup_verified": true,
+      "surviving_processes": [],
+      "surviving_gpu_pids": [],
+      "finished_epoch": 1792849481.5027888,
+      "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+      "failure": null
+    },
+    "remote_session": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800"
+  },
+  "cleanup_verified": true
+}

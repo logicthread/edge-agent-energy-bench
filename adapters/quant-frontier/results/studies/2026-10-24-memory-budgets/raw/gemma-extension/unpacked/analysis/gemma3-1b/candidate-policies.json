@@ -1,0 +1,196 @@
+{
+  "model": "gemma3-1b",
+  "selection_status": "training_proposals_require_development_and_combined_memory_validation",
+  "calibration_corpus_sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+  "selection_uses_heldout_test": false,
+  "shared_TRAIN_calibration_rows": 0,
+  "calibration_energy_or_serving_performance_claimed": false,
+  "final_selection_frozen": false,
+  "baseline_BF16_task": "b3dcd7924b866fb3103970bd597e92443376396d2de365c701cecddf3c48c159",
+  "baseline_NF4_task": "cd6e25f1eecd71acb2583d981116a4cc60ebd20bb38cd633cffbbe4269d3b87d",
+  "calibration_identity": "eb28b1d4697a2c0bfc2eb45a12e790d6ad8a389a4452914ec9d8fa7e4e9b6592",
+  "inventory_decoder_blocks": 26,
+  "single_blocks_observed": 26,
+  "all_blocks_screened": true,
+  "block_cost_definition": "BF16 weight bytes minus observed NF4 packed weight+quantization metadata bytes in baseline module inventory; not runtime peak",
+  "cross_module_metadata_storage_may_be_shared": true,
+  "deployment_peak_prediction": "Not inferred from calibration high-water marks; serving and full heldout memory require actual later measurements",
+  "candidate_method": "Ranked prefixes with4/8/12/16 BF16 blocks, independently development-validated; partial screening is exploratory, not an exhaustive optimum",
+  "excluded_rows": [],
+  "candidate_policies": [
+    {
+      "policy_id": "gemma3-1b-train-prefix-4-aa3f915e5f",
+      "posthoc_deployment_budget_grid_GiB": [
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "kept_block_count": 4,
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.10",
+          "model.layers.6",
+          "model.layers.0",
+          "model.layers.16"
+        ],
+        "policy_id": "gemma3-1b-train-prefix-4-aa3f915e5f"
+      },
+      "actual_admission_cap_GiB": 12.0,
+      "predicted_weight_increment_bytes": 159287856,
+      "baseline_NF4_calibration_worker_peak_GiB": 2.896484375,
+      "baseline_memory_scope": "Calibration load+training NLL only; serving, ARC and full heldout quality are not measured by this peak",
+      "predicted_deployment_peak_GiB": null,
+      "deployment_memory_validated": false,
+      "measured_combined_policy": false,
+      "requires_training_development_validation": true,
+      "hard_admission_under_requested_budget_validated": false
+    },
+    {
+      "policy_id": "gemma3-1b-train-prefix-8-6ddb171b9f",
+      "posthoc_deployment_budget_grid_GiB": [
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "kept_block_count": 8,
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.10",
+          "model.layers.6",
+          "model.layers.0",
+          "model.layers.16",
+          "model.layers.1",
+          "model.layers.8",
+          "model.layers.3",
+          "model.layers.17"
+        ],
+        "policy_id": "gemma3-1b-train-prefix-8-6ddb171b9f"
+      },
+      "actual_admission_cap_GiB": 12.0,
+      "predicted_weight_increment_bytes": 318575712,
+      "baseline_NF4_calibration_worker_peak_GiB": 2.896484375,
+      "baseline_memory_scope": "Calibration load+training NLL only; serving, ARC and full heldout quality are not measured by this peak",
+      "predicted_deployment_peak_GiB": null,
+      "deployment_memory_validated": false,
+      "measured_combined_policy": false,
+      "requires_training_development_validation": true,
+      "hard_admission_under_requested_budget_validated": false
+    },
+    {
+      "policy_id": "gemma3-1b-train-prefix-12-933a9bdbbc",
+      "posthoc_deployment_budget_grid_GiB": [
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "kept_block_count": 12,
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.10",
+          "model.layers.6",
+          "model.layers.0",
+          "model.layers.16",
+          "model.layers.1",
+          "model.layers.8",
+          "model.layers.3",
+          "model.layers.17",
+          "model.layers.23",
+          "model.layers.5",
+          "model.layers.2",
+          "model.layers.25"
+        ],
+        "policy_id": "gemma3-1b-train-prefix-12-933a9bdbbc"
+      },
+      "actual_admission_cap_GiB": 12.0,
+      "predicted_weight_increment_bytes": 477863568,
+      "baseline_NF4_calibration_worker_peak_GiB": 2.896484375,
+      "baseline_memory_scope": "Calibration load+training NLL only; serving, ARC and full heldout quality are not measured by this peak",
+      "predicted_deployment_peak_GiB": null,
+      "deployment_memory_validated": false,
+      "measured_combined_policy": false,
+      "requires_training_development_validation": true,
+      "hard_admission_under_requested_budget_validated": false
+    },
+    {
+      "policy_id": "gemma3-1b-train-prefix-16-3a5d85387e",
+      "posthoc_deployment_budget_grid_GiB": [
+        5.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0
+      ],
+      "kept_block_count": 16,
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.10",
+          "model.layers.6",
+          "model.layers.0",
+          "model.layers.16",
+          "model.layers.1",
+          "model.layers.8",
+          "model.layers.3",
+          "model.layers.17",
+          "model.layers.23",
+          "model.layers.5",
+          "model.layers.2",
+          "model.layers.25",
+          "model.layers.22",
+          "model.layers.24",
+          "model.layers.20",
+          "model.layers.14"
+        ],
+        "policy_id": "gemma3-1b-train-prefix-16-3a5d85387e"
+      },
+      "actual_admission_cap_GiB": 12.0,
+      "predicted_weight_increment_bytes": 637151424,
+      "baseline_NF4_calibration_worker_peak_GiB": 2.896484375,
+      "baseline_memory_scope": "Calibration load+training NLL only; serving, ARC and full heldout quality are not measured by this peak",
+      "predicted_deployment_peak_GiB": null,
+      "deployment_memory_validated": false,
+      "measured_combined_policy": false,
+      "requires_training_development_validation": true,
+      "hard_admission_under_requested_budget_validated": false
+    }
+  ],
+  "input_specification_sha256": {
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-bf16/spec.json": "d630ddb067cca08535f63a29bf4b618e3544013b25c6e52c35a92475415fb45f",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-00/spec.json": "c892bcb8c5bcc0ae183dd2f93ed2d9bbd936c6456253aaa0f6ae5240e8ccac64",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-01/spec.json": "dfc5127c5e0a720628e2ec8a1144f29bac22a336b98b82c42ffd3f356088a6de",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-02/spec.json": "96e6739647f2da1f0ca991426b91c137f02741ff0ed540c4bfb9307f665d1f79",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-03/spec.json": "11beee6f695e0faae0ba33cebbfb6d08e0e2d27a6ff9fa0de4df9a821d8c6756",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-04/spec.json": "0a359408f7c87cd9615fb7fc4a91815dfe425b1cea48230a1039a662418ebed2",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-05/spec.json": "b25da29fbd2f29d082403c207b5b7551da9d28686a91dce63960222a6b91d64f",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-06/spec.json": "50d38c9cde99046f4dd5a43e7103cfb66a8ed12dc668efe2f64b0d17da4e9f08",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-07/spec.json": "11231193db200f769fae1c7344d813ff1b09c590622567f3c558f9022a54d794",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-08/spec.json": "40648af39ec0be2d481db51dcd4804d95943b06b38066e584877aaf216a9870f",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-09/spec.json": "3069ee7c9518ffeedcd59d5197d46a074a7ef535b44658a647a2728e79f5d5c3",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-10/spec.json": "7d7e24583a376fa7c955023fac7ed7c478c6edf4bfde5742287c7c0fc7a36f96",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-11/spec.json": "1cb9bb18105fa9874b6668919d55b5665a45e85dd903dc6c31fd068c536a813a",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-12/spec.json": "8f0c689e3266742af811bfd908328476ed650567f2b3d032f965c5e4cd8c3a51",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-13/spec.json": "85874ed2915f677c07a448871c62813807eaaf50dd7b60b4cecc5a48ebcdf946",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-14/spec.json": "d741915552df357a027de6faffa070ebdb3cbf9d0adf8ecb3ab3f78258d766be",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-15/spec.json": "60a21295a79992763be9cb5d6cbda18ff990fc5b4ebe51720bd3eb9e4000ce81",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-16/spec.json": "6dcb643cf05b43e71372c3e65dad57c58e7da6b32924d32c2909b8d35202ddd3",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-17/spec.json": "34bef23da34680f41495ed44f22810b1321f8acc88ec48974fd700edeca19c9b",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-18/spec.json": "399ebdcfff8ec47df8b111fd250408511facf160a3082c53e918255a1bdf0dfb",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-19/spec.json": "0073a62767c0f2fbf69cd4448ffe21572b0310bf641dba041dc4fc1074cde609",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-20/spec.json": "73abca87a924d75ed16c513fc41180c438c1148d746ff061d274b97686b07d58",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-21/spec.json": "582a28c244bce6a82ca35eed5708d8fd872c9dffa12c683e09a74636dcb22518",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-22/spec.json": "6151bf846d4cb00197d9ff56655c32a874f6301b10b0f10f859479c9671e7722",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-23/spec.json": "91ccf87eea70e8c45741474f3f8265861be2c9c5db471bb97c3d09bcd3cd441f",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-24/spec.json": "d42fe50665634e0e42a0c053fa9c880901bde55ad88ff75e95ae4a8e208344e5",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-keep-25/spec.json": "693f9f3c59c94d74fa380542ee6bb2aff900c5bbe157b58b375dc0faf3e12ede",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-nf4/spec.json": "141a84c7c628acddfb30f7f7ebcd75ea2ff77bd247247723a52e95bd0b47955c"
+  }
+}

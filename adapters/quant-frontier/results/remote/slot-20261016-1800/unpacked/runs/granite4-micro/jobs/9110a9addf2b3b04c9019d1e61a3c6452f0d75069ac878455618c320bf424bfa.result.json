@@ -1,0 +1,3883 @@
+{
+  "task_id": "9110a9addf2b3b04c9019d1e61a3c6452f0d75069ac878455618c320bf424bfa",
+  "status": "complete",
+  "configuration": {
+    "model": {
+      "id": "granite4-micro",
+      "repo": "ibm-granite/granite-4.0-micro",
+      "family": "granite4-micro",
+      "lineage": "original",
+      "group": "proposal",
+      "revision": "56111ae135df9c53a78c99028e7bc24035a9e979",
+      "weights_sha256": "084cf8d3a6b1d840c707b1e3acf48386bff5ac40d47a5c866c84e91d95fbc080",
+      "tokenizer_sha256": "1bbef4effbe6fcadfd2f9cd79210f0a68b255696d17b7f9aac7365aec7cccdef"
+    },
+    "device": {
+      "device": "cuda:0",
+      "uuid": "67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+      "name": "NVIDIA RTX PRO 5000 Blackwell",
+      "compute_capability": [
+        12,
+        0
+      ],
+      "total_bytes": 50754289664,
+      "cuda_runtime": "12.8",
+      "native_bf16": true
+    },
+    "runtime": {
+      "python": "3.12.12",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.1",
+      "bitsandbytes": "0.48.1",
+      "accelerate": "1.10.1",
+      "nvidia-ml-py": "13.580.82",
+      "numpy": "2.2.6",
+      "huggingface-hub": "0.35.3"
+    },
+    "recipe": {
+      "id": "bf16",
+      "compute_dtype": "bfloat16",
+      "weight_format": "bfloat16",
+      "nominal_bits": 16
+    },
+    "workload": {
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64
+    },
+    "quality_protocol": {
+      "max_tokens": 32768,
+      "stride": 256,
+      "arc_limit": 128,
+      "arc_primary": "acc_norm",
+      "batch_size": 1
+    },
+    "data_sha256": "6041446a11b52537916f2c2a5d380b80021e8e0005e9e539c331ca4ba2cd3b9d",
+    "cache_policy": "fresh_cache_per_request; weights_only_quantization",
+    "source_digest": "326a40288a43fc1c23ab30c455e1cfd0bb0f009ce287de91910a2b5371bbfb45",
+    "execution_mode": "concurrent_model_transfers"
+  },
+  "configuration_id": "5cdb89a4561c0bbf336c9266ee1b3e79babdab0369b42e545a1533a76599d513",
+  "energy_probe": {
+    "source": "nvmlDeviceGetTotalEnergyConsumption",
+    "domain": "gpu_device",
+    "unit": "J",
+    "counter_unit": "mJ",
+    "available": true,
+    "uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+    "validated_against_external_meter": false
+  },
+  "admission": {
+    "estimated_bytes": 8337680712,
+    "estimated_kv_bytes": 47185920,
+    "conservative": true
+  },
+  "load_seconds": 1.6795026836916804,
+  "measurements": [
+    {
+      "repeat": 0,
+      "started_server_epoch": 1792157340.3772335,
+      "finished_server_epoch": 1792157340.9602647,
+      "temperature_c": 32,
+      "ttft_s": 0.0247516050003469,
+      "decode_s": 0.5542927770875394,
+      "request_s": 0.5790443820878863,
+      "itl_s": [
+        0.010681491810828447,
+        0.008622470311820507,
+        0.008836019784212112,
+        0.008739136159420013,
+        0.00869460916146636,
+        0.008677751757204533,
+        0.008805626071989536,
+        0.008830118924379349,
+        0.008790432009845972,
+        0.008773733861744404,
+        0.008669619914144278,
+        0.008670417126268148,
+        0.009057984221726656,
+        0.008623473811894655,
+        0.008616865146905184,
+        0.008618864696472883,
+        0.008674006443470716,
+        0.008680162951350212,
+        0.0086784646846354,
+        0.008664149325340986,
+        0.008915964979678392,
+        0.008739751763641834,
+        0.008693910203874111,
+        0.008663360960781574,
+        0.008868459146469831,
+        0.008678337559103966,
+        0.008789952378720045,
+        0.008740659803152084,
+        0.008691260125488043,
+        0.008665186818689108,
+        0.008881273213773966,
+        0.008712233044207096,
+        0.008677534759044647,
+        0.008655962068587542,
+        0.008665189146995544,
+        0.008938489947468042,
+        0.00869546877220273,
+        0.008705109357833862,
+        0.008675883989781141,
+        0.008676278870552778,
+        0.008620355743914843,
+        0.008648150134831667,
+        0.008700549136847258,
+        0.008667564019560814,
+        0.008802785072475672,
+        0.008865113835781813,
+        0.008968755137175322,
+        0.00903657404705882,
+        0.008707671891897917,
+        0.008685687091201544,
+        0.008686334826052189,
+        0.008692335803061724,
+        0.008686280343681574,
+        0.008913308847695589,
+        0.008813215885311365,
+        0.008958586025983095,
+        0.008962411899119616,
+        0.00931044016033411,
+        0.009090295061469078,
+        0.008890504948794842,
+        0.008852695114910603,
+        0.008800406008958817,
+        0.008776366710662842
+      ],
+      "itl_p50_s": 0.008705109357833862,
+      "itl_p95_s": 0.009055843204259872,
+      "input_tokens": 512,
+      "output_tokens": 64,
+      "decode_tokens": 63,
+      "throughput_tok_s": 110.52693365097909,
+      "prefill_energy": {
+        "raw_j": 0.0,
+        "dynamic_j": -1.2983841939906469,
+        "valid": false,
+        "reason": "unresolved_counter"
+      },
+      "decode_energy": {
+        "raw_j": 134.17300000041723,
+        "dynamic_j": 105.09670451963707,
+        "valid": true,
+        "reason": null
+      },
+      "total_energy": {
+        "raw_j": 134.17300000041723,
+        "dynamic_j": 103.79832032564642,
+        "valid": true,
+        "reason": null
+      },
+      "generated_ids_sha256": "47b4519f66339db0b5a04f6beceb149dfc79f09a50f88a2c9c5b7c2196da00ac",
+      "timing_mode": "host_token_ready_sync",
+      "kv_or_recurrent_state_bytes": 0,
+      "forced_length_ignoring_eos": true
+    },
+    {
+      "repeat": 2,
+      "started_server_epoch": 1792157340.9624133,
+      "finished_server_epoch": 1792157341.5460303,
+      "temperature_c": 33,
+      "ttft_s": 0.02440724102780223,
+      "decode_s": 0.5553619991987944,
+      "request_s": 0.5797692402265966,
+      "itl_s": [
+        0.014249644242227077,
+        0.008948266040533781,
+        0.008916496764868498,
+        0.00875561498105526,
+        0.008757716976106167,
+        0.0086976932361722,
+        0.00875137373805046,
+        0.008698740974068642,
+        0.008681903127580881,
+        0.008799242787063122,
+        0.008832982275635004,
+        0.008831938728690147,
+        0.008722756057977676,
+        0.008671863004565239,
+        0.00894310511648655,
+        0.008680901024490595,
+        0.008671224117279053,
+        0.008771510794758797,
+        0.00873548025265336,
+        0.008611898869276047,
+        0.008861327078193426,
+        0.00873161107301712,
+        0.00888473866507411,
+        0.008612537290900946,
+        0.008620707783848047,
+        0.008650942239910364,
+        0.00870882486924529,
+        0.008653811179101467,
+        0.00866737263277173,
+        0.008884700946509838,
+        0.008709401357918978,
+        0.008861539885401726,
+        0.008613767102360725,
+        0.008648223709315062,
+        0.008681570179760456,
+        0.008619734086096287,
+        0.008625274989753962,
+        0.008919336833059788,
+        0.008654729928821325,
+        0.008663489017635584,
+        0.008666957262903452,
+        0.00871528685092926,
+        0.008741260040551424,
+        0.008944369852542877,
+        0.008657264057546854,
+        0.008796237874776125,
+        0.008613558951765299,
+        0.008621518034487963,
+        0.0088952099904418,
+        0.008729074150323868,
+        0.008613835088908672,
+        0.008626740891486406,
+        0.00869042007252574,
+        0.008677254896610975,
+        0.008833847939968109,
+        0.00870256032794714,
+        0.008661767933517694,
+        0.008670445997267962,
+        0.00864875502884388,
+        0.008651707787066698,
+        0.008891554083675146,
+        0.008635399863123894,
+        0.008655491285026073
+      ],
+      "itl_p50_s": 0.0086976932361722,
+      "itl_p95_s": 0.008940728288143874,
+      "input_tokens": 512,
+      "output_tokens": 64,
+      "decode_tokens": 63,
+      "throughput_tok_s": 110.388747038367,
+      "prefill_energy": {
+        "raw_j": 0.0,
+        "dynamic_j": -1.280320042638621,
+        "valid": false,
+        "reason": "unresolved_counter"
+      },
+      "decode_energy": {
+        "raw_j": 117.1169999986887,
+        "dynamic_j": 87.98461679797687,
+        "valid": true,
+        "reason": null
+      },
+      "total_energy": {
+        "raw_j": 117.1169999986887,
+        "dynamic_j": 86.70429675533825,
+        "valid": true,
+        "reason": null
+      },
+      "generated_ids_sha256": "b5f27c70861d525f3a38132498bb968c37c6873da0c663fb5b1b95d475d4b26a",
+      "timing_mode": "host_token_ready_sync",
+      "kv_or_recurrent_state_bytes": 0,
+      "forced_length_ignoring_eos": true
+    },
+    {
+      "repeat": 1,
+      "started_server_epoch": 1792157341.5467064,
+      "finished_server_epoch": 1792157342.123634,
+      "temperature_c": 34,
+      "ttft_s": 0.024316962342709303,
+      "decode_s": 0.5488972989842296,
+      "request_s": 0.5732142613269389,
+      "itl_s": [
+        0.010724147781729698,
+        0.008662489242851734,
+        0.008658099919557571,
+        0.008620023727416992,
+        0.008654837030917406,
+        0.008729111403226852,
+        0.008665414992719889,
+        0.008699176833033562,
+        0.008613323792815208,
+        0.00866415724158287,
+        0.008747248910367489,
+        0.008676627185195684,
+        0.008781175594776869,
+        0.008661431260406971,
+        0.00866730185225606,
+        0.008656315971165895,
+        0.008667773101478815,
+        0.008741273079067469,
+        0.008611801080405712,
+        0.008617976680397987,
+        0.008628365118056536,
+        0.008657772094011307,
+        0.008642897941172123,
+        0.008664219174534082,
+        0.008633654098957777,
+        0.008629977703094482,
+        0.008669720962643623,
+        0.00877714203670621,
+        0.008666021283715963,
+        0.008752394933253527,
+        0.008669242728501558,
+        0.00867424113675952,
+        0.008615834172815084,
+        0.008653952740132809,
+        0.008644795045256615,
+        0.00865269498899579,
+        0.008665223140269518,
+        0.008649460971355438,
+        0.008706299122422934,
+        0.008694679010659456,
+        0.008795193862169981,
+        0.008617721032351255,
+        0.008607873693108559,
+        0.00862141139805317,
+        0.008702974766492844,
+        0.008660453837364912,
+        0.008910538163036108,
+        0.00865703308954835,
+        0.008676306810230017,
+        0.008647872135043144,
+        0.008673201780766249,
+        0.008696822449564934,
+        0.008722503669559956,
+        0.00867116404697299,
+        0.008885027840733528,
+        0.008674305398017168,
+        0.008617206942290068,
+        0.008826175704598427,
+        0.008664431050419807,
+        0.008723202161490917,
+        0.00865462189540267,
+        0.008650857023894787,
+        0.00866201613098383
+      ],
+      "itl_p50_s": 0.008664431050419807,
+      "itl_p95_s": 0.008823077520355582,
+      "input_tokens": 512,
+      "output_tokens": 64,
+      "decode_tokens": 63,
+      "throughput_tok_s": 111.65109509286427,
+      "prefill_energy": {
+        "raw_j": 20.786000000312924,
+        "dynamic_j": 19.51041566745059,
+        "valid": true,
+        "reason": null
+      },
+      "decode_energy": {
+        "raw_j": 121.23600000143051,
+        "dynamic_j": 92.4427327722834,
+        "valid": true,
+        "reason": null
+      },
+      "total_energy": {
+        "raw_j": 142.02200000174344,
+        "dynamic_j": 111.953148439734,
+        "valid": true,
+        "reason": null
+      },
+      "generated_ids_sha256": "8426a0a8df7b1c1e8a1be082fad577d6d4874671e8041e6755de3fcc9860f9ec",
+      "timing_mode": "host_token_ready_sync",
+      "kv_or_recurrent_state_bytes": 0,
+      "forced_length_ignoring_eos": true
+    }
+  ],
+  "idle_watts": 52.45656570442401,
+  "amplified_prefill": {
+    "requests": 80,
+    "input_tokens": 40960,
+    "duration_s": 2.0176134929060936,
+    "energy": {
+      "raw_j": 597.804999999702,
+      "dynamic_j": 491.9679252429411,
+      "valid": true,
+      "reason": null
+    },
+    "method": "repeated_independent_prefill_in_one_counter_window"
+  },
+  "quality": {
+    "ppl": {
+      "nll_sum": 81340.78674316406,
+      "scored_tokens": 32767,
+      "nll": 2.482399571006319,
+      "ppl": 11.969952735787468,
+      "blocks": [
+        {
+          "begin": 0,
+          "end": 512,
+          "first_target": 1,
+          "nll_sum": 1255.430908203125,
+          "tokens": 511
+        },
+        {
+          "begin": 256,
+          "end": 768,
+          "first_target": 512,
+          "nll_sum": 764.0540161132812,
+          "tokens": 256
+        },
+        {
+          "begin": 512,
+          "end": 1024,
+          "first_target": 768,
+          "nll_sum": 637.0670166015625,
+          "tokens": 256
+        },
+        {
+          "begin": 768,
+          "end": 1280,
+          "first_target": 1024,
+          "nll_sum": 683.1141357421875,
+          "tokens": 256
+        },
+        {
+          "begin": 1024,
+          "end": 1536,
+          "first_target": 1280,
+          "nll_sum": 576.110107421875,
+          "tokens": 256
+        },
+        {
+          "begin": 1280,
+          "end": 1792,
+          "first_target": 1536,
+          "nll_sum": 704.2479248046875,
+          "tokens": 256
+        },
+        {
+          "begin": 1536,
+          "end": 2048,
+          "first_target": 1792,
+          "nll_sum": 613.203125,
+          "tokens": 256
+        },
+        {
+          "begin": 1792,
+          "end": 2304,
+          "first_target": 2048,
+          "nll_sum": 636.4505615234375,
+          "tokens": 256
+        },
+        {
+          "begin": 2048,
+          "end": 2560,
+          "first_target": 2304,
+          "nll_sum": 647.6295166015625,
+          "tokens": 256
+        },
+        {
+          "begin": 2304,
+          "end": 2816,
+          "first_target": 2560,
+          "nll_sum": 742.751220703125,
+          "tokens": 256
+        },
+        {
+          "begin": 2560,
+          "end": 3072,
+          "first_target": 2816,
+          "nll_sum": 625.5814208984375,
+          "tokens": 256
+        },
+        {
+          "begin": 2816,
+          "end": 3328,
+          "first_target": 3072,
+          "nll_sum": 764.2763061523438,
+          "tokens": 256
+        },
+        {
+          "begin": 3072,
+          "end": 3584,
+          "first_target": 3328,
+          "nll_sum": 723.11181640625,
+          "tokens": 256
+        },
+        {
+          "begin": 3328,
+          "end": 3840,
+          "first_target": 3584,
+          "nll_sum": 654.56396484375,
+          "tokens": 256
+        },
+        {
+          "begin": 3584,
+          "end": 4096,
+          "first_target": 3840,
+          "nll_sum": 676.5170288085938,
+          "tokens": 256
+        },
+        {
+          "begin": 3840,
+          "end": 4352,
+          "first_target": 4096,
+          "nll_sum": 740.3178100585938,
+          "tokens": 256
+        },
+        {
+          "begin": 4096,
+          "end": 4608,
+          "first_target": 4352,
+          "nll_sum": 735.88525390625,
+          "tokens": 256
+        },
+        {
+          "begin": 4352,
+          "end": 4864,
+          "first_target": 4608,
+          "nll_sum": 729.2171630859375,
+          "tokens": 256
+        },
+        {
+          "begin": 4608,
+          "end": 5120,
+          "first_target": 4864,
+          "nll_sum": 704.4774780273438,
+          "tokens": 256
+        },
+        {
+          "begin": 4864,
+          "end": 5376,
+          "first_target": 5120,
+          "nll_sum": 586.2723388671875,
+          "tokens": 256
+        },
+        {
+          "begin": 5120,
+          "end": 5632,
+          "first_target": 5376,
+          "nll_sum": 647.2899169921875,
+          "tokens": 256
+        },
+        {
+          "begin": 5376,
+          "end": 5888,
+          "first_target": 5632,
+          "nll_sum": 721.6503295898438,
+          "tokens": 256
+        },
+        {
+          "begin": 5632,
+          "end": 6144,
+          "first_target": 5888,
+          "nll_sum": 692.2568359375,
+          "tokens": 256
+        },
+        {
+          "begin": 5888,
+          "end": 6400,
+          "first_target": 6144,
+          "nll_sum": 668.7711791992188,
+          "tokens": 256
+        },
+        {
+          "begin": 6144,
+          "end": 6656,
+          "first_target": 6400,
+          "nll_sum": 818.7142333984375,
+          "tokens": 256
+        },
+        {
+          "begin": 6400,
+          "end": 6912,
+          "first_target": 6656,
+          "nll_sum": 597.1810913085938,
+          "tokens": 256
+        },
+        {
+          "begin": 6656,
+          "end": 7168,
+          "first_target": 6912,
+          "nll_sum": 500.040283203125,
+          "tokens": 256
+        },
+        {
+          "begin": 6912,
+          "end": 7424,
+          "first_target": 7168,
+          "nll_sum": 657.3278198242188,
+          "tokens": 256
+        },
+        {
+          "begin": 7168,
+          "end": 7680,
+          "first_target": 7424,
+          "nll_sum": 592.35888671875,
+          "tokens": 256
+        },
+        {
+          "begin": 7424,
+          "end": 7936,
+          "first_target": 7680,
+          "nll_sum": 613.6046142578125,
+          "tokens": 256
+        },
+        {
+          "begin": 7680,
+          "end": 8192,
+          "first_target": 7936,
+          "nll_sum": 600.2823486328125,
+          "tokens": 256
+        },
+        {
+          "begin": 7936,
+          "end": 8448,
+          "first_target": 8192,
+          "nll_sum": 421.67449951171875,
+          "tokens": 256
+        },
+        {
+          "begin": 8192,
+          "end": 8704,
+          "first_target": 8448,
+          "nll_sum": 648.5047607421875,
+          "tokens": 256
+        },
+        {
+          "begin": 8448,
+          "end": 8960,
+          "first_target": 8704,
+          "nll_sum": 697.3707275390625,
+          "tokens": 256
+        },
+        {
+          "begin": 8704,
+          "end": 9216,
+          "first_target": 8960,
+          "nll_sum": 824.8768920898438,
+          "tokens": 256
+        },
+        {
+          "begin": 8960,
+          "end": 9472,
+          "first_target": 9216,
+          "nll_sum": 567.8920288085938,
+          "tokens": 256
+        },
+        {
+          "begin": 9216,
+          "end": 9728,
+          "first_target": 9472,
+          "nll_sum": 600.391845703125,
+          "tokens": 256
+        },
+        {
+          "begin": 9472,
+          "end": 9984,
+          "first_target": 9728,
+          "nll_sum": 584.889404296875,
+          "tokens": 256
+        },
+        {
+          "begin": 9728,
+          "end": 10240,
+          "first_target": 9984,
+          "nll_sum": 549.4271240234375,
+          "tokens": 256
+        },
+        {
+          "begin": 9984,
+          "end": 10496,
+          "first_target": 10240,
+          "nll_sum": 475.0985107421875,
+          "tokens": 256
+        },
+        {
+          "begin": 10240,
+          "end": 10752,
+          "first_target": 10496,
+          "nll_sum": 660.334716796875,
+          "tokens": 256
+        },
+        {
+          "begin": 10496,
+          "end": 11008,
+          "first_target": 10752,
+          "nll_sum": 587.206787109375,
+          "tokens": 256
+        },
+        {
+          "begin": 10752,
+          "end": 11264,
+          "first_target": 11008,
+          "nll_sum": 553.2027587890625,
+          "tokens": 256
+        },
+        {
+          "begin": 11008,
+          "end": 11520,
+          "first_target": 11264,
+          "nll_sum": 429.93035888671875,
+          "tokens": 256
+        },
+        {
+          "begin": 11264,
+          "end": 11776,
+          "first_target": 11520,
+          "nll_sum": 510.0628356933594,
+          "tokens": 256
+        },
+        {
+          "begin": 11520,
+          "end": 12032,
+          "first_target": 11776,
+          "nll_sum": 490.639404296875,
+          "tokens": 256
+        },
+        {
+          "begin": 11776,
+          "end": 12288,
+          "first_target": 12032,
+          "nll_sum": 496.1406555175781,
+          "tokens": 256
+        },
+        {
+          "begin": 12032,
+          "end": 12544,
+          "first_target": 12288,
+          "nll_sum": 478.10906982421875,
+          "tokens": 256
+        },
+        {
+          "begin": 12288,
+          "end": 12800,
+          "first_target": 12544,
+          "nll_sum": 460.56524658203125,
+          "tokens": 256
+        },
+        {
+          "begin": 12544,
+          "end": 13056,
+          "first_target": 12800,
+          "nll_sum": 329.913330078125,
+          "tokens": 256
+        },
+        {
+          "begin": 12800,
+          "end": 13312,
+          "first_target": 13056,
+          "nll_sum": 523.0665893554688,
+          "tokens": 256
+        },
+        {
+          "begin": 13056,
+          "end": 13568,
+          "first_target": 13312,
+          "nll_sum": 560.791748046875,
+          "tokens": 256
+        },
+        {
+          "begin": 13312,
+          "end": 13824,
+          "first_target": 13568,
+          "nll_sum": 441.79840087890625,
+          "tokens": 256
+        },
+        {
+          "begin": 13568,
+          "end": 14080,
+          "first_target": 13824,
+          "nll_sum": 693.5325927734375,
+          "tokens": 256
+        },
+        {
+          "begin": 13824,
+          "end": 14336,
+          "first_target": 14080,
+          "nll_sum": 490.0160827636719,
+          "tokens": 256
+        },
+        {
+          "begin": 14080,
+          "end": 14592,
+          "first_target": 14336,
+          "nll_sum": 612.825927734375,
+          "tokens": 256
+        },
+        {
+          "begin": 14336,
+          "end": 14848,
+          "first_target": 14592,
+          "nll_sum": 649.7328491210938,
+          "tokens": 256
+        },
+        {
+          "begin": 14592,
+          "end": 15104,
+          "first_target": 14848,
+          "nll_sum": 580.0784301757812,
+          "tokens": 256
+        },
+        {
+          "begin": 14848,
+          "end": 15360,
+          "first_target": 15104,
+          "nll_sum": 586.5364379882812,
+          "tokens": 256
+        },
+        {
+          "begin": 15104,
+          "end": 15616,
+          "first_target": 15360,
+          "nll_sum": 684.455322265625,
+          "tokens": 256
+        },
+        {
+          "begin": 15360,
+          "end": 15872,
+          "first_target": 15616,
+          "nll_sum": 630.1939697265625,
+          "tokens": 256
+        },
+        {
+          "begin": 15616,
+          "end": 16128,
+          "first_target": 15872,
+          "nll_sum": 510.4071044921875,
+          "tokens": 256
+        },
+        {
+          "begin": 15872,
+          "end": 16384,
+          "first_target": 16128,
+          "nll_sum": 544.5204467773438,
+          "tokens": 256
+        },
+        {
+          "begin": 16128,
+          "end": 16640,
+          "first_target": 16384,
+          "nll_sum": 680.92626953125,
+          "tokens": 256
+        },
+        {
+          "begin": 16384,
+          "end": 16896,
+          "first_target": 16640,
+          "nll_sum": 664.9080200195312,
+          "tokens": 256
+        },
+        {
+          "begin": 16640,
+          "end": 17152,
+          "first_target": 16896,
+          "nll_sum": 714.45263671875,
+          "tokens": 256
+        },
+        {
+          "begin": 16896,
+          "end": 17408,
+          "first_target": 17152,
+          "nll_sum": 640.737548828125,
+          "tokens": 256
+        },
+        {
+          "begin": 17152,
+          "end": 17664,
+          "first_target": 17408,
+          "nll_sum": 772.66796875,
+          "tokens": 256
+        },
+        {
+          "begin": 17408,
+          "end": 17920,
+          "first_target": 17664,
+          "nll_sum": 677.8914794921875,
+          "tokens": 256
+        },
+        {
+          "begin": 17664,
+          "end": 18176,
+          "first_target": 17920,
+          "nll_sum": 728.4915771484375,
+          "tokens": 256
+        },
+        {
+          "begin": 17920,
+          "end": 18432,
+          "first_target": 18176,
+          "nll_sum": 709.962158203125,
+          "tokens": 256
+        },
+        {
+          "begin": 18176,
+          "end": 18688,
+          "first_target": 18432,
+          "nll_sum": 504.420654296875,
+          "tokens": 256
+        },
+        {
+          "begin": 18432,
+          "end": 18944,
+          "first_target": 18688,
+          "nll_sum": 458.97723388671875,
+          "tokens": 256
+        },
+        {
+          "begin": 18688,
+          "end": 19200,
+          "first_target": 18944,
+          "nll_sum": 656.6856689453125,
+          "tokens": 256
+        },
+        {
+          "begin": 18944,
+          "end": 19456,
+          "first_target": 19200,
+          "nll_sum": 747.2371826171875,
+          "tokens": 256
+        },
+        {
+          "begin": 19200,
+          "end": 19712,
+          "first_target": 19456,
+          "nll_sum": 683.9854736328125,
+          "tokens": 256
+        },
+        {
+          "begin": 19456,
+          "end": 19968,
+          "first_target": 19712,
+          "nll_sum": 638.7247314453125,
+          "tokens": 256
+        },
+        {
+          "begin": 19712,
+          "end": 20224,
+          "first_target": 19968,
+          "nll_sum": 548.7127685546875,
+          "tokens": 256
+        },
+        {
+          "begin": 19968,
+          "end": 20480,
+          "first_target": 20224,
+          "nll_sum": 593.2271728515625,
+          "tokens": 256
+        },
+        {
+          "begin": 20224,
+          "end": 20736,
+          "first_target": 20480,
+          "nll_sum": 665.5130004882812,
+          "tokens": 256
+        },
+        {
+          "begin": 20480,
+          "end": 20992,
+          "first_target": 20736,
+          "nll_sum": 685.149169921875,
+          "tokens": 256
+        },
+        {
+          "begin": 20736,
+          "end": 21248,
+          "first_target": 20992,
+          "nll_sum": 629.2899169921875,
+          "tokens": 256
+        },
+        {
+          "begin": 20992,
+          "end": 21504,
+          "first_target": 21248,
+          "nll_sum": 569.1539306640625,
+          "tokens": 256
+        },
+        {
+          "begin": 21248,
+          "end": 21760,
+          "first_target": 21504,
+          "nll_sum": 448.76763916015625,
+          "tokens": 256
+        },
+        {
+          "begin": 21504,
+          "end": 22016,
+          "first_target": 21760,
+          "nll_sum": 720.6627807617188,
+          "tokens": 256
+        },
+        {
+          "begin": 21760,
+          "end": 22272,
+          "first_target": 22016,
+          "nll_sum": 546.0696411132812,
+          "tokens": 256
+        },
+        {
+          "begin": 22016,
+          "end": 22528,
+          "first_target": 22272,
+          "nll_sum": 465.0220947265625,
+          "tokens": 256
+        },
+        {
+          "begin": 22272,
+          "end": 22784,
+          "first_target": 22528,
+          "nll_sum": 685.156982421875,
+          "tokens": 256
+        },
+        {
+          "begin": 22528,
+          "end": 23040,
+          "first_target": 22784,
+          "nll_sum": 804.513427734375,
+          "tokens": 256
+        },
+        {
+          "begin": 22784,
+          "end": 23296,
+          "first_target": 23040,
+          "nll_sum": 704.6788330078125,
+          "tokens": 256
+        },
+        {
+          "begin": 23040,
+          "end": 23552,
+          "first_target": 23296,
+          "nll_sum": 603.96044921875,
+          "tokens": 256
+        },
+        {
+          "begin": 23296,
+          "end": 23808,
+          "first_target": 23552,
+          "nll_sum": 555.7638549804688,
+          "tokens": 256
+        },
+        {
+          "begin": 23552,
+          "end": 24064,
+          "first_target": 23808,
+          "nll_sum": 544.8687133789062,
+          "tokens": 256
+        },
+        {
+          "begin": 23808,
+          "end": 24320,
+          "first_target": 24064,
+          "nll_sum": 704.8945922851562,
+          "tokens": 256
+        },
+        {
+          "begin": 24064,
+          "end": 24576,
+          "first_target": 24320,
+          "nll_sum": 581.0009765625,
+          "tokens": 256
+        },
+        {
+          "begin": 24320,
+          "end": 24832,
+          "first_target": 24576,
+          "nll_sum": 722.1632080078125,
+          "tokens": 256
+        },
+        {
+          "begin": 24576,
+          "end": 25088,
+          "first_target": 24832,
+          "nll_sum": 586.4591064453125,
+          "tokens": 256
+        },
+        {
+          "begin": 24832,
+          "end": 25344,
+          "first_target": 25088,
+          "nll_sum": 611.0986328125,
+          "tokens": 256
+        },
+        {
+          "begin": 25088,
+          "end": 25600,
+          "first_target": 25344,
+          "nll_sum": 729.721923828125,
+          "tokens": 256
+        },
+        {
+          "begin": 25344,
+          "end": 25856,
+          "first_target": 25600,
+          "nll_sum": 691.760986328125,
+          "tokens": 256
+        },
+        {
+          "begin": 25600,
+          "end": 26112,
+          "first_target": 25856,
+          "nll_sum": 709.9639892578125,
+          "tokens": 256
+        },
+        {
+          "begin": 25856,
+          "end": 26368,
+          "first_target": 26112,
+          "nll_sum": 670.6517333984375,
+          "tokens": 256
+        },
+        {
+          "begin": 26112,
+          "end": 26624,
+          "first_target": 26368,
+          "nll_sum": 584.415283203125,
+          "tokens": 256
+        },
+        {
+          "begin": 26368,
+          "end": 26880,
+          "first_target": 26624,
+          "nll_sum": 595.8719482421875,
+          "tokens": 256
+        },
+        {
+          "begin": 26624,
+          "end": 27136,
+          "first_target": 26880,
+          "nll_sum": 786.5441284179688,
+          "tokens": 256
+        },
+        {
+          "begin": 26880,
+          "end": 27392,
+          "first_target": 27136,
+          "nll_sum": 679.704833984375,
+          "tokens": 256
+        },
+        {
+          "begin": 27136,
+          "end": 27648,
+          "first_target": 27392,
+          "nll_sum": 650.84033203125,
+          "tokens": 256
+        },
+        {
+          "begin": 27392,
+          "end": 27904,
+          "first_target": 27648,
+          "nll_sum": 627.3761596679688,
+          "tokens": 256
+        },
+        {
+          "begin": 27648,
+          "end": 28160,
+          "first_target": 27904,
+          "nll_sum": 591.4210815429688,
+          "tokens": 256
+        },
+        {
+          "begin": 27904,
+          "end": 28416,
+          "first_target": 28160,
+          "nll_sum": 610.3970947265625,
+          "tokens": 256
+        },
+        {
+          "begin": 28160,
+          "end": 28672,
+          "first_target": 28416,
+          "nll_sum": 778.114501953125,
+          "tokens": 256
+        },
+        {
+          "begin": 28416,
+          "end": 28928,
+          "first_target": 28672,
+          "nll_sum": 618.0481567382812,
+          "tokens": 256
+        },
+        {
+          "begin": 28672,
+          "end": 29184,
+          "first_target": 28928,
+          "nll_sum": 677.360595703125,
+          "tokens": 256
+        },
+        {
+          "begin": 28928,
+          "end": 29440,
+          "first_target": 29184,
+          "nll_sum": 651.8023681640625,
+          "tokens": 256
+        },
+        {
+          "begin": 29184,
+          "end": 29696,
+          "first_target": 29440,
+          "nll_sum": 683.5443725585938,
+          "tokens": 256
+        },
+        {
+          "begin": 29440,
+          "end": 29952,
+          "first_target": 29696,
+          "nll_sum": 651.8834838867188,
+          "tokens": 256
+        },
+        {
+          "begin": 29696,
+          "end": 30208,
+          "first_target": 29952,
+          "nll_sum": 504.0158386230469,
+          "tokens": 256
+        },
+        {
+          "begin": 29952,
+          "end": 30464,
+          "first_target": 30208,
+          "nll_sum": 742.8969116210938,
+          "tokens": 256
+        },
+        {
+          "begin": 30208,
+          "end": 30720,
+          "first_target": 30464,
+          "nll_sum": 728.538818359375,
+          "tokens": 256
+        },
+        {
+          "begin": 30464,
+          "end": 30976,
+          "first_target": 30720,
+          "nll_sum": 660.3020629882812,
+          "tokens": 256
+        },
+        {
+          "begin": 30720,
+          "end": 31232,
+          "first_target": 30976,
+          "nll_sum": 716.7103881835938,
+          "tokens": 256
+        },
+        {
+          "begin": 30976,
+          "end": 31488,
+          "first_target": 31232,
+          "nll_sum": 766.1641845703125,
+          "tokens": 256
+        },
+        {
+          "begin": 31232,
+          "end": 31744,
+          "first_target": 31488,
+          "nll_sum": 723.13134765625,
+          "tokens": 256
+        },
+        {
+          "begin": 31488,
+          "end": 32000,
+          "first_target": 31744,
+          "nll_sum": 807.0985107421875,
+          "tokens": 256
+        },
+        {
+          "begin": 31744,
+          "end": 32256,
+          "first_target": 32000,
+          "nll_sum": 805.55908203125,
+          "tokens": 256
+        },
+        {
+          "begin": 32000,
+          "end": 32512,
+          "first_target": 32256,
+          "nll_sum": 670.5811767578125,
+          "tokens": 256
+        },
+        {
+          "begin": 32256,
+          "end": 32768,
+          "first_target": 32512,
+          "nll_sum": 786.2264404296875,
+          "tokens": 256
+        }
+      ],
+      "token_ids_sha256": "a7d1cd30995e58ba7a729982bf911d826339828131f3120d0584c25aa7c57b7b"
+    },
+    "arc": {
+      "acc": 0.8359375,
+      "acc_norm": 0.796875,
+      "items": [
+        {
+          "id": "Mercury_405940",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -20.918176651000977,
+            -17.55682373046875,
+            -20.80751609802246,
+            -11.309915542602539
+          ],
+          "choice_token_counts": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "id": "Mercury_SC_415352",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -13.336822509765625,
+            -23.291643142700195,
+            -16.728248596191406,
+            -19.26110076904297
+          ],
+          "choice_token_counts": [
+            3,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "id": "Mercury_SC_415395",
+          "target": 0,
+          "prediction": 3,
+          "prediction_norm": 2,
+          "correct": false,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -28.638145446777344,
+            -32.41730499267578,
+            -33.739707946777344,
+            -27.27825927734375
+          ],
+          "choice_token_counts": [
+            12,
+            10,
+            15,
+            10
+          ]
+        },
+        {
+          "id": "Mercury_405461",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -21.32147789001465,
+            -13.274602890014648,
+            -9.212102890014648,
+            -14.024602890014648
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_7034825",
+          "target": 2,
+          "prediction": 1,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -51.08110809326172,
+            -34.54556655883789,
+            -50.41670227050781,
+            -43.25611877441406
+          ],
+          "choice_token_counts": [
+            5,
+            7,
+            6,
+            10
+          ]
+        },
+        {
+          "id": "Mercury_416504",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -12.674249649047852,
+            -8.048721313476562,
+            -4.9249267578125,
+            -14.362313270568848
+          ],
+          "choice_token_counts": [
+            3,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_7013458",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -11.021428108215332,
+            -17.146427154541016,
+            -16.670146942138672,
+            -4.521196365356445
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_7207078",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -27.16732406616211,
+            -43.46559143066406,
+            -15.254487991333008,
+            -42.31568908691406
+          ],
+          "choice_token_counts": [
+            6,
+            9,
+            6,
+            7
+          ]
+        },
+        {
+          "id": "NYSEDREGENTS_2015_8_6",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -11.678787231445312,
+            -36.87657928466797,
+            -25.612056732177734,
+            -32.82245635986328
+          ],
+          "choice_token_counts": [
+            6,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "id": "Mercury_SC_409172",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -33.14314651489258,
+            -34.33306121826172,
+            -41.104248046875,
+            -38.2047119140625
+          ],
+          "choice_token_counts": [
+            7,
+            5,
+            7,
+            5
+          ]
+        },
+        {
+          "id": "Mercury_SC_LBS10616",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -7.493290424346924,
+            -14.180789947509766,
+            -15.430789947509766,
+            -18.087039947509766
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "MCAS_2015_5_11",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -11.102148056030273,
+            -13.539648056030273,
+            -17.227148056030273,
+            -6.602148056030273
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_7223265",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -26.674537658691406,
+            -26.707414627075195,
+            -20.75639533996582,
+            -14.604970932006836
+          ],
+          "choice_token_counts": [
+            8,
+            8,
+            9,
+            9
+          ]
+        },
+        {
+          "id": "Mercury_187093",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -15.530311584472656,
+            -6.712766647338867,
+            -13.680728912353516,
+            -11.429338455200195
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_SC_413146",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -6.697009563446045,
+            -14.322010040283203,
+            -16.509510040283203,
+            -18.717920303344727
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_SC_LBS10270",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -6.558670520782471,
+            -16.648651123046875,
+            -21.62477684020996,
+            -16.74977684020996
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "Mercury_SC_415492",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -13.597304344177246,
+            -9.097304344177246,
+            -15.597304344177246,
+            -13.722304344177246
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_7041230",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -6.2722978591918945,
+            -12.758587837219238,
+            -15.334640502929688,
+            -7.92374849319458
+          ],
+          "choice_token_counts": [
+            2,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "id": "NYSEDREGENTS_2015_4_15",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -22.142208099365234,
+            -19.860958099365234,
+            -4.079708099365234,
+            -17.923458099365234
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "MCAS_2011_8_17697",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -17.590646743774414,
+            -9.840646743774414,
+            -20.653146743774414,
+            -19.465646743774414
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "TIMSS_2011_8_pg23",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -16.92169761657715,
+            -9.734197616577148,
+            -11.484197616577148,
+            -7.609198093414307
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "MCAS_1998_8_11",
+          "target": 1,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -35.73466110229492,
+            -28.11794662475586,
+            -38.509971618652344,
+            -15.898786544799805
+          ],
+          "choice_token_counts": [
+            12,
+            11,
+            12,
+            7
+          ]
+        },
+        {
+          "id": "Mercury_407053",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -28.549331665039062,
+            -21.97154998779297,
+            -8.609500885009766,
+            -28.88990020751953
+          ],
+          "choice_token_counts": [
+            5,
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "id": "Mercury_SC_416521",
+          "target": 3,
+          "prediction": 2,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -14.459171295166016,
+            -15.834171295166016,
+            -14.209171295166016,
+            -15.616592407226562
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_SC_406718",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -8.866348266601562,
+            -8.214815139770508,
+            -10.757762908935547,
+            -13.491348266601562
+          ],
+          "choice_token_counts": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_LBS10126",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -16.39064598083496,
+            -27.93427276611328,
+            -26.604846954345703,
+            -28.97234535217285
+          ],
+          "choice_token_counts": [
+            9,
+            9,
+            8,
+            9
+          ]
+        },
+        {
+          "id": "Mercury_SC_401611",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -24.236371994018555,
+            -20.283626556396484,
+            -15.147525787353516,
+            -22.98273468017578
+          ],
+          "choice_token_counts": [
+            5,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "id": "Mercury_SC_411419",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -14.569724082946777,
+            -19.850975036621094,
+            -9.007224082946777,
+            -18.99614906311035
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_401583",
+          "target": 0,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -25.052640914916992,
+            -34.93556594848633,
+            -35.23798751831055,
+            -23.37080192565918
+          ],
+          "choice_token_counts": [
+            8,
+            9,
+            10,
+            8
+          ]
+        },
+        {
+          "id": "Mercury_SC_416135",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -15.002485275268555,
+            -25.67228889465332,
+            -27.788225173950195,
+            -31.353275299072266
+          ],
+          "choice_token_counts": [
+            7,
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "id": "Mercury_7217088",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -14.234097480773926,
+            -6.014730453491211,
+            -17.105751037597656,
+            -20.90072250366211
+          ],
+          "choice_token_counts": [
+            7,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "id": "Mercury_415684",
+          "target": 2,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": false,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -28.08741569519043,
+            -34.616943359375,
+            -32.29514694213867,
+            -32.11970520019531
+          ],
+          "choice_token_counts": [
+            6,
+            6,
+            6,
+            5
+          ]
+        },
+        {
+          "id": "CSZ20679",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -16.48324203491211,
+            -16.114852905273438,
+            -6.779190540313721,
+            -10.895682334899902
+          ],
+          "choice_token_counts": [
+            2,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "MDSA_2007_8_6",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -29.235240936279297,
+            -20.885513305664062,
+            -24.7707462310791,
+            -32.976531982421875
+          ],
+          "choice_token_counts": [
+            7,
+            7,
+            7,
+            11
+          ]
+        },
+        {
+          "id": "Mercury_7188213",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -25.718368530273438,
+            -23.318965911865234,
+            -39.280303955078125,
+            -15.8849515914917
+          ],
+          "choice_token_counts": [
+            10,
+            11,
+            11,
+            9
+          ]
+        },
+        {
+          "id": "Mercury_7018340",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -9.47926139831543,
+            -18.675506591796875,
+            -13.476076126098633,
+            -20.239803314208984
+          ],
+          "choice_token_counts": [
+            4,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "id": "TIMSS_2011_8_pg50",
+          "target": 0,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": false,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -16.603199005126953,
+            -18.853199005126953,
+            -16.323169708251953,
+            -22.185380935668945
+          ],
+          "choice_token_counts": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "Mercury_7008698",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -12.132312774658203,
+            -14.918331146240234,
+            -20.442541122436523,
+            -27.88186264038086
+          ],
+          "choice_token_counts": [
+            6,
+            6,
+            6,
+            7
+          ]
+        },
+        {
+          "id": "TIMSS_2007_8_pg26",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -15.424337387084961,
+            -18.31241798400879,
+            -7.968667507171631,
+            -21.96866798400879
+          ],
+          "choice_token_counts": [
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_7040933",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -20.389902114868164,
+            -10.25229549407959,
+            -17.35047149658203,
+            -15.749370574951172
+          ],
+          "choice_token_counts": [
+            4,
+            5,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "Mercury_SC_400675",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -18.958446502685547,
+            -13.61998176574707,
+            -17.0123233795166,
+            -14.639103889465332
+          ],
+          "choice_token_counts": [
+            3,
+            3,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "Mercury_7159880",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -16.85177993774414,
+            -6.883030414581299,
+            -9.88302993774414,
+            -11.25460433959961
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_7010973",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -16.392818450927734,
+            -18.459074020385742,
+            -12.260101318359375,
+            -14.916425704956055
+          ],
+          "choice_token_counts": [
+            13,
+            13,
+            11,
+            11
+          ]
+        },
+        {
+          "id": "Mercury_407359",
+          "target": 3,
+          "prediction": 2,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -20.423616409301758,
+            -18.424346923828125,
+            -11.87586498260498,
+            -22.397029876708984
+          ],
+          "choice_token_counts": [
+            1,
+            3,
+            2,
+            4
+          ]
+        },
+        {
+          "id": "Mercury_7137078",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -18.026248931884766,
+            -21.244998931884766,
+            -11.776248931884766,
+            -21.729373931884766
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_7217333",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -33.40853500366211,
+            -33.42708206176758,
+            -18.007104873657227,
+            -32.24748229980469
+          ],
+          "choice_token_counts": [
+            9,
+            8,
+            6,
+            6
+          ]
+        },
+        {
+          "id": "Mercury_7037258",
+          "target": 1,
+          "prediction": 2,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -36.04498291015625,
+            -38.569366455078125,
+            -32.728580474853516,
+            -39.96809768676758
+          ],
+          "choice_token_counts": [
+            7,
+            9,
+            8,
+            10
+          ]
+        },
+        {
+          "id": "Mercury_SC_400041",
+          "target": 2,
+          "prediction": 0,
+          "prediction_norm": 2,
+          "correct": false,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -16.017642974853516,
+            -25.74248504638672,
+            -17.561344146728516,
+            -27.843168258666992
+          ],
+          "choice_token_counts": [
+            5,
+            6,
+            6,
+            6
+          ]
+        },
+        {
+          "id": "MCAS_1999_8_23",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -23.773481369018555,
+            -27.512027740478516,
+            -14.894411087036133,
+            -27.06443214416504
+          ],
+          "choice_token_counts": [
+            6,
+            6,
+            9,
+            8
+          ]
+        },
+        {
+          "id": "Mercury_SC_LBS10041",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -17.6437931060791,
+            -17.70461654663086,
+            -20.508256912231445,
+            -7.102006912231445
+          ],
+          "choice_token_counts": [
+            3,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_404153",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -22.464832305908203,
+            -25.07518768310547,
+            -23.552814483642578,
+            -18.368343353271484
+          ],
+          "choice_token_counts": [
+            5,
+            3,
+            3,
+            5
+          ]
+        },
+        {
+          "id": "Mercury_7250268",
+          "target": 0,
+          "prediction": 2,
+          "prediction_norm": 0,
+          "correct": false,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -21.319381713867188,
+            -30.356225967407227,
+            -19.48368263244629,
+            -23.700700759887695
+          ],
+          "choice_token_counts": [
+            4,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "Mercury_410593",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -11.835531234741211,
+            -14.177993774414062,
+            -7.097032070159912,
+            -10.92315673828125
+          ],
+          "choice_token_counts": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "id": "Mercury_7018393",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -28.2248477935791,
+            -30.97307777404785,
+            -34.23180389404297,
+            -24.98307228088379
+          ],
+          "choice_token_counts": [
+            5,
+            6,
+            7,
+            9
+          ]
+        },
+        {
+          "id": "Mercury_SC_401777",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -15.151086807250977,
+            -4.401086807250977,
+            -8.588586807250977,
+            -13.431260108947754
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_SC_404998",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -5.82052755355835,
+            -16.008028030395508,
+            -19.039278030395508,
+            -14.945528030395508
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_SC_405026",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -8.09228801727295,
+            -12.34228801727295,
+            -15.40478801727295,
+            -15.15478801727295
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_7011760",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -9.701584815979004,
+            -17.739238739013672,
+            -15.621980667114258,
+            -17.759578704833984
+          ],
+          "choice_token_counts": [
+            3,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "id": "ACTAAP_2007_7_18",
+          "target": 3,
+          "prediction": 1,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -21.79013442993164,
+            -11.33700942993164,
+            -26.692150115966797,
+            -24.472278594970703
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "id": "LEAP_2006_8_10411",
+          "target": 0,
+          "prediction": 2,
+          "prediction_norm": 0,
+          "correct": false,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -44.85071563720703,
+            -34.19282150268555,
+            -31.172252655029297,
+            -34.64247131347656
+          ],
+          "choice_token_counts": [
+            10,
+            5,
+            4,
+            6
+          ]
+        },
+        {
+          "id": "Mercury_7044188",
+          "target": 3,
+          "prediction": 0,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -16.522811889648438,
+            -16.647811889648438,
+            -34.137969970703125,
+            -23.132949829101562
+          ],
+          "choice_token_counts": [
+            4,
+            4,
+            7,
+            7
+          ]
+        },
+        {
+          "id": "Mercury_7174668",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -29.52579116821289,
+            -23.675315856933594,
+            -31.636550903320312,
+            -53.92001724243164
+          ],
+          "choice_token_counts": [
+            7,
+            8,
+            8,
+            12
+          ]
+        },
+        {
+          "id": "Mercury_7134803",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -9.365671157836914,
+            -14.428171157836914,
+            -6.115670680999756,
+            -15.990671157836914
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_7215863",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -14.496735572814941,
+            -7.996776580810547,
+            -24.49419403076172,
+            -24.447139739990234
+          ],
+          "choice_token_counts": [
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_7210105",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -25.985443115234375,
+            -25.837738037109375,
+            -13.479594230651855,
+            -9.802257537841797
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_SC_LBS10940",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -23.03129005432129,
+            -22.17191505432129,
+            -11.906289100646973,
+            -25.92972755432129
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_SC_405856",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -13.267984390258789,
+            -24.18806266784668,
+            -18.294334411621094,
+            -23.335708618164062
+          ],
+          "choice_token_counts": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        {
+          "id": "ACTAAP_2014_5_13",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -25.895740509033203,
+            -37.792930603027344,
+            -36.07868957519531,
+            -45.100948333740234
+          ],
+          "choice_token_counts": [
+            6,
+            9,
+            9,
+            10
+          ]
+        },
+        {
+          "id": "Mercury_7230125",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -41.05636978149414,
+            -29.466089248657227,
+            -36.95435333251953,
+            -59.07965087890625
+          ],
+          "choice_token_counts": [
+            6,
+            6,
+            7,
+            11
+          ]
+        },
+        {
+          "id": "Mercury_SC_401602",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -9.965585708618164,
+            -31.916763305664062,
+            -12.82400131225586,
+            -30.817981719970703
+          ],
+          "choice_token_counts": [
+            5,
+            7,
+            7,
+            9
+          ]
+        },
+        {
+          "id": "MCAS_2002_8_8",
+          "target": 3,
+          "prediction": 2,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -13.922859191894531,
+            -15.823755264282227,
+            -13.040094375610352,
+            -14.781753540039062
+          ],
+          "choice_token_counts": [
+            7,
+            6,
+            7,
+            12
+          ]
+        },
+        {
+          "id": "Mercury_7043085",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -17.77107810974121,
+            -5.021079063415527,
+            -8.646079063415527,
+            -13.432602882385254
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "id": "Mercury_415745",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -22.07509994506836,
+            -26.152313232421875,
+            -21.297054290771484,
+            -41.202579498291016
+          ],
+          "choice_token_counts": [
+            6,
+            7,
+            10,
+            12
+          ]
+        },
+        {
+          "id": "MCAS_2010_8_12006",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -7.023361682891846,
+            -24.751605987548828,
+            -21.729089736938477,
+            -23.44761848449707
+          ],
+          "choice_token_counts": [
+            4,
+            4,
+            7,
+            6
+          ]
+        },
+        {
+          "id": "Mercury_411737",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -16.40258026123047,
+            -18.71508026123047,
+            -5.652580261230469,
+            -19.71508026123047
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_7198188",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -30.624380111694336,
+            -28.74518394470215,
+            -34.99403762817383,
+            -40.14860916137695
+          ],
+          "choice_token_counts": [
+            7,
+            9,
+            9,
+            11
+          ]
+        },
+        {
+          "id": "Mercury_7017903",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -12.216817855834961,
+            -29.32896614074707,
+            -22.724651336669922,
+            -35.13160705566406
+          ],
+          "choice_token_counts": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "Mercury_7063980",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -6.80702018737793,
+            -14.585188865661621,
+            -13.24452018737793,
+            -21.017433166503906
+          ],
+          "choice_token_counts": [
+            1,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_405771",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -14.466422080993652,
+            -15.840576171875,
+            -3.9640896320343018,
+            -17.190776824951172
+          ],
+          "choice_token_counts": [
+            2,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "NYSEDREGENTS_2010_8_32",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -3.9889912605285645,
+            -17.551490783691406,
+            -17.863990783691406,
+            -14.988991737365723
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_400099",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -13.337749481201172,
+            -11.55260944366455,
+            -4.776543617248535,
+            -23.404468536376953
+          ],
+          "choice_token_counts": [
+            1,
+            2,
+            2,
+            5
+          ]
+        },
+        {
+          "id": "NYSEDREGENTS_2013_4_23",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -20.092235565185547,
+            -19.32593536376953,
+            -13.904059410095215,
+            -10.341559410095215
+          ],
+          "choice_token_counts": [
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_SC_LBS10391",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -10.39017391204834,
+            -8.39017391204834,
+            -14.76517391204834,
+            -8.32767391204834
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "MCAS_2006_9_36",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -5.897032737731934,
+            -3.39703369140625,
+            -8.525921821594238,
+            -8.716846466064453
+          ],
+          "choice_token_counts": [
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_7140298",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -19.818294525146484,
+            -9.096057891845703,
+            -25.446205139160156,
+            -23.937885284423828
+          ],
+          "choice_token_counts": [
+            2,
+            3,
+            5,
+            5
+          ]
+        },
+        {
+          "id": "Mercury_7213815",
+          "target": 2,
+          "prediction": 1,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -11.554572105407715,
+            -10.928459167480469,
+            -12.635546684265137,
+            -11.602599143981934
+          ],
+          "choice_token_counts": [
+            3,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "id": "Mercury_SC_402630",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -18.174930572509766,
+            -15.880455017089844,
+            -14.6791353225708,
+            -1.9761406183242798
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "MEA_2014_5_15",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -21.11229705810547,
+            -9.815422058105469,
+            -20.90917205810547,
+            -23.36229705810547
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "NYSEDREGENTS_2010_4_25",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -14.827264785766602,
+            -17.9522647857666,
+            -4.4469709396362305,
+            -13.696971893310547
+          ],
+          "choice_token_counts": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "NYSEDREGENTS_2012_4_23",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -10.98000431060791,
+            -4.200730323791504,
+            -20.980003356933594,
+            -14.450730323791504
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_7181633",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -13.794693946838379,
+            -7.939549446105957,
+            -5.032907485961914,
+            -17.373384475708008
+          ],
+          "choice_token_counts": [
+            1,
+            3,
+            2,
+            7
+          ]
+        },
+        {
+          "id": "Mercury_7217718",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -44.89132308959961,
+            -24.700908660888672,
+            -16.901573181152344,
+            -26.550249099731445
+          ],
+          "choice_token_counts": [
+            10,
+            10,
+            11,
+            9
+          ]
+        },
+        {
+          "id": "Mercury_179130",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -28.868083953857422,
+            -23.586414337158203,
+            -20.146224975585938,
+            -27.81741714477539
+          ],
+          "choice_token_counts": [
+            7,
+            7,
+            8,
+            7
+          ]
+        },
+        {
+          "id": "Mercury_SC_LBS10948",
+          "target": 3,
+          "prediction": 0,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -18.709157943725586,
+            -27.420236587524414,
+            -30.574108123779297,
+            -20.05420684814453
+          ],
+          "choice_token_counts": [
+            9,
+            12,
+            9,
+            12
+          ]
+        },
+        {
+          "id": "Mercury_7071803",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -10.701988220214844,
+            -13.89445686340332,
+            -16.734027862548828,
+            -13.875243186950684
+          ],
+          "choice_token_counts": [
+            1,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "Mercury_7122955",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -26.06581687927246,
+            -27.944055557250977,
+            -15.485548973083496,
+            -25.14183235168457
+          ],
+          "choice_token_counts": [
+            5,
+            7,
+            6,
+            7
+          ]
+        },
+        {
+          "id": "MCAS_2005_9_3-v1",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -23.139280319213867,
+            -17.341325759887695,
+            -31.456789016723633,
+            -15.800163269042969
+          ],
+          "choice_token_counts": [
+            7,
+            3,
+            7,
+            7
+          ]
+        },
+        {
+          "id": "Mercury_SC_LBS10020",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -20.059349060058594,
+            -21.09632110595703,
+            -14.49444580078125,
+            -23.913530349731445
+          ],
+          "choice_token_counts": [
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "id": "Mercury_SC_401771",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -26.275245666503906,
+            -28.124893188476562,
+            -23.555728912353516,
+            -14.11589527130127
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "id": "NYSEDREGENTS_2015_8_5",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -20.908964157104492,
+            -22.504823684692383,
+            -8.382369041442871,
+            -20.99317169189453
+          ],
+          "choice_token_counts": [
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_SC_409682",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -25.65289878845215,
+            -21.71539878845215,
+            -18.18414878845215,
+            -20.13727378845215
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_7093100",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -39.202247619628906,
+            -19.562911987304688,
+            -34.09022521972656,
+            -30.165061950683594
+          ],
+          "choice_token_counts": [
+            5,
+            7,
+            7,
+            10
+          ]
+        },
+        {
+          "id": "LEAP__8_10366",
+          "target": 2,
+          "prediction": 1,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -44.29632568359375,
+            -39.058311462402344,
+            -48.69876480102539,
+            -39.963478088378906
+          ],
+          "choice_token_counts": [
+            13,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "id": "Mercury_7234028",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -29.4997501373291,
+            -15.120575904846191,
+            -39.28538513183594,
+            -44.16373825073242
+          ],
+          "choice_token_counts": [
+            7,
+            7,
+            8,
+            8
+          ]
+        },
+        {
+          "id": "Mercury_SC_405784",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -14.780929565429688,
+            -10.125432014465332,
+            -14.66252326965332,
+            -17.20985984802246
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "MEA_2014_5_3",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -45.72959899902344,
+            -44.191532135009766,
+            -27.807323455810547,
+            -28.247989654541016
+          ],
+          "choice_token_counts": [
+            20,
+            20,
+            19,
+            19
+          ]
+        },
+        {
+          "id": "Mercury_7135853",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -14.053704261779785,
+            -9.351810455322266,
+            -26.383190155029297,
+            -36.512176513671875
+          ],
+          "choice_token_counts": [
+            5,
+            5,
+            7,
+            7
+          ]
+        },
+        {
+          "id": "VASoL_2009_5_23",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -13.038708686828613,
+            -6.226208209991455,
+            -21.649913787841797,
+            -17.212406158447266
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "MCAS_1999_4_15",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -24.10759735107422,
+            -10.575450897216797,
+            -23.819753646850586,
+            -16.59959602355957
+          ],
+          "choice_token_counts": [
+            3,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "id": "MCAS_2004_5_8",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -9.747865676879883,
+            -15.491355895996094,
+            -7.282392978668213,
+            -15.677742004394531
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_7199938",
+          "target": 3,
+          "prediction": 1,
+          "prediction_norm": 2,
+          "correct": false,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -11.525596618652344,
+            -9.444609642028809,
+            -12.125529289245605,
+            -12.677971839904785
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "id": "VASoL_2011_5_16",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -15.130851745605469,
+            -20.89202880859375,
+            -18.61651611328125,
+            -1.6933516263961792
+          ],
+          "choice_token_counts": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_405772",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -9.07386302947998,
+            -14.69886302947998,
+            -19.095117568969727,
+            -20.292613983154297
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "Mercury_7219030",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -13.940001487731934,
+            -6.252562999725342,
+            -21.75249481201172,
+            -11.190008163452148
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_SC_405020",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -18.373106002807617,
+            -19.314815521240234,
+            -15.833220481872559,
+            -8.479252815246582
+          ],
+          "choice_token_counts": [
+            5,
+            6,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "Mercury_SC_401143",
+          "target": 2,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": false,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -7.729811191558838,
+            -17.57120704650879,
+            -11.40597915649414,
+            -11.561956405639648
+          ],
+          "choice_token_counts": [
+            3,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "id": "Mercury_7170643",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -5.687273025512695,
+            -9.437273025512695,
+            -11.062273025512695,
+            -9.562273025512695
+          ],
+          "choice_token_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "MCAS_2006_8_21",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -8.87856674194336,
+            -20.50070571899414,
+            -13.37856674194336,
+            -9.98067855834961
+          ],
+          "choice_token_counts": [
+            1,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_7188353",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -13.971722602844238,
+            -14.072484970092773,
+            -23.699615478515625,
+            -26.137115478515625
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "NYSEDREGENTS_2015_8_1",
+          "target": 3,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -19.509933471679688,
+            -20.465482711791992,
+            -27.314167022705078,
+            -11.846227645874023
+          ],
+          "choice_token_counts": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "id": "TIMSS_2011_4_pg102",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 3,
+          "correct": true,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -20.221736907958984,
+            -8.027820587158203,
+            -18.162578582763672,
+            -25.504375457763672
+          ],
+          "choice_token_counts": [
+            2,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "id": "MCAS_2000_4_35",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -11.864398956298828,
+            -2.975496292114258,
+            -13.825992584228516,
+            -15.61223030090332
+          ],
+          "choice_token_counts": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        {
+          "id": "LEAP__7_10349",
+          "target": 2,
+          "prediction": 3,
+          "prediction_norm": 3,
+          "correct": false,
+          "correct_norm": false,
+          "choice_log_likelihoods": [
+            -11.542972564697266,
+            -16.736289978027344,
+            -10.064249038696289,
+            -9.843611717224121
+          ],
+          "choice_token_counts": [
+            8,
+            9,
+            10,
+            10
+          ]
+        },
+        {
+          "id": "Mercury_415262",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -30.742427825927734,
+            -21.848800659179688,
+            -39.191993713378906,
+            -31.865337371826172
+          ],
+          "choice_token_counts": [
+            6,
+            9,
+            9,
+            10
+          ]
+        },
+        {
+          "id": "MCAS_2000_4_25",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -26.00188636779785,
+            -22.125247955322266,
+            -19.489273071289062,
+            -25.647289276123047
+          ],
+          "choice_token_counts": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "Mercury_7242900",
+          "target": 2,
+          "prediction": 2,
+          "prediction_norm": 2,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -12.827888488769531,
+            -21.361434936523438,
+            -7.821389675140381,
+            -19.385482788085938
+          ],
+          "choice_token_counts": [
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "id": "MCAS_2010_5_11988",
+          "target": 0,
+          "prediction": 0,
+          "prediction_norm": 0,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -5.792323589324951,
+            -14.522024154663086,
+            -14.315753936767578,
+            -16.567363739013672
+          ],
+          "choice_token_counts": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "Mercury_SC_406653",
+          "target": 1,
+          "prediction": 1,
+          "prediction_norm": 1,
+          "correct": true,
+          "correct_norm": true,
+          "choice_log_likelihoods": [
+            -19.533172607421875,
+            -13.533174514770508,
+            -23.778362274169922,
+            -21.278362274169922
+          ],
+          "choice_token_counts": [
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "item_ids_sha256": "2c135d9ce1dc81184c813bb1e97542c15b47c644aa10d01878e19c0636d6885b",
+      "protocol": "plain_question_answer_separately_encoded_space_prefixed_choices_v1"
+    }
+  },
+  "memory": {
+    "allocator_peak_bytes": 7328000512,
+    "allocator_peak_reserved_bytes": 7514095616,
+    "nvml_sampled_process_peak_bytes": 7954497536
+  },
+  "weights": {
+    "resident_weight_and_quant_metadata_bytes": 6805672960,
+    "original_parameter_count": 3402836480,
+    "effective_bits_per_weight": 16.0,
+    "quantized_parameter_names": []
+  },
+  "energy_isolated": true,
+  "process_isolation": {
+    "before": [],
+    "after": [],
+    "sampled_during": [],
+    "isolation_known": true
+  }
+}

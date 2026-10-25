@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "name": "phi4-mini-native128-r01",
+  "unified_protocol_id": "unified-20261025-v1",
+  "cohort": "native128",
+  "round_index": 1,
+  "order_seed": 1657887980,
+  "source_plan_sha256": "0d5fc6c4106a411a00d63e84e6b40f11bc5aa460b4cb67bd6567bd625805ab1c",
+  "policy_set_sha256": "862117a1a98006e915b3b5a7853d5cbca56c7c0538fda011b77e384cbd182636",
+  "selection_uses_heldout_test": false,
+  "heldout_quality_used_to_modify_policies": false,
+  "base_specs": {
+    "phi4-mini": "configs/memory-budget-base-specs/phi4-mini.json"
+  },
+  "jobs": [
+    {
+      "budget_seconds": 300,
+      "id": "phi4-mini-heldout-uniform-bf16",
+      "max_vram_gib": 12,
+      "model": "phi4-mini",
+      "policy_origins": [
+        "fresh-control-bf16"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "bf16",
+        "keep_modules": [],
+        "policy_id": "uniform-bf16"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "phi4-mini-heldout-uniform-nf4",
+      "max_vram_gib": 12,
+      "model": "phi4-mini",
+      "policy_origins": [
+        "fresh-control-nf4"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [],
+        "policy_id": "uniform-nf4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "phi4-mini-heldout-phi4-mini-train-prefix-8-4d164e1256",
+      "max_vram_gib": 12,
+      "model": "phi4-mini",
+      "policy_origins": [
+        "training-ranked-8"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.11",
+          "model.layers.16",
+          "model.layers.25",
+          "model.layers.28",
+          "model.layers.3",
+          "model.layers.30",
+          "model.layers.31",
+          "model.layers.8"
+        ],
+        "policy_id": "phi4-mini-train-prefix-8-4d164e1256"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    }
+  ]
+}

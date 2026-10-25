@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "models": {
+    "gemma3-1b": {
+      "repo": "google/gemma-3-1b-it",
+      "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752"
+    },
+    "gemma3-1b-qat": {
+      "repo": "google/gemma-3-1b-it-qat-q4_0-unquantized",
+      "revision": "a6692c1945954f4aa39a17b8dfba4a7e62db3d4f"
+    },
+    "qwen3-4b": {
+      "repo": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+    },
+    "phi4-mini": {
+      "repo": "microsoft/Phi-4-mini-instruct",
+      "revision": "cfbefacb99257ffa30c83adab238a50856ac3083"
+    },
+    "smollm3-3b": {
+      "repo": "HuggingFaceTB/SmolLM3-3B",
+      "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1"
+    },
+    "falcon3-3b": {
+      "repo": "tiiuae/Falcon3-3B-Instruct",
+      "revision": "411bb94318f94f7a5735b77109f456b1e74b42a1"
+    },
+    "granite4-micro": {
+      "repo": "ibm-granite/granite-4.0-micro",
+      "revision": "56111ae135df9c53a78c99028e7bc24035a9e979"
+    }
+  },
+  "datasets": {
+    "wikitext": {
+      "repo": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3"
+    },
+    "arc": {
+      "repo": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453"
+    }
+  }
+}

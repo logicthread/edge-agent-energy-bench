@@ -1,0 +1,60 @@
+{
+  "description": "Fresh October24 allocation; idle isolated GPU. Previous October23 measurements discarded.",
+  "slot_start": "2026-10-24T18:00:00+05:30",
+  "allocation_end": "2026-10-24T20:00:00+05:30",
+  "gpu_stop": "2026-10-24T19:55:00+05:30",
+  "max_vram_gib": 12,
+  "device_index": 0,
+  "artifacts_root": "artifacts/slot-20261016-1800",
+  "library_root": "campaign-code/mixed-precision/src",
+  "python_executable": ".venv/bin/python",
+  "output_root": "results/memory-budget-studies",
+  "models": [
+    {
+      "id": "falcon3-3b",
+      "num_blocks": 22,
+      "block_prefix": "model.layers",
+      "inventory_verified": true
+    },
+    {
+      "id": "smollm3-3b",
+      "num_blocks": 36,
+      "block_prefix": "model.layers",
+      "inventory_verified": true
+    }
+  ],
+  "base_specs": {
+    "smollm3-3b": "configs/memory-budget-base-specs/smollm3-3b.json",
+    "falcon3-3b": "configs/memory-budget-base-specs/falcon3-3b.json",
+    "gemma3-1b-qat": "configs/memory-budget-base-specs/gemma3-1b-qat.json",
+    "gemma3-1b": "configs/memory-budget-base-specs/gemma3-1b.json",
+    "qwen3-4b": "configs/memory-budget-base-specs/qwen3-4b.json",
+    "phi4-mini": "configs/memory-budget-base-specs/phi4-mini.json",
+    "granite4-micro": "configs/memory-budget-base-specs/granite4-micro.json"
+  },
+  "calibration": {
+    "path": "artifacts/mixed-precision-calibration/calibration-train.txt",
+    "sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+    "split": "train"
+  },
+  "development": {
+    "path": "artifacts/mixed-precision-calibration/development-train.txt",
+    "sha256": "9b8a5ef4a032075e76fa2b7ff12c4960a2a2dd29137066864daf3f8978d25c18",
+    "split": "train"
+  },
+  "budgets_gib": [
+    5,
+    6,
+    8,
+    10,
+    12
+  ],
+  "keep_counts": [
+    4,
+    8,
+    12,
+    16
+  ],
+  "expected_source": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+  "project_root": "/data/cs3406/team05/quant-frontier"
+}

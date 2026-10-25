@@ -1,0 +1,21 @@
+{
+  "pid": 944469,
+  "command": [
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "-u",
+    "scripts/remote_next_session.py",
+    "--session",
+    "results/slot-20261018-2200",
+    "--start-epoch",
+    "1792341000",
+    "--stop-epoch",
+    "1792347300",
+    "--max-vram-gib",
+    "12",
+    "--device-index",
+    "0",
+    "--nsight"
+  ],
+  "launched_epoch": 1792341157.2491145,
+  "bootstrap_fix": "Preserve virtualenv interpreter path rather than resolving its symlink"
+}

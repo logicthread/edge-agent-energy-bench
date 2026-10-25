@@ -1,0 +1,64 @@
+{
+  "finished_epoch": 1792847569.4155924,
+  "cleanup_verified": true,
+  "energy_and_latency_excluded_from_frontier": true,
+  "guards": [
+    {
+      "path": "nsight/86ca56f83ead342133c1cb50e9a6207a24d925b84df17b28676ed8872711fc34/nsys-stats-guard.json",
+      "sha256": "6f7a947a78976ebc6d5caafb8209d6c79cd7dc882990648b1a65dbe785747923"
+    },
+    {
+      "path": "nsight/86ca56f83ead342133c1cb50e9a6207a24d925b84df17b28676ed8872711fc34/nsys-guard.json",
+      "sha256": "18fb06414ab32a07f96f6ff6d753d9b90661d0df7033b481112a92c90af9c0cf"
+    },
+    {
+      "path": "nsight/86ca56f83ead342133c1cb50e9a6207a24d925b84df17b28676ed8872711fc34/ncu-guard.json",
+      "sha256": "e0e2c043443fe564567189e180dc2d37cae2cf49c1bdaadafcaaf9c9ae3849a5"
+    },
+    {
+      "path": "nsight/f96a523e1a2532373c7506237ae6161635075a250a24c9e6b003561d3c8ae070/nsys-stats-guard.json",
+      "sha256": "18b53dcdd4f070ce4411e5061358d1c5d3dbd23058b12f73b15001799b340df8"
+    },
+    {
+      "path": "nsight/f96a523e1a2532373c7506237ae6161635075a250a24c9e6b003561d3c8ae070/nsys-guard.json",
+      "sha256": "2491bd2ec41cd837fef5b15543032bc47b33ea377709e4d84dffe30ac936a671"
+    },
+    {
+      "path": "nsight/f96a523e1a2532373c7506237ae6161635075a250a24c9e6b003561d3c8ae070/ncu-guard.json",
+      "sha256": "1c9959d5fad8e6a67ac4bce8863f073b9f7f27c7abe7aa1ff791e156c8c815bf"
+    },
+    {
+      "path": "nsight/e60ccb670202a5b5677e844337a8ad4b4c83345f7fdcd0346da910a3d057fddf/nsys-stats-guard.json",
+      "sha256": "e7b1917cd690e47eea8b5d2f2c12f113d8b46566fd38a82376358e21f9739a8b"
+    },
+    {
+      "path": "nsight/e60ccb670202a5b5677e844337a8ad4b4c83345f7fdcd0346da910a3d057fddf/nsys-guard.json",
+      "sha256": "62fe402590c2ef08d1e149d2d8b44994c64420478214f3441a2311851ee99e73"
+    },
+    {
+      "path": "nsight/e60ccb670202a5b5677e844337a8ad4b4c83345f7fdcd0346da910a3d057fddf/ncu-guard.json",
+      "sha256": "95b0a891953a2234dccb15acbca2fb9808b8dba99d420275c46ee586001688a8"
+    }
+  ],
+  "profiles": [
+    {
+      "case": "uniform-bf16",
+      "nsys_returncode": 0,
+      "ncu_returncode": 0,
+      "counters_complete": true
+    },
+    {
+      "case": "uniform-nf4",
+      "nsys_returncode": 0,
+      "ncu_returncode": 0,
+      "counters_complete": true
+    },
+    {
+      "case": "training-ranked-8",
+      "nsys_returncode": 0,
+      "ncu_returncode": 0,
+      "counters_complete": true
+    }
+  ],
+  "production_measurements_modified": false
+}

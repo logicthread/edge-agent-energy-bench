@@ -1,0 +1,63 @@
+{
+  "base_spec_path": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/gemma3-1b.json",
+  "base_spec_sha256": "9127a606bb3e9bb1d274a3555442c35b023b13b96f2beb83418487f14adfdb89",
+  "runtime": {
+    "python": "3.12.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "bitsandbytes": "0.48.1",
+    "accelerate": "1.10.1",
+    "nvidia-ml-py": "13.580.82",
+    "numpy": "2.2.6",
+    "huggingface-hub": "0.35.3"
+  },
+  "source_digest": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+  "corpus_sha256": "9b8a5ef4a032075e76fa2b7ff12c4960a2a2dd29137066864daf3f8978d25c18",
+  "corpus_split": "train",
+  "job": {
+    "budget_seconds": 120,
+    "corpus_split": "train",
+    "id": "gemma3-1b-development-gemma3-1b-train-prefix-16-3a5d85387e",
+    "max_vram_gib": 12,
+    "model": "gemma3-1b",
+    "policy_origins": [
+      "training-ranked-16"
+    ],
+    "quality": {
+      "arc_limit": 0,
+      "batch_size": 1,
+      "max_tokens": 4096,
+      "stride": 256
+    },
+    "recipe": {
+      "id": "nf4",
+      "keep_modules": [
+        "model.layers.0",
+        "model.layers.1",
+        "model.layers.10",
+        "model.layers.14",
+        "model.layers.16",
+        "model.layers.17",
+        "model.layers.2",
+        "model.layers.20",
+        "model.layers.22",
+        "model.layers.23",
+        "model.layers.24",
+        "model.layers.25",
+        "model.layers.3",
+        "model.layers.5",
+        "model.layers.6",
+        "model.layers.8"
+      ],
+      "policy_id": "gemma3-1b-train-prefix-16-3a5d85387e"
+    },
+    "repeats": 0,
+    "stage": "calibration",
+    "warmup_requests": 0,
+    "workload": {
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64
+    }
+  }
+}

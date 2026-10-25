@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "name": "granite4-micro-native128-r02",
+  "unified_protocol_id": "unified-20261025-v1",
+  "cohort": "native128",
+  "round_index": 2,
+  "order_seed": 1604954399,
+  "source_plan_sha256": "d8fc35231493fc874e99fc189e75c7d3745d2356bfad4b5366446dbe8a55e448",
+  "policy_set_sha256": "3b6b89df3d91bff30eb07db406e4db72ad9d71880a9bcbb34123443a27c493cf",
+  "selection_uses_heldout_test": false,
+  "heldout_quality_used_to_modify_policies": false,
+  "base_specs": {
+    "granite4-micro": "configs/memory-budget-base-specs/granite4-micro.json"
+  },
+  "jobs": [
+    {
+      "budget_seconds": 300,
+      "id": "granite4-micro-heldout-uniform-nf4",
+      "max_vram_gib": 12,
+      "model": "granite4-micro",
+      "policy_origins": [
+        "fresh-control-nf4"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [],
+        "policy_id": "uniform-nf4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "granite4-micro-heldout-uniform-bf16",
+      "max_vram_gib": 12,
+      "model": "granite4-micro",
+      "policy_origins": [
+        "fresh-control-bf16"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "bf16",
+        "keep_modules": [],
+        "policy_id": "uniform-bf16"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "granite4-micro-heldout-granite4-micro-train-prefix-8-bf9e7f0862",
+      "max_vram_gib": 12,
+      "model": "granite4-micro",
+      "policy_origins": [
+        "training-ranked-8"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.14",
+          "model.layers.15",
+          "model.layers.22",
+          "model.layers.23",
+          "model.layers.24",
+          "model.layers.27",
+          "model.layers.34",
+          "model.layers.7"
+        ],
+        "policy_id": "granite4-micro-train-prefix-8-bf9e7f0862"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    }
+  ]
+}

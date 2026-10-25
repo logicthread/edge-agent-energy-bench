@@ -1,0 +1,39 @@
+{
+  "purpose": "diagnostic_profile_only",
+  "energy_and_latency_excluded_from_frontier": true,
+  "source_campaign": "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/campaigns/batch-quality",
+  "source_phase": "b4-c512-matched-quality",
+  "source_run_sha256": "bce0894638b0ac8088ff1eba23d4940f5de2265b63a3dc1dca788b5bec5387c3",
+  "source_signature": "ffedcac111129b3404969d4530ae0fd54972f510e33624601b16beddca1d0d65",
+  "source_digest": "690b225115704baf78e7f360ebb84335a1157a3ec675c580290d19f06d0e0fc6",
+  "workload": {
+    "batch_size": 4,
+    "context_length": 512,
+    "new_tokens": 64
+  },
+  "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+  "selected_cases": [
+    [
+      "smollm3-3b",
+      "bf16"
+    ],
+    [
+      "smollm3-3b",
+      "nf4"
+    ]
+  ],
+  "points": [
+    {
+      "task_id": "ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625",
+      "configuration_id": "d48f3e2357bb5a8df5208c425406e893a99a0cbaf1f716d4baa14fad3ffe780f",
+      "job_spec_sha256": "cb2f410972de33fb98093a7e830c4057a826a530fd6b5d8f340ce015f1dce052",
+      "source_row_sha256": "e3a09681ce33548378d9f7797a677b4d0e346db68dd9cbffcdca2cdc0ba60c20"
+    },
+    {
+      "task_id": "e8c0d048ca8e267e386297744a309d2ba8b77dcb58bfa8f403da71ea33645ccd",
+      "configuration_id": "f17f464f03739878f8aaf1981a9caffe75047b1e2bc63cc4c59137fa9a8a6cab",
+      "job_spec_sha256": "ca498baebb7ee6ce01307ea33ff744b9a9aeab52c06ff6200ce783a59d40515d",
+      "source_row_sha256": "7d4428363b49cea21f9e9e86486574e0ac8d29aca822ac420226a2baf1807137"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "pid": 956520,
+  "epoch": 1792343182.377503,
+  "command": [
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "-u",
+    "/data/cs3406/team05/quant-frontier/scripts/remote_followup.py",
+    "--session",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/campaigns/batch-quality",
+    "--primary-session",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200",
+    "--plan",
+    "/data/cs3406/team05/quant-frontier/dist/slot-20261018-plans/batch-quality.json",
+    "--artifacts",
+    "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+    "--manifest",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/artifact-manifest.json",
+    "--expected-source",
+    "690b225115704baf78e7f360ebb84335a1157a3ec675c580290d19f06d0e0fc6",
+    "--start-epoch",
+    "1792341000",
+    "--stop-epoch",
+    "1792346100",
+    "--max-vram-gib",
+    "12"
+  ],
+  "source_digest": "690b225115704baf78e7f360ebb84335a1157a3ec675c580290d19f06d0e0fc6",
+  "quality_batch_matches_workload_required": true
+}

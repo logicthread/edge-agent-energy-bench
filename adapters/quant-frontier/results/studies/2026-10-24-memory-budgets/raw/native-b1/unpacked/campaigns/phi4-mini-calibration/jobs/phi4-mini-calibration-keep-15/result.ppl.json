@@ -1,0 +1,294 @@
+{
+  "nll_sum": 5179.479553222656,
+  "scored_tokens": 2047,
+  "nll": 2.530278238017907,
+  "ppl": 12.556999485302146,
+  "blocks": [
+    {
+      "begin": 0,
+      "end": 512,
+      "first_target": 1,
+      "nll_sum": 1209.36181640625,
+      "tokens": 511
+    },
+    {
+      "begin": 256,
+      "end": 768,
+      "first_target": 512,
+      "nll_sum": 648.4346923828125,
+      "tokens": 256
+    },
+    {
+      "begin": 512,
+      "end": 1024,
+      "first_target": 768,
+      "nll_sum": 686.6021728515625,
+      "tokens": 256
+    },
+    {
+      "begin": 768,
+      "end": 1280,
+      "first_target": 1024,
+      "nll_sum": 639.843994140625,
+      "tokens": 256
+    },
+    {
+      "begin": 1024,
+      "end": 1536,
+      "first_target": 1280,
+      "nll_sum": 637.9073486328125,
+      "tokens": 256
+    },
+    {
+      "begin": 1280,
+      "end": 1792,
+      "first_target": 1536,
+      "nll_sum": 711.1790771484375,
+      "tokens": 256
+    },
+    {
+      "begin": 1536,
+      "end": 2048,
+      "first_target": 1792,
+      "nll_sum": 646.1504516601562,
+      "tokens": 256
+    }
+  ],
+  "token_ids_sha256": "18189282fa2ca7b3715b1b8d7d095752bdd7a11974b97bbe4fa718cb1304578b",
+  "forward_batches": [
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        200064
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        511
+      ],
+      "real_token_ids_sha256": "2dedd7a7c4d5bb36fdeaa89a975693517f31e1562dd1808fe6678fb743f10c9a",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "008c9c4294a46945d23d8aba048d0326e8234840365cb8981bbd19286d7d2546",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "phi3",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    },
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        200064
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        256
+      ],
+      "real_token_ids_sha256": "71831656c5bc4523dc4841f6ad634038d83db871e21a168ae13cf25ff3b2a507",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "phi3",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    },
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        200064
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        256
+      ],
+      "real_token_ids_sha256": "f6661902530fb701d06774e91a921bb240cf18619464cfbe09db4bb204f6ebb2",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "phi3",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    },
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        200064
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        256
+      ],
+      "real_token_ids_sha256": "87fecfd646fb71cdecc139c7a0b1769728c24de10876148c975a5822d1cd2c13",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "phi3",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    },
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        200064
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        256
+      ],
+      "real_token_ids_sha256": "e6a1d99c9ab48ccc358044054f48d485332432d58aff5ee3349c1fae31d5e568",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "phi3",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    },
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        200064
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        256
+      ],
+      "real_token_ids_sha256": "7f4f2a6b08758533e3c55d2f9eb8f6aadf252496e435f926db810c6e8e845121",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "phi3",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    },
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        200064
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        256
+      ],
+      "real_token_ids_sha256": "727ceea874b21116d304b9076c485cb80e8ef1f5b0401cba936e3f3644e697f4",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "phi3",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    }
+  ],
+  "actual_forward_batch_sizes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "batching_protocol": "fixed_batch_right_padding_explicit_positions_unscored_duplicate_fillers_v2_or_allowlisted_native_no_padding_b1_v1"
+}

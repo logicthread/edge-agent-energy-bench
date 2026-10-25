@@ -1,0 +1,103 @@
+{
+  "purpose": "whole_request_counter_window_validation_only",
+  "never_pool_with_decode_frontier": true,
+  "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe",
+  "source_run_sha256": "51f6dbde33edc575e0bb06346a663327412530d280cf51ff5d605cd0ed0d6f09",
+  "source_signature": "3454096d1f0ab6bca0adb1596f71c6254db7ee2f457b33364568d56e4101e6db",
+  "runtime": {
+    "python": "3.12.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "bitsandbytes": "0.48.1",
+    "accelerate": "1.10.1",
+    "nvidia-ml-py": "13.580.82",
+    "numpy": "2.2.6",
+    "huggingface-hub": "0.35.3"
+  },
+  "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+  "cases": [
+    [
+      "smollm3-3b",
+      "bf16"
+    ],
+    [
+      "smollm3-3b",
+      "nf4"
+    ],
+    [
+      "smollm3-3b",
+      "fp8_dynamic"
+    ],
+    [
+      "smollm3-3b",
+      "int8"
+    ],
+    [
+      "falcon3-3b",
+      "bf16"
+    ],
+    [
+      "falcon3-3b",
+      "nf4"
+    ],
+    [
+      "falcon3-3b",
+      "fp8_dynamic"
+    ],
+    [
+      "falcon3-3b",
+      "int8"
+    ]
+  ],
+  "script_sha256": "77f45294ecc46c1499a2aab645e1cd220d0824d04a6aaa312112c99796382194",
+  "ownership_helper_sha256": "edfa23014ed2a2c0e72b4cfe081a80befb9c25ba45d91721e369e41eb6f8201d",
+  "points": [
+    {
+      "task_id": "13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332",
+      "configuration_id": "b279a160d1e675038182b26c4ac0ed83e5e70244224953a691a5e0c17799bfe6",
+      "job_spec_sha256": "d2616bb6acb91727cab97740fd4e3ffe5ec4f772278daeb8d7658a415920c5e7"
+    },
+    {
+      "task_id": "ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a",
+      "configuration_id": "f508b0aee58163c8e37934ce8a3ae20ba31d6c53ba37ff529198773700e7afad",
+      "job_spec_sha256": "884d00d97e730fc453bb842ca7c2208c904b3ae10ef25f3b9c1698be2b1f75a8"
+    },
+    {
+      "task_id": "621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3",
+      "configuration_id": "323dc67593b49f47c7bca1dc1199611e4f8ae27dcb9bf80bb2d3a8f137bb0657",
+      "job_spec_sha256": "810f5d90d8f8d6ce915846ffe39e79b471ebe81620aa7dbaa388af99f8fd13a1"
+    },
+    {
+      "task_id": "6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5",
+      "configuration_id": "a570475844735e16d45f20cdac150528a87df9b3c66856e27df506b93ff8453e",
+      "job_spec_sha256": "98691058739a9ad34fb719bfdaefda8540170a5b64ee8359cdb66d9c39d3c8d7"
+    },
+    {
+      "task_id": "fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85",
+      "configuration_id": "6ee05724dae42854b1e5a64f28dc63ad8489a9d79e2042795c7502ae61633ccd",
+      "job_spec_sha256": "811bf375ba6b44377010c4d5e659ac123264e9618a158c0d47a105adf86316cc"
+    },
+    {
+      "task_id": "396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7",
+      "configuration_id": "7ccde0f79b5e2f4428ecf3abb3ac8e50ee831b4a66e023098772e0f2973b2bd6",
+      "job_spec_sha256": "066b3c048bdc89d24e9a9f3813148813b90d4fd2cb1f6169d035dd996fe442f2"
+    },
+    {
+      "task_id": "a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c",
+      "configuration_id": "521c8137e05962b55163c64f3fdea93baa0b85adaf175f5ff1d423a5c67a7baa",
+      "job_spec_sha256": "3614ef97f939629d261e7caa9b2292093f03cc458ce74b3d87d596273fa09bfa"
+    },
+    {
+      "task_id": "afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab",
+      "configuration_id": "114f8d23476eb93aeab4f969aea3fbc0767cdc61671e310ae21b740923d6357f",
+      "job_spec_sha256": "9858934eb167f37c14cab345a2dc0a86a4c02c1e55754f353b605c216141aac6"
+    }
+  ],
+  "blocks_per_loaded_config": 3,
+  "minimum_block_seconds": 5.0,
+  "requests_per_full_cycle": 10,
+  "max_total_seconds": 600,
+  "outer_includes_host_io_h2d_and_idle_gaps": true,
+  "is_external_calibration": false,
+  "validates_phase_separated_decode": false
+}

@@ -1,5 +1,45 @@
 # Edge Agent Energy Bench
 
+## Unified M4 and NVIDIA adapter
+
+This branch combines the M4 harness, the latest five-model reproduction, and the
+CUDA quantization/energy study. Our imported implementation, reports, figures and
+canonical raw measurements are under [`adapters/quant-frontier/`](adapters/quant-frontier/README.md).
+No model weights, dependency bundles or installed environments are included.
+
+Start by detecting hardware and selecting its configuration; these commands need
+only Python and do not install packages or start a benchmark:
+
+```bash
+python3 scripts/adapter.py detect
+python3 scripts/adapter.py configure --models smollm3-3b \
+  --output work/adapter/selection.json
+```
+
+On NVIDIA, add the granted `--memory-budget-gib` and physical `--device-index`.
+Apple Silicon selects native MLX; `--backend mps` selects the separate Torch/NF4
+reproduction. The generated setup file installs the selected dependencies when
+the user runs it. Models and data are downloaded separately at pinned revisions.
+
+Follow **[installation, model downloads and bounded execution](docs/integration/INSTALL.md)**.
+See **[measurement comparability](docs/integration/COMPARABILITY.md)** before combining
+plots: historical ARC scoring, energy windows and memory scopes differ.
+The hardware selector cannot repair those differences in existing observations.
+
+- Latest CUDA academic report: [`report.pdf`](adapters/quant-frontier/results/studies/2026-10-24-memory-budgets/report/report.pdf).
+- Earlier CUDA reports and LaTeX: [`reports/`](adapters/quant-frontier/reports/quantization-energy-study/).
+- M4 reproduction: [`repro/`](repro/PLAN.md), with results under [`results/2026-10-17_repro_quant_tradeoffs/`](results/2026-10-17_repro_quant_tradeoffs/summary.md).
+- Import provenance and verification: [`docs/integration/`](docs/integration/).
+- Common historical CSV: `python3 scripts/catalog_results.py --output work/unified-catalog`.
+- Tests: `python3 -m unittest discover -s tests -v`; CUDA tests run separately from `adapters/quant-frontier/` with `python -m pytest -q`.
+
+Large native Nsight reports and metric ZIP backups are copied locally but ignored
+by Git; their hashes are recorded in the integration manifests. JSON/CSV measurements,
+report sources, PDFs and plots are tracked. New runtime outputs remain local until
+reviewed. Integration validation is CPU-only; real hardware validation remains pending.
+
+## Original M4 project context
+
 The question: which small model is the best agent to host on consumer hardware under a fixed memory budget, measured as **task success vs. energy** (J per successful task)?
 
 The course scope is a **MacBook Air M4, 16 GB** (fanless), with four models: LFM2.5-2.6B, Gemma 4 E2B, Qwen3.5-4B and Granite-4.0-H-Micro, all on llama.cpp Metal. The full spec is in [`CLAUDE.md`](CLAUDE.md) Part C, and every design choice is in [`DECISIONS.md`](DECISIONS.md).

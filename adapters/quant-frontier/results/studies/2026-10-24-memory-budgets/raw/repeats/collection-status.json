@@ -1,0 +1,32 @@
+{
+  "state": "verified",
+  "collected_utc": "2026-10-24T14:12:56.312296+00:00",
+  "archive_sha256": "fb93c0108f4bf488195539a6f5f917108eea6bf0877dfe9899e1990da68f6f11",
+  "archive_bytes": 14358961,
+  "verified_payload_files": 472,
+  "unpacked": "/home/doink/pai/results/studies/2026-10-24-memory-budgets/raw/repeats/unpacked",
+  "remote_snapshot": {
+    "epoch": 1792851171.117479,
+    "status": {
+      "state": "cleanup_unverified",
+      "campaign": "gemma3-1b-qat-rep02",
+      "epoch": 1792850952.5287147,
+      "failure": "Assigned GPU has other compute processes: [616280]"
+    },
+    "sidecar": {
+      "file": "metrics.zip",
+      "bytes": 14358961,
+      "sha256": "fb93c0108f4bf488195539a6f5f917108eea6bf0877dfe9899e1990da68f6f11"
+    },
+    "guard": {
+      "cleanup_verified": false,
+      "surviving_processes": [],
+      "surviving_gpu_pids": null,
+      "finished_epoch": 1792850952.5282547,
+      "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+      "failure": "Assigned GPU has other compute processes: [616280]"
+    },
+    "remote_session": "/data/cs3406/team05/quant-frontier/results/memory-budget-repeats/slot-20261024-1800"
+  },
+  "cleanup_verified": false
+}

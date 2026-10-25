@@ -1,0 +1,33 @@
+{
+  "task_id": "1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970",
+  "model": "gemma3-1b",
+  "recipe": "nf4",
+  "purpose": "diagnostic_profile_only",
+  "nsys": {
+    "returncode": 0,
+    "seconds": 12.004424333572388,
+    "log": "retry-systems/nsys.log",
+    "retried": true
+  },
+  "ncu": {
+    "returncode": -1,
+    "seconds": 60.00974130630493,
+    "log": "ncu.log"
+  },
+  "complete": false,
+  "original_nsys": {
+    "returncode": 1,
+    "seconds": 0.8167810440063477,
+    "log": "nsys.log"
+  },
+  "nsys_stats": {
+    "returncode": 0,
+    "seconds": 0.8146946430206299,
+    "log": "retry-systems/nsys-stats.log"
+  },
+  "systems_complete": true,
+  "recovered_from_systems_report": "retry-systems/timeline.nsys-rep",
+  "native_systems_report_sha256": "6e63e08b41c2243afd5f0960a5be8f7eb3e725c6fcddcfbfc3e2b17b8961cbb8",
+  "recovered_systems_csv_prefix": "retry-systems/timeline-summary",
+  "energy_and_latency_excluded_from_frontier": true
+}

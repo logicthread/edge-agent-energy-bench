@@ -1,0 +1,32 @@
+{
+  "session_id": "slot-20261016-1800",
+  "slot_date": "2026-10-16",
+  "timezone": "Asia/Kolkata",
+  "start_epoch": 1792153800.0,
+  "end_epoch": 1792161000.0,
+  "benchmark_end_epoch": 1792160400.0,
+  "model_budget_seconds": 900,
+  "max_job_seconds": 420,
+  "model_order": [
+    "gemma3-1b",
+    "gemma3-1b-qat",
+    "smollm3-3b",
+    "falcon3-3b",
+    "granite4-micro",
+    "phi4-mini",
+    "qwen3-4b"
+  ],
+  "transfer_mode": "runtime first, then one completed model at a time while GPU runs",
+  "final_export": "verified metrics ZIP copied to local before 20:00 IST",
+  "session_dir": "results/slot-20261016-1800",
+  "artifacts": "artifacts/slot-20261016-1800",
+  "config": "configs/pilot.json",
+  "max_vram_gib": 12.0,
+  "device_index": 0,
+  "wheel_flavor": "cu128",
+  "existing_python": "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+  "source_digest": "e9c57691e60fa0ecf7a83269ab6a0a33c2e4fd75100c0fc6668f0553019df8fb",
+  "nsight": true,
+  "vram_cap_provenance": "self-imposed conservative cap; administrative quota unknown",
+  "concurrent_transfer_policy": "one CPU/network uploader overlaps one GPU benchmark consumer"
+}

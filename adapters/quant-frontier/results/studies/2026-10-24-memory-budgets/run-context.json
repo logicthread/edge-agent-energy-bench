@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "slot_start": "2026-10-24T18:00:00+05:30",
+  "gpu_stop": "2026-10-24T19:55:00+05:30",
+  "allocation_end": "2026-10-24T20:00:00+05:30",
+  "remote_host": "team05@10.4.25.63",
+  "remote_session": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800",
+  "remote_orchestrator_pid": 526843,
+  "remote_orchestrator_birth_ticks": "423955063",
+  "source_digest": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+  "model_order": [
+    "falcon3-3b",
+    "smollm3-3b"
+  ],
+  "budgets_gib": [
+    5,
+    6,
+    8,
+    10,
+    12
+  ],
+  "actual_worker_self_limit_gib": 12,
+  "admin_vram_limit_known": false,
+  "previous_session_metrics_reused": false,
+  "models_transferred_this_slot": false,
+  "timestamp_utc": "2026-10-24T12:38:17.350408+00:00",
+  "finished_utc": "2026-10-24T14:20:09.721688+00:00",
+  "distinct_policy_configurations": 56,
+  "retained_heldout_acquisitions": 103,
+  "excluded_heldout_acquisitions": 1,
+  "raw_records": 416,
+  "raw_complete_records": 377,
+  "all_own_producers_stopped": true,
+  "automatic_launches_active": false,
+  "additional_native_repeats_launched": false,
+  "final_report": "report/report.pdf"
+}

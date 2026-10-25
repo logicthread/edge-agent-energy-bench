@@ -1,0 +1,27 @@
+{
+  "guardian_pid": 563177,
+  "process_group_id": 563176,
+  "command": [
+    "/usr/local/bin/nsys",
+    "stats",
+    "--report=cuda_gpu_kern_sum,cuda_gpu_mem_time_sum,nvtx_sum",
+    "--format=csv",
+    "--output",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-diagnostics/slot-20261024-1800/falcon-predeclared-trio/nsight/e60ccb670202a5b5677e844337a8ad4b4c83345f7fdcd0346da910a3d057fddf/timeline-summary",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-diagnostics/slot-20261024-1800/falcon-predeclared-trio/nsight/e60ccb670202a5b5677e844337a8ad4b4c83345f7fdcd0346da910a3d057fddf/timeline.nsys-rep"
+  ],
+  "deadline_epoch": 1792847479.482489,
+  "cleanup_verified": true,
+  "gpu_context_check": "not_requested",
+  "owned_processes": {
+    "563178": 424162669
+  },
+  "linux_child_subreaper": true,
+  "target_pid": 563178,
+  "unrelated_gpu_pids_not_signaled": [],
+  "returncode": 0,
+  "surviving_processes": [],
+  "surviving_gpu_pids": [],
+  "finished_epoch": 1792847468.9423294,
+  "timed_out": false
+}

@@ -1,0 +1,30 @@
+{
+  "pid": 968020,
+  "epoch": 1792344635.5047739,
+  "command": [
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "-u",
+    "/data/cs3406/team05/quant-frontier/scripts/remote_followup.py",
+    "--session",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/campaigns/long-context",
+    "--primary-session",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200",
+    "--plan",
+    "/data/cs3406/team05/quant-frontier/dist/slot-20261018-plans/long-context-four-formats.json",
+    "--artifacts",
+    "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+    "--manifest",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/artifact-manifest.json",
+    "--expected-source",
+    "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe",
+    "--start-epoch",
+    "1792341000",
+    "--stop-epoch",
+    "1792345500",
+    "--max-vram-gib",
+    "12"
+  ],
+  "purpose": "remaining_models_four_formats_C2048",
+  "production_cutoff_ist": "2026-10-18T23:15:00+05:30",
+  "reserve": "whole-request energy validation then Nsight and final export"
+}

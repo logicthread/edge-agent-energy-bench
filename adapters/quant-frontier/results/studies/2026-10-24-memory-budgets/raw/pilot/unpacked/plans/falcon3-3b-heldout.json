@@ -1,0 +1,332 @@
+{
+  "actual_admission_cap_GiB": 12,
+  "base_plan_provenance": {
+    "path": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/plans/falcon3-3b-calibration.json",
+    "sha256": "d36743e34b0f25334c184680cd4d5b2f872499bf2fe4b1abaa47bf62c94aeed8"
+  },
+  "base_specs": {
+    "falcon3-3b": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/falcon3-3b.json"
+  },
+  "builder_source_sha256": "a495b35df485c6aeac6baf2246617ee1a0eb44360be5f10d2dee6e4ac3777ab0",
+  "decoder_inventory": {
+    "all_blocks_screened": true,
+    "blocks": 22,
+    "canonical_prefix": "model.layers",
+    "single_block_probes_observed": 22
+  },
+  "deduplicated_policies": [],
+  "development_evidence_attached": true,
+  "heldout_execution_requires_development_receipt": true,
+  "heldout_quality_used_to_modify_policies": false,
+  "heldout_requires_isolated_gpu": true,
+  "jobs": [
+    {
+      "budget_seconds": 300,
+      "id": "falcon3-3b-heldout-uniform-bf16",
+      "max_vram_gib": 12,
+      "model": "falcon3-3b",
+      "policy_origins": [
+        "fresh-control-bf16"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "bf16",
+        "keep_modules": [],
+        "policy_id": "uniform-bf16"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "falcon3-3b-heldout-uniform-nf4",
+      "max_vram_gib": 12,
+      "model": "falcon3-3b",
+      "policy_origins": [
+        "fresh-control-nf4"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [],
+        "policy_id": "uniform-nf4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "falcon3-3b-heldout-falcon3-3b-train-prefix-4-e0b3ec2534",
+      "max_vram_gib": 12,
+      "model": "falcon3-3b",
+      "policy_origins": [
+        "training-ranked-4"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.13",
+          "model.layers.18",
+          "model.layers.2",
+          "model.layers.21"
+        ],
+        "policy_id": "falcon3-3b-train-prefix-4-e0b3ec2534"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "falcon3-3b-heldout-falcon3-3b-train-prefix-8-eb6d4a7218",
+      "max_vram_gib": 12,
+      "model": "falcon3-3b",
+      "policy_origins": [
+        "training-ranked-8"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.12",
+          "model.layers.13",
+          "model.layers.18",
+          "model.layers.19",
+          "model.layers.2",
+          "model.layers.21",
+          "model.layers.7",
+          "model.layers.9"
+        ],
+        "policy_id": "falcon3-3b-train-prefix-8-eb6d4a7218"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "falcon3-3b-heldout-falcon3-3b-train-prefix-12-5b2dbf46d8",
+      "max_vram_gib": 12,
+      "model": "falcon3-3b",
+      "policy_origins": [
+        "training-ranked-12"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.12",
+          "model.layers.13",
+          "model.layers.16",
+          "model.layers.17",
+          "model.layers.18",
+          "model.layers.19",
+          "model.layers.2",
+          "model.layers.21",
+          "model.layers.5",
+          "model.layers.6",
+          "model.layers.7",
+          "model.layers.9"
+        ],
+        "policy_id": "falcon3-3b-train-prefix-12-5b2dbf46d8"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "falcon3-3b-heldout-falcon3-3b-train-prefix-16-c7c9801489",
+      "max_vram_gib": 12,
+      "model": "falcon3-3b",
+      "policy_origins": [
+        "training-ranked-16"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.11",
+          "model.layers.12",
+          "model.layers.13",
+          "model.layers.14",
+          "model.layers.15",
+          "model.layers.16",
+          "model.layers.17",
+          "model.layers.18",
+          "model.layers.19",
+          "model.layers.2",
+          "model.layers.21",
+          "model.layers.3",
+          "model.layers.5",
+          "model.layers.6",
+          "model.layers.7",
+          "model.layers.9"
+        ],
+        "policy_id": "falcon3-3b-train-prefix-16-c7c9801489"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "falcon3-3b-heldout-heuristic-first-4",
+      "max_vram_gib": 12,
+      "model": "falcon3-3b",
+      "policy_origins": [
+        "predeclared-first-4-heuristic"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.0",
+          "model.layers.1",
+          "model.layers.2",
+          "model.layers.3"
+        ],
+        "policy_id": "heuristic-first-4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "falcon3-3b-heldout-heuristic-last-4",
+      "max_vram_gib": 12,
+      "model": "falcon3-3b",
+      "policy_origins": [
+        "predeclared-last-4-heuristic"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.18",
+          "model.layers.19",
+          "model.layers.20",
+          "model.layers.21"
+        ],
+        "policy_id": "heuristic-last-4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    }
+  ],
+  "memory_scope_note": "Serving-phase posthoc coverage is separate from loading, evaluator and full-worker peaks; no lower-cap admission is asserted",
+  "name": "falcon3-3b-heldout-frozen-followup",
+  "plan_role": "heldout",
+  "portable_orchestrator_source_sha256": "faa05fe0f4276a86cec6271f9898ad7395e2e39701abb9197ef9ece535b68cf6",
+  "prepared_utc": "2026-10-24T12:39:53.956488+00:00",
+  "requested_deployment_budget_grid_GiB": [
+    5,
+    6,
+    8,
+    10,
+    12
+  ],
+  "requires_fresh_controls_within_this_plan": true,
+  "schema_version": 1,
+  "selection_evidence": [
+    {
+      "bytes": 11878,
+      "path": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/analysis/falcon3-3b/candidate-policies.json",
+      "role": "training-candidate-proposal",
+      "sha256": "e491162282341d39460432367a6a9ec82a6f8dc6c816a78b67ff87f64932ee48"
+    },
+    {
+      "bytes": 445979,
+      "path": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-development/results.jsonl",
+      "role": "external-selection-or-development-evidence",
+      "sha256": "d7cb96e80e33a8a2bc86ced0fb56ae9ad1f30d79ad59f7de60fe071dbb95dda8"
+    }
+  ],
+  "selection_uses_heldout_test": false,
+  "shared_train_calibration_requires_explicit_runtime_gate": true
+}

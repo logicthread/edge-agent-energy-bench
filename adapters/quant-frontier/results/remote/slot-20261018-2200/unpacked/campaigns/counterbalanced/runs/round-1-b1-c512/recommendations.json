@@ -1,0 +1,91 @@
+{
+  "max_delta_ppl": 0.5,
+  "by_group": {
+    "65355befa359b5078fe758763ef3bb0e37f6b136e191fe0229285d402d9bd491": {
+      "group_id": "65355befa359b5078fe758763ef3bb0e37f6b136e191fe0229285d402d9bd491",
+      "configuration_id": "a33877a1db04fe77af50835c02cf41545aebedbd4f6e928c37a783a9ea3bcad6",
+      "model_id": "smollm3-3b",
+      "family": "smollm3-3b",
+      "lineage": "original",
+      "recipe": "bf16",
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64,
+      "baseline_dtype": "bf16",
+      "ppl": 9.782654867121945,
+      "delta_ppl": 0.0,
+      "delta_nll": 0.0,
+      "within_lineage_delta_ppl": 0.0,
+      "task_acc": 0.7890625,
+      "task_acc_norm": 0.796875,
+      "decode_j_per_token": 2.121992063492773,
+      "decode_tok_per_j": 0.47125529694678137,
+      "decode_j_per_token_ci95": [
+        2.054958849208252,
+        2.2159109523700224
+      ],
+      "prefill_j_per_input_token": 0.013505051185306023,
+      "ttft_p50_s": 0.021579575492069125,
+      "request_p50_s": 0.5268707727082074,
+      "itl_p95_s": 0.008017668244428932,
+      "peak_bytes": 6816202240,
+      "sampled_process_peak_bytes": 7379877888,
+      "effective_bits_per_weight": 16.0,
+      "quality_evaluation_batch_size": 1,
+      "quality_batch_matches_workload": true,
+      "quality_paired": true,
+      "frontier_member": true,
+      "task_accuracy_delta": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 128
+      }
+    },
+    "e7b90b262ba7a937de69a76177e653d2b12f32ff23e4e832188c5d20744f7941": {
+      "group_id": "e7b90b262ba7a937de69a76177e653d2b12f32ff23e4e832188c5d20744f7941",
+      "configuration_id": "2182667411f5263914063567ea3ad59e16ac4681d8f0ccdf2aa62aedc75e3c59",
+      "model_id": "falcon3-3b",
+      "family": "falcon3-3b",
+      "lineage": "original",
+      "recipe": "nf4",
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64,
+      "baseline_dtype": "bf16",
+      "ppl": 11.018687701848238,
+      "delta_ppl": 0.37446391415338987,
+      "delta_nll": 0.034575335648468375,
+      "within_lineage_delta_ppl": 0.37446391415338987,
+      "task_acc": 0.765625,
+      "task_acc_norm": 0.7578125,
+      "decode_j_per_token": 1.5375428571410121,
+      "decode_tok_per_j": 0.6503883747731445,
+      "decode_j_per_token_ci95": [
+        1.4545072222199469,
+        1.6268651587350502
+      ],
+      "prefill_j_per_input_token": 0.013749241727911046,
+      "ttft_p50_s": 0.022702995920553803,
+      "request_p50_s": 0.5924340358469635,
+      "itl_p95_s": 0.009129521390423178,
+      "peak_bytes": 3543417344,
+      "sampled_process_peak_bytes": 4158652416,
+      "effective_bits_per_weight": 7.090227214755551,
+      "quality_evaluation_batch_size": 1,
+      "quality_batch_matches_workload": true,
+      "quality_paired": true,
+      "frontier_member": true,
+      "task_accuracy_delta": {
+        "mean": 0.0078125,
+        "ci95": [
+          -0.03125,
+          0.046875
+        ],
+        "n": 128
+      }
+    }
+  }
+}

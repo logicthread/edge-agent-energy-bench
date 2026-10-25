@@ -1,0 +1,12 @@
+target-version = "py311"
+line-length = 100
+
+[lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[lint.per-file-ignores]
+"scripts/adapter.py" = ["E402"]
+"scripts/benchmark_selected.py" = ["E402"]
+"scripts/catalog_results.py" = ["E402"]
+"scripts/stage_selected.py" = ["E402"]

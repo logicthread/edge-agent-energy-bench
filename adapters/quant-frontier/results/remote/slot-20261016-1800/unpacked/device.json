@@ -1,0 +1,24 @@
+{
+  "os": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "packages": {
+    "python": "3.12.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "bitsandbytes": "0.48.1",
+    "accelerate": "1.10.1",
+    "nvidia-ml-py": "13.580.82",
+    "numpy": "2.2.6",
+    "huggingface-hub": "0.35.3"
+  },
+  "gpus": [
+    {
+      "index": "0",
+      "uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+      "name": "NVIDIA RTX PRO 5000 Blackwell",
+      "driver_version": "595.84",
+      "total_bytes": 51312066560,
+      "free_bytes": 50753175552
+    }
+  ]
+}

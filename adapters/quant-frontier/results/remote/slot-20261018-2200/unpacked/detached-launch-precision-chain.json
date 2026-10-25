@@ -1,0 +1,10 @@
+{
+  "pid": 977535,
+  "epoch": 1792346257.7845118,
+  "command": [
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "-u",
+    "-c",
+    "\nimport json,os,pathlib,subprocess,time\nroot=pathlib.Path('/data/cs3406/team05/quant-frontier');s=root/'results/slot-20261018-2200'\nenergy_pid=976793\nwhile time.time()<1792346700:\n p=pathlib.Path('/proc')/str(energy_pid)\n if not p.exists():break\n try:\n  if p.joinpath('stat').read_text().rsplit(')',1)[1].split()[0]=='Z':break\n except FileNotFoundError:break\n time.sleep(2)\nelse:raise RuntimeError('Energy parent still active at Nsight admission cutoff')\nproof=json.loads((s/'diagnostics/energy-window-validation/collection-exit-proof.json').read_text())\nassert proof['guardian_cleanup_verified'] and proof['collection_process_exit_verified'] and proof['gpu_idle'],proof\nimport pynvml as nv\nnv.nvmlInit()\ntry:assert not nv.nvmlDeviceGetComputeRunningProcesses(nv.nvmlDeviceGetHandleByIndex(0))\nfinally:nv.nvmlShutdown()\nassert time.time()+100<1792347120\ncommand=[str(root/'.venv/bin/python'),'-u',str(root/'scripts/profile_precision_followup.py'),'--session',str(s),'--absolute-end-epoch','1792347120']\nwith (s/'precision-followup-launch.log').open('w') as log:\n p=subprocess.Popen(command,cwd=root,env=dict(os.environ,PYTHONPATH=str(root/'src')),stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,start_new_session=True)\nrecord={'pid':p.pid,'epoch':time.time(),'command':command,'energy_exit_proof':proof}\n(s/'detached-launch-precision-followup.json').write_text(json.dumps(record,indent=2)+'\\n')\nprint(json.dumps(record),flush=True)\n"
+  ]
+}

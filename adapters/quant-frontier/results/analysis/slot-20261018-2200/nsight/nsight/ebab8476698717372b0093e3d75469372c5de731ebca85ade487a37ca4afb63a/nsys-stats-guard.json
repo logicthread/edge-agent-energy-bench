@@ -1,0 +1,27 @@
+{
+  "guardian_pid": 955361,
+  "process_group_id": 955360,
+  "command": [
+    "/usr/local/bin/nsys",
+    "stats",
+    "--report=cuda_gpu_kern_sum,cuda_gpu_mem_time_sum,nvtx_sum",
+    "--format=csv",
+    "--output",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline-summary",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline.nsys-rep"
+  ],
+  "deadline_epoch": 1792342972.4864843,
+  "cleanup_verified": true,
+  "gpu_context_check": "not_requested",
+  "owned_processes": {
+    "955362": 373711969
+  },
+  "linux_child_subreaper": true,
+  "target_pid": 955362,
+  "unrelated_gpu_pids_not_signaled": [],
+  "returncode": 0,
+  "surviving_processes": [],
+  "surviving_gpu_pids": [],
+  "finished_epoch": 1792342962.0967584,
+  "timed_out": false
+}

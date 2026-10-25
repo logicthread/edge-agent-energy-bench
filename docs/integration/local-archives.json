@@ -1,0 +1,595 @@
+{
+  "archives": [
+    {
+      "path": "local-archives/rtx/2026-10-24/gemma-extension/metrics.zip",
+      "bytes": 7169831,
+      "sha256": "7a5ca3c20d1d214141b712d111bf26b2bf1fb061b1aced7294bc0eba2f2cf6b6",
+      "tracked": false
+    },
+    {
+      "path": "local-archives/rtx/2026-10-24/native-b1/metrics.zip",
+      "bytes": 11483204,
+      "sha256": "0ab1e8dbb97c954a2f707607a65d6b3fa5e3e5debf6fef962627ee8d8e872615",
+      "tracked": false
+    },
+    {
+      "path": "local-archives/rtx/2026-10-24/nsight/metrics.zip",
+      "bytes": 5801173,
+      "sha256": "62d17bc5607fdb3f1a8121054b843e91625e925cc513d3d6109c00ebfb94e95f",
+      "tracked": false
+    },
+    {
+      "path": "local-archives/rtx/2026-10-24/pilot/metrics.zip",
+      "bytes": 7455361,
+      "sha256": "7f02c46e3dd8bdc5f03d4d54a77fd5f9962a7444e9b26583c53147a291705474",
+      "tracked": false
+    },
+    {
+      "path": "local-archives/rtx/2026-10-24/repeats/metrics.zip",
+      "bytes": 14358961,
+      "sha256": "fb93c0108f4bf488195539a6f5f917108eea6bf0877dfe9899e1990da68f6f11",
+      "tracked": false
+    },
+    {
+      "path": "local-archives/rtx/slot-20261016-1800/metrics.zip",
+      "bytes": 79908432,
+      "sha256": "f48e3d698161fbf3d2b48bd3b17907d5d89a30443ed9657a41e47dc2790ef48b",
+      "tracked": false
+    },
+    {
+      "path": "local-archives/rtx/slot-20261018-2200/metrics.zip",
+      "bytes": 48844127,
+      "sha256": "f4e032381897e489187b385575c2d6d0e2eade940ef825368f041f262b7f38b9",
+      "tracked": false
+    }
+  ],
+  "ignored_imported_files": [
+    {
+      "source": "src/quant_frontier.egg-info/PKG-INFO",
+      "destination": "adapters/quant-frontier/src/quant_frontier.egg-info/PKG-INFO",
+      "bytes": 741,
+      "sha256": "28c11a7e8c132b3503d907199810918fc98226dd09f8c4937fae47d710493f45",
+      "tracked": false
+    },
+    {
+      "source": "src/quant_frontier.egg-info/SOURCES.txt",
+      "destination": "adapters/quant-frontier/src/quant_frontier.egg-info/SOURCES.txt",
+      "bytes": 772,
+      "sha256": "8b0c5779064634e29b1ce2d0ba4a20c63423b5f8acf0071ae2c188291e2ac35e",
+      "tracked": false
+    },
+    {
+      "source": "src/quant_frontier.egg-info/dependency_links.txt",
+      "destination": "adapters/quant-frontier/src/quant_frontier.egg-info/dependency_links.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "tracked": false
+    },
+    {
+      "source": "src/quant_frontier.egg-info/entry_points.txt",
+      "destination": "adapters/quant-frontier/src/quant_frontier.egg-info/entry_points.txt",
+      "bytes": 59,
+      "sha256": "29cdd34f16c541bc4d39ba8ef8f461ff067d4be6d6dff64a77e7ec4f101dc064",
+      "tracked": false
+    },
+    {
+      "source": "src/quant_frontier.egg-info/requires.txt",
+      "destination": "adapters/quant-frontier/src/quant_frontier.egg-info/requires.txt",
+      "bytes": 216,
+      "sha256": "6c63686043e6435bec212a12d69debe1d0fca7c861f9684f80bb2add4e3ec0d7",
+      "tracked": false
+    },
+    {
+      "source": "src/quant_frontier.egg-info/top_level.txt",
+      "destination": "adapters/quant-frontier/src/quant_frontier.egg-info/top_level.txt",
+      "bytes": 15,
+      "sha256": "999f6552baf3075be75af3aa069eb96bf403a9405224709c4dd6f26442df802d",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight/0c4db387384555fb88f4f36798c61805603532789b97d0ad3ea533f4d23f0f1a/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight/0c4db387384555fb88f4f36798c61805603532789b97d0ad3ea533f4d23f0f1a/decode.ncu-rep",
+      "bytes": 869233,
+      "sha256": "0851a6ccfe599bce48cb0975859cb3b4ced620b9f4ed1fed6e1129e0661c637f",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight/0c4db387384555fb88f4f36798c61805603532789b97d0ad3ea533f4d23f0f1a/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight/0c4db387384555fb88f4f36798c61805603532789b97d0ad3ea533f4d23f0f1a/timeline.nsys-rep",
+      "bytes": 5515093,
+      "sha256": "b86c72cb740fa68eb89d5e8dd6c6a4caf89fc1472564b1396fdd06798df0376b",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight/2c44a14ebd5d33944348e20ef03842e929b500c7701e7b9d277a579aeb9c2ad2/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight/2c44a14ebd5d33944348e20ef03842e929b500c7701e7b9d277a579aeb9c2ad2/decode.ncu-rep",
+      "bytes": 739899,
+      "sha256": "131eca02446aa1a9cc114c510a753fdf0cb8380c52a82e04f80b65b9fc59cf7f",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight/2c44a14ebd5d33944348e20ef03842e929b500c7701e7b9d277a579aeb9c2ad2/retry-systems/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight/2c44a14ebd5d33944348e20ef03842e929b500c7701e7b9d277a579aeb9c2ad2/retry-systems/timeline.nsys-rep",
+      "bytes": 4051370,
+      "sha256": "d31e6a81db418fc1c49e05cefd1923932266b1e5f354e288d9360ce804162c68",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight/989fe9086481132853456709e8bca2651885896991fafab38ff52f0e4694f87b/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight/989fe9086481132853456709e8bca2651885896991fafab38ff52f0e4694f87b/decode.ncu-rep",
+      "bytes": 999467,
+      "sha256": "1a47c807d2383b6ad234bd23e96cc02d24b5f9943bc8bbafb02bbdeadb02ce05",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight/989fe9086481132853456709e8bca2651885896991fafab38ff52f0e4694f87b/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/extra-fp8/nsight/989fe9086481132853456709e8bca2651885896991fafab38ff52f0e4694f87b/timeline.nsys-rep",
+      "bytes": 5622339,
+      "sha256": "2c7e444efb4d6d5b750772e8a065596e07e1fb51bd7ea98316ca4025aad66a82",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/falcon3-3b/nsight/5ee56ed045801314e3edcdda57e6a57e19def26ce1568d234858716692999205/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/falcon3-3b/nsight/5ee56ed045801314e3edcdda57e6a57e19def26ce1568d234858716692999205/decode.ncu-rep",
+      "bytes": 120558809,
+      "sha256": "0980ae970115d70c5d6aa13a96d721f257051780085a8cc04c29935bd33f3fb3",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/falcon3-3b/nsight/5ee56ed045801314e3edcdda57e6a57e19def26ce1568d234858716692999205/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/falcon3-3b/nsight/5ee56ed045801314e3edcdda57e6a57e19def26ce1568d234858716692999205/timeline.nsys-rep",
+      "bytes": 2632123,
+      "sha256": "03fb3aa6fc9e386fa009b1d5ffa80fa26dfb444fb56979bf1bffd3d8f4cb0428",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/falcon3-3b/nsight/e23a06d3a9538f15d354a4e4a863ac42a9af4f49c1446cbb6a8cf8271045d0f3/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/falcon3-3b/nsight/e23a06d3a9538f15d354a4e4a863ac42a9af4f49c1446cbb6a8cf8271045d0f3/timeline.nsys-rep",
+      "bytes": 3644184,
+      "sha256": "5aee6ceed77d7df81d1f9a269ba09fe68ced66906dcde40a050b424832d85fac",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b/nsight/1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970/retry-app-range-complete/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b/nsight/1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970/retry-app-range-complete/decode.ncu-rep",
+      "bytes": 1381442,
+      "sha256": "4fe9d46198529985ef0252819bff5bf1e0bbf87c2d0e80c07b0d7429d9db8ddc",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b/nsight/1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970/retry-systems/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b/nsight/1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970/retry-systems/timeline.nsys-rep",
+      "bytes": 7848760,
+      "sha256": "6e63e08b41c2243afd5f0960a5be8f7eb3e725c6fcddcfbfc3e2b17b8961cbb8",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b/nsight/c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d/retry-app-range/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b/nsight/c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d/retry-app-range/decode.ncu-rep",
+      "bytes": 1490,
+      "sha256": "467cdf8847b61541e9012ef35d8eb2fcd7e0e611ef2a42c9f543a63e1bd67d3a",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b/nsight/c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d/retry-app-range-no-debug/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b/nsight/c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d/retry-app-range-no-debug/decode.ncu-rep",
+      "bytes": 1207509,
+      "sha256": "5a89c5bdbea4c9baee249ebe514c9113e03bd81cb15b8e36f2e6f0fac04e627f",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b/nsight/c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d/retry-app-range-trace/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b/nsight/c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d/retry-app-range-trace/decode.ncu-rep",
+      "bytes": 1508,
+      "sha256": "cbda8d3db1e751980a6216dada87c49d235a675060295dc8477af887ad8165f9",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b/nsight/c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b/nsight/c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d/timeline.nsys-rep",
+      "bytes": 6723575,
+      "sha256": "20d5d901af887ba954d07e339897bb1157fa64bb25b3e62fea4730d5f6669223",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b-qat/nsight/7ac55919937727569fd350b90bd0365c8ee6a5294e6ea09edcfe10360466fc54/retry-app-range-complete/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b-qat/nsight/7ac55919937727569fd350b90bd0365c8ee6a5294e6ea09edcfe10360466fc54/retry-app-range-complete/decode.ncu-rep",
+      "bytes": 1207532,
+      "sha256": "548ae6148e8a0848994ce8932f9be59f1234ef84f8fdf3181b6853878d1ef662",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b-qat/nsight/7ac55919937727569fd350b90bd0365c8ee6a5294e6ea09edcfe10360466fc54/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b-qat/nsight/7ac55919937727569fd350b90bd0365c8ee6a5294e6ea09edcfe10360466fc54/timeline.nsys-rep",
+      "bytes": 6753134,
+      "sha256": "a3e506193b20b034726bcea280eae35b1f29f508fe67c75b5c4b5d4be70356be",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b-qat/nsight/9942aa63b38919851451986b50bc36010d5add679af5e39d4d262d317cce50c7/retry-app-range-complete/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b-qat/nsight/9942aa63b38919851451986b50bc36010d5add679af5e39d4d262d317cce50c7/retry-app-range-complete/decode.ncu-rep",
+      "bytes": 1381465,
+      "sha256": "b97c2ce832eeafe4ed93ff8808422c53cdb5c4ff395ffe9638ebe544bbd01d23",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b-qat/nsight/9942aa63b38919851451986b50bc36010d5add679af5e39d4d262d317cce50c7/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/gemma3-1b-qat/nsight/9942aa63b38919851451986b50bc36010d5add679af5e39d4d262d317cce50c7/timeline.nsys-rep",
+      "bytes": 7817279,
+      "sha256": "cf6cf2e176953a032ba8c2b55eedebb918434c0873dd0b87a000684b120004b3",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/granite4-micro/nsight/9110a9addf2b3b04c9019d1e61a3c6452f0d75069ac878455618c320bf424bfa/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/granite4-micro/nsight/9110a9addf2b3b04c9019d1e61a3c6452f0d75069ac878455618c320bf424bfa/timeline.nsys-rep",
+      "bytes": 4606168,
+      "sha256": "a4618bf5de5a9c96c9c35e4cb9bc1b67600e3f92ed258692b15b6c865f488564",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/granite4-micro/nsight/f5564a2869adffb83fac30d9a4374750b1b514dbb463b912869badce80af62b5/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/granite4-micro/nsight/f5564a2869adffb83fac30d9a4374750b1b514dbb463b912869badce80af62b5/timeline.nsys-rep",
+      "bytes": 6161544,
+      "sha256": "21d8863f8f3c96650a7edb964bff044e03b8e86ccb2f8686f347be1ca8798f1b",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/phi4-mini/nsight/8827feadc3f53ee075bdb78cf7ec3084b0cd519d4ebf0ccf8dcbb63e31803448/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/phi4-mini/nsight/8827feadc3f53ee075bdb78cf7ec3084b0cd519d4ebf0ccf8dcbb63e31803448/timeline.nsys-rep",
+      "bytes": 3777430,
+      "sha256": "550df199ce1f2f4b29b7b0d095116d4e6fd6fe760639b289c2024835a270c8db",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/phi4-mini/nsight/8c425032317da734e4c9fbcbc2a28feff59497881e1f1126d180bd7e84112b1b/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/phi4-mini/nsight/8c425032317da734e4c9fbcbc2a28feff59497881e1f1126d180bd7e84112b1b/timeline.nsys-rep",
+      "bytes": 4686516,
+      "sha256": "275bc9faa1172a0b78a3ddacf2b5dcd21f7db23f3e311dd613b09561aaa99227",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/qwen3-4b/nsight/12c5ba418e2b64abc2083814e2a0700effb3329fb22f311b93c9623c1958b4a5/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/qwen3-4b/nsight/12c5ba418e2b64abc2083814e2a0700effb3329fb22f311b93c9623c1958b4a5/timeline.nsys-rep",
+      "bytes": 6078632,
+      "sha256": "9918f899e1b81e080fd46c8d0e5684f8f36caec02670e12f39008ffbcbe60a22",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/qwen3-4b/nsight/a9cf21443b0e0e99f4060404128dbae65b0da410d1447b6aa5aba0685ee71e28/retry-systems/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/qwen3-4b/nsight/a9cf21443b0e0e99f4060404128dbae65b0da410d1447b6aa5aba0685ee71e28/retry-systems/timeline.nsys-rep",
+      "bytes": 7666223,
+      "sha256": "cf249f8da4cd5f5884cdd21b622a49495549440fa70a861d4ae78fba2546eaa7",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/smollm3-3b/nsight/867763e565450a7842c6f63601918184d5c5ce4388dd8c50b1f3d9ae532352d2/retry-app-range-long/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/smollm3-3b/nsight/867763e565450a7842c6f63601918184d5c5ce4388dd8c50b1f3d9ae532352d2/retry-app-range-long/decode.ncu-rep",
+      "bytes": 999407,
+      "sha256": "17060c21521e0ebb6396a6cc5fc3fea382340afd6c77b49d150a64093ca98213",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/smollm3-3b/nsight/867763e565450a7842c6f63601918184d5c5ce4388dd8c50b1f3d9ae532352d2/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/smollm3-3b/nsight/867763e565450a7842c6f63601918184d5c5ce4388dd8c50b1f3d9ae532352d2/timeline.nsys-rep",
+      "bytes": 5666116,
+      "sha256": "9668e0f50f9428682caeb09301601edd31bca4e4976ed84ccc358613b840cfba",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/smollm3-3b/nsight/b11d90ef6ed48e702f59df1bf3c0b05279534b0116a0f00648d0132c8329de3b/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/smollm3-3b/nsight/b11d90ef6ed48e702f59df1bf3c0b05279534b0116a0f00648d0132c8329de3b/decode.ncu-rep",
+      "bytes": 119009537,
+      "sha256": "65c1f10cee8fc4fb0448c23f537287af74c284ec36c865496ea6664e3dc73806",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/smollm3-3b/nsight/b11d90ef6ed48e702f59df1bf3c0b05279534b0116a0f00648d0132c8329de3b/retry-app-range-matched/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/smollm3-3b/nsight/b11d90ef6ed48e702f59df1bf3c0b05279534b0116a0f00648d0132c8329de3b/retry-app-range-matched/decode.ncu-rep",
+      "bytes": 739862,
+      "sha256": "3b66ef463b3d7a0db8a9c4e6e69d0e11579848d4f4ef83e895b22964d7aaa063",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261016-1800/unpacked/runs/smollm3-3b/nsight/b11d90ef6ed48e702f59df1bf3c0b05279534b0116a0f00648d0132c8329de3b/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261016-1800/unpacked/runs/smollm3-3b/nsight/b11d90ef6ed48e702f59df1bf3c0b05279534b0116a0f00648d0132c8329de3b/timeline.nsys-rep",
+      "bytes": 4085792,
+      "sha256": "1317b2fa6c8dd0d2820c1f013f64995cd87001a431a9d165382cba3e5f009d76",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/batch-followup/nsight/ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/batch-followup/nsight/ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625/timeline.nsys-rep",
+      "bytes": 4579362,
+      "sha256": "b35351d53880ee06691db2f94d6f8a41b4e028a72b3e3d9ea42d54aba0772603",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/batch-followup/nsight/e8c0d048ca8e267e386297744a309d2ba8b77dcb58bfa8f403da71ea33645ccd/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/batch-followup/nsight/e8c0d048ca8e267e386297744a309d2ba8b77dcb58bfa8f403da71ea33645ccd/timeline.nsys-rep",
+      "bytes": 6869529,
+      "sha256": "b86ef15d30c54283892df36ef24b7a00b45e7ffdfdf083945420142be624fd23",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7/decode.ncu-rep",
+      "bytes": 653629,
+      "sha256": "a493280c121c40d61f60150511efc6c671dd0166aa45546f7141cc6b6dcfb072",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7/timeline.nsys-rep",
+      "bytes": 3638809,
+      "sha256": "78fbe93756a9fdc69e76edc2647eee72c570b47fda110337aa99b2e73c082303",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3/decode.ncu-rep",
+      "bytes": 869306,
+      "sha256": "cef1b0e102de94d9d637a6e84b32da292cbc134da0ddc9732874ca3b4f8ae502",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3/timeline.nsys-rep",
+      "bytes": 5542586,
+      "sha256": "6e50e8dce102d60963f6c0e514c5ada9767c4e5d444a1ec0cd5cc833e8613ad9",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5/decode.ncu-rep",
+      "bytes": 1644,
+      "sha256": "6c23fc250fb10c0dc775374c5000f51880f3c8b0c13050e936b5e00b341d1507",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5/timeline.nsys-rep",
+      "bytes": 12562602,
+      "sha256": "a9a107b3233520967584096c453a20f8538efcaddc3cf8c9a7b8f7724d88b921",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c/decode.ncu-rep",
+      "bytes": 573775,
+      "sha256": "9eb4eb77aaaaf4d99573fc62aa1a84b04827521c6830be2b8d6e1a38965899f2",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c/timeline.nsys-rep",
+      "bytes": 3573979,
+      "sha256": "b503300d194a1c834856fecfe6e8378c4633909fdccf3418ffe116bc6978b8cd",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab/decode.ncu-rep",
+      "bytes": 1588454,
+      "sha256": "06a0f8d4914ad80bb84e9a7d5722cc4cdecc6f0b887d1ef87ed33e29bdb4edef",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab/timeline.nsys-rep",
+      "bytes": 11457625,
+      "sha256": "1f8aa2ddbd7685905a7822cf44b334e196f71496af50e6018792e485b9916cd7",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85/decode.ncu-rep",
+      "bytes": 494757,
+      "sha256": "f4a1a7ff02518b7bffa6aca2b93d2f9368e1af8429d2c7a0dd88d85f66e0ca4b",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/precision-followup/nsight/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85/timeline.nsys-rep",
+      "bytes": 2639742,
+      "sha256": "41bd1f1f500b27622238f7a88f801f7d5bcf1af829be1fac08fe4b5ce1d04267",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/decode.ncu-rep",
+      "bytes": 739954,
+      "sha256": "9e65ba7b7036e03a7ff228c2ff29a05c81da7c72b15148a834dfb6bda4a573ab",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline.nsys-rep",
+      "bytes": 4058604,
+      "sha256": "3cd1b04b19734c665357171ca25b14816721d1375bac43a1369e2fa7ac6c60b8",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/decode.ncu-rep",
+      "bytes": 999515,
+      "sha256": "5a28538e721d832cf6155474b9fb4571fa72c2809f77ac74b1f53a1da75762f0",
+      "tracked": false
+    },
+    {
+      "source": "results/remote/slot-20261018-2200/unpacked/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/remote/slot-20261018-2200/unpacked/diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline.nsys-rep",
+      "bytes": 5637523,
+      "sha256": "5a66347e7a32b848ccd294d2dd2183cabdc7c9e55e74264ada366bd256637ee7",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/decode.ncu-rep",
+      "bytes": 739954,
+      "sha256": "9e65ba7b7036e03a7ff228c2ff29a05c81da7c72b15148a834dfb6bda4a573ab",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/timeline.nsys-rep",
+      "bytes": 4058604,
+      "sha256": "3cd1b04b19734c665357171ca25b14816721d1375bac43a1369e2fa7ac6c60b8",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7/decode.ncu-rep",
+      "bytes": 653629,
+      "sha256": "a493280c121c40d61f60150511efc6c671dd0166aa45546f7141cc6b6dcfb072",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7/timeline.nsys-rep",
+      "bytes": 3638809,
+      "sha256": "78fbe93756a9fdc69e76edc2647eee72c570b47fda110337aa99b2e73c082303",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3/decode.ncu-rep",
+      "bytes": 869306,
+      "sha256": "cef1b0e102de94d9d637a6e84b32da292cbc134da0ddc9732874ca3b4f8ae502",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3/timeline.nsys-rep",
+      "bytes": 5542586,
+      "sha256": "6e50e8dce102d60963f6c0e514c5ada9767c4e5d444a1ec0cd5cc833e8613ad9",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5/decode.ncu-rep",
+      "bytes": 1644,
+      "sha256": "6c23fc250fb10c0dc775374c5000f51880f3c8b0c13050e936b5e00b341d1507",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5/timeline.nsys-rep",
+      "bytes": 12562602,
+      "sha256": "a9a107b3233520967584096c453a20f8538efcaddc3cf8c9a7b8f7724d88b921",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c/decode.ncu-rep",
+      "bytes": 573775,
+      "sha256": "9eb4eb77aaaaf4d99573fc62aa1a84b04827521c6830be2b8d6e1a38965899f2",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c/timeline.nsys-rep",
+      "bytes": 3573979,
+      "sha256": "b503300d194a1c834856fecfe6e8378c4633909fdccf3418ffe116bc6978b8cd",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625/timeline.nsys-rep",
+      "bytes": 4579362,
+      "sha256": "b35351d53880ee06691db2f94d6f8a41b4e028a72b3e3d9ea42d54aba0772603",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab/decode.ncu-rep",
+      "bytes": 1588454,
+      "sha256": "06a0f8d4914ad80bb84e9a7d5722cc4cdecc6f0b887d1ef87ed33e29bdb4edef",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab/timeline.nsys-rep",
+      "bytes": 11457625,
+      "sha256": "1f8aa2ddbd7685905a7822cf44b334e196f71496af50e6018792e485b9916cd7",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/e8c0d048ca8e267e386297744a309d2ba8b77dcb58bfa8f403da71ea33645ccd/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/e8c0d048ca8e267e386297744a309d2ba8b77dcb58bfa8f403da71ea33645ccd/timeline.nsys-rep",
+      "bytes": 6869529,
+      "sha256": "b86ef15d30c54283892df36ef24b7a00b45e7ffdfdf083945420142be624fd23",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/decode.ncu-rep",
+      "bytes": 999515,
+      "sha256": "5a28538e721d832cf6155474b9fb4571fa72c2809f77ac74b1f53a1da75762f0",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/timeline.nsys-rep",
+      "bytes": 5637523,
+      "sha256": "5a66347e7a32b848ccd294d2dd2183cabdc7c9e55e74264ada366bd256637ee7",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85/decode.ncu-rep",
+      "bytes": 494757,
+      "sha256": "f4a1a7ff02518b7bffa6aca2b93d2f9368e1af8429d2c7a0dd88d85f66e0ca4b",
+      "tracked": false
+    },
+    {
+      "source": "results/analysis/slot-20261018-2200/nsight/nsight/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/analysis/slot-20261018-2200/nsight/nsight/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85/timeline.nsys-rep",
+      "bytes": 2639742,
+      "sha256": "41bd1f1f500b27622238f7a88f801f7d5bcf1af829be1fac08fe4b5ce1d04267",
+      "tracked": false
+    },
+    {
+      "source": "results/studies/2026-10-24-memory-budgets/raw/nsight/unpacked/nsight/86ca56f83ead342133c1cb50e9a6207a24d925b84df17b28676ed8872711fc34/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/studies/2026-10-24-memory-budgets/raw/nsight/unpacked/nsight/86ca56f83ead342133c1cb50e9a6207a24d925b84df17b28676ed8872711fc34/decode.ncu-rep",
+      "bytes": 595935,
+      "sha256": "3abf4b5cfc400c02322e8088a2c22b5d8852abeea2ab968d66d02772597a7205",
+      "tracked": false
+    },
+    {
+      "source": "results/studies/2026-10-24-memory-budgets/raw/nsight/unpacked/nsight/86ca56f83ead342133c1cb50e9a6207a24d925b84df17b28676ed8872711fc34/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/studies/2026-10-24-memory-budgets/raw/nsight/unpacked/nsight/86ca56f83ead342133c1cb50e9a6207a24d925b84df17b28676ed8872711fc34/timeline.nsys-rep",
+      "bytes": 3304204,
+      "sha256": "e0b77cc1262a50ceb6799164097ecb152f3a6927423fec8443f90183b46f5f36",
+      "tracked": false
+    },
+    {
+      "source": "results/studies/2026-10-24-memory-budgets/raw/nsight/unpacked/nsight/e60ccb670202a5b5677e844337a8ad4b4c83345f7fdcd0346da910a3d057fddf/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/studies/2026-10-24-memory-budgets/raw/nsight/unpacked/nsight/e60ccb670202a5b5677e844337a8ad4b4c83345f7fdcd0346da910a3d057fddf/decode.ncu-rep",
+      "bytes": 653698,
+      "sha256": "aa4d3826d3ae45aeb39989e5711fd9f39e83035584a559d88fa139782b491635",
+      "tracked": false
+    },
+    {
+      "source": "results/studies/2026-10-24-memory-budgets/raw/nsight/unpacked/nsight/e60ccb670202a5b5677e844337a8ad4b4c83345f7fdcd0346da910a3d057fddf/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/studies/2026-10-24-memory-budgets/raw/nsight/unpacked/nsight/e60ccb670202a5b5677e844337a8ad4b4c83345f7fdcd0346da910a3d057fddf/timeline.nsys-rep",
+      "bytes": 3641418,
+      "sha256": "f26c420e63ef143dafcf42835b0612a394bef68742f3d9779919595899e9344f",
+      "tracked": false
+    },
+    {
+      "source": "results/studies/2026-10-24-memory-budgets/raw/nsight/unpacked/nsight/f96a523e1a2532373c7506237ae6161635075a250a24c9e6b003561d3c8ae070/decode.ncu-rep",
+      "destination": "adapters/quant-frontier/results/studies/2026-10-24-memory-budgets/raw/nsight/unpacked/nsight/f96a523e1a2532373c7506237ae6161635075a250a24c9e6b003561d3c8ae070/decode.ncu-rep",
+      "bytes": 494833,
+      "sha256": "f4d89c22af78fdb8ada0229a1eba6a17517b28174308358b5f1ba8bbd8446fb5",
+      "tracked": false
+    },
+    {
+      "source": "results/studies/2026-10-24-memory-budgets/raw/nsight/unpacked/nsight/f96a523e1a2532373c7506237ae6161635075a250a24c9e6b003561d3c8ae070/timeline.nsys-rep",
+      "destination": "adapters/quant-frontier/results/studies/2026-10-24-memory-budgets/raw/nsight/unpacked/nsight/f96a523e1a2532373c7506237ae6161635075a250a24c9e6b003561d3c8ae070/timeline.nsys-rep",
+      "bytes": 2647210,
+      "sha256": "6eee06ba3a85380da119ab1aae1cb70d019085021ea5dbd163c2f6fff3bfc71e",
+      "tracked": false
+    }
+  ],
+  "distribution": "Local only; native profiler binaries and archive backups are not included in ordinary Git clones. Canonical JSON/CSV measurements and reports are tracked."
+}

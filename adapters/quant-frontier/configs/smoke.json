@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "gpu-smoke-only",
+  "backend": "hf",
+  "baseline_policy": "native_bf16_else_explicit_fp16",
+  "workloads": [{"batch_size": 1, "context_length": 64, "new_tokens": 16}],
+  "repeats": 2,
+  "warmup_requests": 1,
+  "idle_seconds": 1.0,
+  "energy_prefill_min_seconds": 2.0,
+  "energy_prefill_max_requests": 200,
+  "quality": {"max_tokens": 128, "stride": 32, "arc_limit": 2, "arc_primary": "acc_norm", "batch_size": 1},
+  "pairs": [{"models": ["gemma3-1b"], "recipes": ["auto16", "nf4"]}],
+  "note": "Checks actual CUDA execution, quantized weights, cache, likelihood and telemetry. These tiny subsets are not research scores."
+}

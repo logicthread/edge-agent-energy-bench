@@ -1,0 +1,77 @@
+\begin{thebibliography}{9}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Project proposal()]{proposal}
+Project proposal.
+\newblock Mapping the quantization energy--accuracy frontier for {LLM}
+  inference across accelerators, 2026.
+\newblock Project proposal supplied as proposal-1.pdf; unpublished, three
+  pages.
+
+\bibitem[Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and
+  Zettlemoyer]{qlora}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer.
+\newblock {QLoRA}: Efficient finetuning of quantized {LLMs}.
+\newblock arXiv:2305.14314, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.14314}.
+
+\bibitem[{Google}(2025{\natexlab{a}})]{gemmamodel}
+{Google}.
+\newblock google/gemma-3-1b-it-qat-q4\_0-unquantized: Model repository,
+  2025{\natexlab{a}}.
+\newblock URL
+  \url{https://huggingface.co/google/gemma-3-1b-it-qat-q4_0-unquantized}.
+\newblock Experiment revision a6692c1945954f4aa39a17b8dfba4a7e62db3d4f.
+
+\bibitem[{Google}(2025{\natexlab{b}})]{gemmaqat}
+{Google}.
+\newblock Gemma 3 {QAT} models: Bringing state-of-the-art {AI} to consumer
+  {GPUs}, 2025{\natexlab{b}}.
+\newblock URL
+  \url{https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/}.
+\newblock Vendor release description; accessed 17 October 2026.
+
+\bibitem[{Hugging Face}(2025)]{fp8docs}
+{Hugging Face}.
+\newblock Transformers: Fine-grained {FP8} quantization, 2025.
+\newblock URL
+  \url{https://huggingface.co/docs/transformers/v4.57.0/en/quantization/finegrained_fp8}.
+\newblock Documentation for the 4.57 release series; accessed 17 October 2026.
+
+\bibitem[Merity et~al.(2016)Merity, Xiong, Bradbury, and Socher]{wikitext}
+Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher.
+\newblock Pointer sentinel mixture models.
+\newblock arXiv:1609.07843, 2016.
+\newblock URL \url{https://arxiv.org/abs/1609.07843}.
+
+\bibitem[Clark et~al.(2018)Clark, Cowhey, Etzioni, Khot, Sabharwal, Schoenick,
+  and Tafjord]{arc}
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa
+  Schoenick, and Oyvind Tafjord.
+\newblock Think you have solved question answering? try {ARC}, the {AI2}
+  reasoning challenge.
+\newblock arXiv:1803.05457, 2018.
+\newblock URL
+  \url{https://ai2-website.s3.amazonaws.com/publications/AI2ReasoningChallenge2018.pdf}.
+
+\bibitem[{NVIDIA}(2026{\natexlab{a}})]{nvml}
+{NVIDIA}.
+\newblock {NVML API} reference guide: Device queries,
+  {nvmlDeviceGetTotalEnergyConsumption}, 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html}.
+\newblock Accessed 17 October 2026; API documentation.
+
+\bibitem[{NVIDIA}(2026{\natexlab{b}})]{nsight}
+{NVIDIA}.
+\newblock Nsight compute profiling guide: Replay and metric collection,
+  2026{\natexlab{b}}.
+\newblock URL
+  \url{https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html}.
+\newblock Accessed 17 October 2026; experiment used Compute 2026.2.1.
+
+\end{thebibliography}

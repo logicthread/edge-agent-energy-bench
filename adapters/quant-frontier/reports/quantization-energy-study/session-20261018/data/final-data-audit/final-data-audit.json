@@ -1,0 +1,329 @@
+{
+  "audit_status": "passed",
+  "assertions": 7666,
+  "failures": [],
+  "archive": {
+    "path": "results/remote/slot-20261018-2200/metrics.zip",
+    "bytes": 48844127,
+    "sha256": "f4e032381897e489187b385575c2d6d0e2eade940ef825368f041f262b7f38b9",
+    "payload_members": 919,
+    "zip_members_including_manifest": 920,
+    "crc_all_member_hashes_paths_extracted_equality_and_noextras_verified": true
+  },
+  "production": {
+    "canonical_acquisitions": 96,
+    "performance_requests": 960,
+    "cohorts": {
+      "primary": 42,
+      "campaigns/batch-quality": 24,
+      "campaigns/counterbalanced": 16,
+      "campaigns/long-context": 14
+    },
+    "phases": [
+      {
+        "campaign": "primary",
+        "phase": "b1-c2048-priority",
+        "rows": 6,
+        "result_sha256": "a0462109deba2055d9511b8b04fea5564e9bb91ea0d60a7331cdc1d50f216296",
+        "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe"
+      },
+      {
+        "campaign": "primary",
+        "phase": "b1-c512-priority",
+        "rows": 8,
+        "result_sha256": "d42d4c228b4f0ef7c2b981d0ee3eca19076af33c5c90fdd75ca6cb0e8ad193e1",
+        "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe"
+      },
+      {
+        "campaign": "primary",
+        "phase": "b1-c512-remaining",
+        "rows": 20,
+        "result_sha256": "46288250881a83c407c06efabccd571bdb6479e63a6d35cd9b5baacb3920ee6a",
+        "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe"
+      },
+      {
+        "campaign": "primary",
+        "phase": "exploratory-b16-c512",
+        "rows": 4,
+        "result_sha256": "d198c249ef9778e2c6747ed58d64e34ba4a263016d75d82b0b089f860e6cf09e",
+        "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe"
+      },
+      {
+        "campaign": "primary",
+        "phase": "exploratory-b4-c512",
+        "rows": 4,
+        "result_sha256": "2fb02f3099b9292f0739243579be15819f745c86f60cdea323a4c681a5206eba",
+        "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe"
+      },
+      {
+        "campaign": "campaigns/batch-quality",
+        "phase": "b1-c512-matched-quality",
+        "rows": 8,
+        "result_sha256": "f25d508cc274c5b9c9611df3c73261dcbff9fd1540e463cb0928cc278d84c9b7",
+        "source_digest": "690b225115704baf78e7f360ebb84335a1157a3ec675c580290d19f06d0e0fc6"
+      },
+      {
+        "campaign": "campaigns/batch-quality",
+        "phase": "b16-c512-matched-quality",
+        "rows": 8,
+        "result_sha256": "04b1f7e30aa2dbd61cfd1f99f2a2311caa9c0f32127eac54c4662a6bedd1eff9",
+        "source_digest": "690b225115704baf78e7f360ebb84335a1157a3ec675c580290d19f06d0e0fc6"
+      },
+      {
+        "campaign": "campaigns/batch-quality",
+        "phase": "b4-c512-matched-quality",
+        "rows": 8,
+        "result_sha256": "fed3b9c12d9c12e4726c572fc1e91e4098a8cf86f8a2bbb2689c877e4d084ed6",
+        "source_digest": "690b225115704baf78e7f360ebb84335a1157a3ec675c580290d19f06d0e0fc6"
+      },
+      {
+        "campaign": "campaigns/counterbalanced",
+        "phase": "round-1-b1-c2048",
+        "rows": 4,
+        "result_sha256": "bbddca36ef243e5c17776acbf9a5858ca67339cdcba2777380ea58a6884ff88e",
+        "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe"
+      },
+      {
+        "campaign": "campaigns/counterbalanced",
+        "phase": "round-1-b1-c512",
+        "rows": 4,
+        "result_sha256": "32b69cdb4741bde3ef62537acfa149a105000e3fe9ba11cb45cffbd69af13baf",
+        "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe"
+      },
+      {
+        "campaign": "campaigns/counterbalanced",
+        "phase": "round-2-b1-c2048",
+        "rows": 4,
+        "result_sha256": "91151be9fb0d09a5115128735c05d24f6c96af1cb4fd73b13942e03fc8ad5bab",
+        "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe"
+      },
+      {
+        "campaign": "campaigns/counterbalanced",
+        "phase": "round-2-b1-c512",
+        "rows": 4,
+        "result_sha256": "71f6a2b1a937a578e8a14a44bc8911f92a9bd7071fb4db3d84daff809b049983",
+        "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe"
+      },
+      {
+        "campaign": "campaigns/long-context",
+        "phase": "b1-c2048-remaining-four-formats",
+        "rows": 14,
+        "result_sha256": "534ee08ec90e9e1a6d306a329c1f0e959a0b3a091381bd0c5c68746b2df6da67",
+        "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe"
+      }
+    ],
+    "source_digests": {
+      "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe": 72,
+      "690b225115704baf78e7f360ebb84335a1157a3ec675c580290d19f06d0e0fc6": 24
+    },
+    "matching_batch_quality_acquisitions": 24,
+    "primary_exploratory_quality_mismatch_acquisitions": 8,
+    "long_context_planned": 20,
+    "long_context_completed": 14,
+    "unstarted_candidates": [
+      {
+        "model": "gemma3-1b",
+        "recipe": "fp8_dynamic"
+      },
+      {
+        "model": "gemma3-1b",
+        "recipe": "int8"
+      },
+      {
+        "model": "gemma3-1b-qat",
+        "recipe": "bf16"
+      },
+      {
+        "model": "gemma3-1b-qat",
+        "recipe": "fp8_dynamic"
+      },
+      {
+        "model": "gemma3-1b-qat",
+        "recipe": "int8"
+      },
+      {
+        "model": "gemma3-1b-qat",
+        "recipe": "nf4"
+      }
+    ],
+    "unstarted_candidates_have_no_job_or_checkpoint": true,
+    "all_recorded_process_isolation_verified": true,
+    "all_960_total_energy_windows_valid": true,
+    "request_overlap_count": 0,
+    "all_measurements_exact_canonical_multiset": true,
+    "note": "Repeated configuration IDs across counterbalanced reloads are preserved as distinct campaign/phase/task acquisitions. Diagnostic and consolidated copies are excluded.",
+    "execution_mode_counts": {
+      "quiet_cached_artifacts": 48,
+      "quiet_cached_exploratory_batched_quality_b1": 8,
+      "quiet_cached_matched_batch_quality": 24,
+      "quiet_cached_counterbalanced_round_1": 8,
+      "quiet_cached_counterbalanced_round_2": 8
+    },
+    "diagnostic_and_production_request_windows_disjoint": true
+  },
+  "energy_diagnostic": {
+    "eligible_blocks": 24,
+    "requests": 270,
+    "output_tokens": 17280,
+    "duration_s_range": [
+      5.3151836059987545,
+      22.26485687121749
+    ],
+    "all_outputs_match_primary": true,
+    "exit_proof": {
+      "purpose": "whole_request_counter_window_validation_only",
+      "finished_epoch": 1792346472.5603163,
+      "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+      "guardian_cleanup_verified": true,
+      "gpu_idle": true,
+      "gpu_idle_error": null,
+      "returncode": 0,
+      "collection_process_exit_verified": true
+    },
+    "scope": "Whole-request diagnostic only; three blocks share one load. No external calibration, phase-separated decode validation, or independent reload CI."
+  },
+  "nsight": {
+    "profiles": [
+      {
+        "path": "diagnostics/batch-followup/nsight/ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625/profile.json",
+        "model": "smollm3-3b",
+        "recipe": "bf16",
+        "systems_complete": true,
+        "compute_complete": false,
+        "systems_only": true,
+        "compute_timed_out": false,
+        "compute_cleanup_verified": null
+      },
+      {
+        "path": "diagnostics/batch-followup/nsight/e8c0d048ca8e267e386297744a309d2ba8b77dcb58bfa8f403da71ea33645ccd/profile.json",
+        "model": "smollm3-3b",
+        "recipe": "nf4",
+        "systems_complete": true,
+        "compute_complete": false,
+        "systems_only": true,
+        "compute_timed_out": false,
+        "compute_cleanup_verified": null
+      },
+      {
+        "path": "diagnostics/precision-followup/nsight/396afc231e8f923af2af979bbb6b664543664ac73eb101ff369c1bcaf478ebe7/profile.json",
+        "model": "falcon3-3b",
+        "recipe": "nf4",
+        "systems_complete": true,
+        "compute_complete": true,
+        "systems_only": false,
+        "compute_timed_out": false,
+        "compute_cleanup_verified": true
+      },
+      {
+        "path": "diagnostics/precision-followup/nsight/621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3/profile.json",
+        "model": "smollm3-3b",
+        "recipe": "fp8_dynamic",
+        "systems_complete": true,
+        "compute_complete": true,
+        "systems_only": false,
+        "compute_timed_out": false,
+        "compute_cleanup_verified": true
+      },
+      {
+        "path": "diagnostics/precision-followup/nsight/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5/profile.json",
+        "model": "smollm3-3b",
+        "recipe": "int8",
+        "systems_complete": true,
+        "compute_complete": false,
+        "systems_only": false,
+        "compute_timed_out": true,
+        "compute_cleanup_verified": true
+      },
+      {
+        "path": "diagnostics/precision-followup/nsight/a19b6781a774e3e4e30121688830f4feda610bdfdf6a7bad5353a8649b0b8c4c/profile.json",
+        "model": "falcon3-3b",
+        "recipe": "fp8_dynamic",
+        "systems_complete": true,
+        "compute_complete": true,
+        "systems_only": false,
+        "compute_timed_out": false,
+        "compute_cleanup_verified": true
+      },
+      {
+        "path": "diagnostics/precision-followup/nsight/afb3cbe2ac4b5411ad2f28b3e566f6339bc54e2bdd1ad444fed7b6abe59bb6ab/profile.json",
+        "model": "falcon3-3b",
+        "recipe": "int8",
+        "systems_complete": true,
+        "compute_complete": true,
+        "systems_only": false,
+        "compute_timed_out": false,
+        "compute_cleanup_verified": true
+      },
+      {
+        "path": "diagnostics/precision-followup/nsight/fb183012237ed8cb835dad023921dfe836f66c5dc7487226f2b04a087c186a85/profile.json",
+        "model": "falcon3-3b",
+        "recipe": "bf16",
+        "systems_complete": true,
+        "compute_complete": true,
+        "systems_only": false,
+        "compute_timed_out": false,
+        "compute_cleanup_verified": true
+      },
+      {
+        "path": "diagnostics/smollm3-3b/nsight/13da26041ca27ebdcfcea6919059c7af8bf225e12567177fc61ad69909fda332/profile.json",
+        "model": "smollm3-3b",
+        "recipe": "bf16",
+        "systems_complete": true,
+        "compute_complete": true,
+        "systems_only": false,
+        "compute_timed_out": false,
+        "compute_cleanup_verified": true
+      },
+      {
+        "path": "diagnostics/smollm3-3b/nsight/ebab8476698717372b0093e3d75469372c5de731ebca85ade487a37ca4afb63a/profile.json",
+        "model": "smollm3-3b",
+        "recipe": "nf4",
+        "systems_complete": true,
+        "compute_complete": true,
+        "systems_only": false,
+        "compute_timed_out": false,
+        "compute_cleanup_verified": true
+      }
+    ],
+    "systems_complete": 10,
+    "compute_complete": 7,
+    "compute_timeout_cleaned": 1,
+    "intentional_systems_only": 2,
+    "excluded_from_frontier": true,
+    "native_compute_files_total": 8,
+    "usable_compute_reports_verified": 7,
+    "preserved_unusable_partial_compute_files": [
+      {
+        "path": "diagnostics/precision-followup/nsight/6c19b6bb5635aa16ca5cbfa53644da78ad8868d23e56a8e21df28b2ea86c76f5/decode.ncu-rep",
+        "bytes": 1644,
+        "usable": false,
+        "reason": "Compute timed out; profile.complete=false; owned cleanup verified"
+      }
+    ],
+    "native_systems_reports": 10
+  },
+  "export_cleanup": {
+    "writers_stopped": true,
+    "recorded_process_checks": 1428,
+    "all_guard_files_cleanup_verified": 35,
+    "gpu_empty_nvml": true,
+    "all_five_writer_locks_held": true,
+    "export_started_ist": "2026-10-18T23:39:45.410240+05:30",
+    "collector_snapshot_ist": "2026-10-18T23:40:10.235415+05:30",
+    "collector_receipt_ist": "2026-10-18T23:40:24.082498+05:30",
+    "collector_all_recorded_processes_absent": true,
+    "critical_cleanup_unverified": false,
+    "note": "Independent review of archived process identity/guardian/NVML evidence; no new SSH or live GPU query was performed."
+  },
+  "limitations": [
+    "Short-window prefill/decode allocation remains provisional despite valid whole-request windows.",
+    "The eight primary B4/B16 quality mismatches remain performance-only; 24 matching-batch acquisitions form a separate eligible source cohort.",
+    "Three long-window blocks share one model load; thermal/order/reload systematic uncertainty is not covered by request bootstrap intervals.",
+    "Vendor Gemma QAT is an uncontrolled format-transfer comparison; INT8 resident-weight scale accounting remains a lower bound."
+  ],
+  "method_notes": [
+    "Execution-mode labels are intentionally cohort-specific and were checked against each frozen job/run plus the explicit cohort label.",
+    "Matching-batch quality records an additional fixed-batch protocol marker; remaining protocol fields exactly match frozen job/run configuration.",
+    "Assertion count includes final applicable checks, replacing stricter assumptions that incorrectly required one shared execution-mode label or omitted the recorded batch protocol marker."
+  ]
+}

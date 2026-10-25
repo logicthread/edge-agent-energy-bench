@@ -1,0 +1,4010 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "analysis/falcon3-3b/acquisitions.csv",
+      "bytes": 13656,
+      "sha256": "33cb583184cc94d173ba1928f20f2e8e1d874948d56e5a5f3a117f8babdccab9"
+    },
+    {
+      "path": "analysis/falcon3-3b/analysis.json",
+      "bytes": 481,
+      "sha256": "5dd81da762eae73c2812b88d26c20dfab6265694a5ba722775ff91bb07d7fba2"
+    },
+    {
+      "path": "analysis/falcon3-3b/candidate-policies.json",
+      "bytes": 11878,
+      "sha256": "e491162282341d39460432367a6a9ec82a6f8dc6c816a78b67ff87f64932ee48"
+    },
+    {
+      "path": "analysis/falcon3-3b/heldout/acquisitions.csv",
+      "bytes": 6377,
+      "sha256": "61c20243c405d7a8ccf3121981b1b2b8ebf3dec1489750eeeaf05eb82363784e"
+    },
+    {
+      "path": "analysis/falcon3-3b/heldout/analysis.json",
+      "bytes": 478,
+      "sha256": "3601b98b95d24c368ea94a8605aac39c583f1f3ba5a93ef6cb78c0b0feac63fa"
+    },
+    {
+      "path": "analysis/falcon3-3b/heldout/heldout-generation-budget-frontiers.csv",
+      "bytes": 37768,
+      "sha256": "b8d058b142b9fedbf7715d34d1077c647bc1950a8e364844d998ef71c08ec9cf"
+    },
+    {
+      "path": "analysis/falcon3-3b/heldout/memory-phases.csv",
+      "bytes": 9069,
+      "sha256": "69540fbcfbd668977c74c8295657ebafd849dda06605bb3748f20708354f9776"
+    },
+    {
+      "path": "analysis/falcon3-3b/heldout-generation-budget-frontiers.csv",
+      "bytes": 8,
+      "sha256": "7703741f562b3f2c276fc35a9aba6f2de114df21e80f56ebf257cdb5ea03115c"
+    },
+    {
+      "path": "analysis/falcon3-3b/memory-phases.csv",
+      "bytes": 21496,
+      "sha256": "07a8e048a92ff24d94f43422128c92ce8b7f19a9bfcfd7dccb1b765cceb89fc3"
+    },
+    {
+      "path": "analysis/falcon3-3b/training-block-ranking.csv",
+      "bytes": 3591,
+      "sha256": "1ec38b678e081824e334ed55bdd6c7e0bed6c693439a0516a8ddc6057e085398"
+    },
+    {
+      "path": "analysis/smollm3-3b/acquisitions.csv",
+      "bytes": 21289,
+      "sha256": "c1d5106868c34c7582ce16279028f305f1b3e6234b8876521e98dad40e65c0d1"
+    },
+    {
+      "path": "analysis/smollm3-3b/analysis.json",
+      "bytes": 481,
+      "sha256": "da89edda8f608725561d13728017984283661894d2e8fa7acf3c2db94ddcff00"
+    },
+    {
+      "path": "analysis/smollm3-3b/candidate-policies.json",
+      "bytes": 15215,
+      "sha256": "87c3cf22961f7d15c90e7ef8c70a45a6c1c5c73e5784f34cff9223dbc11f98ad"
+    },
+    {
+      "path": "analysis/smollm3-3b/heldout/acquisitions.csv",
+      "bytes": 6360,
+      "sha256": "acaafbbef178194effbbb3439a7894615d90851618aaa689b60b4ac1d4feb3d5"
+    },
+    {
+      "path": "analysis/smollm3-3b/heldout/analysis.json",
+      "bytes": 478,
+      "sha256": "918cddcd831498512c0188a11d86388c0dde9b9ee2a8242695028c78c742279c"
+    },
+    {
+      "path": "analysis/smollm3-3b/heldout/heldout-generation-budget-frontiers.csv",
+      "bytes": 37689,
+      "sha256": "49a318a4c1f66a1d84d65674a33aeb6071727e2ca901534ece09d2f859387ab6"
+    },
+    {
+      "path": "analysis/smollm3-3b/heldout/memory-phases.csv",
+      "bytes": 9057,
+      "sha256": "88aa6258039014cf67cb3c2c77249d1156f690437868e192a829ec94974eec8f"
+    },
+    {
+      "path": "analysis/smollm3-3b/heldout-generation-budget-frontiers.csv",
+      "bytes": 8,
+      "sha256": "7703741f562b3f2c276fc35a9aba6f2de114df21e80f56ebf257cdb5ea03115c"
+    },
+    {
+      "path": "analysis/smollm3-3b/memory-phases.csv",
+      "bytes": 33929,
+      "sha256": "491c0eaa780fc883657b52205727497b50ab2cc218111d5a31c02795bc5e31b5"
+    },
+    {
+      "path": "analysis/smollm3-3b/training-block-ranking.csv",
+      "bytes": 5824,
+      "sha256": "9043cca40111141282d3b2c708489f955438ecb438b8025f31b69fd53d6713b7"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/controller-guard.json",
+      "bytes": 205,
+      "sha256": "6e7b761b30a6de8f41dd4b3148f977a2b82fd8f2340e9b00f399a4bc882a87ce"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-bf16/audit.json",
+      "bytes": 1128,
+      "sha256": "9e12fcd574171b30219dcc13f85d116a464a074770bb15fa8a5c58dec1bac4a8"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-bf16/execution.json",
+      "bytes": 2170,
+      "sha256": "c6f088bd2e071d11ec37f9f634d81d0ccde99407f0a78ff9b2e96cc1e83b3232"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-bf16/guard.json",
+      "bytes": 941,
+      "sha256": "ff9d6f6c6105e250905ab35fc7c72d7644a09efca16ff72e901a9992ebdb1ffd"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-bf16/result.checkpoint.json",
+      "bytes": 70608,
+      "sha256": "ee1d24f6065414dbbf77528555628cf6fe416ab990ee13a11fbf92d2240bb34f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-bf16/result.json",
+      "bytes": 81441,
+      "sha256": "93f93fa4ffb054b78de76cea940231fd5d979dccab1edfa97e6302ee90b38265"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-bf16/result.ppl.json",
+      "bytes": 6566,
+      "sha256": "27fdb8c50ea7489855f6f65464b04be066d90411fd4ae51d3583bd805bc3cd9b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-bf16/spec.json",
+      "bytes": 5620,
+      "sha256": "7b7e3651025cbe9fd41ca341244b539c5b002e6f1c1744eee1a11b27ef703b2c"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-bf16/worker.log",
+      "bytes": 622,
+      "sha256": "1fb6de6e584178eeb7c452f6e38b6ca7df2ba9777305733df0f898696b95dbb9"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-00/audit.json",
+      "bytes": 1163,
+      "sha256": "c640144cad585a7b1fa2b7717f7016a31ce24ebfdf0c1bf6419ccbcce63a8b52"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-00/execution.json",
+      "bytes": 2858,
+      "sha256": "0d848f7fd2e923d824f602728ad06489bd6b108d432838ff2d656bd169f1c39b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-00/guard.json",
+      "bytes": 1571,
+      "sha256": "d49fdfd780c25cbf682ef30765f6214ebfb9c636bd92eddc33eda8169c779b83"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-00/result.checkpoint.json",
+      "bytes": 71028,
+      "sha256": "2224530e96e8ca53bbf1a819f8ad6cd12403ce5861444ebb0f1d096c5c27cab7"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-00/result.json",
+      "bytes": 95462,
+      "sha256": "fb67ce9a5cc029b898e8d60a0cbc4637054eeea223ede34da068b0046f664fb7"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-00/result.ppl.json",
+      "bytes": 6568,
+      "sha256": "b17d29228f2d31a020fe5a6e27dabe1c36adf203bb0ee21c32418e6a58304729"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-00/spec.json",
+      "bytes": 5648,
+      "sha256": "5ee214121e5dd751850177e45f68f120b155f72ba56880dece714c30085e6ffd"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-00/worker.log",
+      "bytes": 622,
+      "sha256": "fb31e54b2349b8d7d28b534ebbdc1e81a0b90cfbddcafe09a7d5e05c0a993bde"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-01/audit.json",
+      "bytes": 1163,
+      "sha256": "5ee7034412a899d0e691b38da8032f1ffe3958b69b72dedac3f5bf4a459aa381"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-01/execution.json",
+      "bytes": 2859,
+      "sha256": "e087d954fc56b608f19f09259b058d27d1a155915286a9540e5b94098fddcebd"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-01/guard.json",
+      "bytes": 1572,
+      "sha256": "6d1b0cebaca62bf3795d579a74505868a769ab5e261dd849320618a42de521ac"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-01/result.checkpoint.json",
+      "bytes": 71024,
+      "sha256": "51de6c974451a8ea407a22a81620747f88ab399003e310176faa8b1c33f3d96c"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-01/result.json",
+      "bytes": 95293,
+      "sha256": "7bec9487c0ca0a81053d395368079e344166fd8145a73dfa0869603fd51722c9"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-01/result.ppl.json",
+      "bytes": 6564,
+      "sha256": "aa0236c8a9db751d31ed16c83f90cbbd035f53e1bd0632e063f00debccb6b991"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-01/spec.json",
+      "bytes": 5648,
+      "sha256": "353f4f20fc09ec621be5189147cb3260ad669e0aa4650b382a3d8ad7cf71c1e4"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-01/worker.log",
+      "bytes": 622,
+      "sha256": "42104bd9f76278e3e86f13795c286372f2b5c1591395ab0e0dd350c1a666ac97"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-02/audit.json",
+      "bytes": 1163,
+      "sha256": "53fbf6133a525b0239cc6dca8d38e39d5e2b084e379a8da2081f86c00edaadd9"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-02/execution.json",
+      "bytes": 2856,
+      "sha256": "fe208416417c4618c7ff52e98708e29a2685a2c0e944d57b4edadefa7a090e08"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-02/guard.json",
+      "bytes": 1569,
+      "sha256": "147934a33c92ce92303db368b3577f6a6bdf28de3f3a44475d05931e2caf1f17"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-02/result.checkpoint.json",
+      "bytes": 71019,
+      "sha256": "4445c48238441c588b9dc594fdae02656fe9b414bd06a06854ff6f9725486d63"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-02/result.json",
+      "bytes": 95452,
+      "sha256": "51e9e75cc6789d34237ebd4cf3d4752a26e99de645613f35dd94acaabf51ea31"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-02/result.ppl.json",
+      "bytes": 6560,
+      "sha256": "84102012d64ded70dc3dbf65370b77006e228141e00ed11ccf10482127c4a72f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-02/spec.json",
+      "bytes": 5648,
+      "sha256": "cfd96903c8f3983aec19bbb0a092d52ca95d9e24a7558c752909126081a31aec"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-02/worker.log",
+      "bytes": 622,
+      "sha256": "9a87fc10f4cc29946fdff9ae0198e43e51c164df67eac82e293443a06c9261f9"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-03/audit.json",
+      "bytes": 1163,
+      "sha256": "842dfdb33ca29ee99885923863867d0f8d474832273aa82fcbf0a1cbf6e33b60"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-03/execution.json",
+      "bytes": 2858,
+      "sha256": "7ac17cfd2ed2c3fd19818cdcf6d1ffb494d03b0a9cad699e930d31acf45fcaa3"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-03/guard.json",
+      "bytes": 1570,
+      "sha256": "aab5a28eb5638f661845e54848ebf704e16e3ee56558ae3a7fe6b5ce39e41424"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-03/result.checkpoint.json",
+      "bytes": 71023,
+      "sha256": "e7b354c06e79e9a74bc0cc5d474aed0295608593d16d6be860e82268573bd6b6"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-03/result.json",
+      "bytes": 95111,
+      "sha256": "a294d8fb1a51eedf341ba4db6e6a81e6d44141fbcdad189c3b137bd7edaad342"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-03/result.ppl.json",
+      "bytes": 6563,
+      "sha256": "38a8cceaef4631711daec0955a2f58e39555bf52a43a14b27bd22f280ded20ca"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-03/spec.json",
+      "bytes": 5648,
+      "sha256": "6f7b63d1a05e9645367b1a78705086938e21e4ba394c7ea6bf5ef88fb66351a8"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-03/worker.log",
+      "bytes": 622,
+      "sha256": "fb31e54b2349b8d7d28b534ebbdc1e81a0b90cfbddcafe09a7d5e05c0a993bde"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-04/audit.json",
+      "bytes": 1163,
+      "sha256": "0302507fdf35ab0e3133bfe4575349aabbcfbce5bcff9d076dc34efcdc9938e2"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-04/execution.json",
+      "bytes": 2858,
+      "sha256": "bc97b08720f9d12f468a280afbf35d889cc69055d5e531754b5b546b4df7ff8e"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-04/guard.json",
+      "bytes": 1572,
+      "sha256": "b8b2d90d22917c7db58d072295e7a079cdbde6acc17ae6f10cad10264a808ad5"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-04/result.checkpoint.json",
+      "bytes": 71030,
+      "sha256": "4ba0516c1203567ac1c67a55fc92f2802111920bfe8f788eff61c6da74fc58e3"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-04/result.json",
+      "bytes": 95465,
+      "sha256": "6110b893bd783abd6f0233673dbc3e27ea3ce5fe42182fe7533cf40e76815059"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-04/result.ppl.json",
+      "bytes": 6569,
+      "sha256": "0d1bd4e874e91565e3c0fa7bfe6be723394e8cb362a3fc3101893241aed1cc3d"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-04/spec.json",
+      "bytes": 5648,
+      "sha256": "585880d318cacb8bb635c43d07cc2f3308e81554ad1fe6db79e47468a24f1151"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-04/worker.log",
+      "bytes": 622,
+      "sha256": "9ea063cbf88d3adb295ebcae770646734f3f5b6b300847095f7362f9401a442a"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-05/audit.json",
+      "bytes": 1163,
+      "sha256": "3e3be5ceb983d5a67785ef99a2f19acde7ff61a6d055aaa528f3ad58fa203110"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-05/execution.json",
+      "bytes": 2859,
+      "sha256": "011ef36ecc0a5760f77e519e08d90df72f4382fffdba861149fd2814982853eb"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-05/guard.json",
+      "bytes": 1572,
+      "sha256": "8e3a1875685cc3dd6e907a68fc416619f8e102001f30e74417fe2a628ffc86f7"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-05/result.checkpoint.json",
+      "bytes": 71024,
+      "sha256": "9875035cd3d1c736145a4af749d24c23916511fac99af15eb042f90ff15b7917"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-05/result.json",
+      "bytes": 95287,
+      "sha256": "d5c3606787a41b9d8096fd26ac772d1405140b5c07ccdbde311e6d5a08baafd6"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-05/result.ppl.json",
+      "bytes": 6563,
+      "sha256": "cc53d2b5c0e95be6ba3956feba07873e70054df45affe743fa7806c3deb7f905"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-05/spec.json",
+      "bytes": 5648,
+      "sha256": "baa8ed7b72857c41ab1cd5acf4b100d2eda2f99f540751aa9f9f3189dd91e4ae"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-05/worker.log",
+      "bytes": 622,
+      "sha256": "bd5b34a2ee94484a595436a8a7a1c4c42fd58431709a36bb6f54d529fe96ad67"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-06/audit.json",
+      "bytes": 1163,
+      "sha256": "6b7556f5184411ab19bfa280f3cbe03963cca6840a2d1e0cf631ee4136a03fe6"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-06/execution.json",
+      "bytes": 2857,
+      "sha256": "c6fb407ddf239bcd7658b13428aa280c599240e33c1de381f81a45e376468108"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-06/guard.json",
+      "bytes": 1571,
+      "sha256": "8034ed1ab13a55956d26db3784a6c1995ad870f7a4c1bd4fe4def875c3e46b2b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-06/result.checkpoint.json",
+      "bytes": 71027,
+      "sha256": "8a71bd53bb324fa80107704dc21933baa1b2e03f0ea6925fd3d0bdd09b2f1fed"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-06/result.json",
+      "bytes": 95296,
+      "sha256": "8f54b4267fe422ebdacc949cf835bc6aca4c36dab35afce28407afe62f5c9f78"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-06/result.ppl.json",
+      "bytes": 6566,
+      "sha256": "15e3d0d01e2111f94a2e425b91164c7a53e1cb5d1a6aab902bcfe94e36168396"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-06/spec.json",
+      "bytes": 5648,
+      "sha256": "59df8359de6b6983955ee317888b5d33d1aa2670f0941d032c8183c1c0a3569d"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-06/worker.log",
+      "bytes": 622,
+      "sha256": "bcfbdf39512a564188b335f492cfd78c93721693f7cd801837e361f8c7d9a4ce"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-07/audit.json",
+      "bytes": 1163,
+      "sha256": "7d101ce18c65df35041e107bd239b9f28876435cf6f7872e434db80a7f4b4a0c"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-07/execution.json",
+      "bytes": 2860,
+      "sha256": "f04d7fd151ea6483b65e9d985dd6ebbd23fef891b72398bc2385da348fc0e80b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-07/guard.json",
+      "bytes": 1572,
+      "sha256": "e645ed919c3063a833eaba7ca96968efa89c1bbfa725fb609441db8d9baa5d0e"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-07/result.checkpoint.json",
+      "bytes": 71023,
+      "sha256": "6b641286fe4f3f3ea85ca704324ed847568cf302719306858ed6364efe6be235"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-07/result.json",
+      "bytes": 95288,
+      "sha256": "854b846bec76b0a91fe65851ae56bb0dc0e8170949ceae1b8638a699cded2c71"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-07/result.ppl.json",
+      "bytes": 6563,
+      "sha256": "e319176ebec82172a06f019b3604812aa9537734234d1c9cccb00c5e2cf0f3ef"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-07/spec.json",
+      "bytes": 5648,
+      "sha256": "bfe50d210852a85ab8ba7f5b69398b5d9d2f7c62b476b549c9a6c28574ef94b7"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-07/worker.log",
+      "bytes": 622,
+      "sha256": "fb31e54b2349b8d7d28b534ebbdc1e81a0b90cfbddcafe09a7d5e05c0a993bde"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-08/audit.json",
+      "bytes": 1163,
+      "sha256": "782fd3c6a41b536dc95d023952757bd072a12c76a6912e19dfb451e9ff27c4de"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-08/execution.json",
+      "bytes": 2859,
+      "sha256": "55c5291e9e878ec7ade7cb768a061e90ddbfea6c1ff28d0b21674992b20c963f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-08/guard.json",
+      "bytes": 1571,
+      "sha256": "aded3c0f966542503a2ca52e699e0b1bfdaa0b708c64f5f00a094c517bb5b73b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-08/result.checkpoint.json",
+      "bytes": 71018,
+      "sha256": "b4550ab2242c39aab960c53233a05783ff6303b56ca531d224b5d3ddf3bb3a7f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-08/result.json",
+      "bytes": 95106,
+      "sha256": "5baeb925759aab162221d19b494d8364f27490538b6c262440ff29da8eb193e4"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-08/result.ppl.json",
+      "bytes": 6560,
+      "sha256": "8d24b0dd79406e128893743fe7a34af94603e5a69e05bf749b61c6a40daf267f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-08/spec.json",
+      "bytes": 5648,
+      "sha256": "26fc1f60d5d62af95ceba3318a5fc7da46297199742b92d0051e7c04ed5af9f1"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-08/worker.log",
+      "bytes": 622,
+      "sha256": "3aa828fcd66f65baa87ecee8b22f7bd348c0f6d36d9dbb0485deb8768bce0591"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-09/audit.json",
+      "bytes": 1163,
+      "sha256": "de44b9561afa42d702eefda684d8ab5a2a5872c36c08624c85b2acbe2ac0fa54"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-09/execution.json",
+      "bytes": 2860,
+      "sha256": "9c428fef7aa22c6496403cbf0052667765c6bae710f0a255c934f4b7a0508e29"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-09/guard.json",
+      "bytes": 1572,
+      "sha256": "b61faf44ce86bf7489cd7f3dc6a4a00965f91eb4efc1f7dbf20b55f87f9ab61e"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-09/result.checkpoint.json",
+      "bytes": 71022,
+      "sha256": "b9c2491f7f49ac96a186b447174ab4a31fa1f5f2881ccf9428cec8270e54e5ff"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-09/result.json",
+      "bytes": 95290,
+      "sha256": "338fbb5a765967051eaaecee10dfb29e3425dbd19f9dc98533a7e074a56e87e5"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-09/result.ppl.json",
+      "bytes": 6563,
+      "sha256": "8a93a16484972b9c5c7b5dce9e8a75716537abf702e3efa2da80fb89f783576f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-09/spec.json",
+      "bytes": 5648,
+      "sha256": "471a7438a3d6e05acd1e665e92da05fa767e9ad730463cee1c777f530288ceee"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-09/worker.log",
+      "bytes": 622,
+      "sha256": "fb31e54b2349b8d7d28b534ebbdc1e81a0b90cfbddcafe09a7d5e05c0a993bde"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-10/audit.json",
+      "bytes": 1164,
+      "sha256": "db0e58da287ca4c83fe93aca42a6c8919d14439f378ff11a7ed23b4935e4d529"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-10/execution.json",
+      "bytes": 2856,
+      "sha256": "17bf7678a585cd34454586691ae44909e28a0886c826d2865213ea7aa2bf37c5"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-10/guard.json",
+      "bytes": 1570,
+      "sha256": "25de7cfca523c2f5ea15d8edafff563d93a54d6bba5204b87ee219b1203a0486"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-10/result.checkpoint.json",
+      "bytes": 71034,
+      "sha256": "7aa86b577f1824affbedc9ad3a0caeb5f10bc5566112c5dcf2c54e3cb52bee5a"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-10/result.json",
+      "bytes": 95444,
+      "sha256": "7e60b18c722d860e0a949093aed3cefad923cbfb295ba9896c3ac1a4326182a2"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-10/result.ppl.json",
+      "bytes": 6566,
+      "sha256": "3f5bd99bd13c7a4e98be98b164f1c0921dc1c4d773902bffc2f227bdae72caa1"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-10/spec.json",
+      "bytes": 5649,
+      "sha256": "0f296914f34cc689db2a65cd086e3dbc907339020d9b9233862371d21144dbd1"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-10/worker.log",
+      "bytes": 622,
+      "sha256": "fb31e54b2349b8d7d28b534ebbdc1e81a0b90cfbddcafe09a7d5e05c0a993bde"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-11/audit.json",
+      "bytes": 1164,
+      "sha256": "1482bf350ec432b4837e660377f912b3dde819dc3216411cb26d2308eb5ea50a"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-11/execution.json",
+      "bytes": 2860,
+      "sha256": "4110e8d096f38431adfe43d58d22dda0f00e148a4629e4f2e15950fd49014e36"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-11/guard.json",
+      "bytes": 1572,
+      "sha256": "964c5ef9e937a90713f1016bd89d02770698be30aa5265a7e07bf6f4aa844ba1"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-11/result.checkpoint.json",
+      "bytes": 71037,
+      "sha256": "a0b882684390c0d8e518d1ba54bddf5164625db56785cc52f7e2b0ce1efd8f1d"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-11/result.json",
+      "bytes": 95459,
+      "sha256": "fd60c734089f85abc486fef0d15cd960427578bd00a64615bb4239c1a46f4e33"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-11/result.ppl.json",
+      "bytes": 6566,
+      "sha256": "e44fa7d555fc22e6e05e61df9398c47989dfca24c43492ee201f6ba9108e3696"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-11/spec.json",
+      "bytes": 5649,
+      "sha256": "ce8714a59db0a47824a51a82c0018d739ea1a15e8d236a4045f1497ff0824f6d"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-11/worker.log",
+      "bytes": 622,
+      "sha256": "fb31e54b2349b8d7d28b534ebbdc1e81a0b90cfbddcafe09a7d5e05c0a993bde"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-12/audit.json",
+      "bytes": 1164,
+      "sha256": "f60aa4aa4176bc21714b152994a325546e74125c124ee078cdc5fc73213e534f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-12/execution.json",
+      "bytes": 2860,
+      "sha256": "016c383c071025454d39d67596e7e3cd8738010d8ec24161d774dece5045a940"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-12/guard.json",
+      "bytes": 1572,
+      "sha256": "4ce13b305dfbb6c6f83598b5a711222729e39bcda4534724e59ea511ad4dbd86"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-12/result.checkpoint.json",
+      "bytes": 71035,
+      "sha256": "8a496863f3bf167e6460cba77c4ba1272dc86dd728f0f009a3bc3963f4bd3cc6"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-12/result.json",
+      "bytes": 95296,
+      "sha256": "198d8c850010da1bba89650aa2ec2b445a822ade641fcdf094ddd3338b292763"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-12/result.ppl.json",
+      "bytes": 6565,
+      "sha256": "5cec286c9760e01aca585de9124835d7c9b7aabc44edff474adf758a2be4d0b1"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-12/spec.json",
+      "bytes": 5649,
+      "sha256": "b3c786939b10d5790d2e8ae04e61c1a8be2b35a5f690c5e5d26d7b14cca40688"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-12/worker.log",
+      "bytes": 622,
+      "sha256": "9a87fc10f4cc29946fdff9ae0198e43e51c164df67eac82e293443a06c9261f9"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-13/audit.json",
+      "bytes": 1164,
+      "sha256": "ae529199c75d165a6dd5e809a0cdea91fcceae9989eb21d32d9f95a9e83c56e5"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-13/execution.json",
+      "bytes": 2860,
+      "sha256": "fbd3ac811a59ce63b06485da929c58c2d46cbca84e08c01e7249dc529ccaf100"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-13/guard.json",
+      "bytes": 1572,
+      "sha256": "e1276f4fcdac8dd913100374af6181ef36c30b75955d8b5e88e7236e743e914e"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-13/result.checkpoint.json",
+      "bytes": 71026,
+      "sha256": "54be5d32d525755ff6fc6fe0604d6b169bf1a1273571b82d9e07c8caffcbd0a8"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-13/result.json",
+      "bytes": 95115,
+      "sha256": "a26c0361769daba5c7058ea48c3ff4cccb7a956cee3e5eb9b8a38b8922837629"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-13/result.ppl.json",
+      "bytes": 6556,
+      "sha256": "8b732803dc0f9b3bc0907265fe3c0ba19a5cdcfabc34d6155c69cbc44bff2338"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-13/spec.json",
+      "bytes": 5649,
+      "sha256": "d6dd25c09adcda9577a40e353518028f73805bbde434b2ecb546d02adfa9d52f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-13/worker.log",
+      "bytes": 622,
+      "sha256": "fb31e54b2349b8d7d28b534ebbdc1e81a0b90cfbddcafe09a7d5e05c0a993bde"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-14/audit.json",
+      "bytes": 1164,
+      "sha256": "1401b7ffc5bca7de87b3a1eb5cabe9a157cdd5d8d66f8d9dd76a37abecf982fe"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-14/execution.json",
+      "bytes": 2857,
+      "sha256": "9efe192d722c62d36898599fd9dd606145d186ad0fe7ab0c8d753859ddd43afc"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-14/guard.json",
+      "bytes": 1571,
+      "sha256": "9c65be7553a0ba321a31d397424bc0d1db5510ee51bf927e24d6ffc7712b31a6"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-14/result.checkpoint.json",
+      "bytes": 71036,
+      "sha256": "f0ab701790a2a348e996c1f6591ba9220617fd97cb4e2f6de418784433f11c37"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-14/result.json",
+      "bytes": 95471,
+      "sha256": "242be962670e92db55210175a80c0b67141cb1f18ed4c635b09728fe23877098"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-14/result.ppl.json",
+      "bytes": 6569,
+      "sha256": "44521e820d9a2e66459b7a4f60d04079c5e8cdc2436bbbbd3b7ef733851d493a"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-14/spec.json",
+      "bytes": 5649,
+      "sha256": "751ed6b4bc88b8a58565dfd6dc77b56aa0ebd932776eb1e0511b531a47e8b004"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-14/worker.log",
+      "bytes": 622,
+      "sha256": "9a87fc10f4cc29946fdff9ae0198e43e51c164df67eac82e293443a06c9261f9"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-15/audit.json",
+      "bytes": 1164,
+      "sha256": "1502ba8b03be88fa4bd7d742f6441564b34189dd0c563493c61dfaf6f30fa11b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-15/execution.json",
+      "bytes": 2859,
+      "sha256": "220542208d78da4dbe157cfcd700839be9b475ee2e90a48c1befb8e2e73c7712"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-15/guard.json",
+      "bytes": 1572,
+      "sha256": "f32ac524fd5a7388eb436f702d623339edf8cf7e66d53de7726a481af22199db"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-15/result.checkpoint.json",
+      "bytes": 71031,
+      "sha256": "a0d7aa713ece20dc3fffcc1207f98f03a75f020146f3b7f9ed07a201b6523d9b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-15/result.json",
+      "bytes": 95295,
+      "sha256": "69e88e33933ac622befe172395d0fe36b918e30795d713137984daa8a0391b98"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-15/result.ppl.json",
+      "bytes": 6565,
+      "sha256": "f021dd686a72481e14165b6c599d3342840b1a7cd578fa0939c5c7ed7f99821b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-15/spec.json",
+      "bytes": 5649,
+      "sha256": "8ae0a9856e016dbb014b0484d203069d4d5787db65da05dba542190e603b5564"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-15/worker.log",
+      "bytes": 622,
+      "sha256": "fb31e54b2349b8d7d28b534ebbdc1e81a0b90cfbddcafe09a7d5e05c0a993bde"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-16/audit.json",
+      "bytes": 1164,
+      "sha256": "e293e8b1075b8faa4486332f737af8c81d5c29afbccab3189258075486929b55"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-16/execution.json",
+      "bytes": 2860,
+      "sha256": "5207f6c26d26baa2238ca05ae0eaca81c1a86f3272093b9ca389d78d653e076f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-16/guard.json",
+      "bytes": 1572,
+      "sha256": "582157393a97008bfc3d46db87975faa20b03c66d22c825f991f2a57093ce1d6"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-16/result.checkpoint.json",
+      "bytes": 71036,
+      "sha256": "5398a8439ed6a5986d654615360829e08c01b281b009e7d484200028567e1218"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-16/result.json",
+      "bytes": 95459,
+      "sha256": "85d639a5c10efcecf038e77eae37a6dbc440cfb1a35380d5f3cdc47380223df5"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-16/result.ppl.json",
+      "bytes": 6565,
+      "sha256": "bad7cf9aec5e3d8210c0d40d07173cca977067311f283c632efcfd9b5399b2ed"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-16/spec.json",
+      "bytes": 5649,
+      "sha256": "1ee1735b9a06fe25a64390bc8c230ff4486bbecf502d4409080baa262f846101"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-16/worker.log",
+      "bytes": 622,
+      "sha256": "50ca7d71528beb2fa38768c6941a55876a2074fa96986cf1522b0bf0c2da0171"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-17/audit.json",
+      "bytes": 1164,
+      "sha256": "9c9eec045511bfa91e332d76a8723f62472a16d36b77c5c198d1ea2b4d0b8793"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-17/execution.json",
+      "bytes": 2858,
+      "sha256": "673f8a578bd6e64f0a07b0e0e24f7012b4b8645107029604aa39da03ecd17bbb"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-17/guard.json",
+      "bytes": 1572,
+      "sha256": "16fc6a1b8c0a4589a934f231fe1a2672e212ab13f4b7f08293aae74b5bd44e56"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-17/result.checkpoint.json",
+      "bytes": 71033,
+      "sha256": "d5c7bd40ca0566a1a9388cfd9144455f3d7870ffdd29a0eb03f7a356ccc92566"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-17/result.json",
+      "bytes": 95293,
+      "sha256": "b49df15a8c5bc2a0ea190d4d9d44cd3a356b67c9cef3e61c1dbc58b10d4f993e"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-17/result.ppl.json",
+      "bytes": 6562,
+      "sha256": "f14e8df8a3c430254b44440a9bb43211a3f44db3887be6a8f33d396ef63c69ec"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-17/spec.json",
+      "bytes": 5649,
+      "sha256": "f556c4faa8a7807c955ba6d59debb8376ef18f0e2292f8f89b0b27364c8c8b94"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-17/worker.log",
+      "bytes": 622,
+      "sha256": "bd5b34a2ee94484a595436a8a7a1c4c42fd58431709a36bb6f54d529fe96ad67"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-18/audit.json",
+      "bytes": 1164,
+      "sha256": "f59250d28f407550cf75b850cfc7b42bbde84a5618850000ac8632f56c48f446"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-18/execution.json",
+      "bytes": 2859,
+      "sha256": "75cf76d76269af877294b2997cd68970663489bac2a4d41957734dd0d36d6d92"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-18/guard.json",
+      "bytes": 1572,
+      "sha256": "141b06e563462bd2c52a36deee25462e81800b49690bed1a6c8f7b89194e3a38"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-18/result.checkpoint.json",
+      "bytes": 71028,
+      "sha256": "b9dda0897d88fd8f3f8964f1b3969410e558ec17f508ec0710675ed2706db564"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-18/result.json",
+      "bytes": 95275,
+      "sha256": "6ec62a541801c823e4420641bf4ef8c048595a95af9ff02b3cfc19c1a02e5c71"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-18/result.ppl.json",
+      "bytes": 6558,
+      "sha256": "a07deb96334c7fd13364257b7d5a852098103e0e69c3effff465aca0b780aa3b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-18/spec.json",
+      "bytes": 5649,
+      "sha256": "f6015947a97739487e27f23528f5a8fd138cf542e231648fb10dc0c5798ea511"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-18/worker.log",
+      "bytes": 622,
+      "sha256": "bd5b34a2ee94484a595436a8a7a1c4c42fd58431709a36bb6f54d529fe96ad67"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-19/audit.json",
+      "bytes": 1164,
+      "sha256": "d6d315a340a1657daa201cabd34520e99504d6e517e24802ee55975d86db2285"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-19/execution.json",
+      "bytes": 2860,
+      "sha256": "977cbdf2703e9b56f2a85c386bf436dfeefb3e9a3d4db7d1c89a60ffe264f15f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-19/guard.json",
+      "bytes": 1572,
+      "sha256": "10e69feb917d6e58ee6a12c6c3f301d492c5c69676c3be432ec9eafcdc053935"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-19/result.checkpoint.json",
+      "bytes": 71036,
+      "sha256": "bbfa491ee59e1f9799f9c28060bae06c660fa4d5b622df712fc99e7872b4d5e3"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-19/result.json",
+      "bytes": 95640,
+      "sha256": "4121d0ad6266ae5e9e8ca66e457fdb6024d28b89caa4db1932454baa5cbb18ff"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-19/result.ppl.json",
+      "bytes": 6565,
+      "sha256": "4210b9226a7ca041ba8c84ee5f4459073b1ef49314dfbdf091fc581f8c351102"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-19/spec.json",
+      "bytes": 5649,
+      "sha256": "c772e3b82813b4e461759725e2c4eb776afd2ea2aafc885aafa5f3f502cceab7"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-19/worker.log",
+      "bytes": 622,
+      "sha256": "5872fb39e9b4892317a29c1ce947aea3119f3744d4f7aaa14d2ce17c46459f1f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-20/audit.json",
+      "bytes": 1164,
+      "sha256": "27e54243c7f3c0935b9de26467e17a4e05b69e940d67fa6fbef43c22660a6ef8"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-20/execution.json",
+      "bytes": 2857,
+      "sha256": "e4dac929c7a5a7eb4435c3c3c209b73d9b757b8c2cda3df18cf84b77d471e22d"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-20/guard.json",
+      "bytes": 1570,
+      "sha256": "f9325b9097c1910a64ee7579e87f2582a61ec6b1262b13e504e3011ea8c4d273"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-20/result.checkpoint.json",
+      "bytes": 71032,
+      "sha256": "372f67fccb4145ac070b6c3eaf590693b5cf59d1d753e3e37c2455ac538f2500"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-20/result.json",
+      "bytes": 95637,
+      "sha256": "de29ff06eb640c72b18658c68ed968fd29ea1c29f8dceacbd1cdb5f999ed75c9"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-20/result.ppl.json",
+      "bytes": 6563,
+      "sha256": "c2eeaa7db04d918386d7b4692091af7332418407056947be959c03b059152d6b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-20/spec.json",
+      "bytes": 5649,
+      "sha256": "fc72dff02f0f670e11a50dacd46e0897aef54b2868513e99389f560113273ff7"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-20/worker.log",
+      "bytes": 622,
+      "sha256": "cbab5a1de88c4dfc706fc2ff98c6b63198065e666d00e4c623cab932b49434f5"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-21/audit.json",
+      "bytes": 1164,
+      "sha256": "913a3a1e5c11e68a8489bf6a8f42056e12079b6169e2c19466e6af617184fe0c"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-21/execution.json",
+      "bytes": 2860,
+      "sha256": "da55805db0c866ee23d925616c9115188c77b591459df91cfe3b1188c3dbedc6"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-21/guard.json",
+      "bytes": 1572,
+      "sha256": "c388e93871d2f6a57907bc41f1c9d1396bbb7e18d2a189b42ace9e5718916c62"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-21/result.checkpoint.json",
+      "bytes": 71036,
+      "sha256": "ca80d2c37bf7d742bf79295299585796c99cc0bf5f514e55985b64f88829442d"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-21/result.json",
+      "bytes": 95123,
+      "sha256": "98be5d3ac585595c352704551e3ad3ef709c1e9dbe2e466c06440748a2066107"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-21/result.ppl.json",
+      "bytes": 6568,
+      "sha256": "ff7505ec71302431e698bd8c325de84311c8503a1d8da366ba31648a4750a3eb"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-21/spec.json",
+      "bytes": 5649,
+      "sha256": "b782a641e80cfd26cda51c81c7388240716750b8f080b10cd82e03b360b159c5"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-keep-21/worker.log",
+      "bytes": 622,
+      "sha256": "90eec82bed270e2284bd731ab339fa31eb237b50e5bb1f216b80571f3e3597ae"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-nf4/audit.json",
+      "bytes": 1125,
+      "sha256": "db38a3d0481f3b019db90478346e002cf901c0dc42ca2fb3668eef22796ab97c"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-nf4/execution.json",
+      "bytes": 2840,
+      "sha256": "664591933d52e9c34915d86ed7623fb4da6cdf5f5f6411935a84d26d7d31b2d8"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-nf4/guard.json",
+      "bytes": 1564,
+      "sha256": "903156a217246bafd8771f49e68b6f4dc31bddaa892833ce24f4239b3e9fb171"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-nf4/result.checkpoint.json",
+      "bytes": 70673,
+      "sha256": "da98698edb60439bb6ffc99873a536e27cd0df7fbf7a0eaf04a5961102502680"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-nf4/result.json",
+      "bytes": 95954,
+      "sha256": "93f5f48cf9eb2081fe050fb8ded257f8b251ee36e78fcdff94b302f3ad9328dc"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-nf4/result.ppl.json",
+      "bytes": 6558,
+      "sha256": "7db611190d89259db120ef40369f2b14c64136c505b5aa087c629a5f0eb75669"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-nf4/spec.json",
+      "bytes": 5618,
+      "sha256": "f01be8d646fbdc699d599bc9b83831a5d6517c02904dcc2073d01a60b385f45a"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/jobs/falcon3-3b-calibration-nf4/worker.log",
+      "bytes": 622,
+      "sha256": "0ce20981b304a51b1463417d7902edb4ed291c93b28c57d9252b00b280e97718"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/launcher.json",
+      "bytes": 732,
+      "sha256": "6dd7c35e160c0815ca826797e8e03ef1c11a0678e715ada66df35f05a89d7e6f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/plan.json",
+      "bytes": 13943,
+      "sha256": "d36743e34b0f25334c184680cd4d5b2f872499bf2fe4b1abaa47bf62c94aeed8"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/results.jsonl",
+      "bytes": 1727544,
+      "sha256": "20be4aea6d99b1e2f8861ce3422252512a6c986b60ec12555efac9a319a17adc"
+    },
+    {
+      "path": "campaigns/falcon3-3b-calibration/run_config.json",
+      "bytes": 979,
+      "sha256": "532f1a69be8c26ed1b6be0e47b8f868393c21bf4ad5e70b36c4671f9f692a2a7"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/controller-guard.json",
+      "bytes": 205,
+      "sha256": "aec810860994256afe312dc566d052b84d32a6e294bfcabd57c406126e99853b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-12-5b2dbf46d8/audit.json",
+      "bytes": 1642,
+      "sha256": "2f3af27f1084163d1ad70c0179d576f43437c622b56c2dcebff8dbbfdd86c486"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-12-5b2dbf46d8/execution.json",
+      "bytes": 3010,
+      "sha256": "9050e607da0d7b84eeabfa362718b14075c26b47e6f2300501f33a91d527d404"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-12-5b2dbf46d8/guard.json",
+      "bytes": 1632,
+      "sha256": "b28dc83c450bc6d13509595306afd8f3f1d23db5643596cb0c2486c21f6e48bf"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-12-5b2dbf46d8/result.checkpoint.json",
+      "bytes": 82681,
+      "sha256": "8ab4d18c5262fe1ce4a326c74f4261bf82e92c9316ea7302244da73911dc08d2"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-12-5b2dbf46d8/result.json",
+      "bytes": 99728,
+      "sha256": "47e201994b9ec4f673024be0a669a0eb41716ef17b0cb49e461e9da5fd950a67"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-12-5b2dbf46d8/result.ppl.json",
+      "bytes": 13638,
+      "sha256": "3512033338ea6d34162a6dfaf07327d48277b0e418cedc0f909808aad7138cd9"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-12-5b2dbf46d8/spec.json",
+      "bytes": 5944,
+      "sha256": "16f01e429b2f13584601b24a3393406b061c8d19f50f33a6c419e4c355d927fb"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-12-5b2dbf46d8/worker.log",
+      "bytes": 621,
+      "sha256": "729fc8058200cb070e3d87f2886b5fad6ab89476fa6e2b3ed95ed0aeaf9c29ee"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-16-c7c9801489/audit.json",
+      "bytes": 1749,
+      "sha256": "b2bab6c250bf7515c4c9ff60121e1ab6d15c1676184a391be2c5f4b4a1e70570"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-16-c7c9801489/execution.json",
+      "bytes": 3009,
+      "sha256": "b26482f9eb3c6673b07b515258258772ff74ec0ea81da0f7eecdb510397fc2cd"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-16-c7c9801489/guard.json",
+      "bytes": 1631,
+      "sha256": "c127face81c8b1c41013d937314104583b6d71d237beaf9d41946e73a26c3af2"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-16-c7c9801489/result.checkpoint.json",
+      "bytes": 84011,
+      "sha256": "1b29c2956e423bb85ea3b36fd7431373299ac3651682092f9c6774a08146f6c9"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-16-c7c9801489/result.json",
+      "bytes": 98531,
+      "sha256": "68bdd320b9ebda989a2064a5bc3333a0935632172cf3fb085bc04d202349cc14"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-16-c7c9801489/result.ppl.json",
+      "bytes": 13627,
+      "sha256": "8986db2344b5e54a18fb07a056782f2309ef882a1c1fd6986926384b4726663e"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-16-c7c9801489/spec.json",
+      "bytes": 6043,
+      "sha256": "8199e9c3c426c1af87f43a56964d4b1bc878264d20f15fe49e85309dad40a969"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-16-c7c9801489/worker.log",
+      "bytes": 621,
+      "sha256": "49047c81fce0b9c41706e3b1048ef545c78a08dd017f3550d62ef58fd5d7190d"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-4-e0b3ec2534/audit.json",
+      "bytes": 1427,
+      "sha256": "491e2645cbb7ded0795d70970d86fc76a7017e01e1809338b7e5d295efa6ee08"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-4-e0b3ec2534/execution.json",
+      "bytes": 3005,
+      "sha256": "1fc964d64b6ac1af731cc2a92d8b1d5f10f63cc14f159ec78b0e4efdb66c0df3"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-4-e0b3ec2534/guard.json",
+      "bytes": 1630,
+      "sha256": "6ecc6ba417d845608abcfc326f1b3f868f8876cb70f7155226feff2c5f775123"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-4-e0b3ec2534/result.checkpoint.json",
+      "bytes": 80022,
+      "sha256": "43d584aef413d1f04279b37d1d6446a7b6710116df55fdd7b25c825142297efb"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-4-e0b3ec2534/result.json",
+      "bytes": 102085,
+      "sha256": "9f06c084112e3da749c376cd0d8f90cbc58599dbdc1cb13aa7df712b3d9c6ba8"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-4-e0b3ec2534/result.ppl.json",
+      "bytes": 13640,
+      "sha256": "9114a718879e21fc9888903ba7b1d3974ac09d8042445d0345070d507bddc37f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-4-e0b3ec2534/spec.json",
+      "bytes": 5747,
+      "sha256": "8c553a75f6af2709aace7224dfc74dc2c1fcd216f249c406b2e58b637af8f796"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-4-e0b3ec2534/worker.log",
+      "bytes": 621,
+      "sha256": "b9740c060b9b57bf57d5ca3bcc562a4e2fcc44994bef38b8e0239e39d04c0785"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-8-eb6d4a7218/audit.json",
+      "bytes": 1533,
+      "sha256": "85e6c13afdf2e439dbbe9a62b5f48e65080b4a48e07034a87443337de5f85d85"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-8-eb6d4a7218/execution.json",
+      "bytes": 3002,
+      "sha256": "d933255968d4eb7d2b09550e5a6a0c3abdec2f28368ddb023ad3106cca025b21"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-8-eb6d4a7218/guard.json",
+      "bytes": 1629,
+      "sha256": "59ef68dd5da8263ccdccd70d73f435dd44cada043c0a06c5a5c61d9c2f8f8959"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-8-eb6d4a7218/result.checkpoint.json",
+      "bytes": 81346,
+      "sha256": "6d9e76aeca8dc8b703664838d7da58c407c60098475694d82dc6398b3dd72606"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-8-eb6d4a7218/result.json",
+      "bytes": 100223,
+      "sha256": "7c317b9b708ffe156bf47c7b616d93095ba663dd22de1fc99558b9a0602fcd8c"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-8-eb6d4a7218/result.ppl.json",
+      "bytes": 13634,
+      "sha256": "c8a4b09e10b507b3b74607f27ae0a4420f04f62816468920f4a00fb2f4e1c715"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-8-eb6d4a7218/spec.json",
+      "bytes": 5845,
+      "sha256": "273ce81285f83d4e293ad82ee10a0cb43ea2449f8a317733b4d567187fa67cf0"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-falcon3-3b-train-prefix-8-eb6d4a7218/worker.log",
+      "bytes": 621,
+      "sha256": "7e2678c8f795b74e9239c12ee0c85bae764a33230ecbf2fe95a19b5db5710ffa"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-bf16/audit.json",
+      "bytes": 1268,
+      "sha256": "25493214666e2b565634144bdd8f34849b8664fe0825a1cb47c517ed5903167d"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-bf16/execution.json",
+      "bytes": 2208,
+      "sha256": "8529de18f8a5110dc4fc1cdf219974a53c01f01b8bef7a3e5cf79d809da1167b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-bf16/guard.json",
+      "bytes": 955,
+      "sha256": "3ce0b1bb1c09b3bc325ac5c6784714b48d5276c67ab885c04d012f3c2e04407a"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-bf16/result.checkpoint.json",
+      "bytes": 78530,
+      "sha256": "d0b75e1f1ab4eb20832baadb9a45772f3fe176e90377f02a6655f95a570f2d55"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-bf16/result.json",
+      "bytes": 87992,
+      "sha256": "d528a0adab69e2abffbbf433f5ac96360157663451cc033064b31856def9badd"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-bf16/result.ppl.json",
+      "bytes": 13625,
+      "sha256": "cad825f82ac9ce66b253be4a8dd9a0358bd0c5094c14deb53f6ad6ac42d9cab2"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-bf16/spec.json",
+      "bytes": 5621,
+      "sha256": "e067a2f0db36936f1b8108fcafb7cb5ea895b445d6b502fddc6d12484577b1ae"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-bf16/worker.log",
+      "bytes": 621,
+      "sha256": "ec63f3006171ca846828f5425c039938e3907aa7013e0552a53d8401c3804f03"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-nf4/audit.json",
+      "bytes": 1264,
+      "sha256": "6b5f4c9449cfdda9e96a909c3c4f6177652c6f485d0064e49a9f87539f0eefbf"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-nf4/execution.json",
+      "bytes": 2880,
+      "sha256": "1f1263447130203f3000ca703823aae106fd840ea41c0dd5158458eb12978b78"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-nf4/guard.json",
+      "bytes": 1580,
+      "sha256": "f2e49f5bf42436ec3141d48bd4b2e80345edf9c9bf7310f346ae2645a2b79ae6"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-nf4/result.checkpoint.json",
+      "bytes": 78608,
+      "sha256": "f673c98000856e30287e4e3667c3c78f28252334db4cd3748d93895fd4df5868"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-nf4/result.json",
+      "bytes": 102682,
+      "sha256": "f1da0a1f7e48d87aa30be2b98435a41715f5bb7ec8fbc2548f7433181a56df53"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-nf4/result.ppl.json",
+      "bytes": 13628,
+      "sha256": "6d7f842759f2fe8dfcdd825abf7c95a301401b753864ce22b91e629e692d5f57"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-nf4/spec.json",
+      "bytes": 5619,
+      "sha256": "eab6f0a2679ce1dca482c422a921649804eee398018a7be9c1ab4a20c6d5e394"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/jobs/falcon3-3b-development-uniform-nf4/worker.log",
+      "bytes": 621,
+      "sha256": "461b9722451a9ec1521baecd600d0e6e8cc364b30f9b341f2375b9cc57b77557"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/launcher.json",
+      "bytes": 732,
+      "sha256": "4d966eefe0e2e4df347d84be25da4d30f749facc1d1a738bb8e313ef1dc4f52a"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/plan.json",
+      "bytes": 7589,
+      "sha256": "3b86c9f4a54e8d07f213081d02b8c0c52f01bd086f749dc830866f87938e26cb"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/results.jsonl",
+      "bytes": 445979,
+      "sha256": "d7cb96e80e33a8a2bc86ced0fb56ae9ad1f30d79ad59f7de60fe071dbb95dda8"
+    },
+    {
+      "path": "campaigns/falcon3-3b-development/run_config.json",
+      "bytes": 979,
+      "sha256": "fa71f8f3bdae0ac9ce49a6908eaafdd6afae755d584d5fc3b1a8a1efa79e7bb2"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/controller-guard.json",
+      "bytes": 205,
+      "sha256": "a5a1a38eb4d89d0611c85a82f32a6d777b2cd9d6e10cf51bd31d0658e27deb1e"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-12-5b2dbf46d8/audit.json",
+      "bytes": 1608,
+      "sha256": "ef4e144a841db067f61bef7ccde4f10099b8663d53f38a630baf550298fb99ec"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-12-5b2dbf46d8/execution.json",
+      "bytes": 2969,
+      "sha256": "56f562733df0e5ffd0a4b3a1bbe5689c3ffbc45fa1b9cc56897acf02315eb8fe"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-12-5b2dbf46d8/guard.json",
+      "bytes": 1616,
+      "sha256": "ba47c33bca3a3105fa1cae31aca373086f7b300ac09a006955d9ccae2f3c2dda"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-12-5b2dbf46d8/result.checkpoint.json",
+      "bytes": 225181,
+      "sha256": "27b87e237ae120ff8f879e0ab99b7333ebb6c5599f417b54e5444d89e890aebb"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-12-5b2dbf46d8/result.json",
+      "bytes": 785342,
+      "sha256": "d95e71a96c466b7e630f3ad7f385c5cb2b11ad2fee44831e694eb4d7db7bc06c"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-12-5b2dbf46d8/result.ppl.json",
+      "bytes": 112850,
+      "sha256": "0d6dd00ad0b0de223a75d54b41ce82d235fe02f69993c766dc46e1224a8f60eb"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-12-5b2dbf46d8/spec.json",
+      "bytes": 5932,
+      "sha256": "557d84cf35e7df1635d7d19a659cae0979d7f17d5921157b41639dde730a27eb"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-12-5b2dbf46d8/worker.log",
+      "bytes": 622,
+      "sha256": "8e2b1187bd76e2f23c6d61a41a85fd3a7944e48a575eab9f8c86be8985f80346"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-16-c7c9801489/audit.json",
+      "bytes": 1715,
+      "sha256": "8763a6d61544cf5c44e80e0c513fe7825fcc4de8a0f52d02592e30edb1966b3b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-16-c7c9801489/execution.json",
+      "bytes": 2970,
+      "sha256": "8ffcf8f6336ea60b3ca2a6945281c276694604a2ec08d8947f4e34d79a61a7b3"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-16-c7c9801489/guard.json",
+      "bytes": 1615,
+      "sha256": "09df3dff357248f0ca8105713780347cb51fd856172d0fb8937eecd193b2aaa3"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-16-c7c9801489/result.checkpoint.json",
+      "bytes": 226506,
+      "sha256": "4abb01a9c17e0c826e849efb28e05ca2395e0a17055a404968f9ef7f8ab6824c"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-16-c7c9801489/result.json",
+      "bytes": 782255,
+      "sha256": "cced3b0e0da3dc4e411cced4051a6d9d929454d7a422b5ec96ae75dd01c9b75f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-16-c7c9801489/result.ppl.json",
+      "bytes": 112819,
+      "sha256": "ec2a6a80e0aa82321e18dc1cb2a097ef84dfa31c20fecc38ccf000e02a00f5a4"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-16-c7c9801489/spec.json",
+      "bytes": 6031,
+      "sha256": "0bb1506e6c2a517b7ffe9436dd201ae9e18c3f751f5cda8cf2535e60abcc3829"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-16-c7c9801489/worker.log",
+      "bytes": 622,
+      "sha256": "8863156aedfd7b999eed6581db699d23dd3b2bf7c039ae935e8a54bddfb05292"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-4-e0b3ec2534/audit.json",
+      "bytes": 1393,
+      "sha256": "31ac2b30f9fa9d56494612ff6a44476568565d5855ab362e795469a952a6f2ab"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-4-e0b3ec2534/execution.json",
+      "bytes": 2964,
+      "sha256": "4217896b0d1e15b1ea84040d4d50c2c988f35e609dac9be288575f3ab9d4de69"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-4-e0b3ec2534/guard.json",
+      "bytes": 1613,
+      "sha256": "584781ca13ee5fd672045b9d24be713cf79e86a7cb7a2bb376bb148bb9a83bdd"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-4-e0b3ec2534/result.checkpoint.json",
+      "bytes": 222355,
+      "sha256": "6d94c1a0a0f2c50f1551012834358602a26ba8824d3fe9a95452bcefb0da9a3b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-4-e0b3ec2534/result.json",
+      "bytes": 793977,
+      "sha256": "250f260a51ed931f9b5d51e02f24aca0ab110c35cc4d4517076ac03b3451eb28"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-4-e0b3ec2534/result.ppl.json",
+      "bytes": 112833,
+      "sha256": "d6d1e6910ad489d75fd0c17f54bebb3f842e4b6fe361f55719e307b9cb7e0b51"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-4-e0b3ec2534/spec.json",
+      "bytes": 5735,
+      "sha256": "5371d74ae7a9b9c4e9b2168d69fb672e7a29152c9988050e02d0f63821620f3d"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-4-e0b3ec2534/worker.log",
+      "bytes": 622,
+      "sha256": "1a3585ddb3c45092313a26db35bfed6f0df791ade8c0d00fab38a595d20ffdd5"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-8-eb6d4a7218/audit.json",
+      "bytes": 1499,
+      "sha256": "89de710865de06ea3d075ca61afe27c6398b6dbda048caf2bf53d1afaa5d87a7"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-8-eb6d4a7218/execution.json",
+      "bytes": 2964,
+      "sha256": "f704047745194a5ed2dd2cd5a73c531b9111de1871b027b13d7dce8e4cad84cf"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-8-eb6d4a7218/guard.json",
+      "bytes": 1614,
+      "sha256": "abafec377cd780925d2aa67f7e5e378fafcea6db4e366c3e5568e3e85b6f14ac"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-8-eb6d4a7218/result.checkpoint.json",
+      "bytes": 223677,
+      "sha256": "4af48a736a4a141eef232b1239584673edd56c9612fac4d659ec3a43eaa1375e"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-8-eb6d4a7218/result.json",
+      "bytes": 789696,
+      "sha256": "e91409e6c56be388cd0b8475558e7766517e72ac98ce3fd288826e83de8c5d3c"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-8-eb6d4a7218/result.ppl.json",
+      "bytes": 112820,
+      "sha256": "3cd19b1b2e8c1100c65ad2fbcb81c82328dd219aa197c9168ebf9edcda5579a2"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-8-eb6d4a7218/spec.json",
+      "bytes": 5833,
+      "sha256": "fee037650483eeb1adb27f0bd92304dec2d530635161aa5c24d2c66e3b76f9c0"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-8-eb6d4a7218/worker.log",
+      "bytes": 622,
+      "sha256": "82e2d649264229c75a1b843d3c9f7a094c6fd496965acd0d8c82728fb2539c2e"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-first-4/audit.json",
+      "bytes": 1364,
+      "sha256": "100bdd2fb6a03f2e2524bb2f997aa5c3b2f374892a9186825e8b683cbd60d5e2"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-first-4/execution.json",
+      "bytes": 2871,
+      "sha256": "31b75ce9869cc2485652ea584cac6e65580f5c12c0f7217aa4dcd6d00db3f782"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-first-4/guard.json",
+      "bytes": 1576,
+      "sha256": "68b02ca155e702f6c1eafe81a134137e37a8663d82b55cee99f5bbfbc6a29f9b"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-first-4/result.checkpoint.json",
+      "bytes": 222330,
+      "sha256": "69eda4439c49581eed118b91c65c62f3ae528f7dbe08093764a1b6d1e9e489ca"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-first-4/result.json",
+      "bytes": 792776,
+      "sha256": "2fa11904eec5e09fdc6c630d266115f6b7fd29057e34f5acf05b7a243a36058e"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-first-4/result.ppl.json",
+      "bytes": 112846,
+      "sha256": "fb44920847f4095cb591f7ef08c65eec33af5ce7fe52da383f4952881da3741a"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-first-4/spec.json",
+      "bytes": 5713,
+      "sha256": "0c0a02ccb66d0d3290e8c4f8db93ab7fe62d819ca06595ad9f375aaf56938b44"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-first-4/worker.log",
+      "bytes": 622,
+      "sha256": "d5259600f905b920a4fadf32ded148cd5ff5fe335123590d0fe310a27f920fb9"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-last-4/audit.json",
+      "bytes": 1365,
+      "sha256": "96f4ffe928e6b0810b101bff96cd2e99f038cb2682e92c883b48be918ceb1e3f"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-last-4/execution.json",
+      "bytes": 2864,
+      "sha256": "14c11aa9a5a045e747c731b19aa1c3e87cffb8eaa509854dd15600d409e7f0a6"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-last-4/guard.json",
+      "bytes": 1574,
+      "sha256": "615e39d751e2cfc1d36d5dc669dca832a719b5903d8484f2cf4993afaac5c8d6"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-last-4/result.checkpoint.json",
+      "bytes": 222333,
+      "sha256": "16268576d07fd35ed68fafca24bc8a71c55c25b74549278e322dfbcfbb55ca56"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-last-4/result.json",
+      "bytes": 795176,
+      "sha256": "ca401cf12c81a3adc9c4dea4f0f4ebe9c8fe200146d34b6b645c9ef94fd98007"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-last-4/result.ppl.json",
+      "bytes": 112815,
+      "sha256": "08f0a480b09b5a66e8693d67f2b34ed3a50715b8a21e7dca6d18fb0206c6fa3e"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-last-4/spec.json",
+      "bytes": 5716,
+      "sha256": "00dddca01c2d263eaf1fddaa3802c975f828f9bdc3cf8e3c45857c9845e90fba"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-heuristic-last-4/worker.log",
+      "bytes": 622,
+      "sha256": "c2037a5f59bd44c99447ce833a977ce420325b27c7fe0eee69ea6317a6acb200"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-bf16/audit.json",
+      "bytes": 1234,
+      "sha256": "9364b9f4bff4577b91c456bfa5a2267fe671c29199d9c2f9af8c731ae390e034"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-bf16/execution.json",
+      "bytes": 2168,
+      "sha256": "89e0fa82e2d0b4a5e6bc0c41f3a6de58f1d20968b897822648f36e5446acb9d3"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-bf16/guard.json",
+      "bytes": 940,
+      "sha256": "4e67ceb075adfc78143b47e499aed6f74efc8162cfac755e018b6870acaa3864"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-bf16/result.checkpoint.json",
+      "bytes": 221073,
+      "sha256": "cf2921e941eed01a982f51b2f1688dcaa0906dd4b9095057521c174bc752f19d"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-bf16/result.json",
+      "bytes": 767400,
+      "sha256": "5e0926e4775749e2fd60ad2036a22e3fb5e05b6deb4531e56e6ba1466a256657"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-bf16/result.ppl.json",
+      "bytes": 112829,
+      "sha256": "171bc7c6135cedc5552faf45d2f5e37cede1908c05ce52768b64f2236609384d"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-bf16/spec.json",
+      "bytes": 5609,
+      "sha256": "cc4250606322a0202927b9537a7b44a675014e8659a94e33c4f6f7cf699b8985"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-bf16/worker.log",
+      "bytes": 622,
+      "sha256": "b0d259cc28784c61299ca1efed1555771760939fc8a829b6a2871e93d70da524"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-nf4/audit.json",
+      "bytes": 1230,
+      "sha256": "26ea611dea8b3154e4c48065a40c6678179c0ab66dadb97595d69100ba3015bc"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-nf4/execution.json",
+      "bytes": 2836,
+      "sha256": "7f9f62e9387072a5dd5029bafad736f7d3741bee637293699a511c76c1ad987e"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-nf4/guard.json",
+      "bytes": 1562,
+      "sha256": "79b560fd106818540b9db7a38fd43b24b4dd2bfdf265cbe350fca085ae88a250"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-nf4/result.checkpoint.json",
+      "bytes": 220930,
+      "sha256": "35feb331d640b56be570e3af7e8760bf57135fed2b417fa8700614d1303f14d5"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-nf4/result.json",
+      "bytes": 797865,
+      "sha256": "fc3b4deb5bdd1e7a023ddb31393c3a477836e53daad8cde4cbd5caf7e6dbf5fa"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-nf4/result.ppl.json",
+      "bytes": 112820,
+      "sha256": "a1c83597ac02d1e6049cd0f84a584b44107a50e82fb31ec093a9264ea62b7c38"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-nf4/spec.json",
+      "bytes": 5607,
+      "sha256": "5335563028f92878177dac04a4cae72c8b557317d9eb9a2999352488192e0033"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-nf4/worker.log",
+      "bytes": 622,
+      "sha256": "48c19d3155084518a035f1c0e1114528ef30be819fc05982cf80194bab9a6750"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/launcher.json",
+      "bytes": 732,
+      "sha256": "3d22753437a8ecff1982e5aeb87b7e8583bb734bfb33e64c7bbbe014397c21a4"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/plan.json",
+      "bytes": 8949,
+      "sha256": "da91e6576a2faad8c987fde09147b0f70066a0c9eeb680f2599cd4d71f5f78e1"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/results.jsonl",
+      "bytes": 4630684,
+      "sha256": "75c9dfe29ce114cecff85fc5016fc98c71f19fded3daa3f6137aa007aecfa773"
+    },
+    {
+      "path": "campaigns/falcon3-3b-heldout/run_config.json",
+      "bytes": 979,
+      "sha256": "98ff3c070c91d94699b43028d45ff074938dc39404cacd803aeeea2af6f07489"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/controller-guard.json",
+      "bytes": 205,
+      "sha256": "4a4345e8432cf2d291884a1cd6e77fe59844ba4848799a0ce02e3de2da6b17e3"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-bf16/audit.json",
+      "bytes": 1128,
+      "sha256": "85b4cc018b5be182e82400001c19eed049cd25dcd8bb91fb4f527f45e8ea420a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-bf16/execution.json",
+      "bytes": 2169,
+      "sha256": "958d5b240a99acf0d47ac6b4373d07ced6a045b7195faff98215e74650bd3a17"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-bf16/guard.json",
+      "bytes": 940,
+      "sha256": "6ec7f334cf1dc8a1d8e2a3a6606290c0d3fe22e59d053b13892c8d566bcb14eb"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-bf16/result.checkpoint.json",
+      "bytes": 107206,
+      "sha256": "a7b2f281a7d5a867c052b1180ae3a8df5480bdb85630ca5043d7d8bba9a5e9de"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-bf16/result.json",
+      "bytes": 116657,
+      "sha256": "be1366b5753a03624f64ae67911a184f2b9ae71eb382aa54c500cc59b41b5e05"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-bf16/result.ppl.json",
+      "bytes": 6550,
+      "sha256": "17949130c046827283f97d2025efd322f1f090a9327d26e73e6a0a3768ac3704"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-bf16/spec.json",
+      "bytes": 5875,
+      "sha256": "3c6c9d650951a0b7abf3903d7a1d2f6d19c6d59a10716a3c5bc64de6c557e73e"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-bf16/worker.log",
+      "bytes": 623,
+      "sha256": "8cef2a62e74decdf82d8521f122ae59b56f2734e5349a45a535a1e5348ce9f2f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-00/audit.json",
+      "bytes": 1163,
+      "sha256": "31c49744c0a78c335b118307344c7b4c61aa4eeb226a90f765bb2f760bdefe96"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-00/execution.json",
+      "bytes": 2856,
+      "sha256": "03a70cd1554c2eeb72da256ab0f92810624f75884c97cd58f86615563ae6118a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-00/guard.json",
+      "bytes": 1571,
+      "sha256": "4ecf8f5ef43c94a0c1d3f77165e88776cd076f24df90addf28d20e8676b0bd20"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-00/result.checkpoint.json",
+      "bytes": 107609,
+      "sha256": "8c01307bf26dc0bfec9a380bb1deb6a538b791424e2702eb9e406cba60ecc206"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-00/result.json",
+      "bytes": 137031,
+      "sha256": "5d1fb1f2be36058e96d44fa9ffbc15a217f4a219859137b4b6e0dc8bd6666472"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-00/result.ppl.json",
+      "bytes": 6562,
+      "sha256": "49469f215f6668915048d4fe30888cda27f14df7535940b0c9a07ec06f51dce3"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-00/spec.json",
+      "bytes": 5903,
+      "sha256": "29f077d82ee7501ab32a3cf3c17b9ee9db0ffe8878fb52d998ca6dbdb60d92b5"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-00/worker.log",
+      "bytes": 623,
+      "sha256": "d4c81ac9b7bf3474b39d06e7f4013b1a8f27e43c618be958ac4b044c90565cc0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-01/audit.json",
+      "bytes": 1163,
+      "sha256": "2d0983af70d4023b9aeef34205be665a66653bee8b7b947790f6653ff6029c2d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-01/execution.json",
+      "bytes": 2860,
+      "sha256": "fc059f7540f38ca1bd397ebe5476e9031fd9f77059491c2d27004e9d24521aee"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-01/guard.json",
+      "bytes": 1572,
+      "sha256": "27a9df26c18b401d09fb2cb6c49e4d01ec8aa6a1eda32ed1bde3a238967f9fe5"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-01/result.checkpoint.json",
+      "bytes": 107610,
+      "sha256": "0ad72f26b59128b217bb1d22f5ec741098da90d59608682e618b431f058b480b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-01/result.json",
+      "bytes": 137040,
+      "sha256": "a162327a1bb095fe4abfe307fb2e30dce73a844597bb91375e4e2bbd23559eff"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-01/result.ppl.json",
+      "bytes": 6559,
+      "sha256": "ef59149d1d7f7fbb951b318422cf1719037c93a7f5179cdd93ba356e67777a64"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-01/spec.json",
+      "bytes": 5903,
+      "sha256": "000fcf1ace99f3f612a40662d1f380e6546ee7f4418e18b6d80b4a8f0f237266"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-01/worker.log",
+      "bytes": 623,
+      "sha256": "d4c81ac9b7bf3474b39d06e7f4013b1a8f27e43c618be958ac4b044c90565cc0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-02/audit.json",
+      "bytes": 1163,
+      "sha256": "62ecf2fe845e36fa4ac18dcc0b3fe373f6143246b28fbf2846ffff3f388687e2"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-02/execution.json",
+      "bytes": 2858,
+      "sha256": "d5b8e102a6b96bd195cd904e6fa6d8e5c34593ff14e2c497c1fae80ca1e1018e"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-02/guard.json",
+      "bytes": 1571,
+      "sha256": "98eb0b91be6c5c21148b992fcb74621505829fafd3a68adf259d2573182cef8b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-02/result.checkpoint.json",
+      "bytes": 107610,
+      "sha256": "f1682da48c7f66d5131d6b766b29a64950f46c2c8d71a800471bf6d2ac568a8c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-02/result.json",
+      "bytes": 136867,
+      "sha256": "131128cf564625f62d1dff16d2499f39fda83aa1b8917c6280b67dc3379b0c7f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-02/result.ppl.json",
+      "bytes": 6560,
+      "sha256": "3599be1852b7e6234e755892728521429b0543f6dee0ed1204afee73aa385593"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-02/spec.json",
+      "bytes": 5903,
+      "sha256": "01588e952bb307480e6ec50d6c9364ccfa9ebb202469e3d1bc7eb68c86fb3f4b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-02/worker.log",
+      "bytes": 623,
+      "sha256": "96f3cf625895a339343946b5d1235436014d6277eab2b184910b44e35261d7ea"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-03/audit.json",
+      "bytes": 1163,
+      "sha256": "0c441df3b9dd9d72b50b2777b2d84dd1f863935560c0c1f20746d162fc4995e7"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-03/execution.json",
+      "bytes": 2859,
+      "sha256": "f89ed1afbc2651330781d2987935e273d98c1ddd3fa01b2fe81cb701e4fe2c71"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-03/guard.json",
+      "bytes": 1571,
+      "sha256": "c39f0f5f7f923437ac425019b4fecf8778d32691066d2f64bb766307e0af2a2e"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-03/result.checkpoint.json",
+      "bytes": 107610,
+      "sha256": "2a408a02df4d2822ef2e3d30d5c42de1b876ca0eddea3a3377ad1110ea9be4b1"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-03/result.json",
+      "bytes": 137057,
+      "sha256": "f00fe4b2d86774daa35ab11520885e5d64a5f87d5c6d24cb74fea7466c7407d6"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-03/result.ppl.json",
+      "bytes": 6561,
+      "sha256": "676f4eec6e808338aaaf5c8dda76dad722abb7d5aa17dd536ba322608d8eef8e"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-03/spec.json",
+      "bytes": 5903,
+      "sha256": "d7d5640ea0f8e2917adbb379d41c4a82cd6d921649745eb10ce7ca2b5a413bb9"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-03/worker.log",
+      "bytes": 623,
+      "sha256": "96f3cf625895a339343946b5d1235436014d6277eab2b184910b44e35261d7ea"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-04/audit.json",
+      "bytes": 1163,
+      "sha256": "b68858a80f85bf36acb3788332de5d80f822acb7c5c88fd24310b00d9e001baa"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-04/execution.json",
+      "bytes": 2856,
+      "sha256": "865f8e90123bf5326972fe2703ab08fae07b9f210712eebe4e0639f2ffb0b350"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-04/guard.json",
+      "bytes": 1570,
+      "sha256": "ee828ba282a716d3e2d8770527f548889c672d22d48ccb9ad37bc4c4c9663209"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-04/result.checkpoint.json",
+      "bytes": 107613,
+      "sha256": "4f9c0311e83d288594312df35059442ddb38516c2c3d9ec8735d6af1dca51249"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-04/result.json",
+      "bytes": 136868,
+      "sha256": "d0eafcd0a2714c384da5cbc8d1290f1215aadcf2d736435380fc7de28fe5bd31"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-04/result.ppl.json",
+      "bytes": 6565,
+      "sha256": "2bb835d9da0aeecaf5c2e2da68c7815e9ba06e62bf23b100e6135f3917d34087"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-04/spec.json",
+      "bytes": 5903,
+      "sha256": "f7328745ca3d123c8ddf47427e329f0a70f4ada3e1bcb4ada6df312d80e06488"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-04/worker.log",
+      "bytes": 623,
+      "sha256": "d4c81ac9b7bf3474b39d06e7f4013b1a8f27e43c618be958ac4b044c90565cc0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-05/audit.json",
+      "bytes": 1163,
+      "sha256": "4159c0fc9034b4c20b933b139b267d45e618021e29df372d31d32426fa6a2e86"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-05/execution.json",
+      "bytes": 2860,
+      "sha256": "8bf6bb91eb3ca5c2b1a6abf6a8ae1e7729a42f09c2bd26e682da8b32f1470f49"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-05/guard.json",
+      "bytes": 1572,
+      "sha256": "ec2738331d3b64da31a416ccab154ea3f70ed373c05f7dbec627997f8926b504"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-05/result.checkpoint.json",
+      "bytes": 107611,
+      "sha256": "3b245c09f8b22ec45575818903ab48ff37ee1322cd0dadde7ac449aa95045f73"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-05/result.json",
+      "bytes": 137037,
+      "sha256": "89376036a5b82b44f8ee180ad7a6fa792be2e43e09cb6d8f887e16ad82faa41e"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-05/result.ppl.json",
+      "bytes": 6562,
+      "sha256": "e38e495f584afb58ce13219e8dd33a007a3adfe7c4597a21b84a8736b915971c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-05/spec.json",
+      "bytes": 5903,
+      "sha256": "ab1fe6bf7ce13e693cd2e3e03eea691e70b50a55f17ddfdf50e000da45d310a1"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-05/worker.log",
+      "bytes": 623,
+      "sha256": "2b68168d2e5c36407b0f6dda014caf68be339e2a2941ce09a694416d04ac23be"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-06/audit.json",
+      "bytes": 1163,
+      "sha256": "d24181381fdc863b2e57b84365d2ac0729901ef0d6410721507c014489614e92"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-06/execution.json",
+      "bytes": 2859,
+      "sha256": "2129a0a58a3dcb405d999f0bdffcea23c920625a38bc8cdccd2ff044405381ed"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-06/guard.json",
+      "bytes": 1572,
+      "sha256": "ada88b523c7597439fd5fb09fc55bc70be7ab86c7da1b8171f2c9592a2579a20"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-06/result.checkpoint.json",
+      "bytes": 107613,
+      "sha256": "ecc2dd6f869a455061975d05ea10c6f0eedd89c32d1d837d085fae4af270d421"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-06/result.json",
+      "bytes": 136861,
+      "sha256": "9c891812f9e576ba4ec173c50586d276d48774266f28a9816faf041d810b2533"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-06/result.ppl.json",
+      "bytes": 6563,
+      "sha256": "356e78253d6ad73b8fc83b64b82cdc76702842447c3f6063f37d7ca160049aa1"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-06/spec.json",
+      "bytes": 5903,
+      "sha256": "8313a471d4eab6b29289583661e198d76511d2b3ad9ddc129ceb122b67fb937d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-06/worker.log",
+      "bytes": 623,
+      "sha256": "96f3cf625895a339343946b5d1235436014d6277eab2b184910b44e35261d7ea"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-07/audit.json",
+      "bytes": 1163,
+      "sha256": "1e82379cd22918caf4fff5b942726ff863b7b5fe7d7b3b569b4a581a0d3e0135"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-07/execution.json",
+      "bytes": 2858,
+      "sha256": "ded469cd9ed6b6bc9a3bd2d8c75aea969d6f1349112084c453e09b28a8e3b926"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-07/guard.json",
+      "bytes": 1571,
+      "sha256": "6a1616e70036fa9fb8ef8ab645013051bfdcd4531bca882fedf2a88d4715ca5c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-07/result.checkpoint.json",
+      "bytes": 107608,
+      "sha256": "dc531f87b75a76bea0094fcce14e443a2a9cebc9d3743bc6d0528b03fcf6b3f2"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-07/result.json",
+      "bytes": 136870,
+      "sha256": "7f2b5192390beb1dde354d0de028d789994f6bca28331f7930511a6f167469ef"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-07/result.ppl.json",
+      "bytes": 6560,
+      "sha256": "65acbc5198040e186f100f205ddae5fd7b2d701b9e51e6a45fd33e5c1dd58e31"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-07/spec.json",
+      "bytes": 5903,
+      "sha256": "ec2ea3c1014b89573e8ec481e208295ddfd1751cca98077232a99a900d13c636"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-07/worker.log",
+      "bytes": 623,
+      "sha256": "e59e32bb8b00dd05add3f861a29c4bb98ccbd20ad8dde05754626954e780fef6"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-08/audit.json",
+      "bytes": 1163,
+      "sha256": "61d80312052df08835bb66fbd3a3babda84c7e02a4cf0e317aaeae7a5b586dcf"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-08/execution.json",
+      "bytes": 2860,
+      "sha256": "9256886af69ed4d4c6273fd9844f29037c210b6d1a04bfde6e0c8f8524cbe787"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-08/guard.json",
+      "bytes": 1572,
+      "sha256": "0c171c944b640fb86c63d88ad81e482bc70c9fd049f5a267bdcf3699c57c864f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-08/result.checkpoint.json",
+      "bytes": 107614,
+      "sha256": "f0099715f2967266970f3c49eb42ab1dc429f518fa35152fb4e307276186ce3f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-08/result.json",
+      "bytes": 136871,
+      "sha256": "ac07888478c19285be40214077d86cf9d872eba9c5d497c5bcff09b3b4572d7b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-08/result.ppl.json",
+      "bytes": 6565,
+      "sha256": "bcad27a7ea07911ca5e79ed78e9690e5c16ecdf61fe8ee2426cf55f041ec41d4"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-08/spec.json",
+      "bytes": 5903,
+      "sha256": "cf60c5c31524bf55ab241a1f202c48b1b851d62984ac0899c172d348a115267f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-08/worker.log",
+      "bytes": 623,
+      "sha256": "d4c81ac9b7bf3474b39d06e7f4013b1a8f27e43c618be958ac4b044c90565cc0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-09/audit.json",
+      "bytes": 1163,
+      "sha256": "c645ea6452d69b4421e43ed1862155a1e97774a0249ebb44ea1da8fd4e27bed2"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-09/execution.json",
+      "bytes": 2859,
+      "sha256": "dcd5c920ed488988513c7a497fbc0ad9fea7aedc091f0cf1bbff4b8d77902fd4"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-09/guard.json",
+      "bytes": 1572,
+      "sha256": "a0fb279a7b3378c7514bb3a22436a0af203e4cea4665b1c8546465e8deaa05ff"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-09/result.checkpoint.json",
+      "bytes": 107611,
+      "sha256": "a674f78c2e915e7598d1f5dd5714a94fd2ba7318d7d163f69a00671353fc9722"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-09/result.json",
+      "bytes": 136871,
+      "sha256": "9e230034e747d22dc82014df02d15a120286daecb8b518a34538e8b49bf1f498"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-09/result.ppl.json",
+      "bytes": 6561,
+      "sha256": "21532450e4370887b62af40c35f4991b065763accade8f9a0a89d972bc629c1d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-09/spec.json",
+      "bytes": 5903,
+      "sha256": "971a8f5b9ae75a3374e88a5ab0f058ce7fdc098b8323985708d252976f4412ed"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-09/worker.log",
+      "bytes": 623,
+      "sha256": "d4c81ac9b7bf3474b39d06e7f4013b1a8f27e43c618be958ac4b044c90565cc0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-10/audit.json",
+      "bytes": 1164,
+      "sha256": "ba97dd109c345b0c10c1e53ad258cce3a1e4f1c5d8c8de9d9eed6efe45090848"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-10/execution.json",
+      "bytes": 2857,
+      "sha256": "d6e1739f6e3144247bddd76c801df4d4a14d841774e831302190f5bf58b630c5"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-10/guard.json",
+      "bytes": 1570,
+      "sha256": "24774e8838755c92d0fc8c467a56854907644a4616e28e6cf4f55186a3bc075e"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-10/result.checkpoint.json",
+      "bytes": 107624,
+      "sha256": "bd698b8af69bbec0d5baf1ac9e3f70ed2d724dc514b61803360529ab8721d8c6"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-10/result.json",
+      "bytes": 137073,
+      "sha256": "49e7a18f5f4eb26128b88422459ff1e6974e9026afad6afc39f42362c11fe4a8"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-10/result.ppl.json",
+      "bytes": 6566,
+      "sha256": "0bb560aef3056d801701780534b7f351f07aff5dc66a05806cc86fa8d66298ff"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-10/spec.json",
+      "bytes": 5904,
+      "sha256": "8491f7e7593b81e183af187cad2519cdf73756d5c1f71e5a064d666926e030ec"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-10/worker.log",
+      "bytes": 623,
+      "sha256": "d348e017bca8733b70dc4efc23de8cb627771393b8c13b1f28da176046109d5c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-11/audit.json",
+      "bytes": 1164,
+      "sha256": "c8d0a877f276a928675befdd5f47a1dfa8c151d2205dbdc8fbbae5c865c8469e"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-11/execution.json",
+      "bytes": 2857,
+      "sha256": "ea21c47ec4c78ce1cf515fa64fcd39340c9591f4ecfc854de19ac16527e9e96f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-11/guard.json",
+      "bytes": 1572,
+      "sha256": "c8c8afed4b9da3bf4a05efd8d080a1c8d0f3b30d370b5fbb0ec4bed0d40bfcb9"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-11/result.checkpoint.json",
+      "bytes": 107621,
+      "sha256": "6a0132e1d5d58d0020d62c4bb6bfd5fd56b92deddc1e1702b142fea936da79c0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-11/result.json",
+      "bytes": 136879,
+      "sha256": "6549a70a5e95e2da0cfe87bb8d82cbfecc42b0b964b05d28ef114cff817ef0e6"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-11/result.ppl.json",
+      "bytes": 6563,
+      "sha256": "778aeced6ed2a86f2e117ac3ad47ef10d4f33c19ee7410fe4523d3a972983c5c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-11/spec.json",
+      "bytes": 5904,
+      "sha256": "407ed2d2d97ffae5a55ea64f73eb7abb59d460f9f617a45cd0d1c927d3212ef9"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-11/worker.log",
+      "bytes": 623,
+      "sha256": "340f919d30eaf7eb88f3638d9e28732a975ea5a3db0e0b6404847dcb762cbd7a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-12/audit.json",
+      "bytes": 1164,
+      "sha256": "b085b8473444e8cbe9152c263cb52a70427a07394f3526229d4d6be178765765"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-12/execution.json",
+      "bytes": 2858,
+      "sha256": "027639a468b7c101b5b35e93a360cadd378e8621f76fce24b988be9e7c590ed8"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-12/guard.json",
+      "bytes": 1572,
+      "sha256": "5b50c50a3a2e59d92dd2f93a00253144d8fe6dfe05eb7e6c1013ff13a5824d8e"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-12/result.checkpoint.json",
+      "bytes": 107619,
+      "sha256": "6b274256bb7954d275a53565b47753a95bd2903918e9853332832130009873d0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-12/result.json",
+      "bytes": 137033,
+      "sha256": "41c5c7ea4d1b9699393c437ea6ea64c5909fee6ae4bc091c20e2f3ee86a5e15b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-12/result.ppl.json",
+      "bytes": 6563,
+      "sha256": "e7fc67f4fa8d479d76b30c0b33a54cdfc884d468cd3d8e01ff1790eee70d88bd"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-12/spec.json",
+      "bytes": 5904,
+      "sha256": "e398a2a6421924d3b608255563c045a797965eb48523aa8688b5240392b1a16a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-12/worker.log",
+      "bytes": 623,
+      "sha256": "d4c81ac9b7bf3474b39d06e7f4013b1a8f27e43c618be958ac4b044c90565cc0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-13/audit.json",
+      "bytes": 1164,
+      "sha256": "2be62835eec1fe6a788db9159cb7782bd0ff568f5449664ec477caf89dd4ede4"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-13/execution.json",
+      "bytes": 2859,
+      "sha256": "ed2894c177249fb3bb9256050b3f7e32ce7e7f58ec4bd050c96e2c4d3cd04a8d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-13/guard.json",
+      "bytes": 1572,
+      "sha256": "3e5ecc2013aafd02678b8531f443240b386a4626a4777a8c2e7223a31e2fbe70"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-13/result.checkpoint.json",
+      "bytes": 107619,
+      "sha256": "3faf922714d3a8f21964b14fbc60b149b778514f3c6f3bf89e256b2579fba5db"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-13/result.json",
+      "bytes": 136878,
+      "sha256": "2ed579dd04b15c76be61ed7f37b0bbdc4ec215c93837c22c0ece3ab912ae8c27"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-13/result.ppl.json",
+      "bytes": 6562,
+      "sha256": "0c03cfd156724da09cad70127bc9ba1a6452e4a1d778ca38493a4f55795f8c5d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-13/spec.json",
+      "bytes": 5904,
+      "sha256": "edf7d8d3cbb35b7cb975fdd0a7d96cd679cefd317871a24550d4d61b79c49624"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-13/worker.log",
+      "bytes": 623,
+      "sha256": "96f3cf625895a339343946b5d1235436014d6277eab2b184910b44e35261d7ea"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-14/audit.json",
+      "bytes": 1164,
+      "sha256": "492d5239b18d6fcba34788f5a3c62d952d84f30856d768ae2116ee8097d35efa"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-14/execution.json",
+      "bytes": 2858,
+      "sha256": "d6e7d97efbdeef7f6c17dcb9bb41b9a465505a9a1a9de300863a31af936d3439"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-14/guard.json",
+      "bytes": 1571,
+      "sha256": "f16b16de1bc395f15ca44c851eb3d45378b6300dfafb7d0aa6762dca28fd9cc7"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-14/result.checkpoint.json",
+      "bytes": 107612,
+      "sha256": "ec23061f9ce9cb313a948807adc22138707c153c6ecc3ff02333efe06edb3f1a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-14/result.json",
+      "bytes": 137035,
+      "sha256": "9ffd7fd774c3343eab7e79d1166fe6b2bf08c601822c6e83cbb58ed68734ab4d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-14/result.ppl.json",
+      "bytes": 6557,
+      "sha256": "d71ba444fbfee088a9fe98de70e294ee6472adf7ca9ef5b9cf1ddf63a72b1555"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-14/spec.json",
+      "bytes": 5904,
+      "sha256": "a294b23433bfc3d6a12bab58ad3657e1cb54f532ed20b50f34669a6ad8dc5daf"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-14/worker.log",
+      "bytes": 623,
+      "sha256": "96f3cf625895a339343946b5d1235436014d6277eab2b184910b44e35261d7ea"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-15/audit.json",
+      "bytes": 1164,
+      "sha256": "1466c8ca06f84564bd935bd8cce6a9e36c7f331508eed95da782bca6bf43e92b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-15/execution.json",
+      "bytes": 2859,
+      "sha256": "f8eb2176466a7b123d43a32c03d3fefbfce0eac00c7fa520e836b84450a15959"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-15/guard.json",
+      "bytes": 1572,
+      "sha256": "7e851777da6db416e4b9c12557e3c11fc8558d9842c83b1d36504433b985cf21"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-15/result.checkpoint.json",
+      "bytes": 107626,
+      "sha256": "bd941c8155688c05d63ad64cfe399685021e7e1e18757f9de547674b12bdaae2"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-15/result.json",
+      "bytes": 136892,
+      "sha256": "8c32cdf40eef2609222af75175bc9f6006cdf4e6608ba78cdcf191ccfc29b60f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-15/result.ppl.json",
+      "bytes": 6566,
+      "sha256": "8db81a077c01250cfb1adbc0d21c707e543f7e168c9571dc71334d81f9b22d71"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-15/spec.json",
+      "bytes": 5904,
+      "sha256": "5b1242e9a4ce732d4f7bd9dd805332ad636d87f8033aee80672b28c334c3547a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-15/worker.log",
+      "bytes": 623,
+      "sha256": "d4c81ac9b7bf3474b39d06e7f4013b1a8f27e43c618be958ac4b044c90565cc0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-16/audit.json",
+      "bytes": 1164,
+      "sha256": "d5847c512ec73e805e74c865d3416f49d16bb1f492d0d9523fa91612ab95acfb"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-16/execution.json",
+      "bytes": 2860,
+      "sha256": "7aa22d7949a57cd80bc262c5df4787536fedf64c85b73429c69ebadcd858d361"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-16/guard.json",
+      "bytes": 1572,
+      "sha256": "596057e5136a029db96bf9f2d29d1e14224844eeb2730ac13faa55dc065ac0ad"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-16/result.checkpoint.json",
+      "bytes": 107621,
+      "sha256": "c4eacf5d05d758f1c41c335e97091497d367448cea1692c5fd2bdf0b00ff2475"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-16/result.json",
+      "bytes": 136861,
+      "sha256": "115888af19bc6bbce1d7eedc92faef4fabb7b48aa1721a8b8f105609ff7f17b6"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-16/result.ppl.json",
+      "bytes": 6565,
+      "sha256": "df5cf58f0869766bd0e373f16b3fceba687bb835161de8c25d911fb4955c535f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-16/spec.json",
+      "bytes": 5904,
+      "sha256": "982997a987262d22ee07f961458963f159ccb76b3a7f0412982288a9bfcc4a37"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-16/worker.log",
+      "bytes": 623,
+      "sha256": "d4c81ac9b7bf3474b39d06e7f4013b1a8f27e43c618be958ac4b044c90565cc0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-17/audit.json",
+      "bytes": 1164,
+      "sha256": "89b8008451683a8be0a871307aa3e6ab294a0408d5098e9f6a4e72ba3b0b7d4f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-17/execution.json",
+      "bytes": 2859,
+      "sha256": "b3ac125d91ba578b94645db38aa8fb1269aa566babb809449db7a077b21b1e71"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-17/guard.json",
+      "bytes": 1571,
+      "sha256": "49b00326b3f9b853f0cfd3d258608d256cf181d7ce31235a3e589e33adba402f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-17/result.checkpoint.json",
+      "bytes": 107623,
+      "sha256": "571dc52b68710c61ed7f33cf2120b07a007821092f5efd041700a8f866b9a426"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-17/result.json",
+      "bytes": 136857,
+      "sha256": "c4b0d3a098e64d7b7afa3d5ef05f936fe9e8cc666785efb0b5bf6329f8083c9d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-17/result.ppl.json",
+      "bytes": 6564,
+      "sha256": "764281cc2c9dab53b59efc3c2867b996a53a463d367b55926344f2f1db76b0cd"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-17/spec.json",
+      "bytes": 5904,
+      "sha256": "d309a2a74bf71f663f71e68e612846bfa9e7aca27a0a6feccad735f9c2a6decd"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-17/worker.log",
+      "bytes": 623,
+      "sha256": "d4c81ac9b7bf3474b39d06e7f4013b1a8f27e43c618be958ac4b044c90565cc0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-18/audit.json",
+      "bytes": 1164,
+      "sha256": "58aa73371fe812cd715e82ddb2a3cd00758c755b3de5fe66b6f032457e772a26"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-18/execution.json",
+      "bytes": 2858,
+      "sha256": "cf7af9a77267c02fb39e0be6364e96a22d53253a355b79641bd42d0cfae26440"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-18/guard.json",
+      "bytes": 1572,
+      "sha256": "2d15461f36a5ea6f8703ac4ace56878fc5955f8d39c83b52656fdcc1e1f8a829"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-18/result.checkpoint.json",
+      "bytes": 107619,
+      "sha256": "4b3e4d5a7efbc49b81b68684edc7c3f53000265da92c9968f62ae34f79a1fc55"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-18/result.json",
+      "bytes": 137043,
+      "sha256": "ecea80526ca0d97b4dc699e4cb2aefef0d95ad8b0b90dcd2c7753ffe88d4c328"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-18/result.ppl.json",
+      "bytes": 6561,
+      "sha256": "65b6bcd5ba0b37547c04355e7a396d37bcc57d93127c77a0be2c07ce0ae5ad94"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-18/spec.json",
+      "bytes": 5904,
+      "sha256": "bd5da84c68eba19dcd25b455bfddbf88cf0eeb5f6fbfccf68f7ec1965edd13af"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-18/worker.log",
+      "bytes": 623,
+      "sha256": "fadb6c7dd846f538886393b4329103049d14a333e884d2d915e8eff046e4aa86"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-19/audit.json",
+      "bytes": 1164,
+      "sha256": "8047460a2b1e639d2372323e673fba780abde4ec9bd97ef73a21d5cb2635bde2"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-19/execution.json",
+      "bytes": 2860,
+      "sha256": "7b17d1660197bef1b8a5212151fe7fe533f0caee61a0dc2ec08509c0a7d3d9b7"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-19/guard.json",
+      "bytes": 1572,
+      "sha256": "4a8b06c5628a9b4f9682cd63fbaa70cfaab4954c6c2c19bf8ce91459594f28ff"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-19/result.checkpoint.json",
+      "bytes": 107613,
+      "sha256": "3ea7316180efcdf1bba3c66e7d660c3648bd84b771c2d3ce5efba1e2876c3d7f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-19/result.json",
+      "bytes": 136863,
+      "sha256": "39157a71590c1ffa097789e28eed98456c972e99c278e7f5f5821d3e9e38ba76"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-19/result.ppl.json",
+      "bytes": 6556,
+      "sha256": "ad51af2a09d76ad8996cc0ac8735854c9d1815a4d0a8f5b25f25138ddcbfca82"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-19/spec.json",
+      "bytes": 5904,
+      "sha256": "2077e48da1d77c0904b024e9b5c4bcee3f5a2a0b8012b889fad88431f8ba176a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-19/worker.log",
+      "bytes": 623,
+      "sha256": "96f3cf625895a339343946b5d1235436014d6277eab2b184910b44e35261d7ea"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-20/audit.json",
+      "bytes": 1164,
+      "sha256": "0addc294dbee8f0d66a208929620afe2bd1ea3a249ad93960217e39ea4691476"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-20/execution.json",
+      "bytes": 2860,
+      "sha256": "cd5e8d21c900f2dca23b3f3c2d03e478f794f2cc9ec94c35fc1584d026604f1d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-20/guard.json",
+      "bytes": 1572,
+      "sha256": "a6259240cac818379fa7408601dada16547a22db61812f599811cbde16884a11"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-20/result.checkpoint.json",
+      "bytes": 107623,
+      "sha256": "46dad2a34b51e174506455812e9ceaa9faee24a896d954898ffe5f0fb7172e40"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-20/result.json",
+      "bytes": 137047,
+      "sha256": "9aaa54cd5fcc1606e98e8aa5f4707af3a2d5d3157fc41d4e3b814b6fe1c4c275"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-20/result.ppl.json",
+      "bytes": 6565,
+      "sha256": "c7ba95965f44af666907bd34d1a1e108a209ed5dc5332adb7e8dae44b829e8ba"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-20/spec.json",
+      "bytes": 5904,
+      "sha256": "a6574d80f099952f7edb2b71496b2511680591d467ab290c12582f4952448ab6"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-20/worker.log",
+      "bytes": 623,
+      "sha256": "e59e32bb8b00dd05add3f861a29c4bb98ccbd20ad8dde05754626954e780fef6"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-21/audit.json",
+      "bytes": 1164,
+      "sha256": "2598c9b7b18a4d43ef1bfefb3a49ce14313fa6a44d2bf2bd27c880e1343f9184"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-21/execution.json",
+      "bytes": 2860,
+      "sha256": "6af2a95e04da6eaa9dc7fe1ef3a72240b766d1bdf245235ce810e8a2f45207af"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-21/guard.json",
+      "bytes": 1572,
+      "sha256": "64bb6597ffa29c712b363155bf1b3d48c3923c0084750c1590f1992be1db7493"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-21/result.checkpoint.json",
+      "bytes": 107623,
+      "sha256": "2d158ae10b0f8343c326934691e1ac7021b0f897c3f8ec96d509cc1625cb9d99"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-21/result.json",
+      "bytes": 136864,
+      "sha256": "b4343c9afdb7fad348edf13d9b203c0cceecea01962efccb31dd281cc404d11d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-21/result.ppl.json",
+      "bytes": 6565,
+      "sha256": "2794887d85220bc39cbcb3b125f4d4d2bf9637b14d18176adba0ccafefabb2e5"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-21/spec.json",
+      "bytes": 5904,
+      "sha256": "5256b0ed2b780eb69d39bbbb2314c019e8753674cee8351bb741d97a1f573a4e"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-21/worker.log",
+      "bytes": 623,
+      "sha256": "d4c81ac9b7bf3474b39d06e7f4013b1a8f27e43c618be958ac4b044c90565cc0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-22/audit.json",
+      "bytes": 1164,
+      "sha256": "99a778ea3a8099d739c01f95ad5a3f4f61289648f35ddc71f50751fdeddf4e55"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-22/execution.json",
+      "bytes": 2858,
+      "sha256": "b6456fb4dfcb5003666db301d8f487862e73e52962f0e0fc412c5cbe28f1db85"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-22/guard.json",
+      "bytes": 1571,
+      "sha256": "6cdb1d5fe119cda76ac9fa804422369b666ceba5590d05483303b57da0bd2c82"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-22/result.checkpoint.json",
+      "bytes": 107616,
+      "sha256": "231ae9d1bc9580ef47957b35f2cfb3643337f11daa4e3b8c0a370808af3ed078"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-22/result.json",
+      "bytes": 137218,
+      "sha256": "b605eb91cb3c8f357cc7d5a8270bb12bd93623f680266e4d5cacbe65a8e3779b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-22/result.ppl.json",
+      "bytes": 6562,
+      "sha256": "3f34f1b896aed10eb7cbcfd3048149d505a643ebe43c6ab1a5d0b844609b1096"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-22/spec.json",
+      "bytes": 5904,
+      "sha256": "c821a72b2e51435f9d5b294db9919ff8a838453b5b3b879645f98aec1b0558c4"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-22/worker.log",
+      "bytes": 623,
+      "sha256": "dea4cf403ba21d082c89fb10913da58eaa611ebc19b4a7bd27e4559a29b2eaf1"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-23/audit.json",
+      "bytes": 1164,
+      "sha256": "9e325c87c48117ec4eb60c9676dd8195cad5c97d944c4076abe980055e9622f7"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-23/execution.json",
+      "bytes": 2859,
+      "sha256": "c92dcc10f3b1bb5f6225503e620b6f4e4312d6a6469c656e0776c56bac27348d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-23/guard.json",
+      "bytes": 1571,
+      "sha256": "daf986166c936dd47c8385438134f5313a412a968c64be0eeea5a49afa98ee0d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-23/result.checkpoint.json",
+      "bytes": 107613,
+      "sha256": "78bdde3ed00eef0913b8113dcbab8c5849b82d60913202c51f55f7ebca442b53"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-23/result.json",
+      "bytes": 137031,
+      "sha256": "f75583738a0206b4811606918814c05ed20679ba3fc3a49d395fdbebec013fad"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-23/result.ppl.json",
+      "bytes": 6559,
+      "sha256": "37542dbb06a0a02051f923b215f151df7e9cb7965c2260f7cd96bb1490486ec2"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-23/spec.json",
+      "bytes": 5904,
+      "sha256": "da4c94f402d58619a815b5885e02d6ae85bf19d9ee592efea4c9fe2449ed0b82"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-23/worker.log",
+      "bytes": 623,
+      "sha256": "96f3cf625895a339343946b5d1235436014d6277eab2b184910b44e35261d7ea"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-24/audit.json",
+      "bytes": 1164,
+      "sha256": "aa0da2e0408c23aea504e4e4ca247ddc4cf8006016484ae8dc4541c66aecc0da"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-24/execution.json",
+      "bytes": 2857,
+      "sha256": "3139dbef1b7c830ff5d922e8f13a14fb25b770bdf3fe9729f872485d6d3cb7f8"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-24/guard.json",
+      "bytes": 1570,
+      "sha256": "48804170a98c4e4fdeec3152317eb35a7aa1142a67c3f41e709af4ac81673b63"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-24/result.checkpoint.json",
+      "bytes": 107622,
+      "sha256": "e3c6f27af843acd6f4db070fee1aeda886e71a0e73f1a39802ea1f578d8d1c50"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-24/result.json",
+      "bytes": 137231,
+      "sha256": "510ce73ac805485d9fee15aaa4ce05c93b434dceda5ec9b729f1c3fd9c963c2b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-24/result.ppl.json",
+      "bytes": 6563,
+      "sha256": "9cc134e05f4db368a451a4562b7586fb2d8dc6808b0267cf212d3e492284035e"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-24/spec.json",
+      "bytes": 5904,
+      "sha256": "f99402b0d32e6d0bae8f9b74b82c8b3c7d023aa2143eeda4122cb49b9714bd88"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-24/worker.log",
+      "bytes": 623,
+      "sha256": "96f3cf625895a339343946b5d1235436014d6277eab2b184910b44e35261d7ea"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-25/audit.json",
+      "bytes": 1164,
+      "sha256": "590f067429d74c7966fe0d4ae89025217bfa7e238ebfa3e0b6b9182c9b1ed2df"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-25/execution.json",
+      "bytes": 2859,
+      "sha256": "05083f2b52595e1fc8d7348e59321553209cc7319dec160d3ebddae48cbf72ee"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-25/guard.json",
+      "bytes": 1571,
+      "sha256": "298efe538278307abb6955467239c16570c0e04172cf97dbe55bcbfe69fd7800"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-25/result.checkpoint.json",
+      "bytes": 107614,
+      "sha256": "252ad52763ad006ba7950b388af31772edd78ba1e3f609a47ad01acf69b83bbd"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-25/result.json",
+      "bytes": 136870,
+      "sha256": "1b5cd80c92ce0caea996e94ca0a1336d47c5ad5edd4384c9efee96c773f50573"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-25/result.ppl.json",
+      "bytes": 6557,
+      "sha256": "8c9a647d7669ec34a1370e00c9bb117f0589da38a531044aeea1b745bf65395d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-25/spec.json",
+      "bytes": 5904,
+      "sha256": "8512ee943f670991826ae6d9265b65cfcefe6d143c87a22919fced64c04d06a0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-25/worker.log",
+      "bytes": 623,
+      "sha256": "96f3cf625895a339343946b5d1235436014d6277eab2b184910b44e35261d7ea"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-26/audit.json",
+      "bytes": 1164,
+      "sha256": "3bfce8637f2235b7927933ac9914f9d679371761a853ee5a5aac2a0ab07ad1b8"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-26/execution.json",
+      "bytes": 2858,
+      "sha256": "16140c16ec9bca0336bbfc7def4e43887e245daacd11ed1a2b96f6cc20f769de"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-26/guard.json",
+      "bytes": 1570,
+      "sha256": "95a568146ed8b0fbc6eff52886dca0197b00cf11c4e87edf7cb8ca7bf229b62f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-26/result.checkpoint.json",
+      "bytes": 107621,
+      "sha256": "75044b33f61e638e3a40c7daedab7048cc254a852012b56bb10f23417ca21ae3"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-26/result.json",
+      "bytes": 136860,
+      "sha256": "e0d0e716385c373c874bc4d3e45cf5dca1d61402f1e657a38ff9502bf687c868"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-26/result.ppl.json",
+      "bytes": 6561,
+      "sha256": "7cc299ec7bd062a5a9d9a780d1f52fa9bf2ec9bb2a208204a3ffd657f27dc121"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-26/spec.json",
+      "bytes": 5904,
+      "sha256": "5efb5f6897a4c6b894b6eb174b9c3f8375720f3b2fe8684fd608f855074ddb49"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-26/worker.log",
+      "bytes": 623,
+      "sha256": "d4c81ac9b7bf3474b39d06e7f4013b1a8f27e43c618be958ac4b044c90565cc0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-27/audit.json",
+      "bytes": 1164,
+      "sha256": "8be08f71861527e0adab9852fcec5139628d63685b391787b1c55933421904b5"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-27/execution.json",
+      "bytes": 2858,
+      "sha256": "ca0b1a3aa78226e2fe006b4120736b2f9f511f8f86cb804212402a1232555cb3"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-27/guard.json",
+      "bytes": 1572,
+      "sha256": "48a98c266d249530b4ee3e4daa5d47069968af9aff3af11682b08969bbb15673"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-27/result.checkpoint.json",
+      "bytes": 107622,
+      "sha256": "253fde2222e47a9fc88d47140f30412a4d8f7e3295ed93dcb1e1e74bd26eeb40"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-27/result.json",
+      "bytes": 136856,
+      "sha256": "9276d70fb4307c7621bf07b9eee6b747148166606b3fbeea895c3118c449675c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-27/result.ppl.json",
+      "bytes": 6564,
+      "sha256": "1439e1908026b24d56fc33119c5aa1b6012bea910989bc07113919acd1e611d2"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-27/spec.json",
+      "bytes": 5904,
+      "sha256": "14b57d9557a05e60daa2d472a48d19408972048c1bd413523c22c7eb2629c3a8"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-27/worker.log",
+      "bytes": 623,
+      "sha256": "96f3cf625895a339343946b5d1235436014d6277eab2b184910b44e35261d7ea"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-28/audit.json",
+      "bytes": 1164,
+      "sha256": "9eae8a79fab8ac113f73c48987195fad28e4e9a8ee95ee032bf9f0baa682f3fd"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-28/execution.json",
+      "bytes": 2858,
+      "sha256": "c60258622462dea0306fc83219af83c543e9c6b6465ed4a2bbe960f5805e2fa1"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-28/guard.json",
+      "bytes": 1571,
+      "sha256": "9007769359683fbb69aa9acb6da599d611781506b50b4d956cfabb3ea0638010"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-28/result.checkpoint.json",
+      "bytes": 107616,
+      "sha256": "9862cef7ad03d73ffb9bcbceda8cb8177343596b48f1984d0dafd1824634e34c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-28/result.json",
+      "bytes": 136860,
+      "sha256": "db0730b140f98585d73c4767dd48f9e1f9626ea3da3e5817b1812790ed9b0e63"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-28/result.ppl.json",
+      "bytes": 6559,
+      "sha256": "a9b45d3af4ea46bf25922110885e013be7a2540f4e7e765303078a531252f28b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-28/spec.json",
+      "bytes": 5904,
+      "sha256": "811ee3aed81cdeca31c906f6e26bed86112ac4082609794842ed6012a910df6d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-28/worker.log",
+      "bytes": 623,
+      "sha256": "c74cddb8a5248e495ac6b6a1e75310f786ef62ab9c4f91383481354048c84099"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-29/audit.json",
+      "bytes": 1164,
+      "sha256": "de92846e601dbc3d7895325cbf2af46efd69b0f1989fe2ebe96425c4d4c3529a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-29/execution.json",
+      "bytes": 2859,
+      "sha256": "5a442b11ed87019580f651c3e2b3a152d03d1bdf4b6a5a30aae730f0a6c27264"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-29/guard.json",
+      "bytes": 1571,
+      "sha256": "52631e04cb662dae822df10d6e02fe56004f927e8ae5421592818a9d637199c4"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-29/result.checkpoint.json",
+      "bytes": 107624,
+      "sha256": "ba005621e00d76497e873df7f24159c3cb9589b15b5bf028c63eecdc08fe940c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-29/result.json",
+      "bytes": 137047,
+      "sha256": "0e709a1aeae510f0c2cabc0a5773e3e97c998edaafd6fd16c2ec79338c5b7d73"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-29/result.ppl.json",
+      "bytes": 6566,
+      "sha256": "efe9fe7218d40423613d65896528ee1c60f969e36f0c02f7c2613f3b83d0e4be"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-29/spec.json",
+      "bytes": 5904,
+      "sha256": "2d229a6b2a25355c6acfa4e735c1e9b52567614b6f7a2e8f0b6e79012905a11a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-29/worker.log",
+      "bytes": 623,
+      "sha256": "f5b7f1ac9c9f89c45a56ece1cfd9bf376754ac0cd6a91d3ea8fd48ac83047272"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-30/audit.json",
+      "bytes": 1164,
+      "sha256": "8b79807d51cf60f63663c1dff50dbfc637698c47e38aac4bed60e7970c9bf7c9"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-30/execution.json",
+      "bytes": 2858,
+      "sha256": "b0d88b2494bb19baf9188baa4b1c7575249083b62b48733639f34c0481d83bf6"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-30/guard.json",
+      "bytes": 1571,
+      "sha256": "8585333c02db1aa6a1a06baf9044bfaae245ae68717b4a6ad018bb7359f9238b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-30/result.checkpoint.json",
+      "bytes": 107619,
+      "sha256": "6c4b28750d3b43bf21fa75d626689eccb598cb53b6a45f79a19667c01e5d2510"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-30/result.json",
+      "bytes": 137203,
+      "sha256": "92a0648e6b2f2aa12b3b278382422c10ad7e5df63f70f1f70b0e95bcb82fd233"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-30/result.ppl.json",
+      "bytes": 6563,
+      "sha256": "22661e2fdb1ae762de795db3d60552a1ba1209a00c03f761332332108b30ffdc"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-30/spec.json",
+      "bytes": 5904,
+      "sha256": "bad658d311567c91227aae6958d42d14d1bc282f458a1428cd9898addbcc1e8b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-30/worker.log",
+      "bytes": 623,
+      "sha256": "f5b7f1ac9c9f89c45a56ece1cfd9bf376754ac0cd6a91d3ea8fd48ac83047272"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-31/audit.json",
+      "bytes": 1164,
+      "sha256": "eb8943b1a6f34a07a9b5c2b9212d851c6aae7fd2c0c10158a715d1c2a943cafd"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-31/execution.json",
+      "bytes": 2859,
+      "sha256": "126b83b5b3ab1b1d9c9c26d7a6ead159b5688b7883f7cc6ffc5ed36d7edca472"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-31/guard.json",
+      "bytes": 1571,
+      "sha256": "bb57c7dee191b906afbb4605f3091d74cfca4c57e5585b64e0d7f789670a537d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-31/result.checkpoint.json",
+      "bytes": 107622,
+      "sha256": "6551c43fe4f0aa9446734664adf2fea253327f5881273398ef9a37f602b1a73d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-31/result.json",
+      "bytes": 137037,
+      "sha256": "84220b72afba4fa126bcf94f1b31e0c0ae405f89e92d09a65489e58c9597fcb8"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-31/result.ppl.json",
+      "bytes": 6566,
+      "sha256": "de082de8a7ac6da8301ee6566bdc1d0939735e0f8bbefa75e45f8cf6e2683785"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-31/spec.json",
+      "bytes": 5904,
+      "sha256": "8f259800edb320c9cf1a4ab992639b42837e752d1e1d16179d86912a1c799dcf"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-31/worker.log",
+      "bytes": 623,
+      "sha256": "b1faeae7b8d7c1f0db35aa7f0f5ca1fd6add68df6ba4bec55a98f519f8178969"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-32/audit.json",
+      "bytes": 1164,
+      "sha256": "270a9659335357eab9c60f0ef9d8d372815d93c0cc0cbd425c50684456c3f59b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-32/execution.json",
+      "bytes": 2860,
+      "sha256": "eaeb3f848b10636a80eef55fd081bb0eb3a30bcdb69940d67c2f1c1c5645e986"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-32/guard.json",
+      "bytes": 1572,
+      "sha256": "31f283a258ae4ee8d7ff045fbbe9bc42045b10e35cbb11d67f0538d3d389c040"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-32/result.checkpoint.json",
+      "bytes": 107621,
+      "sha256": "f0ec0e127e36af1347091d7a5d5e777033205a81451611bf2aed1bc54f36cf78"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-32/result.json",
+      "bytes": 136873,
+      "sha256": "fcfda679febb4ee6bff60038d9f9ae9dab17cacfa15ca6d4caa603a407ccbf82"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-32/result.ppl.json",
+      "bytes": 6562,
+      "sha256": "ae86ece0e8d37b106338adaa4e9400c01c9c8fb5d45e240a0803fc9bfd029b08"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-32/spec.json",
+      "bytes": 5904,
+      "sha256": "b8e6ff376bd34cf8bb1c0a6038f36d57fd3d3e542b957fbab54238fda2798c67"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-32/worker.log",
+      "bytes": 623,
+      "sha256": "d408a84298d5a8c03e8d1d4daef7fc349aec7307c747a6837d440abd5a1a82f6"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-33/audit.json",
+      "bytes": 1164,
+      "sha256": "88e3b9b52845f6b50e2cd344e055ac1b179a33ca3afe5707eba1f17e77a524d4"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-33/execution.json",
+      "bytes": 2857,
+      "sha256": "ca8c7d437196f1fbea84357048917d741bf3fc73b8c4ce6e45cea1e4f05e12cc"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-33/guard.json",
+      "bytes": 1570,
+      "sha256": "3bc1e9dea1be812f1404bea87f69db66022eae4f4cb4c38a8c3ac46f4eb907fc"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-33/result.checkpoint.json",
+      "bytes": 107621,
+      "sha256": "5fc93b0ee670d07668c7c6474ec239b7cd76502569676d4f08e575135c08efa0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-33/result.json",
+      "bytes": 136867,
+      "sha256": "420b4de5fc64a8cb2e46884ace5b15b36e34dc5ffc3f36ce8a7e8a07609f842a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-33/result.ppl.json",
+      "bytes": 6564,
+      "sha256": "a3ce5b5b375ebe49708d979353cd40c7003d6bbd436c12661a2a9060a9d66576"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-33/spec.json",
+      "bytes": 5904,
+      "sha256": "f71c3994a5ff3030a76b413cef37a541085e40a699b9cfb666a7a27fb8b0701d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-33/worker.log",
+      "bytes": 623,
+      "sha256": "f5b7f1ac9c9f89c45a56ece1cfd9bf376754ac0cd6a91d3ea8fd48ac83047272"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-34/audit.json",
+      "bytes": 1164,
+      "sha256": "42d8343b7c51e40eef59cd98491723f5f86bdc559d8ad266aa5166856064fef5"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-34/execution.json",
+      "bytes": 2858,
+      "sha256": "d6bf00be0dcd0c03cb0e3af0731c8d56e37f3b9e232e9d8550867f8570719b63"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-34/guard.json",
+      "bytes": 1571,
+      "sha256": "aaa0811c8e1c30626e84af54eec92be915f37b35bfe11bf825e625418060df4a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-34/result.checkpoint.json",
+      "bytes": 107619,
+      "sha256": "b68ee8cf76c3554febf0ee5d89f3c297cf31318f5728c3846052b056bfcc90e1"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-34/result.json",
+      "bytes": 137039,
+      "sha256": "ac807fcd5878e1ee81a31129fb28ebc44f607d2053276b79725bba0abfe734e6"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-34/result.ppl.json",
+      "bytes": 6562,
+      "sha256": "db3b046c6b8c907c984d94e5acdc043168c566250f7a8f148e596ed3a099dffb"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-34/spec.json",
+      "bytes": 5904,
+      "sha256": "c7ee37d1284927ad7f6b832df7b970063d909d81706fb55fa3bdc9d1b13708f0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-34/worker.log",
+      "bytes": 623,
+      "sha256": "f5b7f1ac9c9f89c45a56ece1cfd9bf376754ac0cd6a91d3ea8fd48ac83047272"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-35/audit.json",
+      "bytes": 1164,
+      "sha256": "4098e15ed67567b13767588bc1bbfe5fa6aa63b7822af3593e3e330606c810d1"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-35/execution.json",
+      "bytes": 2857,
+      "sha256": "a53166cd1f8d1097780547174e074987052278d82fea32c498153d6d5eed1308"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-35/guard.json",
+      "bytes": 1571,
+      "sha256": "71d099dbdded6f9a7767b77d9de82a1d97186bd3153675a25e991a98cb63b8b5"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-35/result.checkpoint.json",
+      "bytes": 107619,
+      "sha256": "9c2a1b3c381e70be15d9646d4075936e05d16f181f64a4e78249391442b34907"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-35/result.json",
+      "bytes": 137384,
+      "sha256": "f865507d9c6a08f374156ac739c7c13fc010c878b0ad58923f1dc8a38baff5a4"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-35/result.ppl.json",
+      "bytes": 6561,
+      "sha256": "a2253598783352fa51e350f7e39d46de1925ce745a49c92dda6085be75faf9ab"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-35/spec.json",
+      "bytes": 5904,
+      "sha256": "47d9d4c6fe8e19c377c551961248548d22c13bd894644eb48fa8ae4b292f8a91"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-keep-35/worker.log",
+      "bytes": 623,
+      "sha256": "bbf56c2d7965744dd507f72a42fd64296ba2e92048eaa130575790fb34946065"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-nf4/audit.json",
+      "bytes": 1125,
+      "sha256": "a63939ebcdc32a0d17bfd5384976a07af5d2bfa1f5c09f99cacc792da162d4a6"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-nf4/execution.json",
+      "bytes": 2837,
+      "sha256": "4ca777cb5e034406db40885c5c63d832d46d42c3c0d6471913c80363c2f4972a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-nf4/guard.json",
+      "bytes": 1562,
+      "sha256": "2f6f40df2815ba79cbaaf5a660b49b685c3b68a40fde727b762420e8562e2aeb"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-nf4/result.checkpoint.json",
+      "bytes": 107265,
+      "sha256": "203b8b8931cda63089f7a47531324a28a2b1fd8ea785926f83ef4e6cce0d3100"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-nf4/result.json",
+      "bytes": 137176,
+      "sha256": "d1fed2483df8a88339d0ceaffa26a93d46553bbad7ef6a5511acd144e403b5c9"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-nf4/result.ppl.json",
+      "bytes": 6564,
+      "sha256": "9ab8a79d3e1eb8ace5c294756b1db719b997df84cb5a9ac1e498c0227419092a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-nf4/spec.json",
+      "bytes": 5873,
+      "sha256": "a36b09c92b2851f57ce944385e1dc7436243d65f21c0e1fcbfdd55171097e7a4"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/jobs/smollm3-3b-calibration-nf4/worker.log",
+      "bytes": 623,
+      "sha256": "bf4c59880ead089824e8b1f392591d3fbc2648500b933e218768b4eb8ebdb79b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/launcher.json",
+      "bytes": 732,
+      "sha256": "fc2264ae7a316c1f619f6f2bd03e53d8864bbfa37b25253aa9ed69ee17862ec3"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/plan.json",
+      "bytes": 21755,
+      "sha256": "b9c9d1463f8cb3d421ef0624ae829f70db3707ae4d1b6db35773db443bb383da"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/results.jsonl",
+      "bytes": 3913791,
+      "sha256": "1de6a16d1c0aed55534e64f01fba083414206c0600b1896c918272f31633f6b7"
+    },
+    {
+      "path": "campaigns/smollm3-3b-calibration/run_config.json",
+      "bytes": 979,
+      "sha256": "323c7085fc438902972de2c81b30352e540dd5ee561cc2d4ec03665d1ca09630"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/controller-guard.json",
+      "bytes": 204,
+      "sha256": "a0a4f52f5d2111090c8d0a17e1c8a0be7451fd9b72d9ce24125f07a1e28323e1"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-12-63965f1222/audit.json",
+      "bytes": 1643,
+      "sha256": "7711d7be238a8c36f5be96d33ea602851d309ac09a35afcd63ecc26151dec2e5"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-12-63965f1222/execution.json",
+      "bytes": 3009,
+      "sha256": "0737adcf244ce2c4e8c9aee16a0c399ea60fdf862fee332ea78b8d7f439d7de8"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-12-63965f1222/guard.json",
+      "bytes": 1632,
+      "sha256": "9d719d7d30df8230cec4a6c159747ccb9671e5b79339af0637de7a4688535ae0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-12-63965f1222/result.checkpoint.json",
+      "bytes": 119272,
+      "sha256": "80a568ff0721ee6526790ede2a08ca89a323e44a8779d5662deb782c169abf33"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-12-63965f1222/result.json",
+      "bytes": 142822,
+      "sha256": "3c835c9c60acca8d92f5783af6b886db82d1401713cb27bd6283ad165b0bbe91"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-12-63965f1222/result.ppl.json",
+      "bytes": 13630,
+      "sha256": "c4668819001f05d0ae5d039cd40e41a3fee638076daf2eb643ad60cb996acdeb"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-12-63965f1222/spec.json",
+      "bytes": 6200,
+      "sha256": "095cc0b09445752f99a0d21da664db2ae1fb766f1f42e54177ad7daa34e46e84"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-12-63965f1222/worker.log",
+      "bytes": 435,
+      "sha256": "c37bfaa31d6d2b283cc4d4ac7b8a5416723a3e289756ad209b53642de9ff2b62"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-16-0eafc8d821/audit.json",
+      "bytes": 1751,
+      "sha256": "fa122be2e8264440b42710a48ca33953d2e439efcb4bfaf8e5f117d5eff40f49"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-16-0eafc8d821/execution.json",
+      "bytes": 3010,
+      "sha256": "4bc06f52b8d03fb661f2c6a785aea8eb4698c939f38e8f4d871d828e514d364d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-16-0eafc8d821/guard.json",
+      "bytes": 1631,
+      "sha256": "e6d3c5806e50dbc8f349801312515ab3c9cb3df127d6b53e11ed3147fa685eda"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-16-0eafc8d821/result.checkpoint.json",
+      "bytes": 120616,
+      "sha256": "6fd74323609098e8d93f690812c4ec9d65d87a0546d43860cc9b77708f65bd75"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-16-0eafc8d821/result.json",
+      "bytes": 141833,
+      "sha256": "34284e1f8c3aa1683d065585eae86a2abf623a89ab6c12e98f18c32d9a1c4382"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-16-0eafc8d821/result.ppl.json",
+      "bytes": 13626,
+      "sha256": "494c54c78b6ffc313c2dc16212663adda54f39fdd406a7087d4a608ef7dfa078"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-16-0eafc8d821/spec.json",
+      "bytes": 6300,
+      "sha256": "b6349fb53ab09a7dbcf7b77e02541594ff46b5507dface215e15ee3ab9466f31"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-16-0eafc8d821/worker.log",
+      "bytes": 435,
+      "sha256": "5bc8d1c720aa68577b6ec5fce792267574959fd0e4fcc31426c173cc794905bc"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-4-bee4772e26/audit.json",
+      "bytes": 1426,
+      "sha256": "5649d628f663c9a559f7402b8455ec2ca971979be69f628847bebeee22242132"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-4-bee4772e26/execution.json",
+      "bytes": 3001,
+      "sha256": "95e665788b6e2f70128725d44c131a20d8bc6e564033e530a21a87c7c7e37820"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-4-bee4772e26/guard.json",
+      "bytes": 1628,
+      "sha256": "0065b6f36855c4eb771b57f1016e94ce9790a06fc3b59dc5ad18decabfd44c64"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-4-bee4772e26/result.checkpoint.json",
+      "bytes": 116596,
+      "sha256": "274a2909a43a637530e87470a9dee6a99627bbb92d487b6d1bf3f22e6aea3ce0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-4-bee4772e26/result.json",
+      "bytes": 144514,
+      "sha256": "79cfc44b37b8e1d9f4e3d0b11e93fe433cda9e88d32b2642b1de6e8915d1f105"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-4-bee4772e26/result.ppl.json",
+      "bytes": 13634,
+      "sha256": "d93a923fcea8b4b74071f80335d536d00be53e31607836ce59cd8a287d972789"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-4-bee4772e26/spec.json",
+      "bytes": 6001,
+      "sha256": "02eb82dc845066f11d2714bd5326a71811780307a357ab1cc3a304acd37a19ba"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-4-bee4772e26/worker.log",
+      "bytes": 435,
+      "sha256": "1718ddcefa91da4d0187895a5b3bd23c4787f29529aa1dad0e272492d2298d03"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-8-391d939f3a/audit.json",
+      "bytes": 1533,
+      "sha256": "54c540c1e9a44f57e2768d23cf89c6907f41a7497c8fcc08194ca516aea0fd61"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-8-391d939f3a/execution.json",
+      "bytes": 3002,
+      "sha256": "d97b4b7d33a09dd7c204a46ef4d82a9cceea2ecf67c6852a4be72f8e9ee3ec5d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-8-391d939f3a/guard.json",
+      "bytes": 1628,
+      "sha256": "7d5d74865a32dc76f851ac23888df8f72188d7a5c6d8babcee968606c8b16578"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-8-391d939f3a/result.checkpoint.json",
+      "bytes": 117933,
+      "sha256": "c7f47ffb4a0166daa33722b6cf91a1ee9e217911b4059d3c2c91cb837c0a33cc"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-8-391d939f3a/result.json",
+      "bytes": 143527,
+      "sha256": "e367bf23bb0fb74f809385cfc057513123ea70cfca197b218ad54854a898c91b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-8-391d939f3a/result.ppl.json",
+      "bytes": 13633,
+      "sha256": "02d6ad828f6d1bda88da0a3b01ab8bb60d877cd5729496cdc9092fe2f4c7c9a6"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-8-391d939f3a/spec.json",
+      "bytes": 6100,
+      "sha256": "2116d1523b7b65cff15a88e1ce60d541fdbbfc365ed045fa8e51ca03bacf4aa1"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-smollm3-3b-train-prefix-8-391d939f3a/worker.log",
+      "bytes": 435,
+      "sha256": "0f58875a0a041e0e4558352da8f2e1b80faf1008d76124df2c50e53165f6cf90"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-bf16/audit.json",
+      "bytes": 1268,
+      "sha256": "ffb6fe94b8c2d8dffb15f3aea8a0b3b71028ad5096527e4cdb6ea63cf920cf59"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-bf16/execution.json",
+      "bytes": 2211,
+      "sha256": "956b37c014003c6469b5366100cb5f65500ed11ab65ff2e873ca768e195b7e95"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-bf16/guard.json",
+      "bytes": 957,
+      "sha256": "fe268d1f11579927e61e0cdb1accd56ef73d284d91bfc80663c921e0e4a524b3"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-bf16/result.checkpoint.json",
+      "bytes": 115155,
+      "sha256": "bc4897e9470a8f319eaf0a557526d7db07db62bd86b462a1c816af65f0765fdd"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-bf16/result.json",
+      "bytes": 124459,
+      "sha256": "0cdd2c62c022474ecb74d0535b14964872fb0454a411fe59e23a90b473c86d2a"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-bf16/result.ppl.json",
+      "bytes": 13635,
+      "sha256": "23735a282d6221b518f090ae0fff8734a3cbf4910a7a662c8d85f6c8e5b97f23"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-bf16/spec.json",
+      "bytes": 5876,
+      "sha256": "c9e7e2190a292def5b9cbaebab9437c11bcec6d3fb1dc7407dccbfafd264ffb8"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-bf16/worker.log",
+      "bytes": 435,
+      "sha256": "a9305781b27459b21dc1fe47459c966e73ab595379a12bdd178e030cd51800e1"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-nf4/audit.json",
+      "bytes": 1264,
+      "sha256": "4473505597250999307b25eab975b655451ee25460b1572227e69cfec05937cc"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-nf4/execution.json",
+      "bytes": 2879,
+      "sha256": "bfc7517a0cfb960b8d6d615b864adeba7ab5c125e3ca9bf50c88ec6e5f3d4754"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-nf4/guard.json",
+      "bytes": 1580,
+      "sha256": "978d6e9a858f1405e29ba938f77f60d39be123ef7ac18944a13c9e71431b54a5"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-nf4/result.checkpoint.json",
+      "bytes": 115194,
+      "sha256": "7fe762e5712e93e14af241bc088489af62fd7d007b3922531d5a49fcc435efa0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-nf4/result.json",
+      "bytes": 144933,
+      "sha256": "307425ef421780b71eb4c744649a047ec1b32cb3f24d6cd606c809b36b7c3efe"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-nf4/result.ppl.json",
+      "bytes": 13629,
+      "sha256": "153d62c0cff2be37fdc533ac838df2325d576edb5d97d5baa62ca0f085c9796e"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-nf4/spec.json",
+      "bytes": 5874,
+      "sha256": "1c3fd05d06a2bccf26281186737506027c28b96802b7afb1dd01dfcd3fe4ad61"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/jobs/smollm3-3b-development-uniform-nf4/worker.log",
+      "bytes": 435,
+      "sha256": "f46c8998393dbc4b41e8e62694299ea2bb94c21d941561a2162bda94c89de366"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/launcher.json",
+      "bytes": 732,
+      "sha256": "e2791835199ac5e780452e141e67c1ee0336001f002751ef74d7dffcde74bc83"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/plan.json",
+      "bytes": 7591,
+      "sha256": "d0e89da52780bbab5e6918106b6a8f7796860e8ab79d60e3491ce586fdc8eb69"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/results.jsonl",
+      "bytes": 632234,
+      "sha256": "85b4070f62c32323acfc2c5f78d823d82c99f8a638fd704b1f89d5860ad0da71"
+    },
+    {
+      "path": "campaigns/smollm3-3b-development/run_config.json",
+      "bytes": 979,
+      "sha256": "9c105bc7455716881ca370119afa3b82b222272357eff374cee6e466571f8595"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/controller-guard.json",
+      "bytes": 204,
+      "sha256": "b12091603a0544fde7e94fe0a7cc9b46870c2e3171086d71aeba0ccd2053120d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-first-4/audit.json",
+      "bytes": 1364,
+      "sha256": "97a74b39cbde4f6b43f7a2aaed05ca32f8e2f085873b70d2bcfff9cb32ae930f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-first-4/execution.json",
+      "bytes": 2867,
+      "sha256": "61b6f7793d8bb2913c651e9447ff9909a57034d690d9bbe8ba077944757dad8c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-first-4/guard.json",
+      "bytes": 1574,
+      "sha256": "4fbcc19d9d6ca81e742d15648659fd094be418892e9d9c55ee1b21d2b294f57c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-first-4/result.checkpoint.json",
+      "bytes": 258885,
+      "sha256": "9aae5201eaef3a52b5289d5a7144f8e6defb61e6231db2d747e9ba1a2052fffe"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-first-4/result.json",
+      "bytes": 860397,
+      "sha256": "b71fe7aa04ac805b6ad3cdf1eb2f2045fe847cd5f1e371e62ee16322748f0027"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-first-4/result.ppl.json",
+      "bytes": 112848,
+      "sha256": "4088f89b22b1845330880e59b9650ab4a0fce10c6e3d5e4c1166577449d045ba"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-first-4/spec.json",
+      "bytes": 5968,
+      "sha256": "bf055e65f6b8d7ee052548969b65ff4218d8f3af4c62a690166b82ec4177f0bf"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-first-4/worker.log",
+      "bytes": 623,
+      "sha256": "732c2292eb420f877a40e10ca8e2aed335ffe93a5cd858665511747b94a7a405"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-last-4/audit.json",
+      "bytes": 1365,
+      "sha256": "d4901f062c0aa0c96bee9a978330c8128fc8db1f372bdabc42b58cf448088bd3"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-last-4/execution.json",
+      "bytes": 2866,
+      "sha256": "9b83f2157e3e5ff8fae2e64a36b67d2e100cb0bc71b10f1c84b30825166da833"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-last-4/guard.json",
+      "bytes": 1574,
+      "sha256": "bde3e5897e691b0193038b01fdb3a605d492e7be65f250a8556172d9f127c65f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-last-4/result.checkpoint.json",
+      "bytes": 258934,
+      "sha256": "052a2104024c39110ff46e732ca4f3615aae47a1b6d2cf9e23c6dcffa89558ec"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-last-4/result.json",
+      "bytes": 861326,
+      "sha256": "8f96ae93b9ab6a10b37f236c31e3902ff306ec4df6db53409cf0dd1b909f5b8b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-last-4/result.ppl.json",
+      "bytes": 112850,
+      "sha256": "59b362efc8c2e89889f725fbcf6b0b63fa63bfa3fd866878243b2ca4df6e6dc8"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-last-4/spec.json",
+      "bytes": 5971,
+      "sha256": "9b09f794052af34bec1dd1c3f44ad78cc1ec944f804babe187e71316fe0c50df"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-heuristic-last-4/worker.log",
+      "bytes": 623,
+      "sha256": "f17ac1541f487ab4a71eb2ed3129fb843564fc82ff77c21abe414d3db4a5a63b"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-12-63965f1222/audit.json",
+      "bytes": 1609,
+      "sha256": "1661b3d4218c7b7cf1945250d5af69fc77471b22a69d80cabe849ab77e9cebc4"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-12-63965f1222/execution.json",
+      "bytes": 2969,
+      "sha256": "4e471d8b73b38d973e3b862396d038334b770a4b3fadf4b61b61e0b8339b8603"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-12-63965f1222/guard.json",
+      "bytes": 1616,
+      "sha256": "101b7912d14c99a982010d00cecb834bd7fa4714824cd87776f0a8a745bad36d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-12-63965f1222/result.checkpoint.json",
+      "bytes": 261599,
+      "sha256": "2c09c8a06f3a4abd6f56b1aaf007d0f89ec03bcdc7c57ec9d7e4ac78f27cfe1c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-12-63965f1222/result.json",
+      "bytes": 851323,
+      "sha256": "29a67847aee9b9f6681495663584d527b806de1a283bbf3b844e7250ac818e72"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-12-63965f1222/result.ppl.json",
+      "bytes": 112826,
+      "sha256": "f8e77a212e31938160f87031bc9f7a94cdbc793711de922bfc0118ba6f78cd99"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-12-63965f1222/spec.json",
+      "bytes": 6188,
+      "sha256": "525b0b1afd3593bf0f6f9bf6ef8e024aaa0ccb89d35a03b60d793b552b47e8ec"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-12-63965f1222/worker.log",
+      "bytes": 623,
+      "sha256": "bbea8875ada7f6b29f3621a2695fbd27c2c56483d2aa3b374f56cb01af2ed586"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-16-0eafc8d821/audit.json",
+      "bytes": 1717,
+      "sha256": "35e79cb9224d93f3ae73316c6f49afac25dfae2154b9490c163b78236fd782de"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-16-0eafc8d821/execution.json",
+      "bytes": 2969,
+      "sha256": "d4678067583df0b0ef2648f373a5f5223fb19fc846c07138d3945a3ba9eebc80"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-16-0eafc8d821/guard.json",
+      "bytes": 1615,
+      "sha256": "9f09b7ae78b2fa0553077b26c28cb520eb1c92a654ad2a402a2ca822a82189b1"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-16-0eafc8d821/result.checkpoint.json",
+      "bytes": 262947,
+      "sha256": "b697a95e5e2d9c149c9cb8259cb4fd45e8431aa61582868dda9b1c7d369b4bfb"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-16-0eafc8d821/result.json",
+      "bytes": 847529,
+      "sha256": "a4cde133752c91bb164fbf2d655a1e4510de96a1dff64e30c072367cdd5d8b9f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-16-0eafc8d821/result.ppl.json",
+      "bytes": 112827,
+      "sha256": "ee1804a6baf61609abf96950978eaf77a9ea043c7627ec141d3f5f532cdfcb4f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-16-0eafc8d821/spec.json",
+      "bytes": 6288,
+      "sha256": "c888d3fbe96c530fe6c33dab7e49c53982b34c5c52851dbbc2c7855c04c528d3"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-16-0eafc8d821/worker.log",
+      "bytes": 623,
+      "sha256": "c96019711d648cdc8f7309b2f721f8e9a37dc8c9c6ac6be283247f4db5b07804"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-4-bee4772e26/audit.json",
+      "bytes": 1392,
+      "sha256": "5cb0d4d098df495b6e87001219409596fd9aa79995180ac3eaf51f2e7251eece"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-4-bee4772e26/execution.json",
+      "bytes": 2966,
+      "sha256": "c6ff757693185c9b2040638afa64932ad47ca17202555ab8a285d432ac79ec21"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-4-bee4772e26/guard.json",
+      "bytes": 1614,
+      "sha256": "60b29a8212ed4975aae77a8f5a92a3db4f439f37194641f541314de5223e1623"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-4-bee4772e26/result.checkpoint.json",
+      "bytes": 258959,
+      "sha256": "b91c818d8a1f3b17f8c4d7efa2c3280cbc681b4e8d7efbcd7210e9b1f9917905"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-4-bee4772e26/result.json",
+      "bytes": 860667,
+      "sha256": "34b348f2d91b97bc2978f296fca6b94b4d8640ae5043e127f0bb184b3bb335a9"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-4-bee4772e26/result.ppl.json",
+      "bytes": 112847,
+      "sha256": "f40e49e4e148add5086f42c95242056fbc54064293364404026e17f19d48f293"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-4-bee4772e26/spec.json",
+      "bytes": 5989,
+      "sha256": "da6a54e4ca007afcd34ee6765a18badb0b742c226479526e5d3e94612202bdd1"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-4-bee4772e26/worker.log",
+      "bytes": 623,
+      "sha256": "512b666991247313cbf4ba6dd1f3dbdada2508b737f56b10e7a9f4aa204035be"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-8-391d939f3a/audit.json",
+      "bytes": 1499,
+      "sha256": "e31049af2094855eac7f0cdd01aecf3cf893f32475fd3be779f6344456258a1c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-8-391d939f3a/execution.json",
+      "bytes": 2965,
+      "sha256": "038e7d84e0ba9ec4bf2e3ffd54cd3294cee637a125065584ed6a2ed7ce085f03"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-8-391d939f3a/guard.json",
+      "bytes": 1614,
+      "sha256": "021688410d800650ccd0e43a4eff9fda2b5ef91cc58daf580cd11503729d03aa"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-8-391d939f3a/result.checkpoint.json",
+      "bytes": 260294,
+      "sha256": "d4d27e55d0582ce320d60b470b11f259efedb75bf0db6cd8cf79caeffd45e8ec"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-8-391d939f3a/result.json",
+      "bytes": 856327,
+      "sha256": "7da7577f9644833efa6637e03cfc0531f8e0e8702d32ceb22e391802803c256c"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-8-391d939f3a/result.ppl.json",
+      "bytes": 112841,
+      "sha256": "49fab03c37f8dd597a23a0e8afd4cdc8ac8feeeb4df400ce722db814e8d9caa2"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-8-391d939f3a/spec.json",
+      "bytes": 6088,
+      "sha256": "0b09ac39b473a6159114697eb1bacfe9c8798e9c9f47e0ecaa2b7e29c0496864"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-smollm3-3b-train-prefix-8-391d939f3a/worker.log",
+      "bytes": 623,
+      "sha256": "fc5dc1a2bf2bd6ab5aa665822e4c59de9605589a21c8aead76644be8f8a5f9bb"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-bf16/audit.json",
+      "bytes": 1234,
+      "sha256": "9b180daa39be0f54a41b952e51484fd1c9ccf48904ff39d56c9cd84ab0593114"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-bf16/execution.json",
+      "bytes": 2170,
+      "sha256": "3717086288227fda6bbbe15e4747886c860a626111533cc45e93ec00b6f83aea"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-bf16/guard.json",
+      "bytes": 941,
+      "sha256": "bb018d2719ccca0f0d6ffe224ac09cad2c0b78cbfea2d910e31b19d8e4b2ee20"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-bf16/result.checkpoint.json",
+      "bytes": 257509,
+      "sha256": "6b406a0c1fc3b040ed3bd6fea4ffe0b70b071e9f181c4ba2d572d7d90cbf9dd9"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-bf16/result.json",
+      "bytes": 810680,
+      "sha256": "31f49f043f8f4c897d0f8019e6d527718cf928dcfe5e19be5dcfeaab7e1de139"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-bf16/result.ppl.json",
+      "bytes": 112822,
+      "sha256": "2d09a1deacd5553ee5b58d9aa6bb84fa61fb28dc0a680466275a0145a3434390"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-bf16/spec.json",
+      "bytes": 5864,
+      "sha256": "4468fadf69ff26e525fa57c7c5bf65273f9201caf7cee48fa749eb77583c050f"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-bf16/worker.log",
+      "bytes": 623,
+      "sha256": "e039bed8e3ca63a6e3d996b5e26c4c7b9bc347325000f877e5fa8164f7a1fdc0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-nf4/audit.json",
+      "bytes": 1230,
+      "sha256": "138b27e426b7dfc2acfeb3daabe49ab3dd2ad41546415077c6a7b5c31fde69c5"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-nf4/execution.json",
+      "bytes": 2839,
+      "sha256": "a6218bed73b4ce607a1c83e6a43d56bd136eec4dbb19dc17c51ba2c64a69f1a4"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-nf4/guard.json",
+      "bytes": 1563,
+      "sha256": "9962a89b7e1f4121143835ac79f5b365b66a38b0cd41d9c70039353b9b7f44dc"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-nf4/result.checkpoint.json",
+      "bytes": 257519,
+      "sha256": "879d909499708e0b27a50389a6469127fc02f9f03233f386e060fcc041b58ee4"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-nf4/result.json",
+      "bytes": 865048,
+      "sha256": "2aed91009961613b3be3d288316529ba545c93ca980650101e9857112dcc1765"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-nf4/result.ppl.json",
+      "bytes": 112820,
+      "sha256": "2e6b1db55e1b5232db7132554bf92223ba99b93e3438ca91058c2f347279ad89"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-nf4/spec.json",
+      "bytes": 5862,
+      "sha256": "917750de8e66391a5d6a6ac6877b644c4074afc064997d0e7d99eb98c85c6223"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/jobs/smollm3-3b-heldout-uniform-nf4/worker.log",
+      "bytes": 623,
+      "sha256": "1a6dfb219b5a8d1219467def53a3c89dbd027f099ad3ec438927064f6694383d"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/launcher.json",
+      "bytes": 732,
+      "sha256": "fb29fb586b77cae93c242ecabb36a873b2bdc228f0e01055a13656315ffb24fb"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/plan.json",
+      "bytes": 8951,
+      "sha256": "bbe6bc71eea7543629e4789f61c6b4d5634b3d54be88ecf2671b8bdb842149d0"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/results.jsonl",
+      "bytes": 5013402,
+      "sha256": "dc85be10442bdf072e53181d09337182ad450ba6ef1ba2350165b0e41b7a99bc"
+    },
+    {
+      "path": "campaigns/smollm3-3b-heldout/run_config.json",
+      "bytes": 979,
+      "sha256": "d7e73bc2145041971560990596e829a4ae33a265eefb23fd6e3e4f8102186b80"
+    },
+    {
+      "path": "controller-guard.json",
+      "bytes": 204,
+      "sha256": "b12091603a0544fde7e94fe0a7cc9b46870c2e3171086d71aeba0ccd2053120d"
+    },
+    {
+      "path": "controller-identity.json",
+      "bytes": 208,
+      "sha256": "7f88c3af32118cb7fbc5751b6542e344e437c1281dc9421ee738ef3e5562a7e2"
+    },
+    {
+      "path": "final-export.json",
+      "bytes": 675074,
+      "sha256": "1d723128e64de7a422b5684ade6ab6d1a2f839b34ff8049653ff01e6052fdb70"
+    },
+    {
+      "path": "launcher.json",
+      "bytes": 732,
+      "sha256": "fb29fb586b77cae93c242ecabb36a873b2bdc228f0e01055a13656315ffb24fb"
+    },
+    {
+      "path": "logs/falcon3-3b-calibration.log",
+      "bytes": 2602,
+      "sha256": "fb765ae0ff9234001abb22c46533530936af9a0e4fcd01540303c3093f2b7bec"
+    },
+    {
+      "path": "logs/falcon3-3b-development.log",
+      "bytes": 914,
+      "sha256": "be60d09d9c255fecb22babcfbd7a6353f754179905af4d35baecf208e8db8f1e"
+    },
+    {
+      "path": "logs/falcon3-3b-heldout-analysis.log",
+      "bytes": 478,
+      "sha256": "3601b98b95d24c368ea94a8605aac39c583f1f3ba5a93ef6cb78c0b0feac63fa"
+    },
+    {
+      "path": "logs/falcon3-3b-heldout.log",
+      "bytes": 1076,
+      "sha256": "bd50b137dcadbd785b30db0e25817de101c0dbeb2032cbd42ceb322ae5e1fcc4"
+    },
+    {
+      "path": "logs/falcon3-3b-selector.log",
+      "bytes": 481,
+      "sha256": "5dd81da762eae73c2812b88d26c20dfab6265694a5ba722775ff91bb07d7fba2"
+    },
+    {
+      "path": "logs/final-export.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/smollm3-3b-calibration.log",
+      "bytes": 4128,
+      "sha256": "4b5031b56fefda6af90ca3d8de370fdddaee8620b92da759f29eb1c1d72a7103"
+    },
+    {
+      "path": "logs/smollm3-3b-development.log",
+      "bytes": 914,
+      "sha256": "b8204753bdaee97a6672ef804c663e2c14318f939c4c0de5aee229fe15cdb0e3"
+    },
+    {
+      "path": "logs/smollm3-3b-heldout-analysis.log",
+      "bytes": 478,
+      "sha256": "918cddcd831498512c0188a11d86388c0dde9b9ee2a8242695028c78c742279c"
+    },
+    {
+      "path": "logs/smollm3-3b-heldout.log",
+      "bytes": 1076,
+      "sha256": "aeeb7f791b8bd4970853543e983dab07ad1bd385f66d74f16fbe7a0fc39f9302"
+    },
+    {
+      "path": "logs/smollm3-3b-selector.log",
+      "bytes": 481,
+      "sha256": "da89edda8f608725561d13728017984283661894d2e8fa7acf3c2db94ddcff00"
+    },
+    {
+      "path": "plans/falcon3-3b-calibration.json",
+      "bytes": 13943,
+      "sha256": "d36743e34b0f25334c184680cd4d5b2f872499bf2fe4b1abaa47bf62c94aeed8"
+    },
+    {
+      "path": "plans/falcon3-3b-development.json",
+      "bytes": 7589,
+      "sha256": "3b86c9f4a54e8d07f213081d02b8c0c52f01bd086f749dc830866f87938e26cb"
+    },
+    {
+      "path": "plans/falcon3-3b-development.json.freeze.json",
+      "bytes": 665,
+      "sha256": "8a5ebb43890e900476d7ecef66f82b670e704b478105f15762f18e8a485b3ed2"
+    },
+    {
+      "path": "plans/falcon3-3b-heldout.json",
+      "bytes": 8949,
+      "sha256": "da91e6576a2faad8c987fde09147b0f70066a0c9eeb680f2599cd4d71f5f78e1"
+    },
+    {
+      "path": "plans/falcon3-3b-heldout.json.freeze.json",
+      "bytes": 657,
+      "sha256": "b3f1a9517b50f05d49296e14f17c3ccf448e8e0140101bca5b9c37451b27aa4b"
+    },
+    {
+      "path": "plans/smollm3-3b-calibration.json",
+      "bytes": 21755,
+      "sha256": "b9c9d1463f8cb3d421ef0624ae829f70db3707ae4d1b6db35773db443bb383da"
+    },
+    {
+      "path": "plans/smollm3-3b-development.json",
+      "bytes": 7591,
+      "sha256": "d0e89da52780bbab5e6918106b6a8f7796860e8ab79d60e3491ce586fdc8eb69"
+    },
+    {
+      "path": "plans/smollm3-3b-development.json.freeze.json",
+      "bytes": 665,
+      "sha256": "ba1c9f50a1dc66ae91937ca807b9357e0e0c6cdd7c8cea4aa6bc5a630468d3c9"
+    },
+    {
+      "path": "plans/smollm3-3b-heldout.json",
+      "bytes": 8951,
+      "sha256": "bbe6bc71eea7543629e4789f61c6b4d5634b3d54be88ecf2671b8bdb842149d0"
+    },
+    {
+      "path": "plans/smollm3-3b-heldout.json.freeze.json",
+      "bytes": 657,
+      "sha256": "3125730d8a1e54aa38808829d3f7ce175a1403ecf7fd752b83f800566398abc3"
+    },
+    {
+      "path": "results.jsonl",
+      "bytes": 16363634,
+      "sha256": "bd269357a3447904daa86e244d1ccf5a2bea0b6fe4c95c7e1bc827715dd5d679"
+    },
+    {
+      "path": "run_config.json",
+      "bytes": 979,
+      "sha256": "d7e73bc2145041971560990596e829a4ae33a265eefb23fd6e3e4f8102186b80"
+    },
+    {
+      "path": "status.json",
+      "bytes": 108,
+      "sha256": "a88b442acf4cf7ade6f5ecc2a699e14a25e2bbcea8585ca71a86f1bd789ac10b"
+    },
+    {
+      "path": "summary.csv",
+      "bytes": 19465,
+      "sha256": "f53bc2326106c29cef54a1c1c4913e1f51cd5239694a3f29715e9f2b31011b9c"
+    },
+    {
+      "path": "workflow-config.json",
+      "bytes": 2205,
+      "sha256": "f812937b562ea1e308242402ff2baf2a89a7cc33377fe471f24aafdeab88bfe1"
+    },
+    {
+      "path": "workflow-state.json",
+      "bytes": 5010,
+      "sha256": "5a64d8a9383540585f36a6d658cee82ab6068370ca0de7ba9c90d93ab87e11a1"
+    }
+  ]
+}

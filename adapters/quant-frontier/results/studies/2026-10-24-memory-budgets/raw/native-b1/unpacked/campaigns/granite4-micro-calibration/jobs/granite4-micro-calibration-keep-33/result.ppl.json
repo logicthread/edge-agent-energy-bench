@@ -1,0 +1,294 @@
+{
+  "nll_sum": 5249.530944824219,
+  "scored_tokens": 2047,
+  "nll": 2.5644997287856466,
+  "ppl": 12.994156141095152,
+  "blocks": [
+    {
+      "begin": 0,
+      "end": 512,
+      "first_target": 1,
+      "nll_sum": 1179.86962890625,
+      "tokens": 511
+    },
+    {
+      "begin": 256,
+      "end": 768,
+      "first_target": 512,
+      "nll_sum": 707.22705078125,
+      "tokens": 256
+    },
+    {
+      "begin": 512,
+      "end": 1024,
+      "first_target": 768,
+      "nll_sum": 668.1898193359375,
+      "tokens": 256
+    },
+    {
+      "begin": 768,
+      "end": 1280,
+      "first_target": 1024,
+      "nll_sum": 645.9900512695312,
+      "tokens": 256
+    },
+    {
+      "begin": 1024,
+      "end": 1536,
+      "first_target": 1280,
+      "nll_sum": 627.6767578125,
+      "tokens": 256
+    },
+    {
+      "begin": 1280,
+      "end": 1792,
+      "first_target": 1536,
+      "nll_sum": 733.99560546875,
+      "tokens": 256
+    },
+    {
+      "begin": 1536,
+      "end": 2048,
+      "first_target": 1792,
+      "nll_sum": 686.58203125,
+      "tokens": 256
+    }
+  ],
+  "token_ids_sha256": "484737596e678f2ceeb42dddfdd55d4ce2ee8ce184a48ba0fb52abc6b81c778b",
+  "forward_batches": [
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        100352
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        511
+      ],
+      "real_token_ids_sha256": "476d22a8a3511be44c2d9a6721626708048696e0047c7df1440b5bc0abbbe2da",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "008c9c4294a46945d23d8aba048d0326e8234840365cb8981bbd19286d7d2546",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "granitemoehybrid",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    },
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        100352
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        256
+      ],
+      "real_token_ids_sha256": "46f53ab75ef41426738c21b7536174f86f7a4766b802c13e4da935f57cbd4f0c",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "granitemoehybrid",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    },
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        100352
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        256
+      ],
+      "real_token_ids_sha256": "c779f71b8c3ceaa1330874959d4589edd15b43f883083c0e647d12c6b4cd967b",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "granitemoehybrid",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    },
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        100352
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        256
+      ],
+      "real_token_ids_sha256": "3bf280cab8c431b821bb6ee956456461128367003b113feb347d80e525c8ac39",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "granitemoehybrid",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    },
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        100352
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        256
+      ],
+      "real_token_ids_sha256": "cdd9d984372ad912a18d59c90d755c486dcd2b4542e8335e19dc980dccf2fcbe",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "granitemoehybrid",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    },
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        100352
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        256
+      ],
+      "real_token_ids_sha256": "6fa32f35d4d1b98be5e58488d6cc761d9a7f651464afcd14f18c436aceae9359",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "granitemoehybrid",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    },
+    {
+      "actual_batch_size": 1,
+      "sequence_length": 512,
+      "actual_input_shape": [
+        1,
+        512
+      ],
+      "actual_logit_shape": [
+        1,
+        512,
+        100352
+      ],
+      "real_rows": 1,
+      "filler_rows": 0,
+      "filler_scored_tokens": 0,
+      "real_row_lengths": [
+        512
+      ],
+      "row_target_counts": [
+        256
+      ],
+      "real_token_ids_sha256": "54e75b40e020b51557b4020d0c3d8d13fde58620c5334d8b4eb399d1b358d881",
+      "attention_mask_sha256": null,
+      "position_ids_sha256": null,
+      "shifted_target_mask_sha256": "5183e7bafc3cf4ac3f7ae568e5f7158e5fced50ddbb8772f6197d2fcbeec4f61",
+      "padding_side": "none",
+      "filler_policy": "none_single_real_row",
+      "forward_route": "native_model_no_padding_b1_v1",
+      "model_type": "granitemoehybrid",
+      "attention_mask_mode": "omitted_no_padding",
+      "position_ids_mode": "native_model_default"
+    }
+  ],
+  "actual_forward_batch_sizes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "batching_protocol": "fixed_batch_right_padding_explicit_positions_unscored_duplicate_fillers_v2_or_allowlisted_native_no_padding_b1_v1"
+}

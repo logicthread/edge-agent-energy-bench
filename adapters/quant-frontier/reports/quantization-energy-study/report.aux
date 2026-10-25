@@ -1,0 +1,83 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{proposal}
+\citation{qlora}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction and research scope}{1}{section.1}\protected@file@percent }
+\citation{gemmamodel,gemmaqat}
+\citation{fp8docs}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Relationship between the proposal's research questions and this pilot.}}{2}{table.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:rq}{{1}{2}{Relationship between the proposal's research questions and this pilot}{table.caption.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Recorded environment and common protocol.}}{2}{table.caption.2}\protected@file@percent }
+\newlabel{tab:setup}{{2}{2}{Recorded environment and common protocol}{table.caption.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Experimental design}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Hardware and software}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Models, recipes, and experiment groups}{2}{subsection.2.2}\protected@file@percent }
+\citation{wikitext}
+\citation{arc}
+\citation{nvml}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Evaluation and timing protocol}{3}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Metrics and analysis}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Energy, latency, and memory}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Quality, budgets, and Pareto membership}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Main NF4 changes. Percentage columns use each checkpoint's own bf16; $\Delta $PPL uses the original family bf16, including vendor QAT. Lower values are better.}}{4}{table.caption.3}\protected@file@percent }
+\newlabel{tab:changes}{{3}{4}{Main NF4 changes. Percentage columns use each checkpoint's own bf16; $\Delta $PPL uses the original family bf16, including vendor QAT. Lower values are better}{table.caption.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Main NF4 tradeoffs}{4}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Quality budgets and the operating point}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Main NF4 changes in decode energy, request latency, peak allocator memory, and relative PPL. The relative-PPL panel uses each checkpoint's own bf16; this differs from the common-baseline QAT $\Delta $PPL reported in Table~\ref {tab:changes}.}}{5}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:overview}{{1}{5}{Main NF4 changes in decode energy, request latency, peak allocator memory, and relative PPL. The relative-PPL panel uses each checkpoint's own bf16; this differs from the common-baseline QAT $\Delta $PPL reported in Table~\ref {tab:changes}}{figure.caption.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Energy-minimizing measured choices under $\Delta $PPL $\leq 0.5$. Gemma is an additional family; its QAT candidates do not meet this common-baseline budget. No latency constraint is imposed.}}{5}{table.caption.5}\protected@file@percent }
+\newlabel{tab:budget}{{4}{5}{Energy-minimizing measured choices under $\Delta $PPL $\leq 0.5$. Gemma is an additional family; its QAT candidates do not meet this common-baseline budget. No latency constraint is imposed}{table.caption.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Main NF4 perplexity loss and paired ARC accuracy differences. Both panels use the original family bf16 baseline. The red line marks the +0.5 PPL budget; error bars describe the fixed 128-item pilot subset.}}{6}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:quality}{{2}{6}{Main NF4 perplexity loss and paired ARC accuracy differences. Both panels use the original family bf16 baseline. The red line marks the +0.5 PPL budget; error bars describe the fixed 128-item pilot subset}{figure.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Proposal-aligned quality--energy frontiers for the main experiment. Dark outlines indicate recomputed two-objective membership; pale points are dominated. The red dashed line is the +0.5 PPL budget. Squares are vendor QAT Gemma; circles are original checkpoints. Each panel has independent axes and a matched family baseline.}}{7}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:proposalfrontier}{{3}{7}{Proposal-aligned quality--energy frontiers for the main experiment. Dark outlines indicate recomputed two-objective membership; pale points are dominated. The red dashed line is the +0.5 PPL budget. Squares are vendor QAT Gemma; circles are original checkpoints. Each panel has independent axes and a matched family baseline}{figure.caption.7}{}}
+\citation{gemmaqat,gemmamodel}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Quiet SmolLM3 measurements. ARC is length-normalized likelihood accuracy.}}{8}{table.caption.9}\protected@file@percent }
+\newlabel{tab:quiet}{{5}{8}{Quiet SmolLM3 measurements. ARC is length-normalized likelihood accuracy}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Gemma original and vendor QAT}{8}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Quiet SmolLM3: bf16, NF4, and dynamic FP8}{8}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Latency decomposition and memory traffic}{8}{subsection.4.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Gemma original and vendor QAT deployment measurements. Energy intervals are repeat-bootstrap estimates with only three observations. This is not a controlled same-data PTQ/QAT comparison.}}{9}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:gemma}{{4}{9}{Gemma original and vendor QAT deployment measurements. Energy intervals are repeat-bootstrap estimates with only three observations. This is not a controlled same-data PTQ/QAT comparison}{figure.caption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces The separate quiet three-format experiment. FP8 preserves likelihood closely and reduces memory/traffic, but the deployed implementation costs more energy and latency than bf16.}}{10}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:quiet}{{5}{10}{The separate quiet three-format experiment. FP8 preserves likelihood closely and reduces memory/traffic, but the deployed implementation costs more energy and latency than bf16}{figure.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces First-token and inter-token latency for original checkpoints in the main experiment. Both phases become slower with the tested NF4 implementation.}}{10}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:latency}{{6}{10}{First-token and inter-token latency for original checkpoints in the main experiment. Both phases become slower with the tested NF4 implementation}{figure.caption.11}{}}
+\citation{nsight}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces First cached decode-step DRAM traffic from matched app-range captures. Blue denotes read bytes and orange write bytes. Panels compare only recipes within their own experiment and checkpoint.}}{11}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:dram}{{7}{11}{First cached decode-step DRAM traffic from matched app-range captures. Blue denotes read bytes and orange write bytes. Panels compare only recipes within their own experiment and checkpoint}{figure.caption.12}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Profiler interpretation and evidence quality}{11}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion: metrics and validity}{11}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Are the accuracy metrics adequate?}{11}{subsection.6.1}\protected@file@percent }
+\bibstyle{unsrtnat}
+\bibdata{references}
+\bibcite{proposal}{{1}{}{{Project proposal}}{{}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Threats to validity}{12}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Reproducibility and next experiments}{12}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{12}{section.8}\protected@file@percent }
+\bibcite{qlora}{{2}{2023}{{Dettmers et~al.}}{{Dettmers, Pagnoni, Holtzman, and Zettlemoyer}}}
+\bibcite{gemmamodel}{{3}{2025{}}{{Google}}{{}}}
+\bibcite{gemmaqat}{{4}{2025{}}{{Google}}{{}}}
+\bibcite{fp8docs}{{5}{2025}{{Hugging Face}}{{}}}
+\bibcite{wikitext}{{6}{2016}{{Merity et~al.}}{{Merity, Xiong, Bradbury, and Socher}}}
+\bibcite{arc}{{7}{2018}{{Clark et~al.}}{{Clark, Cowhey, Etzioni, Khot, Sabharwal, Schoenick, and Tafjord}}}
+\bibcite{nvml}{{8}{2026{}}{{NVIDIA}}{{}}}
+\bibcite{nsight}{{9}{2026{}}{{NVIDIA}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Complete measured configuration table}{14}{appendix.A}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces All fourteen main configurations. Peak denotes allocator peak, not sampled total process memory. QAT $\Delta $PPL uses the original Gemma bf16 reference. Absolute PPL must not be ranked across families. Quiet measurements are listed separately in Table~\ref {tab:quiet}.}}{14}{table.caption.14}\protected@file@percent }
+\newlabel{tab:all}{{6}{14}{All fourteen main configurations. Peak denotes allocator peak, not sampled total process memory. QAT $\Delta $PPL uses the original Gemma bf16 reference. Absolute PPL must not be ranked across families. Quiet measurements are listed separately in Table~\ref {tab:quiet}}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Additional diagnostics}{14}{appendix.B}\protected@file@percent }
+\newlabel{app:diagnostics}{{B}{14}{Additional diagnostics}{appendix.B}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Energy--latency projections of the main three-objective frontier. Quality is annotated because projection can hide a quality tradeoff.}}{15}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:threeobjectives}{{8}{15}{Energy--latency projections of the main three-objective frontier. Quality is annotated because projection can hide a quality tradeoff}{figure.caption.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces All 51 unprofiled request measurements. Three observations per configuration make repeat variability visible but do not characterize long-run stability.}}{16}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:variability}{{9}{16}{All 51 unprofiled request measurements. Three observations per configuration make repeat variability visible but do not characterize long-run stability}{figure.caption.16}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Native profiler coverage: seventeen Systems captures and ten successful Compute counter profiles. Separate successful retries preserve their original failure or skip records.}}{17}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:coverage}{{10}{17}{Native profiler coverage: seventeen Systems captures and ten successful Compute counter profiles. Separate successful retries preserve their original failure or skip records}{figure.caption.17}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Artifact identities and build instructions}{18}{appendix.C}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Frozen model repositories and revision prefixes. Full revisions and dataset revisions are in \texttt  {data/registry.lock.json}.}}{18}{table.caption.18}\protected@file@percent }
+\gdef \@abspage@last{18}

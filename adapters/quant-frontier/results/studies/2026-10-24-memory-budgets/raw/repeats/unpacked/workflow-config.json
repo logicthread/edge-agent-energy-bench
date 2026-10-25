@@ -1,0 +1,176 @@
+{
+  "mode": "execute",
+  "source_sessions": [
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800"
+  ],
+  "session": "/data/cs3406/team05/quant-frontier/results/memory-budget-repeats/slot-20261024-1800",
+  "slot_start": "2026-10-24T18:00:00+05:30",
+  "gpu_stop": "2026-10-24T19:50:00+05:30",
+  "allocation_end": "2026-10-24T20:00:00+05:30",
+  "max_vram_gib": 12.0,
+  "device_index": 0,
+  "source_digest": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+  "budgets_gib": [
+    5,
+    6,
+    8,
+    10,
+    12
+  ],
+  "project_root": "/data/cs3406/team05/quant-frontier",
+  "python_executable": "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+  "library_root": "/data/cs3406/team05/quant-frontier/campaign-code/mixed-precision/src",
+  "schedule": [
+    {
+      "model": "falcon3-3b",
+      "source_session": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800",
+      "plan": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/plans/falcon3-3b-heldout.json",
+      "plan_sha256": "da91e6576a2faad8c987fde09147b0f70066a0c9eeb680f2599cd4d71f5f78e1",
+      "freeze_sha256": "b3f1a9517b50f05d49296e14f17c3ccf448e8e0140101bca5b9c37451b27aa4b",
+      "jobs": 8,
+      "runtime": {
+        "python": "3.12.12",
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.1",
+        "bitsandbytes": "0.48.1",
+        "accelerate": "1.10.1",
+        "nvidia-ml-py": "13.580.82",
+        "numpy": "2.2.6",
+        "huggingface-hub": "0.35.3"
+      },
+      "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+      "required_estimated_seconds": 395.8374470472336,
+      "checksum_sidecar_present": true,
+      "campaign": "falcon3-3b-rep02",
+      "acquisition_number": 2
+    },
+    {
+      "model": "smollm3-3b",
+      "source_session": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800",
+      "plan": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/plans/smollm3-3b-heldout.json",
+      "plan_sha256": "bbe6bc71eea7543629e4789f61c6b4d5634b3d54be88ecf2671b8bdb842149d0",
+      "freeze_sha256": "3125730d8a1e54aa38808829d3f7ce175a1403ecf7fd752b83f800566398abc3",
+      "jobs": 8,
+      "runtime": {
+        "python": "3.12.12",
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.1",
+        "bitsandbytes": "0.48.1",
+        "accelerate": "1.10.1",
+        "nvidia-ml-py": "13.580.82",
+        "numpy": "2.2.6",
+        "huggingface-hub": "0.35.3"
+      },
+      "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+      "required_estimated_seconds": 475.9615777730942,
+      "checksum_sidecar_present": true,
+      "campaign": "smollm3-3b-rep02",
+      "acquisition_number": 2
+    },
+    {
+      "model": "falcon3-3b",
+      "source_session": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800",
+      "plan": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/plans/falcon3-3b-heldout.json",
+      "plan_sha256": "da91e6576a2faad8c987fde09147b0f70066a0c9eeb680f2599cd4d71f5f78e1",
+      "freeze_sha256": "b3f1a9517b50f05d49296e14f17c3ccf448e8e0140101bca5b9c37451b27aa4b",
+      "jobs": 8,
+      "runtime": {
+        "python": "3.12.12",
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.1",
+        "bitsandbytes": "0.48.1",
+        "accelerate": "1.10.1",
+        "nvidia-ml-py": "13.580.82",
+        "numpy": "2.2.6",
+        "huggingface-hub": "0.35.3"
+      },
+      "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+      "required_estimated_seconds": 395.8374470472336,
+      "checksum_sidecar_present": true,
+      "campaign": "falcon3-3b-rep03",
+      "acquisition_number": 3
+    },
+    {
+      "model": "smollm3-3b",
+      "source_session": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800",
+      "plan": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/plans/smollm3-3b-heldout.json",
+      "plan_sha256": "bbe6bc71eea7543629e4789f61c6b4d5634b3d54be88ecf2671b8bdb842149d0",
+      "freeze_sha256": "3125730d8a1e54aa38808829d3f7ce175a1403ecf7fd752b83f800566398abc3",
+      "jobs": 8,
+      "runtime": {
+        "python": "3.12.12",
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.1",
+        "bitsandbytes": "0.48.1",
+        "accelerate": "1.10.1",
+        "nvidia-ml-py": "13.580.82",
+        "numpy": "2.2.6",
+        "huggingface-hub": "0.35.3"
+      },
+      "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+      "required_estimated_seconds": 475.9615777730942,
+      "checksum_sidecar_present": true,
+      "campaign": "smollm3-3b-rep03",
+      "acquisition_number": 3
+    },
+    {
+      "model": "gemma3-1b",
+      "source_session": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800",
+      "plan": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/plans/gemma3-1b-heldout.json",
+      "plan_sha256": "b046185a9bb2358f21985c1bde34f4633419f53ef8254d60915da9d189a0c28d",
+      "freeze_sha256": "9acd585ddda040351b285cbdb9ad7470edd6ed705d2374a7b0be25349ab3981a",
+      "jobs": 8,
+      "runtime": {
+        "python": "3.12.12",
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.1",
+        "bitsandbytes": "0.48.1",
+        "accelerate": "1.10.1",
+        "nvidia-ml-py": "13.580.82",
+        "numpy": "2.2.6",
+        "huggingface-hub": "0.35.3"
+      },
+      "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+      "required_estimated_seconds": 459.60485565662384,
+      "checksum_sidecar_present": true,
+      "campaign": "gemma3-1b-rep02",
+      "acquisition_number": 2
+    },
+    {
+      "model": "gemma3-1b-qat",
+      "source_session": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800",
+      "plan": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/plans/gemma3-1b-qat-heldout.json",
+      "plan_sha256": "85fed88df087192ffbb5d486228160d6041f8572357a0610b5698b3a0abb0879",
+      "freeze_sha256": "4e9fe8c4617388cefa62fc98c7113aa981591a2f57681e80a8b9ca566c8e5f05",
+      "jobs": 8,
+      "runtime": {
+        "python": "3.12.12",
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.1",
+        "bitsandbytes": "0.48.1",
+        "accelerate": "1.10.1",
+        "nvidia-ml-py": "13.580.82",
+        "numpy": "2.2.6",
+        "huggingface-hub": "0.35.3"
+      },
+      "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+      "required_estimated_seconds": 460.47125816345215,
+      "checksum_sidecar_present": true,
+      "campaign": "gemma3-1b-qat-rep02",
+      "acquisition_number": 2
+    }
+  ],
+  "unavailable_models": [
+    "granite4-micro",
+    "phi4-mini",
+    "qwen3-4b"
+  ],
+  "notes": [
+    "Same frozen plans, policy order, prompts and quality examples; no heldout-driven candidate changes.",
+    "Acquisition identity is session+campaign+study_job_id; task_id can repeat across acquisitions.",
+    "Admission uses observed original duration times1.5 plus60seconds; hard GPU cutoff remains authoritative.",
+    "CPU preview does not query GPU, launch subprocesses or write files; model artifact deep hashes are checked by each execution driver.",
+    "Exported source snapshots may omit .sha256 sidecars; preview verifies freeze/launcher/campaign hashes, execution additionally requires original sidecars."
+  ]
+}

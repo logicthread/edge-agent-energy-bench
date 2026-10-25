@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "rtx5000-pilot",
+  "backend": "hf",
+  "baseline_policy": "native_bf16_else_explicit_fp16",
+  "workloads": [{"batch_size": 1, "context_length": 512, "new_tokens": 64}],
+  "repeats": 3,
+  "warmup_requests": 2,
+  "idle_seconds": 1.0,
+  "energy_prefill_min_seconds": 2.0,
+  "energy_prefill_max_requests": 100,
+  "quality": {"max_tokens": 32768, "stride": 256, "arc_limit": 128, "arc_primary": "acc_norm", "batch_size": 1},
+  "pairs": [
+    {"models": ["qwen3-4b"], "recipes": ["auto16", "nf4"]},
+    {"models": ["gemma3-1b", "gemma3-1b-qat"], "recipes": ["auto16", "nf4"], "note": "Q4_0-trained checkpoint transferred to NF4; this is not the vendor Q4_0 benchmark."},
+    {"models": ["smollm3-3b"], "recipes": ["auto16", "nf4"]},
+    {"models": ["phi4-mini"], "recipes": ["auto16", "nf4"]},
+    {"models": ["falcon3-3b"], "recipes": ["auto16", "nf4"]},
+    {"models": ["granite4-micro"], "recipes": ["auto16", "nf4"]}
+  ]
+}

@@ -1,0 +1,717 @@
+{
+  "schema_version": 1,
+  "name": "gemma3-1b-complete-block-calibration",
+  "base_specs": {
+    "gemma3-1b": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/gemma3-1b.json"
+  },
+  "training_corpus": {
+    "path": "/data/cs3406/team05/quant-frontier/artifacts/mixed-precision-calibration/calibration-train.txt",
+    "sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+    "split": "train"
+  },
+  "decoder_inventory": {
+    "id": "gemma3-1b",
+    "num_blocks": 26,
+    "block_prefix": "model.layers",
+    "inventory_verified": true
+  },
+  "selection_uses_heldout_test": false,
+  "jobs": [
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-bf16",
+      "recipe": {
+        "id": "bf16",
+        "keep_modules": [],
+        "policy_id": "uniform-bf16"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-nf4",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [],
+        "policy_id": "uniform-nf4"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-00",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.0"
+        ],
+        "policy_id": "keep-block-00"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-01",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.1"
+        ],
+        "policy_id": "keep-block-01"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-02",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.2"
+        ],
+        "policy_id": "keep-block-02"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-03",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.3"
+        ],
+        "policy_id": "keep-block-03"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-04",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.4"
+        ],
+        "policy_id": "keep-block-04"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-05",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.5"
+        ],
+        "policy_id": "keep-block-05"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-06",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.6"
+        ],
+        "policy_id": "keep-block-06"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-07",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.7"
+        ],
+        "policy_id": "keep-block-07"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-08",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.8"
+        ],
+        "policy_id": "keep-block-08"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-09",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.9"
+        ],
+        "policy_id": "keep-block-09"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-10",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.10"
+        ],
+        "policy_id": "keep-block-10"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-11",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.11"
+        ],
+        "policy_id": "keep-block-11"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-12",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.12"
+        ],
+        "policy_id": "keep-block-12"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-13",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.13"
+        ],
+        "policy_id": "keep-block-13"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-14",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.14"
+        ],
+        "policy_id": "keep-block-14"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-15",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.15"
+        ],
+        "policy_id": "keep-block-15"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-16",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.16"
+        ],
+        "policy_id": "keep-block-16"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-17",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.17"
+        ],
+        "policy_id": "keep-block-17"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-18",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.18"
+        ],
+        "policy_id": "keep-block-18"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-19",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.19"
+        ],
+        "policy_id": "keep-block-19"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-20",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.20"
+        ],
+        "policy_id": "keep-block-20"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-21",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.21"
+        ],
+        "policy_id": "keep-block-21"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-22",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.22"
+        ],
+        "policy_id": "keep-block-22"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-23",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.23"
+        ],
+        "policy_id": "keep-block-23"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-24",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.24"
+        ],
+        "policy_id": "keep-block-24"
+      }
+    },
+    {
+      "model": "gemma3-1b",
+      "stage": "calibration",
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      },
+      "quality": {
+        "max_tokens": 2048,
+        "stride": 256,
+        "arc_limit": 0,
+        "batch_size": 1
+      },
+      "max_vram_gib": 12,
+      "budget_seconds": 90,
+      "id": "gemma3-1b-calibration-keep-25",
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.25"
+        ],
+        "policy_id": "keep-block-25"
+      }
+    }
+  ]
+}

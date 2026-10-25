@@ -1,0 +1,56 @@
+{
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=3",
+    "85.99999904632568",
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "/data/cs3406/team05/quant-frontier/campaign-code/mixed-precision/src/quant_frontier/profiler_guard.py",
+    "--status",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-bf16/guard.json",
+    "--deadline-epoch",
+    "1792846496.37748",
+    "--gpu-uuid",
+    "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+    "--",
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "-m",
+    "quant_frontier",
+    "_worker",
+    "--spec",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-bf16/spec.json",
+    "--output",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-bf16/result.json"
+  ],
+  "hard_end_epoch": 1792846500.37745,
+  "finished_epoch": 1792846414.0566714,
+  "returncode": 0,
+  "guard": {
+    "guardian_pid": 544934,
+    "process_group_id": 544933,
+    "command": [
+      "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+      "-m",
+      "quant_frontier",
+      "_worker",
+      "--spec",
+      "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-bf16/spec.json",
+      "--output",
+      "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-calibration/jobs/gemma3-1b-calibration-bf16/result.json"
+    ],
+    "deadline_epoch": 1792846496.37748,
+    "cleanup_verified": true,
+    "gpu_context_check": "verified",
+    "owned_processes": {
+      "544936": 424056860
+    },
+    "linux_child_subreaper": true,
+    "target_pid": 544936,
+    "unrelated_gpu_pids_not_signaled": [],
+    "returncode": 0,
+    "surviving_processes": [],
+    "surviving_gpu_pids": [],
+    "finished_epoch": 1792846414.0044181,
+    "timed_out": false
+  }
+}

@@ -1,0 +1,24 @@
+PROFILE_STAGE epoch=1792156941.366000 read_spec
+PROFILE_STAGE epoch=1792156941.386935 backend_init_begin
+PROFILE_STAGE epoch=1792156942.298729 backend_init_end
+PROFILE_STAGE epoch=1792156942.298885 model_load_begin
+`torch_dtype` is deprecated! Use `dtype` instead!
+PROFILE_STAGE epoch=1792156945.219401 model_load_end; encode_begin
+PROFILE_STAGE epoch=1792156945.578551 encode_end
+PROFILE_STAGE epoch=1792156945.578571 warmup_0_begin
+PROFILE_STAGE epoch=1792156947.186037 warmup_0_end
+PROFILE_STAGE epoch=1792156947.186049 warmup_1_begin
+PROFILE_STAGE epoch=1792156948.459957 warmup_1_end
+PROFILE_STAGE epoch=1792156948.460044 profiler_start_begin
+PROFILE_STAGE epoch=1792156948.773443 profiler_start_end
+PROFILE_STAGE epoch=1792156948.810236 decode_begin
+PROFILE_STAGE epoch=1792156950.412380 decode_end; profiler_stop_begin
+Capture range started in the application.
+Capture range ended in the application.
+Generating '/data/cs3406/team05/.tmp/nsys-report-e8dd.qdstrm'
+[1/1] [0%                          ] timeline.nsys-repProcessing events...
+[1/1] [0%                          ] timeline.nsys-rep[1/1] [0%                          ] timeline.nsys-rep[1/1] [==18%                       ] timeline.nsys-rep[1/1] [13%                         ] timeline.nsys-rep[1/1] [====26%                     ] timeline.nsys-rep[1/1] [==20%                       ] timeline.nsys-rep[1/1] [=17%                        ] timeline.nsys-rep[1/1] [=15%                        ] timeline.nsys-rep[1/1] [13%                         ] timeline.nsys-rep[1/1] [11%                         ] timeline.nsys-rep[1/1] [10%                         ] timeline.nsys-rep[1/1] [9%                          ] timeline.nsys-rep[1/1] [8%                          ] timeline.nsys-rep[1/1] [7%                          ] timeline.nsys-rep[1/1] [6%                          ] timeline.nsys-rep[1/1] [5%                          ] timeline.nsys-rep[1/1] [7%                          ] timeline.nsys-rep[1/1] [10%                         ] timeline.nsys-rep[1/1] [12%                         ] timeline.nsys-rep[1/1] [=15%                        ] timeline.nsys-rep[1/1] [=17%                        ] timeline.nsys-rep[1/1] [==20%                       ] timeline.nsys-rep[1/1] [===22%                      ] timeline.nsys-rep[1/1] [====25%                     ] timeline.nsys-rep[1/1] [====27%                     ] timeline.nsys-rep[1/1] [=====30%                    ] timeline.nsys-rep[1/1] [=====32%                    ] timeline.nsys-rep[1/1] [======34%                   ] timeline.nsys-rep[1/1] [=======37%                  ] timeline.nsys-rep[1/1] [=======39%                  ] timeline.nsys-rep[1/1] [========42%                 ] timeline.nsys-rep[1/1] [=========44%                ] timeline.nsys-rep[1/1] [==========47%               ] timeline.nsys-rep[1/1] [==========49%               ] timeline.nsys-rep[1/1] [===========50%              ] timeline.nsys-rep[1/1] [========================100%] timeline.nsys-rep[1/1] [========================100%] timeline.nsys-rep
+PROFILE_STAGE epoch=1792156951.965045 profiler_stop_end
+PROFILE_STAGE epoch=1792156952.085944 workload_complete
+Generated:
+	/data/cs3406/team05/quant-frontier/results/slot-20261016-1800/runs/gemma3-1b/nsight/1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970/retry-systems/timeline.nsys-rep

@@ -1,0 +1,34 @@
+{
+  "session_id": "slot-20261018-2200",
+  "allocation_start_IST": "2026-10-18T22:00:00+05:30",
+  "allocation_end_IST": "2026-10-19T00:00:00+05:30",
+  "gpu_stop_IST": "2026-10-18T23:45:00+05:30",
+  "host": "team05@10.4.25.63",
+  "gpu": "NVIDIA RTX PRO 5000 Blackwell",
+  "device_index": 0,
+  "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+  "driver": "595.84",
+  "torch": "2.8.0+cu128",
+  "self_imposed_vram_gib": 12,
+  "administrative_quota": null,
+  "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe",
+  "controller_sha256": "5d02f87acb57f7016d64e5d6f7e8da4c2d2836f6493430f6c8ec20d56e10024d",
+  "source_archive": "dist/slot-20261018-measured-code.tar.gz",
+  "models_cache": "artifacts/slot-20261016-1800",
+  "all_seven_cached_model_hashes_verified": true,
+  "energy_domain": "NVML cumulative GPU-device; no external calibration",
+  "execution_mode": "quiet cached weights, no model transfers",
+  "repeats": 10,
+  "quality": {
+    "wikitext_tokens": 32768,
+    "arc_items": 128,
+    "batch": 1
+  },
+  "notes": [
+    "INT8 uses LLM.int8 mixed precision; BF16 input is cast to FP16 internally.",
+    "INT8 resident-weight/effective-bit accounting omits module.state scales; treat these storage metrics as lower bounds. GPU memory, energy, latency and accuracy remain independent measured quantities.",
+    "Batch4/16 performance results use B1 quality and are excluded from quality frontiers and recommendations.",
+    "Original and vendor QAT Gemma use original tokenizer; identical continuation data/compute unverified; NF4 remains a format-transfer pilot.",
+    "No live core-source changes. Bootstrap interpreter symlink mistake failed before GPU work; log retained and VENV path corrected."
+  ]
+}

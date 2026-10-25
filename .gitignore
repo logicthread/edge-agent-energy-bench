@@ -17,3 +17,24 @@ work/
 models/src/*
 !models/src/fetch.py
 !models/src/sources.json
+
+# Unified adapter: install/download locally, never commit runtime payloads or secrets.
+.venv*/
+.tools/
+.cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+artifacts/
+dist/
+.env
+.env.*
+*.pem
+*.key
+local-archives/
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+results/adapter-*/

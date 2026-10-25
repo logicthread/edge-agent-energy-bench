@@ -1,0 +1,59 @@
+{
+  "status": "complete_with_one_quarantined_acquisition",
+  "distinct_policy_configurations": 56,
+  "retained_heldout_acquisitions": 103,
+  "excluded_heldout_acquisitions": 1,
+  "raw_records": 416,
+  "raw_complete_records": 377,
+  "archives": [
+    {
+      "snapshot": "pilot",
+      "file": "metrics.zip",
+      "bytes": 7455361,
+      "sha256": "7f02c46e3dd8bdc5f03d4d54a77fd5f9962a7444e9b26583c53147a291705474",
+      "payload_files": 801
+    },
+    {
+      "snapshot": "gemma-extension",
+      "file": "metrics.zip",
+      "bytes": 7169831,
+      "sha256": "7a5ca3c20d1d214141b712d111bf26b2bf1fb061b1aced7294bc0eba2f2cf6b6",
+      "payload_files": 774
+    },
+    {
+      "snapshot": "native-b1",
+      "file": "metrics.zip",
+      "bytes": 11483204,
+      "sha256": "0ab1e8dbb97c954a2f707607a65d6b3fa5e3e5debf6fef962627ee8d8e872615",
+      "payload_files": 1364
+    },
+    {
+      "snapshot": "repeats",
+      "file": "metrics.zip",
+      "bytes": 14358961,
+      "sha256": "fb93c0108f4bf488195539a6f5f917108eea6bf0877dfe9899e1990da68f6f11",
+      "payload_files": 472
+    },
+    {
+      "snapshot": "nsight",
+      "file": "metrics.zip",
+      "bytes": 5801173,
+      "sha256": "62d17bc5607fdb3f1a8121054b843e91625e925cc513d3d6109c00ebfb94e95f",
+      "payload_files": 62
+    }
+  ],
+  "source_digests": {
+    "mixed_precision": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+    "native_B1": "44f4dc0a02f8ff79a557c5eb12017e1d3115e16668e36a3e9d83903150d812e9",
+    "original_src_unchanged": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe"
+  },
+  "AGENTS_sha256_unchanged": "438e5401a933c76df778caf6d015e13bdb4621c45c2b0d67775fc8c76a5cfd81",
+  "report_sha256": "5dc8f273ec5547b1dabcdacf9030a27c48e01018d45ec1392c9b5d2571b3c0b7",
+  "report_pages": 7,
+  "owned_GPU_producers_stopped": true,
+  "automatic_launches_active": false,
+  "ssh_master_closed": true,
+  "retained_repeat_audit": "raw/repeats/retained-metric-audit.json",
+  "full_repeat_audit_expected_failure_preserved": true,
+  "new_CPU_tests_passed": 39
+}

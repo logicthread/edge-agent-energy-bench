@@ -1,0 +1,26 @@
+START gemma3-1b-qat-rep02/gemma3-1b-qat-heldout-uniform-bf16 300s
+END gemma3-1b-qat-heldout-uniform-bf16: complete
+START gemma3-1b-qat-rep02/gemma3-1b-qat-heldout-uniform-nf4 300s
+END gemma3-1b-qat-heldout-uniform-nf4: complete
+START gemma3-1b-qat-rep02/gemma3-1b-qat-heldout-gemma3-1b-qat-train-prefix-4-87171eeca9 300s
+END gemma3-1b-qat-heldout-gemma3-1b-qat-train-prefix-4-87171eeca9: complete
+START gemma3-1b-qat-rep02/gemma3-1b-qat-heldout-gemma3-1b-qat-train-prefix-8-a3613d1828 300s
+END gemma3-1b-qat-heldout-gemma3-1b-qat-train-prefix-8-a3613d1828: complete
+START gemma3-1b-qat-rep02/gemma3-1b-qat-heldout-gemma3-1b-qat-train-prefix-12-90a223275b 300s
+END gemma3-1b-qat-heldout-gemma3-1b-qat-train-prefix-12-90a223275b: complete
+START gemma3-1b-qat-rep02/gemma3-1b-qat-heldout-gemma3-1b-qat-train-prefix-16-9365db4fc2 300s
+END gemma3-1b-qat-heldout-gemma3-1b-qat-train-prefix-16-9365db4fc2: complete
+START gemma3-1b-qat-rep02/gemma3-1b-qat-heldout-heuristic-first-4 300s
+END gemma3-1b-qat-heldout-heuristic-first-4: complete
+START gemma3-1b-qat-rep02/gemma3-1b-qat-heldout-heuristic-last-4 300s
+END gemma3-1b-qat-heldout-heuristic-last-4: cleanup_unverified
+Traceback (most recent call last):
+  File "/data/cs3406/team05/quant-frontier/scripts/run_mixed_precision_campaign.py", line 922, in <module>
+    main()
+  File "/data/cs3406/team05/quant-frontier/scripts/run_mixed_precision_campaign.py", line 918, in main
+    run_campaign(args)
+  File "/data/cs3406/team05/quant-frontier/scripts/run_mixed_precision_campaign.py", line 803, in run_campaign
+    require(cleanup_ok, "GPU cleanup unverified; raw data exported, no further jobs permitted")
+  File "/data/cs3406/team05/quant-frontier/scripts/run_mixed_precision_campaign.py", line 37, in require
+    raise ValueError(reason)
+ValueError: GPU cleanup unverified; raw data exported, no further jobs permitted

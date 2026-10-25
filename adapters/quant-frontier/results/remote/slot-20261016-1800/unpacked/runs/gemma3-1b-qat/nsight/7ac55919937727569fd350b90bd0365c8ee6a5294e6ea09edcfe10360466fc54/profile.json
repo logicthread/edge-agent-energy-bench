@@ -1,0 +1,22 @@
+{
+  "task_id": "7ac55919937727569fd350b90bd0365c8ee6a5294e6ea09edcfe10360466fc54",
+  "model": "gemma3-1b-qat",
+  "recipe": "bf16",
+  "purpose": "diagnostic_profile_only",
+  "nsys": {
+    "returncode": 0,
+    "seconds": 8.490968227386475,
+    "log": "nsys.log"
+  },
+  "nsys_stats": {
+    "returncode": 0,
+    "seconds": 0.818427324295044,
+    "log": "nsys-stats.log"
+  },
+  "ncu": {
+    "returncode": -1,
+    "seconds": 60.008939027786255,
+    "log": "ncu.log"
+  },
+  "complete": false
+}

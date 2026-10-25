@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "name": "smollm3-3b-batch16-r03",
+  "unified_protocol_id": "unified-20261025-v1",
+  "cohort": "batch16",
+  "round_index": 3,
+  "order_seed": 1518704164,
+  "source_plan_sha256": "bbe6bc71eea7543629e4789f61c6b4d5634b3d54be88ecf2671b8bdb842149d0",
+  "policy_set_sha256": "bbe96e375b63b22760e3e09273eadd8b2f985a932abdef7504d095e85a0ea199",
+  "selection_uses_heldout_test": false,
+  "heldout_quality_used_to_modify_policies": false,
+  "base_specs": {
+    "smollm3-3b": "configs/memory-budget-base-specs/smollm3-3b.json"
+  },
+  "jobs": [
+    {
+      "budget_seconds": 300,
+      "id": "smollm3-3b-heldout-uniform-bf16",
+      "max_vram_gib": 12,
+      "model": "smollm3-3b",
+      "policy_origins": [
+        "fresh-control-bf16"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 16,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "bf16",
+        "keep_modules": [],
+        "policy_id": "uniform-bf16"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 16,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "smollm3-3b-heldout-uniform-nf4",
+      "max_vram_gib": 12,
+      "model": "smollm3-3b",
+      "policy_origins": [
+        "fresh-control-nf4"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 16,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [],
+        "policy_id": "uniform-nf4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 16,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "smollm3-3b-heldout-smollm3-3b-train-prefix-8-391d939f3a",
+      "max_vram_gib": 12,
+      "model": "smollm3-3b",
+      "policy_origins": [
+        "training-ranked-8"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 16,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.1",
+          "model.layers.15",
+          "model.layers.20",
+          "model.layers.26",
+          "model.layers.28",
+          "model.layers.35",
+          "model.layers.6",
+          "model.layers.9"
+        ],
+        "policy_id": "smollm3-3b-train-prefix-8-391d939f3a"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 16,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    }
+  ]
+}

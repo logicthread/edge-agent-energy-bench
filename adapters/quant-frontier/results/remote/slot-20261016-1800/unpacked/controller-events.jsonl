@@ -1,0 +1,45 @@
+{"event": "model_start", "model": "gemma3-1b", "server_epoch": 1792155106.403497}
+{"event": "model_end", "model": "gemma3-1b", "server_epoch": 1792155158.9271905, "result": {"state": "finished", "started_epoch": 1792155106.403497, "finished_epoch": 1792155158.8953266, "job_statuses": ["complete", "complete"]}}
+{"event": "model_start", "model": "gemma3-1b-qat", "server_epoch": 1792155316.9654682}
+{"event": "model_end", "model": "gemma3-1b-qat", "server_epoch": 1792155370.3187172, "result": {"state": "finished", "started_epoch": 1792155316.9654682, "finished_epoch": 1792155370.2578957, "job_statuses": ["complete", "complete"]}}
+{"event": "profiler_integration_fix", "server_epoch": 1792155382.6364918, "note": "User-owned TMPDIR and supported NCU range options; initial Gemma attempts retained, rerun pairs under updated source digest"}
+{"event": "model_start", "model": "gemma3-1b", "server_epoch": 1792155382.7153873}
+{"event": "model_end", "model": "gemma3-1b", "server_epoch": 1792155563.3724189, "result": {"state": "finished", "started_epoch": 1792155382.7153873, "finished_epoch": 1792155563.323661, "job_statuses": ["complete", "complete"]}}
+{"event": "model_start", "model": "gemma3-1b-qat", "server_epoch": 1792155563.373366}
+{"event": "model_end", "model": "gemma3-1b-qat", "server_epoch": 1792155753.5857959, "result": {"state": "finished", "started_epoch": 1792155563.373366, "finished_epoch": 1792155753.5043867, "job_statuses": ["complete", "complete"]}}
+{"event": "diagnostic_pause", "consumer_pid": 4112388, "server_epoch": 1792155840.2153552, "watchdog_resume_seconds": 80}
+{"event": "model_start", "model": "smollm3-3b", "server_epoch": 1792155952.2337298}
+{"event": "model_end", "model": "smollm3-3b", "server_epoch": 1792156138.6947203, "result": {"state": "finished", "started_epoch": 1792155952.2337298, "finished_epoch": 1792156138.59593, "job_statuses": ["complete", "complete"]}}
+{"event": "diagnostic_pause", "server_epoch": 1792156186.2246838, "consumer_pid": 4112388, "watchdog_resume_seconds": 80, "purpose": "ncu_app_range_trace"}
+{"event": "diagnostic_resume", "server_epoch": 1792156226.3346605, "consumer_pid": 4112388, "purpose": "ncu_app_range_trace", "gpu_pids": "4117977"}
+{"event": "diagnostic_pause", "server_epoch": 1792156444.545399, "consumer_pid": 4112388, "watchdog_resume_seconds": 225, "purpose": "ncu_smol_nf4_app_range_long"}
+{"event": "diagnostic_cleanup", "server_epoch": 1792156512.798971, "consumer_pid": 4112388, "purpose": "ncu_smol_nf4_app_range_long", "gpu_pids": []}
+{"event": "diagnostic_resume", "server_epoch": 1792156512.7999737, "consumer_pid": 4112388, "purpose": "ncu_smol_nf4_app_range_long", "gpu_pids": []}
+{"event": "model_start", "model": "falcon3-3b", "server_epoch": 1792156626.8264647}
+{"event": "model_end", "model": "falcon3-3b", "server_epoch": 1792156789.9045918, "result": {"state": "finished", "started_epoch": 1792156626.8264647, "finished_epoch": 1792156789.7843978, "job_statuses": ["complete", "complete"]}}
+{"event": "diagnostic_pause", "server_epoch": 1792156886.3371148, "consumer_pid": 4112388, "watchdog_resume_seconds": 165, "purpose": "matched_smol_bf16_app_range_and_gemma_nf4_systems"}
+{"event": "diagnostic_cleanup", "server_epoch": 1792156953.0745513, "consumer_pid": 4112388, "purpose": "matched_smol_bf16_app_range_and_gemma_nf4_systems", "gpu_pids": []}
+{"event": "diagnostic_resume", "server_epoch": 1792156953.0754392, "consumer_pid": 4112388, "purpose": "matched_smol_bf16_app_range_and_gemma_nf4_systems", "gpu_pids": []}
+{"event": "model_start", "model": "granite4-micro", "server_epoch": 1792157333.1793249}
+{"event": "model_end", "model": "granite4-micro", "server_epoch": 1792157526.5377011, "result": {"state": "finished", "started_epoch": 1792157333.1793249, "finished_epoch": 1792157526.3707743, "job_statuses": ["complete", "complete"]}}
+{"event": "diagnostic_pause", "server_epoch": 1792157527.4407969, "consumer_pid": 4112388, "model": "gemma3-1b", "recipe": "bf16", "task_id": "c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d", "purpose": "missing_gemma_compute", "watchdog_resume_seconds": 225}
+{"event": "diagnostic_result", "server_epoch": 1792157558.9842741, "model": "gemma3-1b", "recipe": "bf16", "task_id": "c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d", "complete": false, "seconds": 31.487650632858276, "dram_bytes_per_token": null}
+{"event": "diagnostic_resume", "server_epoch": 1792157559.0214832, "consumer_pid": 4112388, "model": "gemma3-1b", "recipe": "bf16", "task_id": "c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d", "purpose": "missing_gemma_compute", "gpu_pids": []}
+{"event": "diagnostic_pause", "server_epoch": 1792157562.0719266, "consumer_pid": 4112388, "model": "gemma3-1b", "recipe": "nf4", "task_id": "1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970", "purpose": "missing_gemma_compute", "watchdog_resume_seconds": 225}
+{"event": "diagnostic_result", "server_epoch": 1792157653.7775083, "model": "gemma3-1b", "recipe": "nf4", "task_id": "1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970", "complete": true, "seconds": 91.67529106140137, "dram_bytes_per_token": 1035120640.0}
+{"event": "diagnostic_resume", "server_epoch": 1792157653.8130221, "consumer_pid": 4112388, "model": "gemma3-1b", "recipe": "nf4", "task_id": "1416ca6daa56dfa4e66dd425d0e9f777a1141247f595427ca1d84de1c19a1970", "purpose": "missing_gemma_compute", "gpu_pids": []}
+{"event": "diagnostic_pause", "server_epoch": 1792157656.8611724, "consumer_pid": 4112388, "model": "gemma3-1b-qat", "recipe": "bf16", "task_id": "7ac55919937727569fd350b90bd0365c8ee6a5294e6ea09edcfe10360466fc54", "purpose": "missing_gemma_compute", "watchdog_resume_seconds": 225}
+{"event": "diagnostic_result", "server_epoch": 1792157738.5571067, "model": "gemma3-1b-qat", "recipe": "bf16", "task_id": "7ac55919937727569fd350b90bd0365c8ee6a5294e6ea09edcfe10360466fc54", "complete": true, "seconds": 81.65610098838806, "dram_bytes_per_token": 2069224448.0}
+{"event": "diagnostic_resume", "server_epoch": 1792157738.5919895, "consumer_pid": 4112388, "model": "gemma3-1b-qat", "recipe": "bf16", "task_id": "7ac55919937727569fd350b90bd0365c8ee6a5294e6ea09edcfe10360466fc54", "purpose": "missing_gemma_compute", "gpu_pids": []}
+{"event": "diagnostic_pause", "server_epoch": 1792157741.6394289, "consumer_pid": 4112388, "model": "gemma3-1b-qat", "recipe": "nf4", "task_id": "9942aa63b38919851451986b50bc36010d5add679af5e39d4d262d317cce50c7", "purpose": "missing_gemma_compute", "watchdog_resume_seconds": 225}
+{"event": "diagnostic_result", "server_epoch": 1792157833.9923174, "model": "gemma3-1b-qat", "recipe": "nf4", "task_id": "9942aa63b38919851451986b50bc36010d5add679af5e39d4d262d317cce50c7", "complete": true, "seconds": 92.28971219062805, "dram_bytes_per_token": 1033118464.0}
+{"event": "diagnostic_resume", "server_epoch": 1792157834.0282803, "consumer_pid": 4112388, "model": "gemma3-1b-qat", "recipe": "nf4", "task_id": "9942aa63b38919851451986b50bc36010d5add679af5e39d4d262d317cce50c7", "purpose": "missing_gemma_compute", "gpu_pids": []}
+{"event": "diagnostic_queue_complete", "server_epoch": 1792157837.0294538, "purpose": "missing_gemma_compute"}
+{"event": "diagnostic_pause", "server_epoch": 1792158002.1657271, "consumer_pid": 4112388, "model": "gemma3-1b", "recipe": "bf16", "task_id": "c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d", "purpose": "missing_gemma_compute", "watchdog_resume_seconds": 225}
+{"event": "diagnostic_result", "server_epoch": 1792158084.844205, "model": "gemma3-1b", "recipe": "bf16", "task_id": "c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d", "complete": true, "seconds": 82.61144232749939, "dram_bytes_per_token": 2069841408.0}
+{"event": "diagnostic_resume", "server_epoch": 1792158084.8804886, "consumer_pid": 4112388, "model": "gemma3-1b", "recipe": "bf16", "task_id": "c9c8c54997766aa2cc0c1ec842e5c6bf46cadcfb6bfd16b13884e1036d352b9d", "purpose": "missing_gemma_compute", "gpu_pids": []}
+{"event": "diagnostic_queue_complete", "server_epoch": 1792158087.881667, "purpose": "missing_gemma_compute"}
+{"event": "model_start", "model": "phi4-mini", "server_epoch": 1792158140.8919683}
+{"event": "model_end", "model": "phi4-mini", "server_epoch": 1792158335.7888265, "result": {"state": "finished", "started_epoch": 1792158140.8919683, "finished_epoch": 1792158335.60248, "job_statuses": ["complete", "complete"]}}
+{"event": "model_start", "model": "qwen3-4b", "server_epoch": 1792158991.9636202}
+{"event": "model_end", "model": "qwen3-4b", "server_epoch": 1792159181.0876608, "result": {"state": "finished", "started_epoch": 1792158991.9636202, "finished_epoch": 1792159180.8646524, "job_statuses": ["complete", "complete"]}}

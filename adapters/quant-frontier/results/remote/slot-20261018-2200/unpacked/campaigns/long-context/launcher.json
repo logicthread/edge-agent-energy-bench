@@ -1,0 +1,72 @@
+{
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5",
+    "854.4673960208893",
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "/data/cs3406/team05/quant-frontier/src/quant_frontier/profiler_guard.py",
+    "--status",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/campaigns/long-context/controller-guard.json",
+    "--deadline-epoch",
+    "1792345490.0",
+    "--gpu-uuid",
+    "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+    "--",
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "/data/cs3406/team05/quant-frontier/scripts/remote_followup.py",
+    "--session",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/campaigns/long-context",
+    "--primary-session",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200",
+    "--plan",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/campaigns/long-context/plan.json",
+    "--artifacts",
+    "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+    "--manifest",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/artifact-manifest.json",
+    "--expected-source",
+    "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe",
+    "--start-epoch",
+    "1792341000.0",
+    "--stop-epoch",
+    "1792345500.0",
+    "--max-vram-gib",
+    "12.0",
+    "--device-index",
+    "0",
+    "--_bounded"
+  ],
+  "launcher_pid": 968020,
+  "stop_epoch": 1792345500.0,
+  "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe",
+  "plan": {
+    "phases": [
+      {
+        "name": "b1-c2048-remaining-four-formats",
+        "context": 2048,
+        "batch": 1,
+        "models": [
+          "qwen3-4b",
+          "phi4-mini",
+          "granite4-micro",
+          "gemma3-1b",
+          "gemma3-1b-qat"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "fp8_dynamic",
+          "int8"
+        ],
+        "budget_seconds": 1500,
+        "job_seconds": 300,
+        "execution_mode": "quiet_cached_artifacts"
+      }
+    ]
+  },
+  "plan_sha256": "ae6e8716e99b3b4687fa4f0fcf56130c084e249ba2e7f7de1c91d5ac1e730162",
+  "primary_session": "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200",
+  "python_executable": "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+  "package_root": "/data/cs3406/team05/quant-frontier/src/quant_frontier"
+}

@@ -1,0 +1,88 @@
+[
+  {
+    "group_id": "f08ea461ee2b3b8074bad8e07d991a333f06908b080441f3a6e0de1e6953b0b6",
+    "configuration_id": "ca6e23bcf761b584ae7f52d6addc79ab2e72b48f0709749c2790114e8d2fd3ca",
+    "model_id": "gemma3-1b",
+    "family": "gemma3-1b",
+    "lineage": "original",
+    "recipe": "bf16",
+    "batch_size": 1,
+    "context_length": 512,
+    "new_tokens": 64,
+    "baseline_dtype": "bf16",
+    "ppl": 32.291813888205546,
+    "delta_ppl": 0.0,
+    "delta_nll": 0.0,
+    "within_lineage_delta_ppl": 0.0,
+    "task_acc": 0.75,
+    "task_acc_norm": 0.71875,
+    "decode_j_per_token": 0.9701111111198626,
+    "decode_tok_per_j": 1.0308097583230798,
+    "decode_j_per_token_ci95": [
+      0.9647619047808269,
+      0.9748095238196944
+    ],
+    "prefill_j_per_input_token": 0.0046265234375096045,
+    "ttft_p50_s": 0.011794553138315678,
+    "request_p50_s": 0.6977967959828675,
+    "itl_p95_s": 0.011320351902395486,
+    "peak_bytes": 3350502400,
+    "sampled_process_peak_bytes": 3856662528,
+    "effective_bits_per_weight": 16.0,
+    "quality_evaluation_batch_size": 1,
+    "quality_batch_matches_workload": true,
+    "quality_paired": true,
+    "frontier_member": true,
+    "task_accuracy_delta": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 128
+    }
+  },
+  {
+    "group_id": "f08ea461ee2b3b8074bad8e07d991a333f06908b080441f3a6e0de1e6953b0b6",
+    "configuration_id": "d8cbda3b776f9eba30b83086a24fa0c864ea68648722f8b6618a2fe926e3893b",
+    "model_id": "gemma3-1b",
+    "family": "gemma3-1b",
+    "lineage": "original",
+    "recipe": "nf4",
+    "batch_size": 1,
+    "context_length": 512,
+    "new_tokens": 64,
+    "baseline_dtype": "bf16",
+    "ppl": 39.04100891533569,
+    "delta_ppl": 6.749195027130142,
+    "delta_nll": 0.18979884621556176,
+    "within_lineage_delta_ppl": 6.749195027130142,
+    "task_acc": 0.703125,
+    "task_acc_norm": 0.65625,
+    "decode_j_per_token": 1.446439153440888,
+    "decode_tok_per_j": 0.691352966781307,
+    "decode_j_per_token_ci95": [
+      1.361222222210869,
+      1.4986031746107435
+    ],
+    "prefill_j_per_input_token": 0.006870273919767099,
+    "ttft_p50_s": 0.0258083613589406,
+    "request_p50_s": 1.2042310573160648,
+    "itl_p95_s": 0.01973921386525035,
+    "peak_bytes": 2315348992,
+    "sampled_process_peak_bytes": 2854223872,
+    "effective_bits_per_weight": 7.716086724258728,
+    "quality_evaluation_batch_size": 1,
+    "quality_batch_matches_workload": true,
+    "quality_paired": true,
+    "frontier_member": false,
+    "task_accuracy_delta": {
+      "mean": -0.0625,
+      "ci95": [
+        -0.1171875,
+        -0.015625
+      ],
+      "n": 128
+    }
+  }
+]

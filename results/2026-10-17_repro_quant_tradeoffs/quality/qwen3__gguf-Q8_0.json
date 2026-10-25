@@ -1,0 +1,20 @@
+{
+ "model": "qwen3",
+ "repo": "Qwen/Qwen3-4B",
+ "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+ "format": "gguf-Q8_0",
+ "group": "llamacpp",
+ "weight_bytes": 4280404864,
+ "n_params": null,
+ "wikitext": {
+  "ppl": 14.4321,
+  "nll": 2.6694548923428254,
+  "protocol": "llama-perplexity -c 384 -b 384 --ppl-stride 256 (512 window, stride 256)",
+  "llama_tokens": 32768
+ },
+ "kl_vs_bf16": {
+  "kld": 0.00063,
+  "top1_pct": 98.964
+ },
+ "arc": null
+}

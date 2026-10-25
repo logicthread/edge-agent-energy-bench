@@ -1,0 +1,72 @@
+{
+  "purpose": "diagnostic_profile_only",
+  "energy_and_latency_excluded_from_frontier": true,
+  "selection_rule": "Predeclared Falcon uniformBF16/uniformNF4/training-ranked-eight; no TEST metric selection",
+  "source_session": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800",
+  "quiescent_sessions": [
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800"
+  ],
+  "source_digest": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+  "runtime": {
+    "python": "3.12.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "bitsandbytes": "0.48.1",
+    "accelerate": "1.10.1",
+    "nvidia-ml-py": "13.580.82",
+    "numpy": "2.2.6",
+    "huggingface-hub": "0.35.3"
+  },
+  "window": {
+    "start_epoch": 1792845000.0,
+    "gpu_stop_epoch": 1792851900.0,
+    "allocation_end_epoch": 1792852200.0,
+    "diagnostic_deadline_epoch": 1792847948.4264073
+  },
+  "collector_sha256": "d941a27ebba23b88b9e590127e24bca3b1e32a279c30c8959e92f4dc63ac5c9c",
+  "points": [
+    {
+      "case": "uniform-bf16",
+      "task_id": "f96a523e1a2532373c7506237ae6161635075a250a24c9e6b003561d3c8ae070",
+      "configuration_id": "e76a2a2772ca35fd3c85d855b24340c7c55ab30f8622096a381837a68dd2fef6",
+      "source_spec": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-bf16/spec.json",
+      "job_spec_sha256": "cc4250606322a0202927b9537a7b44a675014e8659a94e33c4f6f7cf699b8985",
+      "source_row_sha256": "599feecb2dc4c3ca6f30c4bbc6b83261c4e820ef99ac7a0da7230e80f89d5788",
+      "policy_id": "uniform-bf16",
+      "keep_modules": [],
+      "applied_policy_hash": "580e4050c6a03caf98071b3f093f641fb3c6cb6273b8c75afbc7ad9048619a57"
+    },
+    {
+      "case": "uniform-nf4",
+      "task_id": "e60ccb670202a5b5677e844337a8ad4b4c83345f7fdcd0346da910a3d057fddf",
+      "configuration_id": "3a347557313df2b6e13cf33ebdf62aec4119cc4fc6ef041202cc8b0ba2406b34",
+      "source_spec": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-uniform-nf4/spec.json",
+      "job_spec_sha256": "5335563028f92878177dac04a4cae72c8b557317d9eb9a2999352488192e0033",
+      "source_row_sha256": "0fd1189d05f67feb9f174861ac0211fe769ead88db1bdaf799ddf99efaf2f7f5",
+      "policy_id": "uniform-nf4",
+      "keep_modules": [],
+      "applied_policy_hash": "285e1eb98c5bf4a254c256b3230ee70048c5af58bc1cb4f475a0e6a6d66f94bf"
+    },
+    {
+      "case": "training-ranked-8",
+      "task_id": "86ca56f83ead342133c1cb50e9a6207a24d925b84df17b28676ed8872711fc34",
+      "configuration_id": "f97cdfcefc0ba61a568b8ace15c5df00cf69b0576ada7cbce5a94da7ba0700b7",
+      "source_spec": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-heldout/jobs/falcon3-3b-heldout-falcon3-3b-train-prefix-8-eb6d4a7218/spec.json",
+      "job_spec_sha256": "fee037650483eeb1adb27f0bd92304dec2d530635161aa5c24d2c66e3b76f9c0",
+      "source_row_sha256": "d83a35f95b10552577b7a5b0d4222f87ccd1c61b248f0145576c99fc0ffb980d",
+      "policy_id": "falcon3-3b-train-prefix-8-eb6d4a7218",
+      "keep_modules": [
+        "model.layers.12",
+        "model.layers.13",
+        "model.layers.18",
+        "model.layers.19",
+        "model.layers.2",
+        "model.layers.21",
+        "model.layers.7",
+        "model.layers.9"
+      ],
+      "applied_policy_hash": "9cac5c98e9fe504a2c8d55f7d1e1d17696ec6238f0f6f928d9416835a4c54395"
+    }
+  ]
+}

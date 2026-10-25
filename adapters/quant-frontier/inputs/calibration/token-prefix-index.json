@@ -1,0 +1,304 @@
+{
+  "purpose": "CPU token-prefix identity for train-only search; no special tokens",
+  "source_manifest_sha256": "f1d43488ee3e2316d680d89db17da6a9cd86eba6de4c52524180c010f4c76284",
+  "artifacts": {
+    "calibration-train.txt": {
+      "falcon3-3b": {
+        "tokens": 290836,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "dba678138a78464f30b22cd699e9bf25bf82aa7359c7dbac5ad775b303599b02"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "8c212d3c5dd738a8511757643ce8fa12a775481043a3c33898211daade5889f3"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "af65abf96e9d879e55161884af84feb86f3a1b1061828218b2abf78d6394687a"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "65afd999972d2a9c054562b4606cc54498683ef22dbf07a36e3dc0e3e2415e0a"
+          }
+        }
+      },
+      "gemma3-1b": {
+        "tokens": 254698,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "c44ce82d07231e622b13799e7727b765d45823303c0088d4ec8eda0d6f68ee55"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "4f1dd0a9bea773d2b39fc99d4e1a0bad3fbf690bb2a4caead17d5a93e510ca9d"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "12df1bdc3fc7f2c8de2cfc5eaf01aef83a26e7cb3cf218a3f830a1a9186ebd53"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "e6aa1593a65241ee97d2143c59ccd9bf249e4ef111daf97dcff45344b300c0b3"
+          }
+        }
+      },
+      "gemma3-1b-qat": {
+        "tokens": 254698,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "c44ce82d07231e622b13799e7727b765d45823303c0088d4ec8eda0d6f68ee55"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "4f1dd0a9bea773d2b39fc99d4e1a0bad3fbf690bb2a4caead17d5a93e510ca9d"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "12df1bdc3fc7f2c8de2cfc5eaf01aef83a26e7cb3cf218a3f830a1a9186ebd53"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "e6aa1593a65241ee97d2143c59ccd9bf249e4ef111daf97dcff45344b300c0b3"
+          }
+        }
+      },
+      "granite4-micro": {
+        "tokens": 251665,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "484737596e678f2ceeb42dddfdd55d4ce2ee8ce184a48ba0fb52abc6b81c778b"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "d22361c1e40419f3b4fb28b0c154b561a467d0171dd51a4d8245a7f403bd7a90"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "c5a07a47fa9d79fa3d03085eff7c918cbfced4d23ba8daa139ad5c6ff5e1a2b8"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "f5e3353e0134a85038dc90e6ddaa4f43e765af2d85514a72448e3804defdde2f"
+          }
+        }
+      },
+      "phi4-mini": {
+        "tokens": 249522,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "18189282fa2ca7b3715b1b8d7d095752bdd7a11974b97bbe4fa718cb1304578b"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "34b249dee4c462ab1fd4c18ac2e7cbc071e5d088332d368b3749c368f741c5e5"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "da0ef93d48dab274b35286f3c6515ac9e6d795eac0e991f38588f1f01cf72525"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "4fb8433eb68c20e2a1a84a6b156d2c97113c4f42dfd1fab551f13020b274c1ce"
+          }
+        }
+      },
+      "qwen3-4b": {
+        "tokens": 260449,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "d410ce8a71f6b417711d47317617834b6dedecb0b54c6c06c62e4c215cff48d7"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "50d967d4645e63ce6c7e0b585184e59006353f699c82075d3b22ea1e491da167"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "a7d81ee9f42a8ac0c0d4eea9f125bdc9584876a77d1a55bae12a6bd663b5395f"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "36b633ecfb8d9d87cccaa48aae6429a1a69b699f115c44e6864c61bb18c63cc9"
+          }
+        }
+      },
+      "smollm3-3b": {
+        "tokens": 251366,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "915d51523f343b488ffc8e36c8b3fc3a9ca2198a465ec107f5a0df3479901584"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "5adc37d875a0d14de7d4aef01f3cfc6a5556ff4ef2103d1a626e661b17dd020b"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "b421239fc65f718093840dd2e6508d42f82c0c812259ce31f5be416e332c5555"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "8812499e2c7549aa1de6a3febdb297ab54647c58c51348889941616d78f0f773"
+          }
+        }
+      }
+    },
+    "development-train.txt": {
+      "falcon3-3b": {
+        "tokens": 62448,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "af8178371749d898832b2878f73affb504613b948653345075fdeb237980a431"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "3a965894bd34ee5fa68f8f816c3dbf9afe1f159a0c0bce43c4fdbcebedf9c2a4"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "1adb7b01a4a16f280ad5c18d0bf33358b99394b2ca411dfe41dde65171f91128"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "cbf06e5d889dc0c5643fa5ae9f7fac4e37cd4f2402a0088198449ff7fc754966"
+          }
+        }
+      },
+      "gemma3-1b": {
+        "tokens": 53754,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "a247bc49f774ed57e78b971e09767d30bb8d0c857a2149e0496607b3950caa04"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "52994d3221c92e0abdd1613a4c3e5fd03e70e5b770cfd38aefdba28c94ee9a0f"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "ec8c9d4d0b8547789b24af2a597ed2f12f786b12a1ab952e5a33c6f5100e7414"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "27b846f22e2e35abb8dc0139dabb75cccc0bc293580de16adf9a8460bfc262b5"
+          }
+        }
+      },
+      "gemma3-1b-qat": {
+        "tokens": 53754,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "a247bc49f774ed57e78b971e09767d30bb8d0c857a2149e0496607b3950caa04"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "52994d3221c92e0abdd1613a4c3e5fd03e70e5b770cfd38aefdba28c94ee9a0f"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "ec8c9d4d0b8547789b24af2a597ed2f12f786b12a1ab952e5a33c6f5100e7414"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "27b846f22e2e35abb8dc0139dabb75cccc0bc293580de16adf9a8460bfc262b5"
+          }
+        }
+      },
+      "granite4-micro": {
+        "tokens": 53545,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "5c7e94c3d10abe741abefd812ca1d4cd9ef543ea725855ad415b157bae0a1785"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "ecad15ae1484c7207b1e33a151a1c79cf12776d68bf110769525518664d7b491"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "678e472c466997d3f92b5698061b4b838451301c68ad4013ee622b8670cf509c"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "634a3e2b09768711248022297c872e34feb1f8c8a4cba191a849dd97c44d3d0b"
+          }
+        }
+      },
+      "phi4-mini": {
+        "tokens": 52826,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "9935bd9a7c4e5d4bfa2b1ca4c3cfd1c6bcaef3cbcaa4e17f7aedef63de423880"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "885d3af3570e1f34a8a8cef039a9f21b74fb725f460487d1b8d27f54c9f2d0fa"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "2c9b410aa1892f28afebb7aa0f553d577f01315a6d2c33bf504f643e3fd4fbc8"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "72f486d53ba137d6a7067e6d0f3d3baf75e969cb61449b8fa57160dbb08a10e0"
+          }
+        }
+      },
+      "qwen3-4b": {
+        "tokens": 54723,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "8b09aa685086f5ba4967a49db4bf118e09184d12606b9342afac23a3a8e513b2"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "5cd2a9454f66b3cef75c8be1945c17d519c290bc9182be9c680f30d9799e9930"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "2ca2c0bfd0917cf6814d20e54dd3fcb66bc64c51c7601b89adb69db16282b502"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "ad263302dcce855656965dd1dad1002b6d3d6d9feedff1c0aebed9a9df243ff4"
+          }
+        }
+      },
+      "smollm3-3b": {
+        "tokens": 53521,
+        "prefixes": {
+          "2048": {
+            "token_count": 2048,
+            "canonical_json_sha256": "5c7e94c3d10abe741abefd812ca1d4cd9ef543ea725855ad415b157bae0a1785"
+          },
+          "4096": {
+            "token_count": 4096,
+            "canonical_json_sha256": "ecad15ae1484c7207b1e33a151a1c79cf12776d68bf110769525518664d7b491"
+          },
+          "8192": {
+            "token_count": 8192,
+            "canonical_json_sha256": "678e472c466997d3f92b5698061b4b838451301c68ad4013ee622b8670cf509c"
+          },
+          "16384": {
+            "token_count": 16384,
+            "canonical_json_sha256": "479442682514c2039b5967c8e0858be36eb1beaef84d8521ab5b0d30c9ba8e9e"
+          }
+        }
+      }
+    }
+  }
+}

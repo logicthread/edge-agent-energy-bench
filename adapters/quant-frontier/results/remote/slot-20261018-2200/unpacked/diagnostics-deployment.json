@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-10-18T17:25:21.112239+00:00",
+  "primary_source": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe",
+  "batch_source": "690b225115704baf78e7f360ebb84335a1157a3ec675c580290d19f06d0e0fc6",
+  "gpu_deadline_epoch": 1792347300,
+  "files": {
+    "scripts/profile_batch_followup.py": {
+      "bytes": 15975,
+      "sha256": "3fc00a79f15702eacafa420f74b8bc3e1fec18706540157aba4cfbbcb544d79d"
+    },
+    "scripts/validate_energy_windows.py": {
+      "bytes": 27157,
+      "sha256": "77f45294ecc46c1499a2aab645e1cd220d0824d04a6aaa312112c99796382194"
+    },
+    "scripts/finalize_session_export.py": {
+      "bytes": 20705,
+      "sha256": "48d12f6003211b5599ebef99d5331ebcf1d8bbc364c9e10c54bb4bbf9afde37d"
+    },
+    "dist/slot-20261018-plans/long-context-four-formats.json": {
+      "bytes": 465,
+      "sha256": "ae6e8716e99b3b4687fa4f0fcf56130c084e249ba2e7f7de1c91d5ac1e730162"
+    }
+  },
+  "checks": {
+    "batch_diagnostic_tests": 5,
+    "energy_validator_targeted_tests": 20,
+    "exporter_tests": 5
+  }
+}

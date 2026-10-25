@@ -1,0 +1,56 @@
+{
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=3",
+    "115.99999904632568",
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "/data/cs3406/team05/quant-frontier/campaign-code/mixed-precision-b1/src/quant_frontier/profiler_guard.py",
+    "--status",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/qwen3-4b-development/jobs/qwen3-4b-development-uniform-bf16/guard.json",
+    "--deadline-epoch",
+    "1792848087.7827122",
+    "--gpu-uuid",
+    "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+    "--",
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "-m",
+    "quant_frontier",
+    "_worker",
+    "--spec",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/qwen3-4b-development/jobs/qwen3-4b-development-uniform-bf16/spec.json",
+    "--output",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/qwen3-4b-development/jobs/qwen3-4b-development-uniform-bf16/result.json"
+  ],
+  "hard_end_epoch": 1792848091.782689,
+  "finished_epoch": 1792847976.2057602,
+  "returncode": 0,
+  "guard": {
+    "guardian_pid": 571812,
+    "process_group_id": 571811,
+    "command": [
+      "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+      "-m",
+      "quant_frontier",
+      "_worker",
+      "--spec",
+      "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/qwen3-4b-development/jobs/qwen3-4b-development-uniform-bf16/spec.json",
+      "--output",
+      "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1/slot-20261024-1800/campaigns/qwen3-4b-development/jobs/qwen3-4b-development-uniform-bf16/result.json"
+    ],
+    "deadline_epoch": 1792848087.7827122,
+    "cleanup_verified": true,
+    "gpu_context_check": "verified",
+    "owned_processes": {
+      "571814": 424213000
+    },
+    "linux_child_subreaper": true,
+    "target_pid": 571814,
+    "unrelated_gpu_pids_not_signaled": [],
+    "returncode": 0,
+    "surviving_processes": [],
+    "surviving_gpu_pids": [],
+    "finished_epoch": 1792847976.1831415,
+    "timed_out": false
+  }
+}

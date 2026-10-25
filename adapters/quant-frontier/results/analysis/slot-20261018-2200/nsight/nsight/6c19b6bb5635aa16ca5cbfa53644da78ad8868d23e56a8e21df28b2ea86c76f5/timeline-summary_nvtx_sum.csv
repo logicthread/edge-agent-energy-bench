@@ -1,0 +1,5 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Style,Range
+96.6,2844613490,1,2844613490.0,2844613490.0,2844613490,2844613490,0.0,PushPop,:decode
+2.4,71345058,1,71345058.0,71345058.0,71345058,71345058,0.0,PushPop,:prefill
+0.6,17398295,2419,7192.4,6876.0,6343,339233,6810.0,PushPop,CCCL:cub::DeviceSelect::Flagged
+0.3,10059086,2419,4158.4,3830.0,3455,14528,1157.0,PushPop,CCCL:cub::DeviceReduce::Sum

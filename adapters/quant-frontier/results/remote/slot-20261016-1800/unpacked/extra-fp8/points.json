@@ -1,0 +1,131 @@
+[
+  {
+    "group_id": "bb3a2f58ae0c3a6c29d9815666fa491b1a9bbee91cc592941168f1e1e1cfa01d",
+    "configuration_id": "fd4623939d61ee3b72f9781b26cce7b52785c36a5535f064db688f5a5b231db8",
+    "model_id": "smollm3-3b",
+    "family": "smollm3-3b",
+    "lineage": "original",
+    "recipe": "bf16",
+    "batch_size": 1,
+    "context_length": 512,
+    "new_tokens": 64,
+    "baseline_dtype": "bf16",
+    "ppl": 9.782654867121945,
+    "delta_ppl": 0.0,
+    "delta_nll": 0.0,
+    "within_lineage_delta_ppl": 0.0,
+    "task_acc": 0.7890625,
+    "task_acc_norm": 0.796875,
+    "decode_j_per_token": 1.869216931215118,
+    "decode_tok_per_j": 0.5349833843790042,
+    "decode_j_per_token_ci95": [
+      1.8261746031838277,
+      1.894746031730421
+    ],
+    "prefill_j_per_input_token": 0.013317467730975413,
+    "ttft_p50_s": 0.02123888721689582,
+    "request_p50_s": 0.5263707600533962,
+    "itl_p95_s": 0.00799118634313345,
+    "peak_bytes": 6816202240,
+    "sampled_process_peak_bytes": 7379877888,
+    "effective_bits_per_weight": 16.0,
+    "quality_evaluation_batch_size": 1,
+    "quality_batch_matches_workload": true,
+    "quality_paired": true,
+    "frontier_member": true,
+    "task_accuracy_delta": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 128
+    }
+  },
+  {
+    "group_id": "bb3a2f58ae0c3a6c29d9815666fa491b1a9bbee91cc592941168f1e1e1cfa01d",
+    "configuration_id": "abc6d9cf23ad1db4b0cacfc836b77217ae8a780806b994f173dd1c0dca8087a1",
+    "model_id": "smollm3-3b",
+    "family": "smollm3-3b",
+    "lineage": "original",
+    "recipe": "nf4",
+    "batch_size": 1,
+    "context_length": 512,
+    "new_tokens": 64,
+    "baseline_dtype": "bf16",
+    "ppl": 10.425392792689534,
+    "delta_ppl": 0.6427379255675891,
+    "delta_nll": 0.06363353891652368,
+    "within_lineage_delta_ppl": 0.6427379255675891,
+    "task_acc": 0.71875,
+    "task_acc_norm": 0.71875,
+    "decode_j_per_token": 1.5544021164101582,
+    "decode_tok_per_j": 0.6433341729548515,
+    "decode_j_per_token_ci95": [
+      1.5534285714347211,
+      1.5553968254003734
+    ],
+    "prefill_j_per_input_token": 0.01557749155403439,
+    "ttft_p50_s": 0.026599790900945663,
+    "request_p50_s": 0.8936335518956184,
+    "itl_p95_s": 0.013870782963931561,
+    "peak_bytes": 3075098624,
+    "sampled_process_peak_bytes": 3657433088,
+    "effective_bits_per_weight": 5.142416307750915,
+    "quality_evaluation_batch_size": 1,
+    "quality_batch_matches_workload": true,
+    "quality_paired": true,
+    "frontier_member": true,
+    "task_accuracy_delta": {
+      "mean": -0.078125,
+      "ci95": [
+        -0.1484375,
+        -0.015625
+      ],
+      "n": 128
+    }
+  },
+  {
+    "group_id": "bb3a2f58ae0c3a6c29d9815666fa491b1a9bbee91cc592941168f1e1e1cfa01d",
+    "configuration_id": "826cb51b8aa69bd30352e1d1c1e47ee56e484c1349f262815b0d52dc3c73aacf",
+    "model_id": "smollm3-3b",
+    "family": "smollm3-3b",
+    "lineage": "original",
+    "recipe": "fp8_dynamic",
+    "batch_size": 1,
+    "context_length": 512,
+    "new_tokens": 64,
+    "baseline_dtype": "bf16",
+    "ppl": 9.81094776555103,
+    "delta_ppl": 0.028292898429084445,
+    "delta_nll": 0.0028879750828885165,
+    "within_lineage_delta_ppl": 0.028292898429084445,
+    "task_acc": 0.796875,
+    "task_acc_norm": 0.8125,
+    "decode_j_per_token": 2.0906825396848263,
+    "decode_tok_per_j": 0.47831269502578405,
+    "decode_j_per_token_ci95": [
+      2.001095238097367,
+      2.244333333321034
+    ],
+    "prefill_j_per_input_token": 0.02495484834552746,
+    "ttft_p50_s": 0.0602835132740438,
+    "request_p50_s": 1.4162850198335946,
+    "itl_p95_s": 0.021680898126214744,
+    "peak_bytes": 4004326912,
+    "sampled_process_peak_bytes": 4668260352,
+    "effective_bits_per_weight": 8.684624775143472,
+    "quality_evaluation_batch_size": 1,
+    "quality_batch_matches_workload": true,
+    "quality_paired": true,
+    "frontier_member": false,
+    "task_accuracy_delta": {
+      "mean": 0.015625,
+      "ci95": [
+        0.0,
+        0.0390625
+      ],
+      "n": 128
+    }
+  }
+]

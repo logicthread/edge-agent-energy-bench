@@ -1,0 +1,332 @@
+{
+  "actual_admission_cap_GiB": 12,
+  "base_plan_provenance": {
+    "path": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/plans/gemma3-1b-calibration.json",
+    "sha256": "c83a4172443d48d01fc17017200d2966bef0f8a116f9a3ed02eddf9a42baa2b9"
+  },
+  "base_specs": {
+    "gemma3-1b": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/gemma3-1b.json"
+  },
+  "builder_source_sha256": "a495b35df485c6aeac6baf2246617ee1a0eb44360be5f10d2dee6e4ac3777ab0",
+  "decoder_inventory": {
+    "all_blocks_screened": true,
+    "blocks": 26,
+    "canonical_prefix": "model.layers",
+    "single_block_probes_observed": 26
+  },
+  "deduplicated_policies": [],
+  "development_evidence_attached": true,
+  "heldout_execution_requires_development_receipt": true,
+  "heldout_quality_used_to_modify_policies": false,
+  "heldout_requires_isolated_gpu": true,
+  "jobs": [
+    {
+      "budget_seconds": 300,
+      "id": "gemma3-1b-heldout-uniform-bf16",
+      "max_vram_gib": 12,
+      "model": "gemma3-1b",
+      "policy_origins": [
+        "fresh-control-bf16"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "bf16",
+        "keep_modules": [],
+        "policy_id": "uniform-bf16"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "gemma3-1b-heldout-uniform-nf4",
+      "max_vram_gib": 12,
+      "model": "gemma3-1b",
+      "policy_origins": [
+        "fresh-control-nf4"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [],
+        "policy_id": "uniform-nf4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "gemma3-1b-heldout-gemma3-1b-train-prefix-4-aa3f915e5f",
+      "max_vram_gib": 12,
+      "model": "gemma3-1b",
+      "policy_origins": [
+        "training-ranked-4"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.0",
+          "model.layers.10",
+          "model.layers.16",
+          "model.layers.6"
+        ],
+        "policy_id": "gemma3-1b-train-prefix-4-aa3f915e5f"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "gemma3-1b-heldout-gemma3-1b-train-prefix-8-6ddb171b9f",
+      "max_vram_gib": 12,
+      "model": "gemma3-1b",
+      "policy_origins": [
+        "training-ranked-8"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.0",
+          "model.layers.1",
+          "model.layers.10",
+          "model.layers.16",
+          "model.layers.17",
+          "model.layers.3",
+          "model.layers.6",
+          "model.layers.8"
+        ],
+        "policy_id": "gemma3-1b-train-prefix-8-6ddb171b9f"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "gemma3-1b-heldout-gemma3-1b-train-prefix-12-933a9bdbbc",
+      "max_vram_gib": 12,
+      "model": "gemma3-1b",
+      "policy_origins": [
+        "training-ranked-12"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.0",
+          "model.layers.1",
+          "model.layers.10",
+          "model.layers.16",
+          "model.layers.17",
+          "model.layers.2",
+          "model.layers.23",
+          "model.layers.25",
+          "model.layers.3",
+          "model.layers.5",
+          "model.layers.6",
+          "model.layers.8"
+        ],
+        "policy_id": "gemma3-1b-train-prefix-12-933a9bdbbc"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "gemma3-1b-heldout-gemma3-1b-train-prefix-16-3a5d85387e",
+      "max_vram_gib": 12,
+      "model": "gemma3-1b",
+      "policy_origins": [
+        "training-ranked-16"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.0",
+          "model.layers.1",
+          "model.layers.10",
+          "model.layers.14",
+          "model.layers.16",
+          "model.layers.17",
+          "model.layers.2",
+          "model.layers.20",
+          "model.layers.22",
+          "model.layers.23",
+          "model.layers.24",
+          "model.layers.25",
+          "model.layers.3",
+          "model.layers.5",
+          "model.layers.6",
+          "model.layers.8"
+        ],
+        "policy_id": "gemma3-1b-train-prefix-16-3a5d85387e"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "gemma3-1b-heldout-heuristic-first-4",
+      "max_vram_gib": 12,
+      "model": "gemma3-1b",
+      "policy_origins": [
+        "predeclared-first-4-heuristic"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.0",
+          "model.layers.1",
+          "model.layers.2",
+          "model.layers.3"
+        ],
+        "policy_id": "heuristic-first-4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "gemma3-1b-heldout-heuristic-last-4",
+      "max_vram_gib": 12,
+      "model": "gemma3-1b",
+      "policy_origins": [
+        "predeclared-last-4-heuristic"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.22",
+          "model.layers.23",
+          "model.layers.24",
+          "model.layers.25"
+        ],
+        "policy_id": "heuristic-last-4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    }
+  ],
+  "memory_scope_note": "Serving-phase posthoc coverage is separate from loading, evaluator and full-worker peaks; no lower-cap admission is asserted",
+  "name": "gemma3-1b-heldout-frozen-followup",
+  "plan_role": "heldout",
+  "portable_orchestrator_source_sha256": "faa05fe0f4276a86cec6271f9898ad7395e2e39701abb9197ef9ece535b68cf6",
+  "prepared_utc": "2026-10-24T12:56:17.833443+00:00",
+  "requested_deployment_budget_grid_GiB": [
+    5,
+    6,
+    8,
+    10,
+    12
+  ],
+  "requires_fresh_controls_within_this_plan": true,
+  "schema_version": 1,
+  "selection_evidence": [
+    {
+      "bytes": 13040,
+      "path": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/analysis/gemma3-1b/candidate-policies.json",
+      "role": "training-candidate-proposal",
+      "sha256": "b881b4e37145924cf3cd7a99e3b6c2514257f60658ef62db625bf7416d51727c"
+    },
+    {
+      "bytes": 500084,
+      "path": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800/campaigns/gemma3-1b-development/results.jsonl",
+      "role": "external-selection-or-development-evidence",
+      "sha256": "52c208843e5c8b809cca8f2f667046953fe94af8d53d14b91bd49b8352bcde0b"
+    }
+  ],
+  "selection_uses_heldout_test": false,
+  "shared_train_calibration_requires_explicit_runtime_gate": true
+}

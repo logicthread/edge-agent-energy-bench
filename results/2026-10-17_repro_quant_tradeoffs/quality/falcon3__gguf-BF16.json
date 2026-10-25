@@ -1,0 +1,17 @@
+{
+ "model": "falcon3",
+ "repo": "tiiuae/Falcon3-3B-Instruct",
+ "revision": "411bb94318f94f7a5735b77109f456b1e74b42a1",
+ "format": "gguf-BF16",
+ "group": "llamacpp",
+ "weight_bytes": 6460329632,
+ "n_params": null,
+ "wikitext": {
+  "ppl": 11.5044,
+  "nll": 2.4427295708888144,
+  "protocol": "llama-perplexity -c 384 -b 384 --ppl-stride 256 (512 window, stride 256)",
+  "llama_tokens": 30692
+ },
+ "kl_vs_bf16": {},
+ "arc": null
+}

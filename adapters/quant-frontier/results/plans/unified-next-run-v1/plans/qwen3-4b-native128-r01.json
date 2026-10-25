@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "name": "qwen3-4b-native128-r01",
+  "unified_protocol_id": "unified-20261025-v1",
+  "cohort": "native128",
+  "round_index": 1,
+  "order_seed": 2192834391,
+  "source_plan_sha256": "34d327853203813c99a386b2466437b36e5c30122b6de4c1233be82796d8ca41",
+  "policy_set_sha256": "ea87215491e57d2dbb657112d184fbe381a9296fb393e024c6d51047215e008f",
+  "selection_uses_heldout_test": false,
+  "heldout_quality_used_to_modify_policies": false,
+  "base_specs": {
+    "qwen3-4b": "configs/memory-budget-base-specs/qwen3-4b.json"
+  },
+  "jobs": [
+    {
+      "budget_seconds": 300,
+      "id": "qwen3-4b-heldout-uniform-bf16",
+      "max_vram_gib": 12,
+      "model": "qwen3-4b",
+      "policy_origins": [
+        "fresh-control-bf16"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "bf16",
+        "keep_modules": [],
+        "policy_id": "uniform-bf16"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "qwen3-4b-heldout-uniform-nf4",
+      "max_vram_gib": 12,
+      "model": "qwen3-4b",
+      "policy_origins": [
+        "fresh-control-nf4"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [],
+        "policy_id": "uniform-nf4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "qwen3-4b-heldout-qwen3-4b-train-prefix-8-2f41d2e768",
+      "max_vram_gib": 12,
+      "model": "qwen3-4b",
+      "policy_origins": [
+        "training-ranked-8"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.1",
+          "model.layers.10",
+          "model.layers.20",
+          "model.layers.22",
+          "model.layers.30",
+          "model.layers.31",
+          "model.layers.33",
+          "model.layers.34"
+        ],
+        "policy_id": "qwen3-4b-train-prefix-8-2f41d2e768"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    }
+  ]
+}

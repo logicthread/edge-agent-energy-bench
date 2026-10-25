@@ -1,0 +1,48 @@
+{
+  "max_delta_ppl": 0.5,
+  "by_group": {
+    "1d9e50b54b1da11258e96458e0e9105d407898f65a58cf65a2931359b142661e": {
+      "group_id": "1d9e50b54b1da11258e96458e0e9105d407898f65a58cf65a2931359b142661e",
+      "configuration_id": "622a07a08bbf21b64702046fb7b668f90dda0c83b4c2587aee5ee5a204ceb81d",
+      "model_id": "gemma3-1b",
+      "family": "gemma3-1b",
+      "lineage": "original",
+      "recipe": "bf16",
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64,
+      "baseline_dtype": "bf16",
+      "ppl": 32.291813888205546,
+      "delta_ppl": 0.0,
+      "delta_nll": 0.0,
+      "within_lineage_delta_ppl": 0.0,
+      "task_acc": 0.75,
+      "task_acc_norm": 0.71875,
+      "decode_j_per_token": 1.1718306878394393,
+      "decode_tok_per_j": 0.8533656016841035,
+      "decode_j_per_token_ci95": [
+        1.1212857142977772,
+        1.2714761904780827
+      ],
+      "prefill_j_per_input_token": 0.0050765820312517465,
+      "ttft_p50_s": 0.013793301302939653,
+      "request_p50_s": 0.775812154635787,
+      "itl_p95_s": 0.013007088378071786,
+      "peak_bytes": 3350502400,
+      "sampled_process_peak_bytes": 3856662528,
+      "effective_bits_per_weight": 16.0,
+      "quality_evaluation_batch_size": 1,
+      "quality_batch_matches_workload": true,
+      "quality_paired": true,
+      "frontier_member": true,
+      "task_accuracy_delta": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 128
+      }
+    }
+  }
+}

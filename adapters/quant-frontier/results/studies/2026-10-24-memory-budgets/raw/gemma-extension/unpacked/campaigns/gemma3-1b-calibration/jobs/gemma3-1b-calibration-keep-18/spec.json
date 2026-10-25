@@ -1,0 +1,225 @@
+{
+  "task_id": "7cd4b2982da320c16b4f17565fba567476e38dcda5958f53ebbebd0a8c467160",
+  "config": {
+    "schema_version": 1,
+    "name": "quiet-b1-c512-r10",
+    "backend": "hf",
+    "baseline_policy": "native_bf16_required",
+    "workloads": [
+      {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    ],
+    "repeats": 0,
+    "warmup_requests": 0,
+    "idle_seconds": 1.0,
+    "energy_prefill_min_seconds": 2.0,
+    "energy_prefill_max_requests": 100,
+    "quality": {
+      "max_tokens": 2048,
+      "stride": 256,
+      "arc_limit": 0,
+      "arc_primary": "acc_norm",
+      "batch_size": 1
+    },
+    "pairs": [
+      {
+        "models": [
+          "qwen3-4b"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "int8",
+          "fp8_dynamic"
+        ]
+      },
+      {
+        "models": [
+          "phi4-mini"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "int8",
+          "fp8_dynamic"
+        ]
+      },
+      {
+        "models": [
+          "granite4-micro"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "int8",
+          "fp8_dynamic"
+        ]
+      },
+      {
+        "models": [
+          "gemma3-1b"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "int8",
+          "fp8_dynamic"
+        ]
+      },
+      {
+        "models": [
+          "gemma3-1b-qat"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "int8",
+          "fp8_dynamic"
+        ]
+      }
+    ],
+    "exploratory_performance_only": false,
+    "quality_warning": null
+  },
+  "artifact": {
+    "ready": true,
+    "spec": {
+      "id": "gemma3-1b",
+      "repo": "google/gemma-3-1b-it",
+      "family": "gemma3-1b",
+      "lineage": "original",
+      "group": "qat",
+      "gated": true
+    },
+    "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+    "model_path": "models/gemma3-1b",
+    "tokenizer_path": "models/gemma3-1b",
+    "tokenizer_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+    "tokenizer_files": [
+      {
+        "path": "models/gemma3-1b/added_tokens.json",
+        "bytes": 35,
+        "sha256": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946"
+      },
+      {
+        "path": "models/gemma3-1b/special_tokens_map.json",
+        "bytes": 662,
+        "sha256": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397"
+      },
+      {
+        "path": "models/gemma3-1b/tokenizer.json",
+        "bytes": 33384568,
+        "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+      },
+      {
+        "path": "models/gemma3-1b/tokenizer.model",
+        "bytes": 4689074,
+        "sha256": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c"
+      },
+      {
+        "path": "models/gemma3-1b/tokenizer_config.json",
+        "bytes": 1156999,
+        "sha256": "bfe25c2735e395407beb78456ea9a6984a1f00d8c16fa04a8b75f2a614cf53e1"
+      }
+    ],
+    "weight_bytes": 1999811208,
+    "weights_sha256": "aaa9123ddac77f256c7f5a0c605fa117843f4d38b0c52a89074ea54478989ddc",
+    "tokenizer_sha256": "63b055803831c7d12fd343328b54e5334f891378db47b0788bcacfee599dcc82",
+    "files": [
+      {
+        "path": "models/gemma3-1b/added_tokens.json",
+        "bytes": 35,
+        "sha256": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946"
+      },
+      {
+        "path": "models/gemma3-1b/config.json",
+        "bytes": 899,
+        "sha256": "19cb5d28c97778271ba2b3c3df47bf76bdd6706724777a2318b3522230afe91e"
+      },
+      {
+        "path": "models/gemma3-1b/generation_config.json",
+        "bytes": 215,
+        "sha256": "fd9324becc53c4be610db39e13a613006f09fd6ef71a95fb6320dc33157490a3"
+      },
+      {
+        "path": "models/gemma3-1b/model.safetensors",
+        "bytes": 1999811208,
+        "sha256": "3d4ef8d71c14db7e448a09ebe891cfb6bf32c57a9b44499ae0d1c098e48516b6"
+      },
+      {
+        "path": "models/gemma3-1b/special_tokens_map.json",
+        "bytes": 662,
+        "sha256": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397"
+      },
+      {
+        "path": "models/gemma3-1b/tokenizer.json",
+        "bytes": 33384568,
+        "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+      },
+      {
+        "path": "models/gemma3-1b/tokenizer.model",
+        "bytes": 4689074,
+        "sha256": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c"
+      },
+      {
+        "path": "models/gemma3-1b/tokenizer_config.json",
+        "bytes": 1156999,
+        "sha256": "bfe25c2735e395407beb78456ea9a6984a1f00d8c16fa04a8b75f2a614cf53e1"
+      }
+    ]
+  },
+  "data": {
+    "ready": true,
+    "datasets": {
+      "wikitext": {
+        "repo": "Salesforce/wikitext",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3"
+      },
+      "arc": {
+        "repo": "allenai/ai2_arc",
+        "revision": "210d026faf9955653af8916fad021475a3f00453"
+      }
+    },
+    "files": [
+      {
+        "path": "data/arc-easy-test.json",
+        "bytes": 812266,
+        "sha256": "f1ee3f3845cb197b05692638c9f2d5aa559aa7bffb8a145f19bedcdbd8b4d44e"
+      },
+      {
+        "path": "data/wikitext2-test.txt",
+        "bytes": 1296370,
+        "sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83"
+      }
+    ],
+    "sha256": "6041446a11b52537916f2c2a5d380b80021e8e0005e9e539c331ca4ba2cd3b9d",
+    "arc_order": "sha256(seed=0,id)",
+    "wikitext_join": "two_newlines_without_stripping"
+  },
+  "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+  "recipe": {
+    "id": "nf4",
+    "keep_modules": [
+      "model.layers.18"
+    ],
+    "policy_id": "keep-block-18"
+  },
+  "workload": {
+    "batch_size": 1,
+    "context_length": 512,
+    "new_tokens": 64
+  },
+  "max_vram_gib": 12,
+  "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+  "device_index": 0,
+  "budget_seconds": 80,
+  "source_digest": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+  "execution_mode": "mixed_precision_calibration_explicit_slot",
+  "evaluation_stage": "calibration",
+  "corpus_path": "/data/cs3406/team05/quant-frontier/artifacts/mixed-precision-calibration/calibration-train.txt",
+  "corpus_sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+  "corpus_split": "train"
+}

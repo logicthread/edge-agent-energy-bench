@@ -1,0 +1,177 @@
+{
+  "max_delta_ppl": 0.5,
+  "by_group": {
+    "b955e38d33180fd22bd673d625b28b48e43ecf4178ada02ed563c969790dec93": {
+      "group_id": "b955e38d33180fd22bd673d625b28b48e43ecf4178ada02ed563c969790dec93",
+      "configuration_id": "248d09c0dd7dcf0091b0979ff8bb4b2dd43fe8c92eb9c8bc563e50269a90233b",
+      "model_id": "qwen3-4b",
+      "family": "qwen3-4b",
+      "lineage": "original",
+      "recipe": "fp8_dynamic",
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64,
+      "baseline_dtype": "bf16",
+      "ppl": 14.689701029151966,
+      "delta_ppl": 0.18295890266095682,
+      "delta_nll": 0.012533122380594008,
+      "within_lineage_delta_ppl": 0.18295890266095682,
+      "task_acc": 0.8125,
+      "task_acc_norm": 0.8203125,
+      "decode_j_per_token": 2.9835428571358085,
+      "decode_tok_per_j": 0.3351719911139459,
+      "decode_j_per_token_ci95": [
+        2.9423753968156166,
+        3.0368111904664707
+      ],
+      "prefill_j_per_input_token": 0.03346770833328871,
+      "ttft_p50_s": 0.06891973782330751,
+      "request_p50_s": 1.6722906059585512,
+      "itl_p95_s": 0.025898293172940613,
+      "peak_bytes": 5197864448,
+      "sampled_process_peak_bytes": 5920260096,
+      "effective_bits_per_weight": 8.774839261273286,
+      "quality_evaluation_batch_size": 1,
+      "quality_batch_matches_workload": true,
+      "quality_paired": true,
+      "frontier_member": true,
+      "task_accuracy_delta": {
+        "mean": 0.0078125,
+        "ci95": [
+          -0.0234375,
+          0.046875
+        ],
+        "n": 128
+      }
+    },
+    "ae2472c01744e3a896a5b3a75cd337b75a7c044c2c65954db5a70a05912dcc1f": {
+      "group_id": "ae2472c01744e3a896a5b3a75cd337b75a7c044c2c65954db5a70a05912dcc1f",
+      "configuration_id": "729d00cc49b3a77b8956020f90ea628b459fe62d84c2cfb7e5a89041e25a2940",
+      "model_id": "phi4-mini",
+      "family": "phi4-mini",
+      "lineage": "original",
+      "recipe": "fp8_dynamic",
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64,
+      "baseline_dtype": "bf16",
+      "ppl": 10.411907573035153,
+      "delta_ppl": 0.07084172249293097,
+      "delta_nll": 0.006827166036308618,
+      "within_lineage_delta_ppl": 0.07084172249293097,
+      "task_acc": 0.84375,
+      "task_acc_norm": 0.8515625,
+      "decode_j_per_token": 2.2994000000080894,
+      "decode_tok_per_j": 0.4348960598401678,
+      "decode_j_per_token_ci95": [
+        2.207700396831783,
+        2.3774064285896483
+      ],
+      "prefill_j_per_input_token": 0.027146008003023227,
+      "ttft_p50_s": 0.04997762991115451,
+      "request_p50_s": 1.1446402561850846,
+      "itl_p95_s": 0.017571047693490983,
+      "peak_bytes": 5482507776,
+      "sampled_process_peak_bytes": 6184501248,
+      "effective_bits_per_weight": 9.28297396102362,
+      "quality_evaluation_batch_size": 1,
+      "quality_batch_matches_workload": true,
+      "quality_paired": true,
+      "frontier_member": true,
+      "task_accuracy_delta": {
+        "mean": -0.0078125,
+        "ci95": [
+          -0.0234375,
+          0.0
+        ],
+        "n": 128
+      }
+    },
+    "fcd7f15313282989b759586f80e2f5e65106846a247e5d76d6f08ba16a0c03c7": {
+      "group_id": "fcd7f15313282989b759586f80e2f5e65106846a247e5d76d6f08ba16a0c03c7",
+      "configuration_id": "644e5fa0b5f0a37b24289e79cb562a9080d87c7ba09a336ed4ad13953c55623f",
+      "model_id": "granite4-micro",
+      "family": "granite4-micro",
+      "lineage": "original",
+      "recipe": "bf16",
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64,
+      "baseline_dtype": "bf16",
+      "ppl": 11.969952735787468,
+      "delta_ppl": 0.0,
+      "delta_nll": 0.0,
+      "within_lineage_delta_ppl": 0.0,
+      "task_acc": 0.8359375,
+      "task_acc_norm": 0.796875,
+      "decode_j_per_token": 2.3653809523830813,
+      "decode_tok_per_j": 0.4227648823300606,
+      "decode_j_per_token_ci95": [
+        2.2379048015842478,
+        2.49252543650878
+      ],
+      "prefill_j_per_input_token": 0.015490594161172723,
+      "ttft_p50_s": 0.024659983115270734,
+      "request_p50_s": 0.5704495585523546,
+      "itl_p95_s": 0.00863645130302757,
+      "peak_bytes": 7328000512,
+      "sampled_process_peak_bytes": 7954497536,
+      "effective_bits_per_weight": 16.0,
+      "quality_evaluation_batch_size": 1,
+      "quality_batch_matches_workload": true,
+      "quality_paired": true,
+      "frontier_member": true,
+      "task_accuracy_delta": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 128
+      }
+    },
+    "c949779f36a87e472b70f3dde92b47a068a9550795529ac110e867a4c5b9c492": {
+      "group_id": "c949779f36a87e472b70f3dde92b47a068a9550795529ac110e867a4c5b9c492",
+      "configuration_id": "4959d5062866d3484a168085116f29eaaf8fc109ca87e135ae949882ada1d298",
+      "model_id": "gemma3-1b",
+      "family": "gemma3-1b",
+      "lineage": "original",
+      "recipe": "bf16",
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64,
+      "baseline_dtype": "bf16",
+      "ppl": 32.291813888205546,
+      "delta_ppl": 0.0,
+      "delta_nll": 0.0,
+      "within_lineage_delta_ppl": 0.0,
+      "task_acc": 0.75,
+      "task_acc_norm": 0.71875,
+      "decode_j_per_token": 1.3296682539617732,
+      "decode_tok_per_j": 0.752067289732217,
+      "decode_j_per_token_ci95": [
+        1.269835476180509,
+        1.389780634903748
+      ],
+      "prefill_j_per_input_token": 0.005267656249998254,
+      "ttft_p50_s": 0.011245767120271921,
+      "request_p50_s": 0.6750893290154636,
+      "itl_p95_s": 0.010653856419958174,
+      "peak_bytes": 3350502400,
+      "sampled_process_peak_bytes": 3856662528,
+      "effective_bits_per_weight": 16.0,
+      "quality_evaluation_batch_size": 1,
+      "quality_batch_matches_workload": true,
+      "quality_paired": true,
+      "frontier_member": true,
+      "task_accuracy_delta": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 128
+      }
+    }
+  }
+}

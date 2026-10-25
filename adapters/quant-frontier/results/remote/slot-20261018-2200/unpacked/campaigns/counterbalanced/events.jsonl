@@ -1,0 +1,8 @@
+{"event": "phase_start", "phase": {"name": "round-1-b1-c512", "context": 512, "batch": 1, "models": ["smollm3-3b", "falcon3-3b"], "recipes": ["nf4", "bf16"], "budget_seconds": 600, "job_seconds": 180, "execution_mode": "quiet_cached_counterbalanced_round_1"}, "epoch": 1792344072.687454}
+{"event": "phase_end", "phase": "round-1-b1-c512", "epoch": 1792344181.100202}
+{"event": "phase_start", "phase": {"name": "round-1-b1-c2048", "context": 2048, "batch": 1, "models": ["smollm3-3b", "falcon3-3b"], "recipes": ["nf4", "bf16"], "budget_seconds": 600, "job_seconds": 180, "execution_mode": "quiet_cached_counterbalanced_round_1"}, "epoch": 1792344181.1105976}
+{"event": "phase_end", "phase": "round-1-b1-c2048", "epoch": 1792344326.8165135}
+{"event": "phase_start", "phase": {"name": "round-2-b1-c512", "context": 512, "batch": 1, "models": ["smollm3-3b", "falcon3-3b"], "recipes": ["bf16", "nf4"], "budget_seconds": 600, "job_seconds": 180, "execution_mode": "quiet_cached_counterbalanced_round_2"}, "epoch": 1792344326.8283944}
+{"event": "phase_end", "phase": "round-2-b1-c512", "epoch": 1792344435.6450438}
+{"event": "phase_start", "phase": {"name": "round-2-b1-c2048", "context": 2048, "batch": 1, "models": ["smollm3-3b", "falcon3-3b"], "recipes": ["bf16", "nf4"], "budget_seconds": 600, "job_seconds": 180, "execution_mode": "quiet_cached_counterbalanced_round_2"}, "epoch": 1792344435.6552527}
+{"event": "phase_end", "phase": "round-2-b1-c2048", "epoch": 1792344581.671029}

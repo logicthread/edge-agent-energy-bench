@@ -1,0 +1,42 @@
+{
+  "base_spec_path": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/smollm3-3b.json",
+  "base_spec_sha256": "6651f82a843ce53cc96964357f09cbb8fb3f1f3e8174c67aec61d3a48219153f",
+  "runtime": {
+    "python": "3.12.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "bitsandbytes": "0.48.1",
+    "accelerate": "1.10.1",
+    "nvidia-ml-py": "13.580.82",
+    "numpy": "2.2.6",
+    "huggingface-hub": "0.35.3"
+  },
+  "source_digest": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+  "corpus_sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+  "corpus_split": "train",
+  "job": {
+    "model": "smollm3-3b",
+    "stage": "calibration",
+    "workload": {
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64
+    },
+    "quality": {
+      "max_tokens": 2048,
+      "stride": 256,
+      "arc_limit": 0,
+      "batch_size": 1
+    },
+    "max_vram_gib": 12,
+    "budget_seconds": 90,
+    "id": "smollm3-3b-calibration-keep-35",
+    "recipe": {
+      "id": "nf4",
+      "keep_modules": [
+        "model.layers.35"
+      ],
+      "policy_id": "keep-block-35"
+    }
+  }
+}

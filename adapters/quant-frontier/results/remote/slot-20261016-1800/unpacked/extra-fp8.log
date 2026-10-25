@@ -1,0 +1,7 @@
+START smollm3-3b/auto16 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (268s remaining)
+END smollm3-3b/auto16: complete 
+START smollm3-3b/nf4 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (250s remaining)
+END smollm3-3b/nf4: complete 
+START smollm3-3b/fp8_dynamic {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (220s remaining)
+END smollm3-3b/fp8_dynamic: complete 
+Wrote separate Nsight diagnostics to results/slot-20261016-1800/extra-fp8/nsight

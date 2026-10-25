@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "name": "gemma3-1b-qat-gemma128-r01",
+  "unified_protocol_id": "unified-20261025-v1",
+  "cohort": "gemma128",
+  "round_index": 1,
+  "order_seed": 1582270816,
+  "source_plan_sha256": "85fed88df087192ffbb5d486228160d6041f8572357a0610b5698b3a0abb0879",
+  "policy_set_sha256": "beeec41037a99f46e3077bfa56c4b5dc47ac488e119df35fbf2e4b8e96f9a900",
+  "selection_uses_heldout_test": false,
+  "heldout_quality_used_to_modify_policies": false,
+  "base_specs": {
+    "gemma3-1b-qat": "configs/memory-budget-base-specs/gemma3-1b-qat.json"
+  },
+  "jobs": [
+    {
+      "budget_seconds": 300,
+      "id": "gemma3-1b-qat-heldout-uniform-bf16",
+      "max_vram_gib": 12,
+      "model": "gemma3-1b-qat",
+      "policy_origins": [
+        "fresh-control-bf16"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "bf16",
+        "keep_modules": [],
+        "policy_id": "uniform-bf16"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "gemma3-1b-qat-heldout-uniform-nf4",
+      "max_vram_gib": 12,
+      "model": "gemma3-1b-qat",
+      "policy_origins": [
+        "fresh-control-nf4"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [],
+        "policy_id": "uniform-nf4"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    },
+    {
+      "budget_seconds": 300,
+      "id": "gemma3-1b-qat-heldout-gemma3-1b-qat-train-prefix-8-a3613d1828",
+      "max_vram_gib": 12,
+      "model": "gemma3-1b-qat",
+      "policy_origins": [
+        "training-ranked-8"
+      ],
+      "quality": {
+        "arc_limit": 128,
+        "batch_size": 1,
+        "max_tokens": 32768,
+        "stride": 256
+      },
+      "recipe": {
+        "id": "nf4",
+        "keep_modules": [
+          "model.layers.0",
+          "model.layers.1",
+          "model.layers.10",
+          "model.layers.16",
+          "model.layers.2",
+          "model.layers.25",
+          "model.layers.5",
+          "model.layers.8"
+        ],
+        "policy_id": "gemma3-1b-qat-train-prefix-8-a3613d1828"
+      },
+      "repeats": 10,
+      "stage": "heldout",
+      "warmup_requests": 2,
+      "workload": {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    }
+  ]
+}

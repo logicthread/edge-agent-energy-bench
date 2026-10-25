@@ -1,0 +1,11 @@
+{
+  "slot_date": "2026-10-16",
+  "timezone": "Asia/Kolkata",
+  "start": "18:00",
+  "end": "20:00",
+  "export_reserve_seconds": 600,
+  "model_budget_seconds": 900,
+  "max_job_seconds": 420,
+  "model_order": ["gemma3-1b", "gemma3-1b-qat", "smollm3-3b", "falcon3-3b", "granite4-micro", "phi4-mini", "qwen3-4b"],
+  "note": "Runtime/code/data first; installation overlaps the first model transfer. One GPU consumer starts each fully uploaded model while later uploads continue. No new model is admitted without its full bounded budget."
+}

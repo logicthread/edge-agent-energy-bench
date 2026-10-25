@@ -1,0 +1,74 @@
+{
+  "description": "Fresh native unpadded B1 quality evaluator for Qwen/Phi/Granite; new isolated source and fresh controls. Prior blocked attempts retained as unsupported.",
+  "slot_start": "2026-10-24T18:00:00+05:30",
+  "allocation_end": "2026-10-24T20:00:00+05:30",
+  "gpu_stop": "2026-10-24T19:55:00+05:30",
+  "max_vram_gib": 12,
+  "device_index": 0,
+  "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+  "library_root": "/data/cs3406/team05/quant-frontier/campaign-code/mixed-precision-b1/src",
+  "python_executable": "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+  "output_root": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-native-b1",
+  "models": [
+    {
+      "id": "qwen3-4b",
+      "num_blocks": 36,
+      "block_prefix": "model.layers",
+      "inventory_verified": true
+    },
+    {
+      "id": "phi4-mini",
+      "num_blocks": 32,
+      "block_prefix": "model.layers",
+      "inventory_verified": true
+    },
+    {
+      "id": "granite4-micro",
+      "num_blocks": 40,
+      "block_prefix": "model.layers",
+      "inventory_verified": true
+    }
+  ],
+  "base_specs": {
+    "granite4-micro": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/granite4-micro.json",
+    "phi4-mini": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/phi4-mini.json",
+    "qwen3-4b": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/qwen3-4b.json"
+  },
+  "calibration": {
+    "path": "/data/cs3406/team05/quant-frontier/artifacts/mixed-precision-calibration/calibration-train.txt",
+    "sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+    "split": "train"
+  },
+  "development": {
+    "path": "/data/cs3406/team05/quant-frontier/artifacts/mixed-precision-calibration/development-train.txt",
+    "sha256": "9b8a5ef4a032075e76fa2b7ff12c4960a2a2dd29137066864daf3f8978d25c18",
+    "split": "train"
+  },
+  "budgets_gib": [
+    5,
+    6,
+    8,
+    10,
+    12
+  ],
+  "keep_counts": [
+    4,
+    8,
+    12,
+    16
+  ],
+  "expected_source": "44f4dc0a02f8ff79a557c5eb12017e1d3115e16668e36a3e9d83903150d812e9",
+  "project_root": "/data/cs3406/team05/quant-frontier",
+  "source_digest": "44f4dc0a02f8ff79a557c5eb12017e1d3115e16668e36a3e9d83903150d812e9",
+  "estimated_job_seconds": {
+    "calibration": 12,
+    "development": 20,
+    "heldout": 60
+  },
+  "job_timeout_seconds": {
+    "calibration": 90,
+    "development": 120,
+    "heldout": 300
+  },
+  "stage_cleanup_reserve_seconds": 30
+}

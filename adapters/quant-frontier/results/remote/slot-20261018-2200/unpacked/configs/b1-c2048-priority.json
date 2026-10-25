@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": "quiet-b1-c2048-r10",
+  "backend": "hf",
+  "baseline_policy": "native_bf16_required",
+  "workloads": [
+    {
+      "batch_size": 1,
+      "context_length": 2048,
+      "new_tokens": 64
+    }
+  ],
+  "repeats": 10,
+  "warmup_requests": 2,
+  "idle_seconds": 1.0,
+  "energy_prefill_min_seconds": 2.0,
+  "energy_prefill_max_requests": 100,
+  "quality": {
+    "max_tokens": 32768,
+    "stride": 256,
+    "arc_limit": 128,
+    "arc_primary": "acc_norm",
+    "batch_size": 1
+  },
+  "pairs": [
+    {
+      "models": [
+        "smollm3-3b"
+      ],
+      "recipes": [
+        "bf16",
+        "nf4",
+        "fp8_dynamic"
+      ]
+    },
+    {
+      "models": [
+        "falcon3-3b"
+      ],
+      "recipes": [
+        "bf16",
+        "nf4",
+        "fp8_dynamic"
+      ]
+    }
+  ],
+  "exploratory_performance_only": false,
+  "quality_warning": null
+}

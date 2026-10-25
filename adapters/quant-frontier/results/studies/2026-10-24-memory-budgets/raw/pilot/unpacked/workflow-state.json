@@ -1,0 +1,130 @@
+{
+  "mode": "execute",
+  "config": {
+    "description": "Fresh October24 allocation; idle isolated GPU. Previous October23 measurements discarded.",
+    "slot_start": "2026-10-24T18:00:00+05:30",
+    "allocation_end": "2026-10-24T20:00:00+05:30",
+    "gpu_stop": "2026-10-24T19:55:00+05:30",
+    "max_vram_gib": 12,
+    "device_index": 0,
+    "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+    "library_root": "/data/cs3406/team05/quant-frontier/campaign-code/mixed-precision/src",
+    "python_executable": "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "output_root": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies",
+    "models": [
+      {
+        "id": "falcon3-3b",
+        "num_blocks": 22,
+        "block_prefix": "model.layers",
+        "inventory_verified": true
+      },
+      {
+        "id": "smollm3-3b",
+        "num_blocks": 36,
+        "block_prefix": "model.layers",
+        "inventory_verified": true
+      }
+    ],
+    "base_specs": {
+      "falcon3-3b": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/falcon3-3b.json",
+      "smollm3-3b": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/smollm3-3b.json"
+    },
+    "calibration": {
+      "path": "/data/cs3406/team05/quant-frontier/artifacts/mixed-precision-calibration/calibration-train.txt",
+      "sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+      "split": "train"
+    },
+    "development": {
+      "path": "/data/cs3406/team05/quant-frontier/artifacts/mixed-precision-calibration/development-train.txt",
+      "sha256": "9b8a5ef4a032075e76fa2b7ff12c4960a2a2dd29137066864daf3f8978d25c18",
+      "split": "train"
+    },
+    "budgets_gib": [
+      5,
+      6,
+      8,
+      10,
+      12
+    ],
+    "keep_counts": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "expected_source": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+    "project_root": "/data/cs3406/team05/quant-frontier",
+    "source_digest": "61b9e6c9d66886c8a9a28e80413fe9062d5839dc209855a5837a23e7d60fa540",
+    "estimated_job_seconds": {
+      "calibration": 12,
+      "development": 20,
+      "heldout": 60
+    },
+    "job_timeout_seconds": {
+      "calibration": 90,
+      "development": 120,
+      "heldout": 300
+    },
+    "stage_cleanup_reserve_seconds": 30
+  },
+  "started_utc": "2026-10-24T12:36:32.459176+00:00",
+  "models": [
+    {
+      "model": "falcon3-3b",
+      "status": "complete",
+      "stages": [
+        {
+          "stage": "calibration",
+          "campaign": "falcon3-3b-calibration",
+          "complete_jobs": 24,
+          "results": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-calibration/results.jsonl",
+          "results_sha256": "20be4aea6d99b1e2f8861ce3422252512a6c986b60ec12555efac9a319a17adc"
+        },
+        {
+          "stage": "development",
+          "campaign": "falcon3-3b-development",
+          "complete_jobs": 6,
+          "results": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-development/results.jsonl",
+          "results_sha256": "d7cb96e80e33a8a2bc86ced0fb56ae9ad1f30d79ad59f7de60fe071dbb95dda8"
+        },
+        {
+          "stage": "heldout",
+          "campaign": "falcon3-3b-heldout",
+          "complete_jobs": 8,
+          "results": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/falcon3-3b-heldout/results.jsonl",
+          "results_sha256": "75c9dfe29ce114cecff85fc5016fc98c71f19fded3daa3f6137aa007aecfa773"
+        }
+      ]
+    },
+    {
+      "model": "smollm3-3b",
+      "status": "complete",
+      "stages": [
+        {
+          "stage": "calibration",
+          "campaign": "smollm3-3b-calibration",
+          "complete_jobs": 38,
+          "results": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/smollm3-3b-calibration/results.jsonl",
+          "results_sha256": "1de6a16d1c0aed55534e64f01fba083414206c0600b1896c918272f31633f6b7"
+        },
+        {
+          "stage": "development",
+          "campaign": "smollm3-3b-development",
+          "complete_jobs": 6,
+          "results": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/smollm3-3b-development/results.jsonl",
+          "results_sha256": "85b4070f62c32323acfc2c5f78d823d82c99f8a638fd704b1f89d5860ad0da71"
+        },
+        {
+          "stage": "heldout",
+          "campaign": "smollm3-3b-heldout",
+          "complete_jobs": 8,
+          "results": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies/slot-20261024-1800/campaigns/smollm3-3b-heldout/results.jsonl",
+          "results_sha256": "dc85be10442bdf072e53181d09337182ad450ba6ef1ba2350165b0e41b7a99bc"
+        }
+      ]
+    }
+  ],
+  "failure": null,
+  "unstarted_models": [],
+  "finished_utc": "2026-10-24T12:52:21.938918+00:00"
+}

@@ -1,0 +1,67 @@
+{
+  "returncode": 0,
+  "wrapper_returncode": 0,
+  "timed_out": false,
+  "started_epoch": 1792346963.1358695,
+  "finished_epoch": 1792346963.7517972,
+  "seconds": 0.6159279346466064,
+  "log": "nsys-stats.log",
+  "command": [
+    "/usr/local/bin/nsys",
+    "stats",
+    "--report=cuda_gpu_kern_sum,cuda_gpu_mem_time_sum,nvtx_sum",
+    "--format=csv",
+    "--output",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/batch-followup/nsight/ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625/timeline-summary",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/batch-followup/nsight/ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625/timeline.nsys-rep"
+  ],
+  "independent_deadline_command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=3",
+    "8.0",
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "/data/cs3406/team05/quant-frontier/campaign-code/batch-quality/src/quant_frontier/profiler_guard.py",
+    "--status",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/batch-followup/nsight/ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625/nsys-stats-guard.json",
+    "--deadline-epoch",
+    "1792346971.1358695",
+    "--",
+    "/usr/local/bin/nsys",
+    "stats",
+    "--report=cuda_gpu_kern_sum,cuda_gpu_mem_time_sum,nvtx_sum",
+    "--format=csv",
+    "--output",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/batch-followup/nsight/ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625/timeline-summary",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/batch-followup/nsight/ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625/timeline.nsys-rep"
+  ],
+  "hard_end_epoch": 1792346975.1358695,
+  "cleanup_verified": true,
+  "guard": {
+    "guardian_pid": 982587,
+    "process_group_id": 982586,
+    "command": [
+      "/usr/local/bin/nsys",
+      "stats",
+      "--report=cuda_gpu_kern_sum,cuda_gpu_mem_time_sum,nvtx_sum",
+      "--format=csv",
+      "--output",
+      "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/batch-followup/nsight/ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625/timeline-summary",
+      "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/diagnostics/batch-followup/nsight/ad3dece41c1d88f0ede64a923383116fb597e5254af134d0254224fa20bb2625/timeline.nsys-rep"
+    ],
+    "deadline_epoch": 1792346971.1358695,
+    "cleanup_verified": true,
+    "gpu_context_check": "not_requested",
+    "owned_processes": {
+      "982588": 374112134
+    },
+    "linux_child_subreaper": true,
+    "target_pid": 982588,
+    "unrelated_gpu_pids_not_signaled": [],
+    "returncode": 0,
+    "surviving_processes": [],
+    "surviving_gpu_pids": [],
+    "finished_epoch": 1792346963.7073047,
+    "timed_out": false
+  }
+}

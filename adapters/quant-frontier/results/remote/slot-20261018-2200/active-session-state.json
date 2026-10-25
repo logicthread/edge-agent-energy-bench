@@ -1,0 +1,57 @@
+{
+  "updated_epoch": 1792347421.5133517,
+  "host": "team05@10.4.25.63",
+  "ssh_socket": "/home/doink/pai/.cache/ssh-slot-20261018-2200-reconnect.sock",
+  "remote_root": "/data/cs3406/team05/quant-frontier",
+  "session": "slot-20261018-2200",
+  "absolute_gpu_stop_epoch": 1792347300,
+  "allocation_end_epoch": 1792348200,
+  "primary_source": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe",
+  "batch_source": "690b225115704baf78e7f360ebb84335a1157a3ec675c580290d19f06d0e0fc6",
+  "complete_and_local": {
+    "primary": 42,
+    "batch-quality": 24,
+    "counterbalanced": 16,
+    "long-context": 14
+  },
+  "current_campaign": null,
+  "current_parent_pid": null,
+  "next_sequence": [],
+  "critical_finding": "~100ms NVML cadence aliases prefill/decode allocation. Identical Falcon NF4 outputs: decodeenergy changes -15.84% but whole-request +1.02%. Preserve split estimates as exploratory; add request energy primary comparisons, amplified whole windows validate conditional consistency, not external calibration.",
+  "do_not_modify": [
+    "AGENTS.md",
+    "src/quant_frontier",
+    "scripts/remote_next_session.py",
+    "campaign-code/batch-quality/src"
+  ],
+  "notes": [
+    "All producer parents and owned guards stopped; final exporter held producer locks and verified no live session writers.",
+    "Final archive includes all96 production acquisitions and diagnostic raw evidence; transport SHA, CRC, member SHA, duplicate/path checks passed locally.",
+    "Primary-only archive and previous extraction remain preserved.",
+    "Never resume GPU work outside a new confirmed allocation."
+  ],
+  "state": "complete_all_results_analysis_and_report_verified",
+  "gpu_work_finished_epoch": 1792346978.4928527,
+  "final_archive_sha256": "f4e032381897e489187b385575c2d6d0e2eade940ef825368f041f262b7f38b9",
+  "final_archive_bytes": 48844127,
+  "verified_payload_files": 919,
+  "energy_validation": {
+    "configurations": 8,
+    "eligible_blocks": 24,
+    "requests": 270
+  },
+  "nsight": {
+    "systems_success": 10,
+    "compute_success": 7,
+    "compute_timeout_cleaned": 1,
+    "systems_only_by_design": 2
+  },
+  "remote_gpu_empty": true,
+  "report": "/home/doink/pai/reports/quantization-energy-study/session-20261018/report.pdf",
+  "report_sha256": "0fe880326f9cc7110a586e53ff40842b63a10b99eaf7f72ebef333274fe6136c",
+  "report_source_zip": "/home/doink/pai/reports/quantization-energy-study/session-20261018/session-supplement-source.zip",
+  "report_source_zip_sha256": "60869035a3ed82c33957117535c682b4d34b3c31ba8f77dce34987674e3d547a",
+  "figure_pairs": 94,
+  "final_production_audit": "passed",
+  "final_nsight_audit": "passed"
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "models": {
+    "gemma3-1b": {
+      "ready": true,
+      "spec": {
+        "id": "gemma3-1b",
+        "repo": "google/gemma-3-1b-it",
+        "family": "gemma3-1b",
+        "lineage": "original",
+        "group": "qat",
+        "gated": true
+      },
+      "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+      "model_path": "models/gemma3-1b",
+      "tokenizer_path": "models/gemma3-1b",
+      "tokenizer_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+      "tokenizer_files": [
+        {
+          "path": "models/gemma3-1b/added_tokens.json",
+          "bytes": 35,
+          "sha256": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946"
+        },
+        {
+          "path": "models/gemma3-1b/special_tokens_map.json",
+          "bytes": 662,
+          "sha256": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397"
+        },
+        {
+          "path": "models/gemma3-1b/tokenizer.json",
+          "bytes": 33384568,
+          "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+        },
+        {
+          "path": "models/gemma3-1b/tokenizer.model",
+          "bytes": 4689074,
+          "sha256": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c"
+        },
+        {
+          "path": "models/gemma3-1b/tokenizer_config.json",
+          "bytes": 1156999,
+          "sha256": "bfe25c2735e395407beb78456ea9a6984a1f00d8c16fa04a8b75f2a614cf53e1"
+        }
+      ],
+      "weight_bytes": 1999811208,
+      "weights_sha256": "aaa9123ddac77f256c7f5a0c605fa117843f4d38b0c52a89074ea54478989ddc",
+      "tokenizer_sha256": "63b055803831c7d12fd343328b54e5334f891378db47b0788bcacfee599dcc82",
+      "files": [
+        {
+          "path": "models/gemma3-1b/added_tokens.json",
+          "bytes": 35,
+          "sha256": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946"
+        },
+        {
+          "path": "models/gemma3-1b/config.json",
+          "bytes": 899,
+          "sha256": "19cb5d28c97778271ba2b3c3df47bf76bdd6706724777a2318b3522230afe91e"
+        },
+        {
+          "path": "models/gemma3-1b/generation_config.json",
+          "bytes": 215,
+          "sha256": "fd9324becc53c4be610db39e13a613006f09fd6ef71a95fb6320dc33157490a3"
+        },
+        {
+          "path": "models/gemma3-1b/model.safetensors",
+          "bytes": 1999811208,
+          "sha256": "3d4ef8d71c14db7e448a09ebe891cfb6bf32c57a9b44499ae0d1c098e48516b6"
+        },
+        {
+          "path": "models/gemma3-1b/special_tokens_map.json",
+          "bytes": 662,
+          "sha256": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397"
+        },
+        {
+          "path": "models/gemma3-1b/tokenizer.json",
+          "bytes": 33384568,
+          "sha256": "4667f2089529e8e7657cfb6d1c19910ae71ff5f28aa7ab2ff2763330affad795"
+        },
+        {
+          "path": "models/gemma3-1b/tokenizer.model",
+          "bytes": 4689074,
+          "sha256": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c"
+        },
+        {
+          "path": "models/gemma3-1b/tokenizer_config.json",
+          "bytes": 1156999,
+          "sha256": "bfe25c2735e395407beb78456ea9a6984a1f00d8c16fa04a8b75f2a614cf53e1"
+        }
+      ]
+    }
+  },
+  "data": {
+    "ready": true,
+    "datasets": {
+      "wikitext": {
+        "repo": "Salesforce/wikitext",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3"
+      },
+      "arc": {
+        "repo": "allenai/ai2_arc",
+        "revision": "210d026faf9955653af8916fad021475a3f00453"
+      }
+    },
+    "files": [
+      {
+        "path": "data/arc-easy-test.json",
+        "bytes": 812266,
+        "sha256": "f1ee3f3845cb197b05692638c9f2d5aa559aa7bffb8a145f19bedcdbd8b4d44e"
+      },
+      {
+        "path": "data/wikitext2-test.txt",
+        "bytes": 1296370,
+        "sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83"
+      }
+    ],
+    "sha256": "6041446a11b52537916f2c2a5d380b80021e8e0005e9e539c331ca4ba2cd3b9d",
+    "arc_order": "sha256(seed=0,id)",
+    "wikitext_join": "two_newlines_without_stripping"
+  }
+}

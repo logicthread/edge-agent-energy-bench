@@ -1,0 +1,85 @@
+START smollm3-3b/bf16 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1800s remaining)
+END smollm3-3b/bf16: complete 
+START smollm3-3b/nf4 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1776s remaining)
+END smollm3-3b/nf4: complete 
+START smollm3-3b/int8 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1741s remaining)
+END smollm3-3b/int8: complete 
+START smollm3-3b/fp8_dynamic {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1669s remaining)
+END smollm3-3b/fp8_dynamic: complete 
+START falcon3-3b/bf16 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1621s remaining)
+END falcon3-3b/bf16: complete 
+START falcon3-3b/nf4 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1601s remaining)
+END falcon3-3b/nf4: complete 
+START falcon3-3b/int8 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1573s remaining)
+END falcon3-3b/int8: complete 
+START falcon3-3b/fp8_dynamic {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1516s remaining)
+END falcon3-3b/fp8_dynamic: complete 
+START smollm3-3b/bf16 {'batch_size': 1, 'context_length': 2048, 'new_tokens': 64} (1800s remaining)
+END smollm3-3b/bf16: complete 
+START smollm3-3b/nf4 {'batch_size': 1, 'context_length': 2048, 'new_tokens': 64} (1768s remaining)
+END smollm3-3b/nf4: complete 
+START smollm3-3b/fp8_dynamic {'batch_size': 1, 'context_length': 2048, 'new_tokens': 64} (1722s remaining)
+END smollm3-3b/fp8_dynamic: complete 
+START falcon3-3b/bf16 {'batch_size': 1, 'context_length': 2048, 'new_tokens': 64} (1661s remaining)
+END falcon3-3b/bf16: complete 
+START falcon3-3b/nf4 {'batch_size': 1, 'context_length': 2048, 'new_tokens': 64} (1632s remaining)
+END falcon3-3b/nf4: complete 
+START falcon3-3b/fp8_dynamic {'batch_size': 1, 'context_length': 2048, 'new_tokens': 64} (1595s remaining)
+END falcon3-3b/fp8_dynamic: complete 
+START qwen3-4b/bf16 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (2400s remaining)
+END qwen3-4b/bf16: complete 
+START qwen3-4b/nf4 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (2372s remaining)
+END qwen3-4b/nf4: complete 
+START qwen3-4b/int8 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (2330s remaining)
+END qwen3-4b/int8: complete 
+START qwen3-4b/fp8_dynamic {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (2239s remaining)
+END qwen3-4b/fp8_dynamic: complete 
+START phi4-mini/bf16 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (2185s remaining)
+END phi4-mini/bf16: complete 
+START phi4-mini/nf4 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (2161s remaining)
+END phi4-mini/nf4: complete 
+START phi4-mini/int8 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (2127s remaining)
+END phi4-mini/int8: complete 
+START phi4-mini/fp8_dynamic {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (2074s remaining)
+END phi4-mini/fp8_dynamic: complete 
+START granite4-micro/bf16 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (2034s remaining)
+END granite4-micro/bf16: complete 
+START granite4-micro/nf4 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (2011s remaining)
+END granite4-micro/nf4: complete 
+START granite4-micro/int8 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1976s remaining)
+END granite4-micro/int8: complete 
+START granite4-micro/fp8_dynamic {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1889s remaining)
+END granite4-micro/fp8_dynamic: complete 
+START gemma3-1b/bf16 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1843s remaining)
+END gemma3-1b/bf16: complete 
+START gemma3-1b/nf4 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1820s remaining)
+END gemma3-1b/nf4: complete 
+START gemma3-1b/int8 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1785s remaining)
+END gemma3-1b/int8: complete 
+START gemma3-1b/fp8_dynamic {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1712s remaining)
+END gemma3-1b/fp8_dynamic: complete 
+START gemma3-1b-qat/bf16 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1671s remaining)
+END gemma3-1b-qat/bf16: complete 
+START gemma3-1b-qat/nf4 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1648s remaining)
+END gemma3-1b-qat/nf4: complete 
+START gemma3-1b-qat/int8 {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1613s remaining)
+END gemma3-1b-qat/int8: complete 
+START gemma3-1b-qat/fp8_dynamic {'batch_size': 1, 'context_length': 512, 'new_tokens': 64} (1539s remaining)
+END gemma3-1b-qat/fp8_dynamic: complete 
+START smollm3-3b/bf16 {'batch_size': 4, 'context_length': 512, 'new_tokens': 64} (600s remaining)
+END smollm3-3b/bf16: complete 
+START smollm3-3b/nf4 {'batch_size': 4, 'context_length': 512, 'new_tokens': 64} (576s remaining)
+END smollm3-3b/nf4: complete 
+START falcon3-3b/bf16 {'batch_size': 4, 'context_length': 512, 'new_tokens': 64} (535s remaining)
+END falcon3-3b/bf16: complete 
+START falcon3-3b/nf4 {'batch_size': 4, 'context_length': 512, 'new_tokens': 64} (514s remaining)
+END falcon3-3b/nf4: complete 
+START smollm3-3b/bf16 {'batch_size': 16, 'context_length': 512, 'new_tokens': 64} (600s remaining)
+END smollm3-3b/bf16: complete 
+START smollm3-3b/nf4 {'batch_size': 16, 'context_length': 512, 'new_tokens': 64} (572s remaining)
+END smollm3-3b/nf4: complete 
+START falcon3-3b/bf16 {'batch_size': 16, 'context_length': 512, 'new_tokens': 64} (528s remaining)
+END falcon3-3b/bf16: complete 
+START falcon3-3b/nf4 {'batch_size': 16, 'context_length': 512, 'new_tokens': 64} (503s remaining)
+END falcon3-3b/nf4: complete 
+SESSION EXIT 0; verified-format metrics archive at results/slot-20261018-2200/metrics.zip

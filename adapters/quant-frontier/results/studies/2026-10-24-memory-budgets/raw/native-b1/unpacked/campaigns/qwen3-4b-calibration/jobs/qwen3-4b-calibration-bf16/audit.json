@@ -1,0 +1,40 @@
+{
+  "base_spec_path": "/data/cs3406/team05/quant-frontier/configs/memory-budget-base-specs/qwen3-4b.json",
+  "base_spec_sha256": "b6c0ca2a6d156badf5be47960c0ec8e87789430c3ac16dbef38d303492a6c70e",
+  "runtime": {
+    "python": "3.12.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "bitsandbytes": "0.48.1",
+    "accelerate": "1.10.1",
+    "nvidia-ml-py": "13.580.82",
+    "numpy": "2.2.6",
+    "huggingface-hub": "0.35.3"
+  },
+  "source_digest": "44f4dc0a02f8ff79a557c5eb12017e1d3115e16668e36a3e9d83903150d812e9",
+  "corpus_sha256": "2648564bfd9565242b7f40e9b554b49a70d296dda1a3334a90b47c3a822b5b0b",
+  "corpus_split": "train",
+  "job": {
+    "model": "qwen3-4b",
+    "stage": "calibration",
+    "workload": {
+      "batch_size": 1,
+      "context_length": 512,
+      "new_tokens": 64
+    },
+    "quality": {
+      "max_tokens": 2048,
+      "stride": 256,
+      "arc_limit": 0,
+      "batch_size": 1
+    },
+    "max_vram_gib": 12,
+    "budget_seconds": 90,
+    "id": "qwen3-4b-calibration-bf16",
+    "recipe": {
+      "id": "bf16",
+      "keep_modules": [],
+      "policy_id": "uniform-bf16"
+    }
+  }
+}

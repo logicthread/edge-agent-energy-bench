@@ -1,0 +1,176 @@
+{
+  "status": "final",
+  "built_utc": "2026-10-18T18:15:56.489824+00:00",
+  "analysis": "/home/doink/pai/results/analysis/slot-20261018-2200",
+  "configuration_acquisitions": 96,
+  "preferred_energy_metric": "request_gpu_j_per_output_token",
+  "raw_inputs_verified": 198,
+  "builder_sha256": "3d36d2e8f34f556a6e80e68e3c664d5536739f5d6bd4721fdea892dbea84f841",
+  "analysis_manifest_sha256": "5078202e178835fa499680bbc293f04b3a85a4fd8bca6a8ca04a601edc08181e",
+  "supplemental_input_sha256": {
+    "/home/doink/pai/results/analysis/slot-20261018-2200/INSIGHTS.md": "4378460a084b5b7e15e29085a2c559dca2f083cf38bcafee0bed957643f92043",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/final-nsight-audit/README.md": "b9c12597d03c427787010dd819d439b98b6631675f3e0a3076bf8b6437c5e7ce",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/final-nsight-audit/audit.json": "7c67363dce703e7619ce4185120fb3f2b1b2ae223d5207ae0e9df349148240c0",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/final-nsight-audit/kernels.csv": "041084adf7690d6ae6c386c6de4436d51e3135d929509353d42ed1430de77e60",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/final-nsight-audit/phases.csv": "d2b01d57aa9a7421653170b0681779504b2cc32fbda17df264d48422a9783bf9",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/final-nsight-audit/profiles.csv": "e9a00ee2e5881cf800fdb15c3d2a10f3c6fcfe345f209562246ddb8c8d70dd15",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/final-data-audit/final-data-audit.json": "229fb0a44c681220d9c0ac9ecd691b416ec752f8ad13e3b58786debebe576cae",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/final-data-audit/final-data-audit.md": "a3fd4b424ab18ddee2c1da53bf97a4e2f1fed4dbed98b6bc6f02028cda9fb144",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/nsight/nsight-kernels.csv": "3c1a368a3978f4622224777e5675e4f8a1f04c3515ab8518f5003dff415c63a7",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/nsight/nsight-phases.csv": "d73da7ee528563e23225b9e2fd3a807dd73b46e025d879ad5120e3c198f81372",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/nsight/nsight-summary.csv": "5c7d43fd4a22e3492faaefc0c5baa946d3ce923f9a6e5ec8e64df63dadf2e45f",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/nsight/nsight-transfers.csv": "4a6dc73e159107656ff97dc7d9a51fc6ecb1535aa27608c2acc60d9e836e4a6b",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/nsight/staging-manifest.json": "da60b9c5c0092a5c8039a1fcd281de6791e356a5cd834f4cb8ddc53289ce9a85",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/cross-protocol-performance-audit/README.md": "662ffb2e523a825602a7a868cb72c6a9d76d726a00a4d6c637aa97cf8be02a1a",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/cross-protocol-performance-audit/audit.json": "643b5ed87d455c712d862288744500437d1cf0159c5866881342e2ba642fc839",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/cross-protocol-performance-audit/configuration-comparisons.csv": "f232cd9ecfce93e49f4ca04bd97c918d43eae4300244f57c56ee48e265528164",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/cross-protocol-performance-audit/repeat-comparisons.csv": "aa9bbcdc696d4858ae2efffe1b3326a06549e57b4b9d43f8cba52925ec3eeea5",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/cross-protocol-performance-audit/within-cohort-nf4-bf16.csv": "95ccb21b2883b3ac8d7ad9abae2644793c759b243cddcf7d32ee85dc2d5b3d84",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/energy-window-audit/whole-request-audit.csv": "9648609f8f1f47dfb4c73de1f8e4336ac2869e07c1733eb522729102acfe6355",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/energy-window-audit/whole-request-audit.json": "dbaafabbdc4ecf2c0282e214d041ad36e6f7f61232a231cdbcb90c507a21f873",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/energy-window-audit/whole-request-audit.md": "13e5a7fa65a8fc811a42bf721826c32d01ba74bff854ebcde4ce2e2fac032101",
+    "/home/doink/pai/results/analysis/slot-20261018-2200/energy-window-audit/independent-verification.json": "249f207b5001b85bd79b27a52b1883205c283c3afa9eba423a4cd18d5fbd8a1d"
+  },
+  "reproduction_sources": [
+    {
+      "path": "scripts/analyze_next_session.py",
+      "source": "/home/doink/pai/scripts/analyze_next_session.py",
+      "bytes": 91562,
+      "sha256": "eb8688796c65ab39f51e83e34c2f8e9449dacab9758873cdde3cc1bcc9f47bf2"
+    },
+    {
+      "path": "scripts/build_session_supplement.py",
+      "source": "/home/doink/pai/scripts/build_session_supplement.py",
+      "bytes": 66918,
+      "sha256": "3d36d2e8f34f556a6e80e68e3c664d5536739f5d6bd4721fdea892dbea84f841"
+    },
+    {
+      "path": "scripts/analyze_energy_windows.py",
+      "source": "/home/doink/pai/scripts/analyze_energy_windows.py",
+      "bytes": 19656,
+      "sha256": "ae09f30f0b589670fc47dcbe7a3524ab5f574fbcaefbb625440402cb6b01c53a"
+    },
+    {
+      "path": "scripts/report_nsight.py",
+      "source": "/home/doink/pai/scripts/report_nsight.py",
+      "bytes": 31112,
+      "sha256": "52542546d44071532bf25dcf1fd3d29d3bfce9153cb6529330df4073394c3fb0"
+    },
+    {
+      "path": "scripts/remote_next_session.py",
+      "source": "/home/doink/pai/scripts/remote_next_session.py",
+      "bytes": 13116,
+      "sha256": "5d02f87acb57f7016d64e5d6f7e8da4c2d2836f6493430f6c8ec20d56e10024d"
+    },
+    {
+      "path": "scripts/remote_followup.py",
+      "source": "/home/doink/pai/scripts/remote_followup.py",
+      "bytes": 13805,
+      "sha256": "44f526732b85afe007990e02b3499dd88502c82d2e14bb0f13d31ae2dff7635b"
+    },
+    {
+      "path": "scripts/profile_precision_followup.py",
+      "source": "/home/doink/pai/scripts/profile_precision_followup.py",
+      "bytes": 12851,
+      "sha256": "edfa23014ed2a2c0e72b4cfe081a80befb9c25ba45d91721e369e41eb6f8201d"
+    },
+    {
+      "path": "scripts/profile_batch_followup.py",
+      "source": "/home/doink/pai/scripts/profile_batch_followup.py",
+      "bytes": 23907,
+      "sha256": "0d41e1a657ce74c46fd61b100617fc2bba57f4c8c83e0dbdb565b238329ce376"
+    },
+    {
+      "path": "scripts/validate_energy_windows.py",
+      "source": "/home/doink/pai/scripts/validate_energy_windows.py",
+      "bytes": 27157,
+      "sha256": "77f45294ecc46c1499a2aab645e1cd220d0824d04a6aaa312112c99796382194"
+    },
+    {
+      "path": "scripts/finalize_session_export.py",
+      "source": "/home/doink/pai/scripts/finalize_session_export.py",
+      "bytes": 20705,
+      "sha256": "48d12f6003211b5599ebef99d5331ebcf1d8bbc364c9e10c54bb4bbf9afde37d"
+    },
+    {
+      "path": "scripts/collect_next_session.py",
+      "source": "/home/doink/pai/scripts/collect_next_session.py",
+      "bytes": 13997,
+      "sha256": "4b18d5ffa0cc885db5b1a7e47e462c1b1f1017b01724d5545aae4fe9db23048b"
+    },
+    {
+      "path": "scripts/nsight_workload.py",
+      "source": "/home/doink/pai/scripts/nsight_workload.py",
+      "bytes": 4427,
+      "sha256": "5641b7af36ee39630f96b63842e52551f99e48df88e1ae98f7d0dbe4fb50e5b9"
+    },
+    {
+      "path": "requirements/analysis.txt",
+      "source": "/home/doink/pai/requirements/analysis.txt",
+      "bytes": 46,
+      "sha256": "7b5f2f526c784dce76d6b9336e1189dc23b4c2a4ab4da16b8241bb4575d2346a"
+    },
+    {
+      "path": "source-archives/slot-20261018-measured-code.tar.gz",
+      "source": "/home/doink/pai/dist/slot-20261018-measured-code.tar.gz",
+      "bytes": 505213,
+      "sha256": "24f81df7208128baa39bf7d2838dcafed81d987aa7dab5a4b76475fc28fe2266"
+    },
+    {
+      "path": "source-archives/batch-quality-next.tar.gz",
+      "source": "/home/doink/pai/dist/batch-quality-next.tar.gz",
+      "bytes": 44231,
+      "sha256": "bb78390d3d7baf5ea459bda9a821555d1057f2a72711cc91d3014bf054be4567"
+    }
+  ],
+  "source_csv_sha256": {
+    "arc_items.csv": "9c0d8acc047955d10ded3827f492b5ce3866da3bdc1fcce558c4544df1b2e1a0",
+    "bad_cases.csv": "94564b95a7fca828ca54aa12ad3685502b9413619da98917e17c1922a67e9b20",
+    "batch_scaling_performance_only.csv": "cb409e87b12c46fab3d94bbed93316936c9f9f839921d87c0d080e5d7f9cd1a7",
+    "between_sessions_smol_quiet.csv": "82e044cbcb33d8c41623822b460313762d8f1189d2736dd66bc143aa03461df8",
+    "configurations.csv": "2f6159fe61da8fad4de1b6e660179fb1b79441d845acda95e1f33534f309f84a",
+    "context_scaling.csv": "dfb81f6f4669bd17812d71d8ae8bd9d8f24d38edaf6a519ca613392128d4d352",
+    "independent_load_summary.csv": "5eb8fa60b175f941a91ac8f8b84dd707c1af4287115ac3d168565516e1019d96",
+    "nsight.csv": "22d4e2ae0807a8b30c05cc233fff6fd90514e9462208b02b97aeaaa4d59e33c3",
+    "nsight_join_issues.csv": "410f0d9cd0f7d301a94ed7fe486e60b5ee007fca5b7fc1e6bda3dc8475e7525c",
+    "observed-memory-feasible-choices.csv": "63279a47d5a9ac617866050b1099da93a274cd4b01fe82ef4416a6cba9d2a05d",
+    "paired_recipe_changes.csv": "7b8337a24c68eccabaf49e20a32a6234eeb8d2412177ca7630ecb1e31120b543",
+    "phase_energy_audit.csv": "a784359567d30b225abc3b51afe9fabab1007dd85a47f04226223c72f20a22f5",
+    "planned_coverage.csv": "003aba0f0263a535d15ec118e80ab56fa7ef4bde55900d6c5e50c6f14f0daa68",
+    "ppl_windows.csv": "c3c1ec0ed46679fce2df8ae048ce406b7ebfee2f0c7eb51497c86d399c39f695",
+    "quality_budget_choices.csv": "9e7b66e696ba4d58c787768f9741966dee1e52fba304a1afe609b88779bc0c06",
+    "repeats.csv": "a2615ed0de50ff586c6712036b1ecf939e6f1a1f8187551de0510109f5aebd28",
+    "request_batch_scaling.csv": "efaa0e6f83596d6bef644c204a786021830c711a5fe5301a384a95e604008942",
+    "request_context_scaling.csv": "00f4860f1e72e5865fc7cbdc3de95f2c47873b1d65c5368f8f583e1b44d12a56",
+    "request_frontier.csv": "cc56981ac4b5bd71f7b68cc42f4622eb583cf1d9318935049c9b32f5c54029df",
+    "request_independent_load_summary.csv": "06aa74e0736414e782b501fc4a11500190c11ae80442d6805fb017e3e6be1621",
+    "request_paired_recipe_changes.csv": "194b15cc176f20736e37e54490cd1249794e1de56a7b7bafa148294ef936fc26",
+    "request_quality_budget_choices.csv": "cc95e6cfef47f9c0e49eb17270fa118e0a4d2be944622cf272debe55040b290a",
+    "source_strata.csv": "b29d0528111095c92afea71d029928b8e3d86b4eecf5c5bd4e3fbd7068e30cdf"
+  },
+  "figure_sha256": {
+    "batch_performance_quality.pdf": "c4e86637a6af7b83e70af4d53362375265b998ae36302bd0db03bc0eaa2076d5",
+    "batch_performance_quality.png": "64c7c01ba19f3dacd26d01c389449f9ce2db9044d2ea0c23c16fabb9d5353c5e",
+    "batch_performance_quality.svg": "b2771f40c554a0a06692e2a4d903d55e0fd00e9005d5a64d36dc9d0de287e785",
+    "context_and_load_uncertainty.pdf": "3f7f5ffbddf6ef35a090669a56b007528346a85ab46736ea556ab44c8225dfbe",
+    "context_and_load_uncertainty.png": "c57611eef138d84a1c8e395f3f773b1a754494bbc18004b417480fb5b4fb1e96",
+    "context_and_load_uncertainty.svg": "a37be2ce31f48760aec12bdf1aca2e7a975460eee9f4cea4ee1edd33da272d1c",
+    "nsight_traffic_kernel_energy.pdf": "6c021dde9c402836cba9cc1226ab3bdad2fcedf8a912667d78f4ca9b9b60dc0c",
+    "nsight_traffic_kernel_energy.png": "575fde9b09a8297c7263c2e360a5b43612aaa30f57d0150fae5d97573c2b6ec1",
+    "nsight_traffic_kernel_energy.svg": "6b5c2e58ecd41ff238f92ed8e05d41e2a7534361b6f520d1bd9cf1020a137a22"
+  },
+  "idle_counter_observation": {
+    "sha256": "145e27e89c69cffd9ac6885f4742e4b62ceecfd51e3c99c6d1c3733e5e5e3192",
+    "updates": 22,
+    "median_update_ms": 101.63211822509766,
+    "observation_s": 2.1993229389190674,
+    "interpretation": "idle observation only; not external calibration or an inference error bound"
+  },
+  "pages": 7,
+  "text_characters": 19272,
+  "pdf_sha256": "0fe880326f9cc7110a586e53ff40842b63a10b99eaf7f72ebef333274fe6136c",
+  "pdf_bytes": 405449,
+  "text_extraction_verified": true,
+  "font_inventory_recorded": true,
+  "all_fonts_embedded": true
+}

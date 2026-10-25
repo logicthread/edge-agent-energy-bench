@@ -1,0 +1,994 @@
+Quantization adapter: 18 October 2026
+
+Final measured snapshot
+
+Quantization Adapter: Session Supplement
+Energy, quality and latency on 18 October 2026
+Measured-data update to the preserved 16 October pilot report
+Final measured snapshot. Unavailable or failed cases remain explicitly reported.
+
+1. Cohort and protocol
+This snapshot contains 96 measured configuration acquisitions and 960 measured requests, covering 64
+distinct (model, recipe, batch, context) tuples. The 96 recorded configuration IDs also encode source, protocol and
+acquisition differences. Request repeats are nested inside model loads. There are 2 recorded source versions and 88
+quality-frontier-eligible acquisitions. The energy domain is the GPU device, using cumulative counters, with no
+external calibration or whole-server measurement.
+Recorded accelerator: NVIDIA RTX PRO 5000 Blackwell. Performance uses the recorded workload and repeat
+counts in the accompanying tables; the intended quiet ladder uses ten requests, 64 generated tokens, and two
+warmups per load. Quality uses fixed WikiText tokens and ARC items. In this snapshot, scored-token counts are
+32767 and ARC item counts are 128. Same-checkpoint perplexity changes use that checkpoint’s BF16 baseline at
+the same context and batch protocol. The precision ladder also records a shared original-family reference, explicitly
+distinguished for the vendor-QAT checkpoint in Section6. Unrelated models are not ranked by perplexity.
+Cohort
+
+Loads IDs Requests Eligible
+
+batch-quality
+counterbalanced
+long-context
+primary
+
+24
+16
+14
+42
+
+24
+16
+14
+42
+
+240
+160
+140
+420
+
+24
+16
+14
+34
+
+6 planned candidates have no recorded result and are not counted as measured failures. The long-context admission
+deadline left these unstarted: Gemma 3 original: Dynamic FP8, LLM.int8; Gemma 3 vendor QAT: BF16, NF4,
+Dynamic FP8, LLM.int8. Thus the observed acquisition count is not a claim that every planned candidate completed.
+Source strata. Baselines, frontiers and uncertainty remain conditional on source, hardware/runtime, corpus,
+workload and quality protocol. Matched-batch follow-ups with different source code are retained separately, rather
+than spliced into the original ladder.
+Cohort
+
+Source prefix
+
+Protocol
+
+Quality B
+
+Loads
+
+IDs
+
+batch-quality
+batch-quality
+batch-quality
+counterbalanced
+long-context
+primary
+
+690b22511570
+690b22511570
+690b22511570
+0c88507817a7
+0c88507817a7
+0c88507817a7
+
+73c559e5
+78301b63
+e1f6365c
+717071e9
+717071e9
+717071e9
+
+1
+4
+16
+1
+1
+1
+
+8
+8
+8
+16
+14
+42
+
+8
+8
+8
+16
+14
+42
+
+Explicit attention masks, position IDs and likelihood gather layout changed between source versions. Fixed-input
+quality differences remain unresolved source/protocol sensitivity; they are not treated as quality gains or assumed
+harmless roundoff. Fresh-source baselines are used. 0 failed, unsupported, incomplete or invalid cases were exported
+separately in data/bad_cases.csv. Missing evidence is not converted into a measured zero.
+
+1
+
+Quantization adapter: 18 October 2026
+
+Final measured snapshot
+
+2. Quiet batch-one precision ladder
+Primary B1/C512 configurations only. Energy is generation-request GPU joules per output token: summed
+whole backend-window counter deltas divided by summed output tokens, including prefill and decode. It excludes
+outer host/H2D and service overhead; it is not end-to-end service energy or externally validated energy. Brackets give
+within-load 95% ratio-bootstrap intervals from 2,000 paired request resamples and omit cadence/bias uncertainty.
+Request latency is the median; memory is peak allocator use. ARC is token-length-normalized ARC-Easy
+subset accuracy: choices are ranked by log likelihood divided by their token counts. This is the recorded pilot
+protocol, not a claim of an official leaderboard evaluation.
+Checkpoint
+
+Recipe
+
+SmolLM3
+
+BF16
+NF4
+LLM.int8
+Dynamic FP8
+BF16
+NF4
+LLM.int8
+Dynamic FP8
+BF16
+NF4
+LLM.int8
+Dynamic FP8
+BF16
+NF4
+LLM.int8
+Dynamic FP8
+BF16
+NF4
+LLM.int8
+Dynamic FP8
+BF16
+NF4
+LLM.int8
+Dynamic FP8
+BF16
+NF4
+LLM.int8
+Dynamic FP8
+
+Falcon3
+
+Qwen3
+
+Phi 4 mini
+
+Granite 4 micro
+
+Gemma 3 original
+
+Gemma 3 vendor QAT
+
+∆PPLorig
+
+ARC%
+
+J/token
+
+95% CI
+
+p50 ms
+
+GiB
+
++0.000
++0.643
++0.039
++0.028
++0.000
++0.374
++0.172
++0.172
++0.000
++1.130
++0.179
++0.183
++0.000
++1.210
++0.216
++0.071
++0.000
++0.558
+-0.085
+-0.138
++0.000
++6.749
++0.799
++0.289
++4.799
++7.767
++5.255
++5.009
+
+79.69
+71.88
+80.47
+81.25
+75.00
+75.78
+75.00
+75.78
+81.25
+75.00
+81.25
+82.03
+85.94
+82.81
+84.38
+85.16
+79.69
+77.34
+79.69
+80.47
+71.88
+65.62
+67.97
+71.09
+67.19
+64.06
+65.62
+66.41
+
+1.926
+1.755
+3.090
+2.309
+1.919
+1.611
+3.048
+1.913
+3.158
+2.828
+5.019
+3.082
+2.672
+2.256
+3.070
+2.448
+2.425
+2.271
+4.799
+2.577
+1.349
+1.655
+3.401
+1.835
+1.294
+1.624
+3.479
+1.861
+
+[1.825, 2.039]
+[1.724, 1.777]
+[3.056, 3.122]
+[2.275, 2.357]
+[1.772, 2.065]
+[1.596, 1.623]
+[3.008, 3.091]
+[1.862, 1.960]
+[3.064, 3.287]
+[2.781, 2.862]
+[4.963, 5.075]
+[3.022, 3.130]
+[2.608, 2.711]
+[2.164, 2.339]
+[3.031, 3.115]
+[2.396, 2.507]
+[2.315, 2.522]
+[2.203, 2.347]
+[4.745, 4.860]
+[2.519, 2.634]
+[1.293, 1.392]
+[1.637, 1.684]
+[3.358, 3.434]
+[1.807, 1.875]
+[1.238, 1.335]
+[1.592, 1.669]
+[3.439, 3.521]
+[1.829, 1.903]
+
+526.3
+888.9
+2196.4
+1415.9
+449.8
+594.2
+1834.5
+965.5
+715.4
+1083.8
+3052.6
+1672.3
+597.3
+768.7
+1511.0
+1144.6
+570.4
+929.2
+3018.3
+1447.8
+675.1
+1013.5
+2568.0
+1317.6
+679.4
+1020.5
+2642.8
+1312.2
+
+6.35
+2.86
+3.74
+3.73
+6.64
+3.30
+4.40
+4.39
+8.22
+3.75
+4.85
+4.84
+8.11
+3.65
+5.11
+5.11
+6.82
+3.17
+3.90
+3.90
+3.12
+2.16
+2.48
+2.48
+3.12
+2.16
+2.48
+2.48
+
+Among 7 eligible INT8 points in this table, 7 are dominated in the stored point-estimate frontier with objectives
+∆PPL, generation-request GPU energy and request latency. ARC and memory are separate dimensions. This is not
+a confidence-qualified statement across independent GPU allocations.
+INT8 interpretation. LLM.int8 is mixed precision: BF16 inputs can be cast internally to FP16. Reported
+resident weight storage and effective bits omit module.state.SCB scales and therefore have incomplete lower-bound
+accounting. Those storage estimates are not used to support precise bit-efficiency claims. Allocator peak, latency,
+energy and quality remain separately measured.
+
+2
+
+Quantization adapter: 18 October 2026
+
+Final measured snapshot
+
+3. Batch performance and matched quality
+
+Generation-request GPU J/output token
+
+SmolLM3
+LLM.int8
+BF16
+
+3
+
+Dynamic FP8
+NF4
+
+2
+
+1
+
+1
+
+4
+
+16
+Batch size
+
+ΔPPL vs float at same batch
+
+ΔPPL vs float at same batch
+
+Generation-request GPU J/output token
+
+The matched-batch campaign contributes 24 acquisitions whose actual quality evaluation batch agrees with the
+measured workload. Source-isolated B1 controls permit performance comparisons with B4/B16. Original exploratory
+B4/B16 rows evaluated at B1 remain performance-only and are excluded from quality frontiers. A missing or
+memory-rejected batch is an unavailable operating point, not evidence of poor accuracy. PPL/ARC remain teacherforced sequence forwards. Matching the loaded precision and batch dimension does not guarantee the same kernels
+or bitwise numerics as cached generation; NF4 can use GEMV for B1 decode and GEMM/dequantization for quality.
+
+0.6
+
+0.4
+
+0.2
+
+0.0
+1
+
+4
+
+Falcon3
+3
+
+2
+
+1
+
+1
+
+4
+
+16
+Batch size
+
+0.3
+0.2
+0.1
+0.0
+
+16
+
+1
+
+4
+
+16
+
+Batch size
+
+Batch size
+
+Figure 1: Top: generation-request GPU joules per output token. Bottom: within-batch PPL changes, shown only for
+matched-batch quality. Source/protocol groups remain separate.
+
+Family
+
+B
+
+Min. energy
+
+J/token
+
+Falcon3
+1 NF4
+Falcon3
+4 BF16
+Falcon3
+16 BF16
+SmolLM3
+1 BF16
+SmolLM3
+4 BF16
+SmolLM3 16 BF16
+
+1.627
+0.518
+0.228
+1.996
+0.595
+0.252
+
+Min. latency
+BF16
+BF16
+BF16
+BF16
+BF16
+BF16
+
+ms
+450.3
+543.9
+849.1
+526.2
+682.5
+991.5
+
+Choices shown use the illustrative ∆PPL ≤ 0.5 constraint within each family/batch/source group. Minimum-energy
+and minimum-latency choices can differ. They are descriptive point-estimate decisions, not significance tests or
+deployment guarantees. A posthoc 8 GiB observed-peak limit with +0.5 PPL selects Dynamic FP8 for Smol B16
+(0.354 J/output token; observed peak 7.50 GiB), although BF16 wins without that memory filter. The filter uses
+MAX(allocator peak, NVML process peak) from runs admitted under 12 GiB; it is not new execution or admission
+validation under an 8 GiB cap.
+
+3
+
+Quantization adapter: 18 October 2026
+
+Final measured snapshot
+
+4. Context dependence and load-level uncertainty
+Context-specific pairs
+
+Separate counterbalanced load pairs
+
+Falcon3 C512
+
+Falcon3 C512 r1
+
+Falcon3 C512 r2
+
+Falcon3 C2048 r1
+Falcon3 C2048
+Falcon3 C2048 r2
+
+SmolLM3 C512 r1
+SmolLM3 C512
+SmolLM3 C512 r2
+
+SmolLM3 C2048 r1
+
+SmolLM3 C2048
+
+SmolLM3 C2048 r2
+
+−20
+−15
+−10
+−5
+NF4 energy change vs own float (%)
+
+0
+
+−20
+−15
+−10
+−5
+0
+NF4 energy change vs own float (%)
+
+Figure 2: NF4 generation-request energy changes relative to the float load in the same workload and acquisition block.
+Error bars are paired-request intervals, not load-level intervals or cadence-error bounds.
+
+The intervals above resample matched request IDs within a load pair. Prompt starts follow the frozen corpus
+schedule; increasing context extends each prompt and changes its prediction endpoint. Thus these workloads do not
+isolate length while holding the prediction endpoint fixed. Sequential execution also changes thermal history and
+possibly GPU clocks.
+C2048 checkpoint
+
+∆ own PPL
+
+Request J/token
+
+Energy %
+
+Latency %
+
+Falcon3
+Gemma 3 original
+Granite 4 micro
+Phi 4 mini
+Qwen3
+SmolLM3
+
++0.318
++4.435
++0.581
++0.984
++0.755
++0.486
+
+2.039
+1.834
+2.675
+2.781
+3.331
+2.500
+
+-13.52
++23.79
+-2.85
+-10.34
+-4.42
+-3.74
+
++22.83
++47.33
++56.55
++21.43
++40.71
++57.74
+
+The C2048 NF4 summary uses each checkpoint’s own BF16 at C2048. Changes are point estimates; full paired-request
+intervals and all available precision rows remain in the accompanying CSVs. The unstarted Gemma formats are
+absent evidence.
+Family
+Falcon3
+Falcon3
+SmolLM3
+SmolLM3
+
+Context
+
+Load pairs
+
+512
+2048
+512
+2048
+
+2
+2
+2
+2
+
+Mean %
+
+Observed range %
+
+-17.20 [-17.92, -16.47]
+-14.65 [-14.86, -14.45]
+-8.52 [-11.35, -5.70]
+-5.78 [-6.77, -4.79]
+
+Each counterbalanced observation is a separate quantized/float load pair. Ten requests in each load do not make ten
+independent load pairs. The table reports load-pair counts and descriptive ranges; fewer than five pairs receive no
+load-level confidence interval. All pairs still belong to one hardware allocation. A sign change whose request-level
+interval includes zero is not a demonstrated energy reversal.
+
+4
+
+Quantization adapter: 18 October 2026
+
+Final measured snapshot
+
+5. Separate Nsight diagnostics
+Systems and Compute are replayed diagnostics joined to primary or campaign unprofiled jobs by exact
+task/configuration identity and recorded source/workload evidence. This snapshot has 10 successful Systems and 7
+complete Compute profiles among 10 selected logical diagnostic jobs. Batch/context labels distinguish B1 from
+B4; source/protocol metadata remain in the CSV. Ambiguous acquisitions are excluded, rather than arbitrarily
+joined. Duplicate initial/follow-up copies are not additional benchmark samples. Unavailable Compute statuses:
+not_requested_time_budget: 2; timed_out: 1. No DRAM value is imputed for those jobs.
+
+First-step DRAM
+GB/token
+
+Cumulative kernels
+profiled ms
+
+Unprofiled generation-request
+GPU J/output token
+
+Falcon3 / BF16 B1/C512
+Falcon3 / NF4 B1/C512
+Falcon3 / Dynamic FP8 B1/C512
+Falcon3 / LLM.int8 B1/C512
+SmolLM3 / BF16 B1/C512
+SmolLM3 / NF4 B1/C512
+SmolLM3 / Dynamic FP8 B1/C512
+SmolLM3 / LLM.int8 B1/C512
+
+not collected
+
+SmolLM3 / BF16 B4/C512
+
+not collected
+
+SmolLM3 / NF4 B4/C512
+
+not collected
+
+0
+
+2
+
+4
+
+6
+
+0
+
+200
+
+400
+
+600
+
+800 0
+
+1
+
+2
+
+3
+
+Figure 3: Separate first-step traffic and cumulative kernel diagnostics alongside unprofiled generation-request GPU energy.
+These panels have different measurement domains; traffic counts do not span the whole request.
+
+Checkpoint
+
+Recipe
+
+Falcon3
+Falcon3
+Falcon3
+Falcon3
+SmolLM3
+SmolLM3
+SmolLM3
+SmolLM3
+SmolLM3
+SmolLM3
+
+BF16 B1/C512
+NF4 B1/C512
+Dynamic FP8 B1/C512
+LLM.int8 B1/C512
+BF16 B1/C512
+NF4 B1/C512
+Dynamic FP8 B1/C512
+LLM.int8 B1/C512
+BF16 B4/C512
+NF4 B4/C512
+
+DRAM GB/token
+
+Kernel ms
+
+Diag. rate GB/s
+
+5.720
+2.201
+3.375
+3.386
+6.222
+2.096
+3.466
+–
+–
+–
+
+418.0
+293.6
+358.9
+512.3
+485.5
+362.9
+457.3
+558.3
+639.0
+785.1
+
+65.37
+26.44
+25.68
+12.65
+44.56
+13.73
+17.03
+–
+–
+–
+
+Smol NF4 B1 recorded 15,876 specialized 4-bit inference kernel calls and 252 BF16 block-dequantization calls. B4
+recorded 0 such 4-bit inference calls, 16,128 BF16 block-dequantization calls (269.76 ms, 34.36% of its kernel sum),
+alongside BF16 tensor-op GEMMs. B4 NF4/BF16 kernel sums were 785.06/639.01 ms (+22.85%); B1 sums were
+362.86/485.46 ms (-25.26%). This directly demonstrates a batch-dependent kernel-path change. Its connection to
+the measured energy reversal is a mechanism inference, not a causal energy decomposition. B4 DRAM counters
+were not requested; no B4 traffic reduction is inferred. For Falcon B1, INT8/FP8 first-step DRAM was 3.386/3.375
+GB/token, yet full-request Systems kernel counts were 195,917/68,928; unprofiled request latencies were 1834.5/965.5
+ms and GPU request energies 3.048/1.913 J/output token. Traffic alone therefore does not predict these measured
+costs. Systems sums span one prefill plus 63 decode steps; Compute traffic covers only the first cached-decode step.
+DRAM counts describe the first cached decode step, not the full output sequence. The app-range collection disables
+cache and clock control; GPU range duration can contain interkernel, launch and instrumentation gaps. The derived
+byte/time quantity is a profiled range diagnostic rate, not production memory bandwidth. Kernel totals sum GPU
+activities and can overlap. Systems/profiled timings and energy never replace unprofiled frontier measurements;
+lower byte traffic alone does not establish an energy or latency improvement.
+
+5
+
+Quantization adapter: 18 October 2026
+
+Final measured snapshot
+
+6. Conditional choices, scope and reproducibility
+The primary B1/C512 choices below minimize measured energy under the illustrative +0.5 PPL limit. Each family
+has its own baseline and candidate set.
+Family
+
+Selected checkpoint
+
+Gemma 3 original Gemma 3 original
+Granite 4 micro
+Granite 4 micro
+Qwen3
+Qwen3
+Falcon3
+Falcon3
+SmolLM3
+SmolLM3
+Phi 4 mini
+Phi 4 mini
+
+Min. energy
+
+J/token
+
+BF16
+BF16
+Dynamic FP8
+NF4
+BF16
+Dynamic FP8
+
+1.349
+2.425
+3.082
+1.611
+1.926
+2.448
+
+Min. latency
+BF16
+BF16
+BF16
+BF16
+BF16
+BF16
+
+Scope. This remains a single-device implementation study. It does not complete the proposal’s Apple M4/NVIDIA
+GB10 hardware comparison. ARC changes on a small fixed subset need paired item uncertainty; ten performance
+repeats are not ten accuracy evaluations. Quality-budget choices and frontier membership may change with further
+model loads, prompts or software.
+QAT scope. The Gemma vendor checkpoint was trained for Q4_0 and deployed here in the tested formats. Using
+NF4 on those weights is a format-transfer comparison. Identical continuation data and training compute have not
+been established; these results do not prove a controlled same-data QAT advantage.
+Checkpoint
+
+Recipe
+
+PPL
+
+∆ own BF16
+
+∆ original BF16
+
+Gemma 3 original
+Gemma 3 original
+Gemma 3 vendor QAT
+Gemma 3 vendor QAT
+
+BF16
+NF4
+BF16
+NF4
+
+32.292
+39.041
+37.091
+40.059
+
++0.000
++6.749
++0.000
++2.968
+
++0.000
++6.749
++4.799
++7.767
+
+The same-checkpoint column isolates deployment-format degradation from each checkpoint’s own BF16 reference;
+the original-reference column additionally includes the checkpoint difference. A smaller quantization delta does not
+imply lower absolute PPL or a controlled training advantage.
+Reproducibility. The source package includes the exact DataFrame exports used here, analysis/input manifests,
+generated vector and raster figures, report source and builder, and per-file SHA256 hashes. It compiles directly with
+latexmk -pdf report.tex. Raw source hashes were verified during this build. The underlying model weights and
+credentials are not part of the report package. Prior reports and verified raw measurements are unchanged.
+Uncertainty hierarchy. Within-load request intervals summarize prompt/request variation. Counterbalanced
+load summaries address some order and reload sensitivity. Neither represents independent hardware allocations, an
+external-meter calibration, or causal attribution of energy to a particular kernel.
+
+6
+
+Quantization adapter: 18 October 2026
+
+Final measured snapshot
+
+7. Energy-window interpretation and validation
+Counter-window limitations. Across 960 recorded request windows, 351 short-prefill windows had raw zero
+readings, and 351 were unavailable. Valid decode/whole-request windows numbered 960/960; 96 amplified-prefill
+acquisitions had valid longer-window readings. An idle observation found 22 counter updates over 2.20 s, with
+median spacing 101.6 ms; this is not external calibration or an inference error bound. Zero or unresolved shortprefill windows are unavailable, not zero energy. Amplified prefill is reported separately. Counter cadence and
+phase-boundary aliasing can shift energy between prefill and decode windows; request bootstrap intervals do not
+include this metrology uncertainty.
+Correction to split-phase interpretation. Identical Falcon NF4 B1 generated sequences and virtually unchanged
+latency accompanied a decode estimate change from 1.636 to 1.377 J/token across source-separated acquisitions.
+Mean prefill allocation changed from 0 to 17.379 J/request, while decode fell 16.324 J/request; whole backend-request
+energy changed only 103.076 to 104.131 J/request (+1.02%). This strongly suggests counter-boundary allocation
+sensitivity, rather than a demonstrated physical energy improvement. A positive decode delta does not validate
+its phase accuracy. Prior decode-based plots are retained as exploratory; this supplement uses request energy.
+Longer-window checks are reported separately when available, without implying external calibration.
+Separate longer-window check. 24/24 observed blocks were eligible; their outer windows lasted 5.32–22.26
+seconds. Each outer window repeats the fixed ten-prompt cycle. Blocks share one loaded configuration: their
+mean and observed range are descriptive, not independent-load intervals. Outer counter windows span host/H2D
+activity, checkpoint writes and inter-request gaps that production backend windows exclude; the measured energy
+remains GPU-device energy. Outer/inner gaps therefore include extra measurement-domain activity as well as
+counter-window effects. They are not calibration errors, and this check does not validate split-decode phase
+attribution.
+Checkpoint
+
+Recipe
+
+Valid/seen/plan
+
+SmolLM3
+SmolLM3
+SmolLM3
+SmolLM3
+Falcon3
+Falcon3
+Falcon3
+Falcon3
+
+BF16
+NF4
+Dynamic FP8
+LLM.int8
+BF16
+NF4
+Dynamic FP8
+LLM.int8
+
+3/3/3
+3/3/3
+3/3/3
+3/3/3
+3/3/3
+3/3/3
+3/3/3
+3/3/3
+
+Outer J/token [range]
+
+Gap %
+
+Inner vs prod. %
+
+1.968 [1.936, 1.995]
+1.792 [1.778, 1.815]
+2.238 [2.232, 2.244]
+3.123 [3.099, 3.149]
+1.955 [1.908, 1.986]
+1.640 [1.613, 1.661]
+1.968 [1.955, 1.990]
+3.041 [3.011, 3.061]
+
++0.00
++0.00
++0.43
++0.14
++1.33
++0.98
++0.31
++0.34
+
++2.19
++2.13
+-3.51
++0.93
++0.48
++0.79
++2.56
+-0.57
+
+Gap is (outer−sum inner)/outer. Production comparisons span separate loads/times and can retain thermal, order
+or counter effects. No diagnostic rows are pooled into production frontiers.
+
+7
+
+

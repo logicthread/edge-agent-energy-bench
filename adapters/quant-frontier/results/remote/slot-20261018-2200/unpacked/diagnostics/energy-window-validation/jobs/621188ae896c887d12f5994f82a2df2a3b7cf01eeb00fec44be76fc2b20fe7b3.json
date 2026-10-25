@@ -1,0 +1,181 @@
+{
+  "task_id": "621188ae896c887d12f5994f82a2df2a3b7cf01eeb00fec44be76fc2b20fe7b3",
+  "config": {
+    "schema_version": 1,
+    "name": "quiet-b1-c512-r10",
+    "backend": "hf",
+    "baseline_policy": "native_bf16_required",
+    "workloads": [
+      {
+        "batch_size": 1,
+        "context_length": 512,
+        "new_tokens": 64
+      }
+    ],
+    "repeats": 10,
+    "warmup_requests": 2,
+    "idle_seconds": 1.0,
+    "energy_prefill_min_seconds": 2.0,
+    "energy_prefill_max_requests": 100,
+    "quality": {
+      "max_tokens": 32768,
+      "stride": 256,
+      "arc_limit": 128,
+      "arc_primary": "acc_norm",
+      "batch_size": 1
+    },
+    "pairs": [
+      {
+        "models": [
+          "smollm3-3b"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "int8",
+          "fp8_dynamic"
+        ]
+      },
+      {
+        "models": [
+          "falcon3-3b"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "int8",
+          "fp8_dynamic"
+        ]
+      }
+    ],
+    "exploratory_performance_only": false,
+    "quality_warning": null
+  },
+  "artifact": {
+    "ready": true,
+    "spec": {
+      "id": "smollm3-3b",
+      "repo": "HuggingFaceTB/SmolLM3-3B",
+      "family": "smollm3-3b",
+      "lineage": "original",
+      "group": "proposal"
+    },
+    "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+    "model_path": "models/smollm3-3b",
+    "tokenizer_path": "models/smollm3-3b",
+    "tokenizer_revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+    "tokenizer_files": [
+      {
+        "path": "models/smollm3-3b/chat_template.jinja",
+        "bytes": 5598,
+        "sha256": "3e0e275a527f249670056e0078e474eadbdd007c134b4fdfae5a7b3089702814"
+      },
+      {
+        "path": "models/smollm3-3b/special_tokens_map.json",
+        "bytes": 289,
+        "sha256": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515"
+      },
+      {
+        "path": "models/smollm3-3b/tokenizer.json",
+        "bytes": 17208819,
+        "sha256": "7b6a500b662a34eb3f0374db856ba4ad7de4c81040571d78dc0d357238930005"
+      },
+      {
+        "path": "models/smollm3-3b/tokenizer_config.json",
+        "bytes": 50387,
+        "sha256": "59a64b39f05ee0acf7479bbccf99a44d9e481c1a4a494eb03838ae3c35eb29be"
+      }
+    ],
+    "weight_bytes": 6150235008,
+    "weights_sha256": "020a9f4414d0b711371cea61db2b8b0a561e919acbfc7226581d9688ca669b94",
+    "tokenizer_sha256": "e0c64560c33f609091ddd315db38297daa978e1f8d7a376980263b524e1446f3",
+    "files": [
+      {
+        "path": "models/smollm3-3b/chat_template.jinja",
+        "bytes": 5598,
+        "sha256": "3e0e275a527f249670056e0078e474eadbdd007c134b4fdfae5a7b3089702814"
+      },
+      {
+        "path": "models/smollm3-3b/config.json",
+        "bytes": 1915,
+        "sha256": "c72b1031274ff4626e434d0019e88e95a767460135db9ee492eb80652b786af1"
+      },
+      {
+        "path": "models/smollm3-3b/generation_config.json",
+        "bytes": 182,
+        "sha256": "3458d62b3f9654f4bbe285223b0f4e5a1e67cae61c92bb6aeaadf04468bf9e01"
+      },
+      {
+        "path": "models/smollm3-3b/model-00001-of-00002.safetensors",
+        "bytes": 4966315264,
+        "sha256": "e5eed4113a925264c33e3cdf76cd9f547c06a207ef2270914a7274a2bf685ffd"
+      },
+      {
+        "path": "models/smollm3-3b/model-00002-of-00002.safetensors",
+        "bytes": 1183919744,
+        "sha256": "6c3ad90646457295723e4da5ee8afac47006e20407b122df5174693dd8d68a43"
+      },
+      {
+        "path": "models/smollm3-3b/model.safetensors.index.json",
+        "bytes": 26899,
+        "sha256": "e3a7254c086c4a78f95ad5864f435d165ffed1ed8998326ce5107b4423c15b76"
+      },
+      {
+        "path": "models/smollm3-3b/special_tokens_map.json",
+        "bytes": 289,
+        "sha256": "12403efb970f069ba62ddf3b66166a27254be4a198166b61ad1ee604bd3a4515"
+      },
+      {
+        "path": "models/smollm3-3b/tokenizer.json",
+        "bytes": 17208819,
+        "sha256": "7b6a500b662a34eb3f0374db856ba4ad7de4c81040571d78dc0d357238930005"
+      },
+      {
+        "path": "models/smollm3-3b/tokenizer_config.json",
+        "bytes": 50387,
+        "sha256": "59a64b39f05ee0acf7479bbccf99a44d9e481c1a4a494eb03838ae3c35eb29be"
+      }
+    ]
+  },
+  "data": {
+    "ready": true,
+    "datasets": {
+      "wikitext": {
+        "repo": "Salesforce/wikitext",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3"
+      },
+      "arc": {
+        "repo": "allenai/ai2_arc",
+        "revision": "210d026faf9955653af8916fad021475a3f00453"
+      }
+    },
+    "files": [
+      {
+        "path": "data/arc-easy-test.json",
+        "bytes": 812266,
+        "sha256": "f1ee3f3845cb197b05692638c9f2d5aa559aa7bffb8a145f19bedcdbd8b4d44e"
+      },
+      {
+        "path": "data/wikitext2-test.txt",
+        "bytes": 1296370,
+        "sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83"
+      }
+    ],
+    "sha256": "6041446a11b52537916f2c2a5d380b80021e8e0005e9e539c331ca4ba2cd3b9d",
+    "arc_order": "sha256(seed=0,id)",
+    "wikitext_join": "two_newlines_without_stripping"
+  },
+  "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+  "recipe": "fp8_dynamic",
+  "workload": {
+    "batch_size": 1,
+    "context_length": 512,
+    "new_tokens": 64
+  },
+  "max_vram_gib": 12.0,
+  "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+  "device_index": 0,
+  "budget_seconds": 300,
+  "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe",
+  "execution_mode": "quiet_cached_artifacts"
+}

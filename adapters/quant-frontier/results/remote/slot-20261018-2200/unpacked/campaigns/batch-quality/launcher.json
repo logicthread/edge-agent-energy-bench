@@ -1,0 +1,108 @@
+{
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5",
+    "2907.587074279785",
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "/data/cs3406/team05/quant-frontier/campaign-code/batch-quality/src/quant_frontier/profiler_guard.py",
+    "--status",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/campaigns/batch-quality/controller-guard.json",
+    "--deadline-epoch",
+    "1792346090.0",
+    "--gpu-uuid",
+    "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+    "--",
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "/data/cs3406/team05/quant-frontier/scripts/remote_followup.py",
+    "--session",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/campaigns/batch-quality",
+    "--primary-session",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200",
+    "--plan",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/campaigns/batch-quality/plan.json",
+    "--artifacts",
+    "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+    "--manifest",
+    "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200/artifact-manifest.json",
+    "--expected-source",
+    "690b225115704baf78e7f360ebb84335a1157a3ec675c580290d19f06d0e0fc6",
+    "--start-epoch",
+    "1792341000.0",
+    "--stop-epoch",
+    "1792346100.0",
+    "--max-vram-gib",
+    "12.0",
+    "--device-index",
+    "0",
+    "--_bounded"
+  ],
+  "launcher_pid": 956520,
+  "stop_epoch": 1792346100.0,
+  "source_digest": "690b225115704baf78e7f360ebb84335a1157a3ec675c580290d19f06d0e0fc6",
+  "plan": {
+    "phases": [
+      {
+        "name": "b1-c512-matched-quality",
+        "context": 512,
+        "batch": 1,
+        "models": [
+          "smollm3-3b",
+          "falcon3-3b"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "fp8_dynamic",
+          "int8"
+        ],
+        "matched_quality_batch": true,
+        "budget_seconds": 900,
+        "job_seconds": 240,
+        "execution_mode": "quiet_cached_matched_batch_quality"
+      },
+      {
+        "name": "b4-c512-matched-quality",
+        "context": 512,
+        "batch": 4,
+        "models": [
+          "smollm3-3b",
+          "falcon3-3b"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "fp8_dynamic",
+          "int8"
+        ],
+        "matched_quality_batch": true,
+        "budget_seconds": 900,
+        "job_seconds": 240,
+        "execution_mode": "quiet_cached_matched_batch_quality"
+      },
+      {
+        "name": "b16-c512-matched-quality",
+        "context": 512,
+        "batch": 16,
+        "models": [
+          "smollm3-3b",
+          "falcon3-3b"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "fp8_dynamic",
+          "int8"
+        ],
+        "matched_quality_batch": true,
+        "budget_seconds": 900,
+        "job_seconds": 240,
+        "execution_mode": "quiet_cached_matched_batch_quality"
+      }
+    ]
+  },
+  "plan_sha256": "d6544b7058a433b785458d011c36ec11f6b876d1b82e5495d7b3ca07247becc7",
+  "primary_session": "/data/cs3406/team05/quant-frontier/results/slot-20261018-2200",
+  "python_executable": "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+  "package_root": "/data/cs3406/team05/quant-frontier/campaign-code/batch-quality/src/quant_frontier"
+}

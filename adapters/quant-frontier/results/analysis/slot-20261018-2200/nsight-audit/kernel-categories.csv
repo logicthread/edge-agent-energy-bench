@@ -1,0 +1,11 @@
+recipe,category,instances,gpu_total_ms
+bf16,cuBLAS GEMV kernel,15940,370.784098
+bf16,Flash attention kernel,4608,17.984862
+bf16,other kernel,69184,80.01486900000002
+bf16,other matrix kernel,352,16.680235
+nf4,4-bit GEMM kernel,15876,165.67888
+nf4,blockwise dequantization kernel,16380,33.327767
+nf4,cuBLAS GEMV kernel,64,27.261933
+nf4,other kernel,85312,102.33341900000002
+nf4,Flash attention kernel,4608,17.918002
+nf4,other matrix kernel,352,16.336045

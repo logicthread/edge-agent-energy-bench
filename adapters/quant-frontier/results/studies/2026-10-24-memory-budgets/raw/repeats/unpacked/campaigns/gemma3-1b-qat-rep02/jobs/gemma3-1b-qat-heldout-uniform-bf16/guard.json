@@ -1,0 +1,28 @@
+{
+  "guardian_pid": 613566,
+  "process_group_id": 613565,
+  "command": [
+    "/data/cs3406/team05/quant-frontier/.venv/bin/python",
+    "-m",
+    "quant_frontier",
+    "_worker",
+    "--spec",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-repeats/slot-20261024-1800/campaigns/gemma3-1b-qat-rep02/jobs/gemma3-1b-qat-heldout-uniform-bf16/spec.json",
+    "--output",
+    "/data/cs3406/team05/quant-frontier/results/memory-budget-repeats/slot-20261024-1800/campaigns/gemma3-1b-qat-rep02/jobs/gemma3-1b-qat-heldout-uniform-bf16/result.json"
+  ],
+  "deadline_epoch": 1792850999.7154517,
+  "cleanup_verified": true,
+  "gpu_context_check": "verified",
+  "owned_processes": {
+    "613568": 424486194
+  },
+  "linux_child_subreaper": true,
+  "target_pid": 613568,
+  "unrelated_gpu_pids_not_signaled": [],
+  "returncode": 0,
+  "surviving_processes": [],
+  "surviving_gpu_pids": [],
+  "finished_epoch": 1792850725.4077165,
+  "timed_out": false
+}

@@ -1,0 +1,76 @@
+PROFILE_STAGE epoch=1792156886.437344 read_spec
+PROFILE_STAGE epoch=1792156886.464985 backend_init_begin
+PROFILE_STAGE epoch=1792156887.350366 backend_init_end
+PROFILE_STAGE epoch=1792156887.350567 model_load_begin
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.35it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.39it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.14it/s]
+PROFILE_STAGE epoch=1792156889.419132 model_load_end; encode_begin
+Token indices sequence length is longer than the specified maximum sequence length for this model (289076 > 131072). Running this sequence through the model will result in indexing errors
+PROFILE_STAGE epoch=1792156889.861806 encode_end
+PROFILE_STAGE epoch=1792156889.861828 warmup_0_begin
+PROFILE_STAGE epoch=1792156899.395191 warmup_0_end
+PROFILE_STAGE epoch=1792156899.395212 warmup_1_begin
+Timeout (0:00:15)!
+Thread 0x0000775995c546c0 (most recent call first):
+  File "/data/cs3406/team05/quant-frontier/python-runtime/lib/python3.12/threading.py", line 359 in wait
+  File "/data/cs3406/team05/quant-frontier/python-runtime/lib/python3.12/threading.py", line 655 in wait
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/tqdm/_monitor.py", line 69 in run
+  File "/data/cs3406/team05/quant-frontier/python-runtime/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/data/cs3406/team05/quant-frontier/python-runtime/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x0000775d18428840 (most recent call first):
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/smollm3/modeling_smollm3.py", line 78 in apply_rotary_pos_emb
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/smollm3/modeling_smollm3.py", line 173 in forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 172 in wrapped_func
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784 in _call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773 in _wrapped_call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/smollm3/modeling_smollm3.py", line 264 in forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 172 in wrapped_func
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784 in _call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773 in _wrapped_call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 94 in __call__
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/smollm3/modeling_smollm3.py", line 414 in forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1064 in wrapper
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784 in _call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773 in _wrapped_call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/models/smollm3/modeling_smollm3.py", line 479 in forward
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 918 in wrapper
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1784 in _call_impl
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1773 in _wrapped_call_impl
+  File "/data/cs3406/team05/quant-frontier/src/quant_frontier/backend.py", line 234 in _forward
+  File "/data/cs3406/team05/quant-frontier/src/quant_frontier/backend.py", line 283 in generate
+  File "/data/cs3406/team05/quant-frontier/scripts/nsight_workload.py", line 64 in main
+  File "/data/cs3406/team05/quant-frontier/scripts/nsight_workload.py", line 120 in <module>
+PROFILE_STAGE epoch=1792156907.498221 warmup_1_end
+PROFILE_STAGE epoch=1792156907.498382 prefill_begin
+PROFILE_STAGE epoch=1792156907.654081 prefill_end
+PROFILE_STAGE epoch=1792156907.654144 profiler_start_begin
+PROFILE_STAGE epoch=1792156907.654162 profiler_start_end
+PROFILE_STAGE epoch=1792156907.654165 decode_begin
+Timeout (0:00:15)!
+Thread 0x0000775995c546c0 (most recent call first):
+  File "/data/cs3406/team05/quant-frontier/python-runtime/lib/python3.12/threading.py", line 359 in wait
+  File "/data/cs3406/team05/quant-frontier/python-runtime/lib/python3.12/threading.py", line 655 in wait
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/tqdm/_monitor.py", line 69 in run
+  File "/data/cs3406/team05/quant-frontier/python-runtime/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/data/cs3406/team05/quant-frontier/python-runtime/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x0000775d18428840 (most recent call first):
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/cuda/nvtx.py", line 34 in range_push
+  File "/data/cs3406/team05/quant-frontier/scripts/nsight_workload.py", line 85 in main
+  File "/data/cs3406/team05/quant-frontier/scripts/nsight_workload.py", line 120 in <module>
+Timeout (0:00:15)!
+Thread 0x0000775995c546c0 (most recent call first):
+  File "/data/cs3406/team05/quant-frontier/python-runtime/lib/python3.12/threading.py", line 359 in wait
+  File "/data/cs3406/team05/quant-frontier/python-runtime/lib/python3.12/threading.py", line 655 in wait
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/tqdm/_monitor.py", line 69 in run
+  File "/data/cs3406/team05/quant-frontier/python-runtime/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/data/cs3406/team05/quant-frontier/python-runtime/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x0000775d18428840 (most recent call first):
+  File "/data/cs3406/team05/quant-frontier/.venv/lib/python3.12/site-packages/torch/cuda/nvtx.py", line 34 in range_push
+  File "/data/cs3406/team05/quant-frontier/scripts/nsight_workload.py", line 85 in main
+  File "/data/cs3406/team05/quant-frontier/scripts/nsight_workload.py", line 120 in <module>
+PROFILE_STAGE epoch=1792156940.197779 decode_end; profiler_stop_begin
+PROFILE_STAGE epoch=1792156940.197869 profiler_stop_end
+PROFILE_STAGE epoch=1792156940.275873 workload_complete

@@ -1,0 +1,27 @@
+{
+  "task_id": "b11d90ef6ed48e702f59df1bf3c0b05279534b0116a0f00648d0132c8329de3b",
+  "model": "smollm3-3b",
+  "recipe": "bf16",
+  "purpose": "diagnostic_profile_only",
+  "nsys": {
+    "returncode": 0,
+    "seconds": 7.992476940155029,
+    "log": "nsys.log"
+  },
+  "nsys_stats": {
+    "returncode": 0,
+    "seconds": 0.46563005447387695,
+    "log": "nsys-stats.log"
+  },
+  "ncu": {
+    "returncode": 0,
+    "seconds": 51.14519953727722,
+    "log": "ncu.log"
+  },
+  "decode_dram_read_bytes": null,
+  "decode_dram_write_bytes": null,
+  "decode_dram_bytes_per_token": null,
+  "profiled_range_gpu_ns": null,
+  "profiled_range_bandwidth_gb_s": null,
+  "complete": false
+}

@@ -1,0 +1,32 @@
+{
+  "state": "verified",
+  "collected_utc": "2026-10-24T13:09:26.301704+00:00",
+  "archive_sha256": "7a5ca3c20d1d214141b712d111bf26b2bf1fb061b1aced7294bc0eba2f2cf6b6",
+  "archive_bytes": 7169831,
+  "verified_payload_files": 774,
+  "unpacked": "/home/doink/pai/results/studies/2026-10-24-memory-budgets/raw/gemma-extension/unpacked",
+  "remote_snapshot": {
+    "epoch": 1792847363.7785697,
+    "status": {
+      "state": "done",
+      "campaign": "qwen3-4b-calibration",
+      "epoch": 1792847238.5560687,
+      "failure": null
+    },
+    "sidecar": {
+      "file": "metrics.zip",
+      "bytes": 7169831,
+      "sha256": "7a5ca3c20d1d214141b712d111bf26b2bf1fb061b1aced7294bc0eba2f2cf6b6"
+    },
+    "guard": {
+      "cleanup_verified": true,
+      "surviving_processes": [],
+      "surviving_gpu_pids": [],
+      "finished_epoch": 1792847238.55589,
+      "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+      "failure": null
+    },
+    "remote_session": "/data/cs3406/team05/quant-frontier/results/memory-budget-studies-extension/slot-20261024-1800"
+  },
+  "cleanup_verified": true
+}

@@ -1,0 +1,68 @@
+{
+  "phases": [
+    {
+      "name": "round-1-b1-c512",
+      "context": 512,
+      "batch": 1,
+      "models": [
+        "smollm3-3b",
+        "falcon3-3b"
+      ],
+      "recipes": [
+        "nf4",
+        "bf16"
+      ],
+      "budget_seconds": 600,
+      "job_seconds": 180,
+      "execution_mode": "quiet_cached_counterbalanced_round_1"
+    },
+    {
+      "name": "round-1-b1-c2048",
+      "context": 2048,
+      "batch": 1,
+      "models": [
+        "smollm3-3b",
+        "falcon3-3b"
+      ],
+      "recipes": [
+        "nf4",
+        "bf16"
+      ],
+      "budget_seconds": 600,
+      "job_seconds": 180,
+      "execution_mode": "quiet_cached_counterbalanced_round_1"
+    },
+    {
+      "name": "round-2-b1-c512",
+      "context": 512,
+      "batch": 1,
+      "models": [
+        "smollm3-3b",
+        "falcon3-3b"
+      ],
+      "recipes": [
+        "bf16",
+        "nf4"
+      ],
+      "budget_seconds": 600,
+      "job_seconds": 180,
+      "execution_mode": "quiet_cached_counterbalanced_round_2"
+    },
+    {
+      "name": "round-2-b1-c2048",
+      "context": 2048,
+      "batch": 1,
+      "models": [
+        "smollm3-3b",
+        "falcon3-3b"
+      ],
+      "recipes": [
+        "bf16",
+        "nf4"
+      ],
+      "budget_seconds": 600,
+      "job_seconds": 180,
+      "execution_mode": "quiet_cached_counterbalanced_round_2"
+    }
+  ]
+}

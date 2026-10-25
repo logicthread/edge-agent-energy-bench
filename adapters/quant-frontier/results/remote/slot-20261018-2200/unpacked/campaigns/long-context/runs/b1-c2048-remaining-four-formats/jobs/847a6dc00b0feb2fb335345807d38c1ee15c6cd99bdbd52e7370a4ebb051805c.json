@@ -1,0 +1,223 @@
+{
+  "task_id": "847a6dc00b0feb2fb335345807d38c1ee15c6cd99bdbd52e7370a4ebb051805c",
+  "config": {
+    "schema_version": 1,
+    "name": "b1-c2048-remaining-four-formats",
+    "backend": "hf",
+    "baseline_policy": "native_bf16_required",
+    "workloads": [
+      {
+        "batch_size": 1,
+        "context_length": 2048,
+        "new_tokens": 64
+      }
+    ],
+    "repeats": 10,
+    "warmup_requests": 2,
+    "idle_seconds": 1.0,
+    "energy_prefill_min_seconds": 2.0,
+    "energy_prefill_max_requests": 100,
+    "quality": {
+      "max_tokens": 32768,
+      "stride": 256,
+      "arc_limit": 128,
+      "arc_primary": "acc_norm",
+      "batch_size": 1
+    },
+    "pairs": [
+      {
+        "models": [
+          "qwen3-4b"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "fp8_dynamic",
+          "int8"
+        ]
+      },
+      {
+        "models": [
+          "phi4-mini"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "fp8_dynamic",
+          "int8"
+        ]
+      },
+      {
+        "models": [
+          "granite4-micro"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "fp8_dynamic",
+          "int8"
+        ]
+      },
+      {
+        "models": [
+          "gemma3-1b"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "fp8_dynamic",
+          "int8"
+        ]
+      },
+      {
+        "models": [
+          "gemma3-1b-qat"
+        ],
+        "recipes": [
+          "bf16",
+          "nf4",
+          "fp8_dynamic",
+          "int8"
+        ]
+      }
+    ],
+    "exploratory_performance_only": false,
+    "quality_warning": null
+  },
+  "artifact": {
+    "ready": true,
+    "spec": {
+      "id": "qwen3-4b",
+      "repo": "Qwen/Qwen3-4B",
+      "family": "qwen3-4b",
+      "lineage": "original",
+      "group": "proposal",
+      "tokenizer_repo": "Qwen/Qwen3-4B",
+      "chat_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "model_path": "models/qwen3-4b",
+    "tokenizer_path": "models/qwen3-4b",
+    "tokenizer_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "tokenizer_files": [
+      {
+        "path": "models/qwen3-4b/merges.txt",
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      {
+        "path": "models/qwen3-4b/tokenizer.json",
+        "bytes": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "path": "models/qwen3-4b/tokenizer_config.json",
+        "bytes": 9732,
+        "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      {
+        "path": "models/qwen3-4b/vocab.json",
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    ],
+    "weight_bytes": 8044982000,
+    "weights_sha256": "a6d4a530616a51d9e8a74d674e91be558715ef581872e16b3f8052a32c889a1f",
+    "tokenizer_sha256": "74573fdbeba9c682d3f4ee8fcc74095e53c3f2b4e460d614c7de58ccc1f59ef9",
+    "files": [
+      {
+        "path": "models/qwen3-4b/config.json",
+        "bytes": 726,
+        "sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a"
+      },
+      {
+        "path": "models/qwen3-4b/generation_config.json",
+        "bytes": 239,
+        "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+      },
+      {
+        "path": "models/qwen3-4b/merges.txt",
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      {
+        "path": "models/qwen3-4b/model-00001-of-00003.safetensors",
+        "bytes": 3957900840,
+        "sha256": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223"
+      },
+      {
+        "path": "models/qwen3-4b/model-00002-of-00003.safetensors",
+        "bytes": 3987450520,
+        "sha256": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5"
+      },
+      {
+        "path": "models/qwen3-4b/model-00003-of-00003.safetensors",
+        "bytes": 99630640,
+        "sha256": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1"
+      },
+      {
+        "path": "models/qwen3-4b/model.safetensors.index.json",
+        "bytes": 32819,
+        "sha256": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2"
+      },
+      {
+        "path": "models/qwen3-4b/tokenizer.json",
+        "bytes": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "path": "models/qwen3-4b/tokenizer_config.json",
+        "bytes": 9732,
+        "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      {
+        "path": "models/qwen3-4b/vocab.json",
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    ]
+  },
+  "data": {
+    "ready": true,
+    "datasets": {
+      "wikitext": {
+        "repo": "Salesforce/wikitext",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3"
+      },
+      "arc": {
+        "repo": "allenai/ai2_arc",
+        "revision": "210d026faf9955653af8916fad021475a3f00453"
+      }
+    },
+    "files": [
+      {
+        "path": "data/arc-easy-test.json",
+        "bytes": 812266,
+        "sha256": "f1ee3f3845cb197b05692638c9f2d5aa559aa7bffb8a145f19bedcdbd8b4d44e"
+      },
+      {
+        "path": "data/wikitext2-test.txt",
+        "bytes": 1296370,
+        "sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83"
+      }
+    ],
+    "sha256": "6041446a11b52537916f2c2a5d380b80021e8e0005e9e539c331ca4ba2cd3b9d",
+    "arc_order": "sha256(seed=0,id)",
+    "wikitext_join": "two_newlines_without_stripping"
+  },
+  "artifacts_root": "/data/cs3406/team05/quant-frontier/artifacts/slot-20261016-1800",
+  "recipe": "fp8_dynamic",
+  "workload": {
+    "batch_size": 1,
+    "context_length": 2048,
+    "new_tokens": 64
+  },
+  "max_vram_gib": 12.0,
+  "gpu_uuid": "GPU-67b11b63-538f-9e6a-ce9b-6ebf327428f0",
+  "device_index": 0,
+  "budget_seconds": 300,
+  "source_digest": "0c88507817a78c30b0fa768a086ff926431bd78a000e3946cb903850cd8249fe",
+  "execution_mode": "quiet_cached_artifacts"
+}
