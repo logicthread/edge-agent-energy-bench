@@ -24,6 +24,8 @@
 
 > **Update 2026-10-16 (AC campaigns):** Two unattended campaigns on AC: `results/2026-10-15_ac_campaign/` (max brightness, display toggled) and `results/2026-10-16_ac_campaign_bright0/` (brightness 0, clean). The thermal result reproduces: heat-soaked runs did identical work for 11–20% less total task energy (Granite 25–34%). Calibration is stable over 8 runs. Open: an unexplained slow-clock window (D-062), the analyzer window fix (D-063), and proposals D-057–D-062 pending approval. Read each folder's `notes.md` first.
 
+> **Update 2026-10-26 (branch `energy-accuracy-and-latency-tradeoffs-of-llm-quantization`, parallel direction):** Reproduction of the paper *Energy, Accuracy, and Latency Tradeoffs of LLM Quantization* on the M4 is complete: 5 models × paper stack (PyTorch MPS + bitsandbytes NF4), MLX and llama.cpp, quality and energy. Start with `results/2026-10-17_repro_quant_tradeoffs/notes.md` (findings, learnings, open issues), then `repro/PLAN.md` and `repro/DEVIATIONS.md`. Headline: quality reproduces; NF4 on MPS costs ~3× decode energy, whereas MLX/llama.cpp 4–8-bit save 32–61%.
+
 1. Read Part C in full. All of its rules apply: phase gates, "verify, don't assume," never fabricate results, DECISIONS.md, and the fairness and quantization rules.
 2. **Re-verify the Part B findings on this machine before relying on them.** They came from web research on 2026-09-28, and model repos and runtimes change monthly. Where anything differs, tell the user and update DECISIONS.md.
 3. Detect the local hardware yourself first:
