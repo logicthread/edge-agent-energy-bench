@@ -21,6 +21,7 @@ python3 tools/energy_calib/campaign.py <dir> [--hours H]    # unattended resumab
 .venv/bin/python tools/quant/allocate.py <model> <name> iso:<recipe>|fill:<GB>    # knapsack bit allocation
 .venv/bin/python tools/quant/energy.py <run_dir> <models_file.json> <ids> | --report
 python3 benchmarks/phase1/validate.py work/upstream          # Phase 1 BFCL/τ² task sets: static checks (see its README)
+python3 -m harness.phase1.runner soak|run|status|report      # Phase 1 M4 runner (D-085); pause: touch work/phase1/PAUSE
 ```
 Phase 1 final tasks = `benchmarks/phase1/` (200 single-turn BFCL v4, 200 multi-turn BFCL + τ² telecom solo, 20+20 dev; DECISIONS §P). Gold lives in `benchmarks/phase1/answers/`; never feed it, `source_id` or category to a model. Tune only on the dev sets.
 `harness/` is stdlib Python (system `python3`); `tools/` scripts that need extra deps use `.venv/bin/python`. No linter configured. `models/`, `third_party/`, `work/` are git-ignored (only `models/manifest.json` and `models/src/{fetch.py,sources.json}` tracked).

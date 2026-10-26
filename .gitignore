@@ -38,3 +38,7 @@ local-archives/
 *.sqlite-shm
 *.sqlite-wal
 results/adapter-*/
+# Phase 1 runner: raw energy traces (~10 MB/h) and full transcripts stay local (D-085)
+results/*phase1*/**/energy_trace_*.txt
+results/*phase1*/**/transcripts.jsonl
+results/*phase1*/**/soak_*/trace_*.txt

@@ -448,3 +448,27 @@ Every quantization and runtime of a model uses that pinned base-repo template (l
 - `.venv-tau2` (Python 3.12): tau2-bench v1.0.1 from its own `uv.lock` (`uv sync --frozen`), litellm 1.81.11 (< 1.82.7, D-051).
 - Pinned chat templates for all five models are in `configs/chat_templates/` (from each base repo's pinned revision; D-080). llama-server b11146 takes them with `--jinja --chat-template-file`; per-run `--chat-template-kwargs` carries the thinking flag.
 - Weights are staged by `scripts/stage_variant.py` (pinned revision, sha256 vs the Hub's LFS hash, resumable; D-082) into `models/phase1/<config>/` (gitignored).
+
+## R. Phase 1 runner protocol (2026-10-27)
+
+**D-085 · ACCEPTED (user answers 2026-10-27) + NOTE.** **Runner:** `harness/phase1/runner.py`, with `soak`, `run`, `status` and `report` commands.
+- **Queue:** staged configs ordered by bit-width (4-bit, then 8-bit, then 16-bit, then MLX), thinking off before on. One full pass, then a second pass in the same order until paused (user). Pause: `touch work/phase1/PAUSE`. The current task finishes, the server stops, and `run` resumes later.
+- **Context and output:** 16K context (D-073). **No output cap beyond the context** (user): each call may use the rest of the 16K. A request that doesn't fit, or a generation that fills the context, is a `context_overflow` failure, never truncated.
+- **Prefix cache on (user):** both runtimes' default. It is reset at the start of every task (llama-server slot erase; `mlx_serve` /reset), so no task reuses another's KV. Measured behaviour:
+  - llama-server reuses the common prefix within a task; for hybrid LFM2.5 only up to its recurrent-state checkpoints;
+  - MLX reuses only exact prefixes, because LFM2.5's conv-state cache can't be trimmed.
+
+  Caching off is a later, labelled ablation (Part C §3B).
+- **Decoding:** greedy (temperature 0, top-k 1, seed 0). Thinking is set by the template's `enable_thinking` (D-080), and reasoning is returned separately. Past reasoning is not echoed back into the history. When a call was parsed from text, its markup is stripped from the echoed content (it goes back as `tool_calls`).
+- **No constrained decoding anywhere.** tau2's solo agent asks for `tool_choice="required"`, which llama-server would enforce with a grammar and MLX cannot. Part C treats constrained decoding as a separate ablation. So a text reply in solo mode ends the task as AGENT_ERROR (tau2's own rule).
+- **Upstream loops mirrored:**
+  - BFCL single-turn: one call, official AST checker; irrelevance passes iff no call is made.
+  - BFCL multi-turn: FC loop of bfcl-eval's base handler. A reply with no call ends the turn. More than 20 steps in a turn force-quits and fails the entry. Held-out functions return at their turn with BFCL's fixed user message. Official `multi_turn_checker`.
+  - Telecom: tau2 solo orchestration (agent + device tools + `done`, `get_response` with `sync_tools`, 200 steps / 10 errors), scored by `evaluate_simulation(ALL)`, with no LLM judge for these tasks.
+  - Every task has a 60-min wall cap (`timeout`).
+- **Tool calls:** server-parsed when the runtime returns them (llama-server parses LFM2.5, MiniCPM5 and Granite 4.2 natively), else our parser for each model's native format. Every call is validated against its schema and recorded, but not filtered: the official executors and checkers see what the model emitted. BFCL names with '.' are offered as '_' and mapped back exactly.
+- **Energy:** one `calib run` trace per (pass, config, mode) covering server load and every task. `report` integrates SMC PSTR (lag-corrected, `campaign_report.integrate`) over each task's epoch window (whole task) and over its model-call windows (inference only). It reports raw J and J above the trace's own idle floor, measured hot (D-079), plus GPU and DRAM rail deltas, mean W and J per output token. Load energy is kept separate.
+- **Recorded per call:** TTFT, time to first answer token, latency, prompt / cached / processed / completion / reasoning tokens, prefill and decode tok/s (server timings), inter-token latency mean / p50 / p90 / p99 / max (client SSE timestamps; batched chunks split evenly), finish reason, context use, tool-call parse source and schema errors.
+- **Recorded per task:** official success and detail, a failure category, steps, token totals, task latency split into model vs. environment time, footprint now.
+- **Recorded per run:** load time, footprint after load, peak `phys_footprint` (lifetime max), conditions (pmset, thermal state) before and after.
+- **Git:** raw traces (~10 MB/h) and transcripts stay local (gitignored); attempts, run metadata, conditions and reports are committed locally after each run. **Nothing is pushed while measuring**, because network traffic is energy noise.
