@@ -393,7 +393,7 @@ User request: a 200-task single-turn set and a 200-task multi-turn set from BFCL
 - The single-turn token screen (≤ 6,144) was set for 8K. It excluded no items (the largest selected prompt is 2,357 tokens), so the frozen selection is unchanged.
 - Earlier task and energy runs used 8K (`configs/models.json` default `ctx: 8192`), so they are not comparable with Phase 1 runs at 16K.
 
-**D-074 · NOTE.** **Gold validation.** Static gold validity is an eligibility rule applied to every candidate before sampling: 8 upstream items fail it and are never sampled (parallel_multiple_12, parallel_multiple_26, live_simple_106-63-0, live_simple_112-68-0, live_multiple_507-149-4, live_multiple_862-181-3, live_multiple_964-207-0, multi_turn_miss_func_49; reasons in the manifest). `benchmarks/phase1/validate.py` checks statically that every gold call names an offered function with schema-valid parameters (held-out functions only at or after the turn where they return), irrelevance items have no gold, and every telecom gold action and assertion exists in the pinned telecom source. Running the gold through the official executors (BFCL state/response replay) needs the upstream packages installed; this was not run in this session. `benchmarks/phase1/replay_gold_bfcl.py` is the user-run check. Public-benchmark contamination is possible for all items; scores are reported per source and category, never as "BFCL overall" or a τ² leaderboard number.
+**D-074 · NOTE.** **Gold validation.** Static gold validity is an eligibility rule applied to every candidate before sampling: 8 upstream items fail it and are never sampled (parallel_multiple_12, parallel_multiple_26, live_simple_106-63-0, live_simple_112-68-0, live_multiple_507-149-4, live_multiple_862-181-3, live_multiple_964-207-0, multi_turn_miss_func_49; reasons in the manifest). `benchmarks/phase1/validate.py` checks statically that every gold call names an offered function with schema-valid parameters (held-out functions only at or after the turn where they return), irrelevance items have no gold, and every telecom gold action and assertion exists in the pinned telecom source. **Official replay done (2026-10-26):** `replay_gold_bfcl.py` passes 345/345 BFCL gold records (185 AST + 160 multi-turn state/response) through bfcl-eval 2026.3.23's own checkers. `replay_gold_tau2.py` passes 60/60 telecom tasks (50 final + 10 dev) in tau2 v1.0.1's own environment, under both tau2's native verify semantics and solo routing (device tools called by the agent, `sync_tools()` after each call): every selected task is solvable by a solo agent. Public-benchmark contamination is possible for all items; scores are reported per source and category, never as "BFCL overall" or a τ² leaderboard number.
 
 ## Q. New experimental setup: energy per task vs. memory footprint across quantizations (2026-10-26)
 
@@ -421,7 +421,14 @@ User directive (2026-10-26). The variant matrix with pinned revisions is `config
 - **No cooldowns.** Every config is measured in the warmed-up, throttled steady state. Before the first measured task the device is heat-soaked until clocks and power settle (on the Air, the B_soak criterion of the 2026-10-15 campaign), and it is kept loaded between configs. This replaces D-059's cooldown-per-model rule for this study.
 - Proposed record per config: soak duration, thermal state, GPU clocks / tok/s drift across the run (D-062).
 
-**D-080 · PROPOSED.** **Thinking/reasoning mode off where the chat template supports it** (Qwen3 `enable_thinking=False`, Nemotron 3 Nano `enable_thinking=False`, MiniCPM5 per its template), as in `configs/agentic-models.json`. The actual template kwargs are recorded per run. LFM2.5-2.6B is a reasoning model (D-011); its thinking tokens count toward energy and are capped by max_tokens.
+**D-080 · ACCEPTED (user, 2026-10-26).** **Thinking on and off as separate configs, for every model whose chat template has a switch.** A run is (config, thinking mode). Toggles read from each base repo's pinned template:
+- MiniCPM5-2B: `enable_thinking`. With no flag passed, the model decides, so true/false is always passed explicitly.
+- Granite 4.2 3B: `enable_thinking` (template default on). `reasoning_effort` stays unset.
+- Nemotron 3 Nano 4B: `enable_thinking` (template default on).
+- Qwen3-8B: `enable_thinking` (template default on).
+- LFM2.5-2.6B: **no switch.** It is a reasoning-only model (D-011) whose template only handles past thinking, so it runs thinking-on only. Forcing it off (e.g. prefilling an empty think block) is not vendor-supported and is not done.
+
+Every quantization and runtime of a model uses that pinned base-repo template (llama-server `--jinja --chat-template-file`), never the template embedded in a GGUF, so the toggle means the same thing across variants. Thinking tokens count toward energy and the 16K context (D-073). The actual template kwargs are recorded per run. M4 total: 31 (config, mode) runs × 400 tasks.
 
 **D-081 · NOTE.** **User-run prerequisites** before runs (AGENTS.md: installs and downloads are user actions):
 - Weight downloads: the M4 configs total ~72 GB of weights (~65 GB new; LFM BF16 and QAD Q4_0 are already local), plus ~8 GB of Nemotron safetensors for the conversion. The RTX needs more (Qwen3-8B BF16 alone is 16.4 GB). Free disk on the Air must be checked first.
@@ -432,3 +439,12 @@ User directive (2026-10-26). The variant matrix with pinned revisions is `config
 - Peak footprint per config at 16K (D-033 method), measured once per config before the energy runs.
 
 **D-082 · ACCEPTED (user, 2026-10-26).** **Just-in-time weight staging.** The Air has 53 GiB free against ~65 GB of new M4 weights, so each config's files are downloaded right before its run, sha256-verified against the pinned revision, and deleted after its results are written. Downloads never overlap a measured run (D-079: one config at a time; network traffic contaminated an earlier energy run). Existing local files are kept.
+
+**D-083 · FACT (2026-10-26).** **M4 Air Metal limits** (`mlx.core.device_info()`): `max_recommended_working_set_size` **10.67 GiB** (not the 11.84 GiB of the M5 in D-001), `max_buffer_length` 8.0 GiB, unified memory 16 GiB, macOS 15.5. Qwen3-8B Q8_0 at 16K (~8.1 GiB weights + ~2.25 GiB f16 KV + compute buffers) is at or over the limit; its fit is decided by a measured load, and an overflow is recorded as infeasible, never fixed by changing KV precision.
+
+**D-084 · NOTE (2026-10-26).** **M4 environments**, exact package sets frozen in `configs/env/*-freeze.txt`:
+- `.venv-mlx` (Python 3.12): mlx 0.32.4, mlx-lm 0.32.2, transformers 5.20.2. MXFP8, MXFP4, NVFP4 and affine quantization all run on this M4.
+- `.venv-bfcl` (Python 3.12): bfcl-eval 2026.3.23 installed `--no-deps` plus its declared dependencies **except** sentence-transformers and faiss-cpu (memory categories only, excluded by D-070; no torch). Its AST checker and every multi-turn API executor import and run.
+- `.venv-tau2` (Python 3.12): tau2-bench v1.0.1 from its own `uv.lock` (`uv sync --frozen`), litellm 1.81.11 (< 1.82.7, D-051).
+- Pinned chat templates for all five models are in `configs/chat_templates/` (from each base repo's pinned revision; D-080). llama-server b11146 takes them with `--jinja --chat-template-file`; per-run `--chat-template-kwargs` carries the thinking flag.
+- Weights are staged by `scripts/stage_variant.py` (pinned revision, sha256 vs the Hub's LFS hash, resumable; D-082) into `models/phase1/<config>/` (gitignored).
