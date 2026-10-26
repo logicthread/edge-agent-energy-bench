@@ -1,4 +1,44 @@
-# CLAUDE.md — Edge Agent Energy Benchmark Harness
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Working in this repo (current state, 2026-10-26)
+
+Part A's "nothing built yet" and its Phase 1 plan (MLX, LFM2.5-1.2B) are out of date. Scope narrowed by D-026/D-027: **MacBook Air M4 16 GB, llama.cpp Metal only, four models** (`configs/models.json`). `README.md` status table + `DECISIONS.md` (latest sections L–O) are source of truth for where things stand. Part C rules still govern.
+
+### Commands
+```bash
+bash scripts/go.sh [RUN_ID]                  # setup (pinned llama.cpp b11146 + sha256-verified GGUFs) + tests + task-score run
+bash scripts/setup_mac.sh                    # setup only; writes third_party/llama-server.path
+python3 -m unittest discover tests           # checker/agent-loop tests (stdlib only)
+python3 -m unittest tests.test_tasks.TestTasks.test_noop_fails   # single test
+python3 -m harness.core.run --models qwen3.5-4b-q4_k_m --tasks T01_march_invoices   # subset run
+python3 -m harness.core.run --run-id <existing>   # resume: rows already in results/<id> are skipped
+zsh tools/energy_calib/run_calib.sh          # energy calibration + llama-bench energy (~12 min; OUT= overrides dir)
+python3 tools/energy_calib/campaign.py <dir> [--hours H]    # unattended resumable energy campaign (commits+pushes per step)
+.venv/bin/python tools/energy_calib/build_dashboard.py      # rebuild docs/dashboard/index.html after new runs
+.venv/bin/python tools/quant/study.py <gemma|lfm|granite|qwen> dry|<recipe>...   # build recipe GGUF + KL/top-1
+.venv/bin/python tools/quant/allocate.py <model> <name> iso:<recipe>|fill:<GB>    # knapsack bit allocation
+.venv/bin/python tools/quant/energy.py <run_dir> <models_file.json> <ids> | --report
+python3 benchmarks/phase1/validate.py work/upstream          # Phase 1 BFCL/τ² task sets: static checks (see its README)
+```
+Phase 1 final tasks = `benchmarks/phase1/` (200 single-turn BFCL v4, 200 multi-turn BFCL + τ² telecom solo, 20+20 dev; DECISIONS §P). Gold lives in `benchmarks/phase1/answers/`; never feed it, `source_id` or category to a model. Tune only on the dev sets.
+`harness/` is stdlib Python (system `python3`); `tools/` scripts that need extra deps use `.venv/bin/python`. No linter configured. `models/`, `third_party/`, `work/` are git-ignored (only `models/manifest.json` and `models/src/{fetch.py,sources.json}` tracked).
+
+### Architecture
+- **Harness** (`harness/`): `core/run.py` iterates models × tasks × repeats, appends one row per attempt to `results/<run-id>/attempts.jsonl` (git commit, device, model provenance, tags), and `core/report.py` aggregates it into `summary.md`; `core/config.py` loads `configs/models.json` (+ `--models-file` extras, used for quant recipes). `backends/llamacpp.py` spawns the pinned `llama-server` per model and calls its OpenAI `/v1/chat/completions`. `agents/loop.py` runs the step-capped tool loop against `envs/sandbox_fs.py` (temp-dir sandbox + tool schemas); `agents/toolparse.py` validates server `tool_calls` and also parses `<tool_call>` text — never trust `finish_reason` (D-025). Tasks = `tasks/llm/personal_files.py` (`TASKS`, each with files, prompt, oracle actions, `check()` on final FS state). Tests replay each oracle through the loop with a scripted backend — add an oracle for every new task.
+- **Energy** (`tools/energy_calib/`): `calib.mm` (built by `run_calib.sh`) reads IOReport rails + SMC `PSTR` (keys in `tkeys.txt`); `calib run "<cmd>"` traces a command. Energy is **not** wired into `harness/probes/` — campaigns wrap harness runs in `calib run` and `analyze.py`/`campaign_report.py` integrate per attempt afterwards. Headline boundary = lag-corrected PSTR above idle floor (D-054/D-058, proposed); IOReport split is labelled an estimate. Peak memory = kernel lifetime-max `phys_footprint` via `footprint.py` (D-033, D-034/D-065 server flags); `harness/probes/memory.py` is RSS only, informational.
+- **Quant study** (`tools/quant/`): `recipes.py` defines per-model recipes (base type with `--pure` + ordered anchored regex overrides, first match wins); `study.py` builds via `llama-quantize` into `work/quant/<model>/` and appends KL rows to `results/2026-10-17_mixed_precision_4gb/kl.jsonl`; `allocate.py` greedy/knapsack under exact byte budgets; `pipeline.sh <model>` runs the serial pipeline. 4 GB tier budget = 3.6 GB measured footprint (D-064).
+
+### Run rules specific to this host
+- Fanless Air: run order changes energy. Cool down per model (thermal nominal, SoC ≤ 50 °C; D-059); never overlap GPU jobs (pipeline.sh waits on `energy.py`). No network downloads during energy runs (see `_contaminated_downloads_*`).
+- Energy runs on AC at 100% battery (D-068), brightness 0 (D-061), conditions logged to `conditions.txt`. Report tok/s next to energy (D-062 slow-clock state).
+- New run = new `results/YYYY-MM-DD_<what>/` folder; never edit old results; keep failed runs as `*_FAILED_*`. New design choices go into `DECISIONS.md` as PROPOSED.
+- The `energy-accuracy-and-latency-tradeoffs-of-llm-quantization` branch holds a paper reproduction (`results/2026-10-17_repro_quant_tradeoffs/notes.md`).
+
+---
+
+# Project handoff and governing spec
 
 > Handoff from a claude.ai planning session (2026-09-28). Put this file at the root of an empty repo and start Claude Code there.
 > This file has three parts:
