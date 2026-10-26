@@ -1,0 +1,199 @@
+{
+  "builder": "benchmarks/phase1/build.py",
+  "checks": {
+    "bfcl_multi_turn_scenarios_distinct_across_all_sets": true,
+    "final_dev_disjoint_multi": true,
+    "final_dev_disjoint_single": true,
+    "sizes": {
+      "dev_multi_turn_20": 20,
+      "dev_single_turn_20": 20,
+      "multi_turn_200": 200,
+      "single_turn_200": 200
+    }
+  },
+  "files_sha256": {
+    "answers/dev_multi_turn_20.jsonl": "72a1b699fc9d4c99fee6e828444ff3302883e70ae3e9e0b7b1c92fc60603d423",
+    "answers/dev_single_turn_20.jsonl": "fec07ef80e556bd72ced259d56803c400d876ae4c9c3533440f60c1c89dc2f5c",
+    "answers/multi_turn_200.jsonl": "5c461028bcec924b90a1496c0b5a1e366df405579f245178ff9a257542636ea7",
+    "answers/single_turn_200.jsonl": "11f1f10486014cfd46ebff41128054d50efef72a16e2265d63d1445e03be8439",
+    "dev_multi_turn_20.jsonl": "b3ddb5d5ad4210bb0e548b8dc4f5a3ea168ee284250031c5ba6fb9cd4a757077",
+    "dev_single_turn_20.jsonl": "e33db257890ae5866f47a962399f130c780bcfc6b0a55969f57ef30d7e62a686",
+    "multi_turn_200.jsonl": "3a6deddbd4d76795a4fda15ca0d4014b9a60a3eac33617be065c415e33437631",
+    "single_turn_200.jsonl": "af67a5c23698bb1258216ff95f60468c950ef74570f0a67252db076ce7d39f5e"
+  },
+  "multi_turn": {
+    "bfcl_quotas": {
+      "base": [
+        60,
+        4
+      ],
+      "miss_func": [
+        45,
+        3
+      ],
+      "miss_param": [
+        45,
+        3
+      ]
+    },
+    "bfcl_rule": "one variant per base scenario index across final+dev; round-robin over involved API class sets",
+    "bfcl_skipped_static_gold_defect": [
+      "multi_turn_miss_func_49: turn 1 gold uses unavailable tail"
+    ],
+    "context_note": "BFCL multi-turn prompts are 4-7.3K tokens before tool outputs and telecom solo prompts ~9.3K before any step: the multi-turn suite needs >= 16K context",
+    "excluded_categories": {
+      "multi_turn_long_context": "stresses context capacity with inflated tool outputs; conflicts with the fixed-context memory budget",
+      "tau2 airline": "needs an LLM user simulator (gate answer 11, D-051)",
+      "tau2 retail": "grading uses a GPT-4.1 judge (D-051)",
+      "tau2 telecom with user": "needs an LLM user simulator"
+    },
+    "telecom": {
+      "allocation_issue_x_faults": {
+        "mms_issue:2-3": 7,
+        "mms_issue:4-5": 5,
+        "mms_issue:6-9": 9,
+        "mobile_data_issue:2-3": 7,
+        "mobile_data_issue:4-5": 5,
+        "mobile_data_issue:6-9": 4,
+        "service_issue:2-3": 8,
+        "service_issue:4-5": 5
+      },
+      "dev": 10,
+      "dev_pool": "split_tasks.json:small (20, single-fault, disjoint from base)",
+      "final": 50,
+      "final_pool": "split_tasks.json:base (114)",
+      "mode": "solo (no user simulator), policy_type=manual",
+      "screen_tokens_range": [
+        9514,
+        9551
+      ]
+    }
+  },
+  "seed": 20261026,
+  "single_turn": {
+    "eligibility": "rendered prompt <= 6144 tokens under every roster tokenizer; live categories: at most one item per contributor group while groups last",
+    "excluded_by_screen": {
+      "static_gold_defect": [
+        "live_multiple_507-149-4: required Flights_4_SearchOnewayFlight.origin_airport has no allowed value",
+        "live_multiple_862-181-3: Trains_1_FindTrains.journey_start_time not in schema",
+        "live_multiple_964-207-0: transfer_to_human_agent.question not in schema",
+        "live_simple_106-63-0: required record.auto_loan_payment_start has no allowed value",
+        "live_simple_112-68-0: required record.acc_routing_start has no allowed value",
+        "parallel_multiple_12: calculate_voltage_difference.permeability not in schema",
+        "parallel_multiple_26: bank.calculate_balance.type not in schema"
+      ]
+    },
+    "excluded_categories": {
+      "format_sensitivity": "non-scoring upstream",
+      "live_relevance": "checker only verifies that some call is made; no argument check",
+      "memory_*": "agentic memory backends; memory_vector runs an embedding model (D-050)",
+      "simple_java, simple_javascript": "language-specific call syntax, outside the on-device assistant scope",
+      "web_search_*": "needs live SerpAPI network access (D-050)"
+    },
+    "quotas": {
+      "irrelevance": [
+        12,
+        2
+      ],
+      "live_irrelevance": [
+        18,
+        3
+      ],
+      "live_multiple": [
+        35,
+        3
+      ],
+      "live_parallel": [
+        5,
+        1
+      ],
+      "live_parallel_multiple": [
+        5,
+        1
+      ],
+      "live_simple": [
+        30,
+        2
+      ],
+      "multiple": [
+        25,
+        2
+      ],
+      "parallel": [
+        20,
+        2
+      ],
+      "parallel_multiple": [
+        20,
+        2
+      ],
+      "simple_python": [
+        30,
+        2
+      ]
+    }
+  },
+  "sources": {
+    "bfcl": {
+      "data_file_sha256": {
+        "BFCL_v4_format_sensitivity.json": "1e7ebd0ec441198d3f7d3b60be73d0c9eba54094d2c3731b830f5da7a2c63c19",
+        "BFCL_v4_irrelevance.json": "2b6ed4c2e992cdcf5f1678a701851f944bef7550ee026ed1ddb89efed5be01a6",
+        "BFCL_v4_live_irrelevance.json": "6559fda2beaceb609a2cd2e504c65b4a56cb448e1ef88fddfd199e163d163349",
+        "BFCL_v4_live_multiple.json": "fd8ccfad4d911420d0e3341dbe2fff77d1d341da934248b9bb2bda24ab3a10c8",
+        "BFCL_v4_live_parallel.json": "6c26e9fdc3350cf596e6d1ea9c179cbff834761bccf562f4141ed29a839ca421",
+        "BFCL_v4_live_parallel_multiple.json": "21d4b9319c1faac431e22757b367ea28917fe467364c3a4b17f16ec06d4f6e79",
+        "BFCL_v4_live_relevance.json": "e03f9e241657a137cba48a89ee12f47bf3fcb7e4f6274263e9c699a0c974203a",
+        "BFCL_v4_live_simple.json": "1af2ac87dca47556db7b7e37e51e28b459a38b594e3c7b3c792b4903598ca0c4",
+        "BFCL_v4_memory.json": "40fc21d4528af53c6b44204def89e81515d0101654229e2c2e82bbf5f047b14f",
+        "BFCL_v4_multi_turn_base.json": "1a21a995d06fd6f20ba55de7bced30ef953ec35e998f502ec2ecf4d66ef1c43a",
+        "BFCL_v4_multi_turn_long_context.json": "78c3268c5cc8e97c0f4ec6c811b3b9a2bba14323b1830b7a874b06d822749324",
+        "BFCL_v4_multi_turn_miss_func.json": "87d28ce10e37d864b72de85d5732eef2a867b241d6c1c99b4ae682c9e3ea921c",
+        "BFCL_v4_multi_turn_miss_param.json": "f0c66dda3795f5f53e3e1c0cc8ba0246b6761c8f58bdba8317203bf451ab8838",
+        "BFCL_v4_multiple.json": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+        "BFCL_v4_parallel.json": "19f51a82eff42e5d62541aa500115a056eb78f437c2ba1f10415fd7c8e5dda84",
+        "BFCL_v4_parallel_multiple.json": "8863ea8433239f55c5f016154cf0830853c89f693c6ea270396a2fa121960579",
+        "BFCL_v4_simple_java.json": "13d2303a125b08754f0e41995b9273b5005fa8ed8ebfaa24ef53b4d83c4b5c6e",
+        "BFCL_v4_simple_javascript.json": "329e67fedf79a6243d93dbda4b388d12bd2d31f1f2163d92cb6ef676d1764f44",
+        "BFCL_v4_simple_python.json": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+        "BFCL_v4_web_search.json": "6fc41d96d003dc849028966a782923560d2fc127ed2088aa967f06daaafa4268"
+      },
+      "license": "Apache-2.0",
+      "package": "bfcl-eval==2026.3.23",
+      "repo": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+      "sdist_sha256": "4a3869673721fa59be93d8f55ca92d69ab5797058aed792149c6adafda064bc1"
+    },
+    "tau2": {
+      "commit": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+      "domain_file_sha256": {
+        "db.toml": "562d647ef9d7df8df91eafd8ee76036e707c8f9e32aaedc4a7fde06975aea2c0",
+        "main_policy_solo.md": "781296ae5419169cb64aac0c4fa2aa6129c78f3c1592f64abd80df6fbabb7042",
+        "split_tasks.json": "605b488bb9a6acb3c7f4505240a855fdc8681d09aadb16a8f38b2efcfc5c3aec",
+        "tasks.json": "37e562e1ae3242577407e1303b1548bc64e7ea68e37d36173e6747990ceaf8a4",
+        "tech_support_manual.md": "015a3ee49ec8c199c5e1a059c922081937b92cf3a5ea74fedbc4357816f389ba",
+        "user_db.toml": "4886107ea0c16f8e16d74bef91cfb557de61822afe9361f5a9b241806aea2e4c"
+      },
+      "license": "MIT",
+      "note": "English telecom data files are byte-identical at v2.0.0 (989d3285)",
+      "repo": "https://github.com/sierra-research/tau2-bench",
+      "source_file_sha256": {
+        "tools.py": "388552434d1b8225e33e7958bdb6efccfe92b49e11d1838568d9b559514e9d01",
+        "user_tools.py": "03fa751eeea3734313a3f5274223d42750fd5c1a28f2624265a678f271ac309d"
+      },
+      "tag": "v1.0.1"
+    }
+  },
+  "status": "frozen-before-model-inference",
+  "token_screen": {
+    "chat_template": null,
+    "models": [
+      "LFM2.5-2.6B-QAD-Q4_0",
+      "gemma-4-E2B_q4_0-it",
+      "Qwen3.5-4B-Q4_K_M",
+      "granite-4.0-h-micro-Q4_0"
+    ],
+    "rendering": "benchmarks/phase1/render.py",
+    "single_turn_screen": "exact count only when UTF-8 bytes > 6144 (tokens <= bytes otherwise)",
+    "telecom_stride": 57,
+    "tokenizer_binary": "llama.cpp b11146 llama-tokenize --ids --no-bos"
+  }
+}
