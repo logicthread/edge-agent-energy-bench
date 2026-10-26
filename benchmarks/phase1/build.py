@@ -29,7 +29,8 @@ SEED = 20261026
 BFCL_VERSION = "bfcl-eval==2026.3.23"
 BFCL_SDIST_SHA256 = "4a3869673721fa59be93d8f55ca92d69ab5797058aed792149c6adafda064bc1"
 TAU2_TAG, TAU2_COMMIT = "v1.0.1", "fc0055dc4e0a316c3f83133267fbd6faaa770992"
-SINGLE_TURN_MAX_TOKENS = 6144  # 8K context minus 2K for template + output (max over roster tokenizers)
+SINGLE_TURN_MAX_TOKENS = 6144  # screen set for 8K minus 2K; excludes nothing at the D-073 16K context
+CONTEXT_TOKENS = 16384  # D-073 (accepted): one fixed context for single- and multi-turn
 
 # (category, final quota, dev quota). Abstention (irrelevance) = 30/200 = 15%.
 SINGLE_QUOTAS = [
@@ -331,6 +332,8 @@ def main(upstream):
                            "tau2 telecom with user": "needs an LLM user simulator"},
                        "context_note": "BFCL multi-turn prompts are 4-7.3K tokens before tool outputs and telecom solo prompts "
                                        "~9.3K before any step: the multi-turn suite needs >= 16K context"},
+        "context_tokens": CONTEXT_TOKENS,
+        "context_policy": "D-073: 16K for all items; overflow is a context_overflow failure, never truncated",
         "token_screen": json.load(open(os.path.join(HERE, "token_counts.json")))["meta"],
         "checks": checks,
         "files_sha256": files,

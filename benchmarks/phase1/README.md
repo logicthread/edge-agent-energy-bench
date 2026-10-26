@@ -16,7 +16,7 @@ The final tasks for the Phase 1 testbench adapter: **200 single-turn** and **200
 
 ## Composition
 
-**Single-turn 200** (BFCL v4; rendered prompt ≤ 6,144 tokens, actual max 2,357)
+**Single-turn 200** (BFCL v4; screen: rendered prompt ≤ 6,144 tokens, actual max 2,357)
 
 | Category | n | Median / max tokens | Scoring |
 |---|---:|---|---|
@@ -45,7 +45,7 @@ Abstention items are 15% of the set. Live items take at most one item per contri
 - **BFCL slices:** the 150 items come from 150 distinct scenarios (the miss_* variants are copies of base scenarios), spread over 20 API-class combinations, with 1–8 user turns. The user turns are scripted, so no user simulator is needed.
 - **Telecom:** drawn from the official `base` split, proportional to issue type × fault count: mms 21, mobile data 16, service 13. Solo mode means the agent receives the ticket plus the agent and device tools, with no user in the loop.
 
-**Context:** single-turn runs at 8K. The multi-turn suite needs **16K** (D-073, pending approval). Overflowing it is recorded as a failure.
+**Context:** **16K (16,384 tokens) for every task, single-turn and multi-turn** (D-073, accepted). Overflowing it is recorded as a failure (`context_overflow`), never truncated.
 
 ## Excluded on purpose
 - **BFCL:** web_search (live network), memory_* (memory backends), format_sensitivity (non-scoring), live_relevance (no argument check), simple_java/simple_javascript (outside scope), multi_turn_long_context (conflicts with a fixed memory budget).
