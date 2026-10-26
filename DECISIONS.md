@@ -394,3 +394,41 @@ User request: a 200-task single-turn set and a 200-task multi-turn set from BFCL
 - Earlier task and energy runs used 8K (`configs/models.json` default `ctx: 8192`), so they are not comparable with Phase 1 runs at 16K.
 
 **D-074 · NOTE.** **Gold validation.** Static gold validity is an eligibility rule applied to every candidate before sampling: 8 upstream items fail it and are never sampled (parallel_multiple_12, parallel_multiple_26, live_simple_106-63-0, live_simple_112-68-0, live_multiple_507-149-4, live_multiple_862-181-3, live_multiple_964-207-0, multi_turn_miss_func_49; reasons in the manifest). `benchmarks/phase1/validate.py` checks statically that every gold call names an offered function with schema-valid parameters (held-out functions only at or after the turn where they return), irrelevance items have no gold, and every telecom gold action and assertion exists in the pinned telecom source. Running the gold through the official executors (BFCL state/response replay) needs the upstream packages installed; this was not run in this session. `benchmarks/phase1/replay_gold_bfcl.py` is the user-run check. Public-benchmark contamination is possible for all items; scores are reported per source and category, never as "BFCL overall" or a τ² leaderboard number.
+
+## Q. New experimental setup: energy per task vs. memory footprint across quantizations (2026-10-26)
+
+User directive (2026-10-26). The variant matrix with pinned revisions is `configs/phase1-variants.json`.
+
+**D-075 · ACCEPTED (user).** **No memory tiers.** The 4/8/12 GB budgets and rule 6 ("largest precision that fits with ≥10% headroom") are dropped. The study compares **energy per task** of each (model, quantization) config against its **measured peak memory footprint**, and later scales energy by task accuracy (J per successful task). The D-064 question about the budget unit becomes moot. Footprint stays the measured peak (rule 1: weights + KV at 16K + runtime overhead), never file size.
+
+**D-076 · ACCEPTED (user).** **Roster:** MiniCPM5-2B, LFM2.5-2.6B, Granite 4.2 3B, Nemotron 3 Nano 4B and Qwen3-8B (the `configs/agentic-models.json` roster). It replaces the D-026 four-model M4 roster (Gemma 4 E2B, Qwen3.5-4B and Granite 4.0 H Micro leave; LFM2.5-2.6B stays). The pinned llama.cpp b11146 supports all five architectures (`minicpm5`, `lfm2`, `granite`, `nemotron_h`, `qwen3`).
+
+**D-077 · ACCEPTED (user) + PROPOSED details.** **Quantization ladder: 16-bit, 8-bit and 4-bit per model (no 6-bit), plus number-format variants (INT8, FP8, INT4, FP4) where a published checkpoint exists.** Labels are vendor-QAD/QAT, vendor-PTQ, our-PTQ and full-precision.
+- Of the five models, only LFM2.5-2.6B publishes a trained low-bit checkpoint (QAD Q4_0). Its PTQ twin, vendor Q4_0, is in the same format, so QAD vs PTQ is isolated. The other four have no QAT/QAD release, so no QAT dividend can be measured for them.
+- **Proposed reading of "if available":** FP8/FP4 configs use vendor-published checkpoints only; we don't make our own FP8/FP4. Exception: our-PTQ is used to fill a missing 16/8/4-bit GGUF rung (Nemotron BF16 conversion and Q8_0).
+- **Proposed rule:** every non-GGUF format is compared with a 16-bit reference in the **same runtime** (MLX BF16 on the M4; vLLM BF16 on the RTX), because a runtime change moves energy as much as a format change.
+- `openbmb/MiniCPM5-2B-GPTQ` is AWQ by its `config.json` (`quant_method: awq`) and is labelled AWQ.
+- Nemotron's FP8 (ModelOpt) keeps some layers in BF16 and quantizes the KV cache to FP8. The KV precision differs from every other config and is recorded as a confound.
+
+**D-078 · ACCEPTED (user) + PROPOSED details.** **Both devices, never pooled.**
+- **M4 Air:** llama.cpp b11146 Metal for the GGUF ladder (16 configs, including LFM Q4_0 + QAD Q4_0). Plus MLX for the only published FP8/FP4 Apple checkpoints (LFM2.5 MXFP8, MXFP4, NVFP4 + MLX BF16 reference); llama.cpp has no FP8 type, and MXFP4 there is MoE-only. **FP8 on the Mac means MXFP8; BF8 is excluded on the Mac** because MLX rejects it (user, 2026-10-26; not reproduced here). Qwen3-8B BF16 (16.4 GB) is infeasible on the Air. Qwen3-8B Q8_0 (~8.1 GiB weights + ~2.25 GiB f16 KV at 16K) must be checked against the Air's Metal working set (11.84 GiB was measured on the M5; re-probe on the M4).
+- **RTX PRO 5000:** the same GGUF files on a CUDA build of llama.cpp b11146. This is the only cross-device comparison allowed, because the weights are identical. Plus vLLM for the vendor FP8/FP4/AWQ checkpoints, each with a vLLM BF16 reference. Optionally, bitsandbytes INT8/FP4/NF4 on the existing transformers stack, labelled our-PTQ (load-time).
+- Energy boundaries differ: the M4 uses PSTR whole-SoC (D-054/D-058); the RTX uses NVML GPU-device energy. Footprint scopes differ too: `phys_footprint` vs NVML process memory. Results are reported per device.
+
+**D-079 · ACCEPTED (user).** **Run protocol.**
+- All 400 Phase 1 tasks for every config, at 16K context (D-073).
+- **One config at a time;** no concurrent GPU work.
+- **No cooldowns.** Every config is measured in the warmed-up, throttled steady state. Before the first measured task the device is heat-soaked until clocks and power settle (on the Air, the B_soak criterion of the 2026-10-15 campaign), and it is kept loaded between configs. This replaces D-059's cooldown-per-model rule for this study.
+- Proposed record per config: soak duration, thermal state, GPU clocks / tok/s drift across the run (D-062).
+
+**D-080 · PROPOSED.** **Thinking/reasoning mode off where the chat template supports it** (Qwen3 `enable_thinking=False`, Nemotron 3 Nano `enable_thinking=False`, MiniCPM5 per its template), as in `configs/agentic-models.json`. The actual template kwargs are recorded per run. LFM2.5-2.6B is a reasoning model (D-011); its thinking tokens count toward energy and are capped by max_tokens.
+
+**D-081 · NOTE.** **User-run prerequisites** before runs (AGENTS.md: installs and downloads are user actions):
+- Weight downloads: the M4 configs total ~72 GB of weights (~65 GB new; LFM BF16 and QAD Q4_0 are already local), plus ~8 GB of Nemotron safetensors for the conversion. The RTX needs more (Qwen3-8B BF16 alone is 16.4 GB). Free disk on the Air must be checked first.
+- A llama.cpp b11146 Python conversion environment (Nemotron BF16 → GGUF; Qwen3-8B BF16 GGUF for the RTX).
+- An MLX environment on the M4 (versions to pin).
+- A vLLM environment on the RTX (≥ 0.15.1 for Nemotron; support for MiniCPM5 and Granite 4.2 to verify).
+- Re-probing the M4 Metal working set.
+- Peak footprint per config at 16K (D-033 method), measured once per config before the energy runs.
+
+**D-082 · ACCEPTED (user, 2026-10-26).** **Just-in-time weight staging.** The Air has 53 GiB free against ~65 GB of new M4 weights, so each config's files are downloaded right before its run, sha256-verified against the pinned revision, and deleted after its results are written. Downloads never overlap a measured run (D-079: one config at a time; network traffic contaminated an earlier energy run). Existing local files are kept.
