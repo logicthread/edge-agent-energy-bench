@@ -5,8 +5,10 @@
 The current study compares model quantization recipes; mixed-layer policy search
 is deferred. The active [Phase 1 benchmark](benchmarks/phase1/README.md) has
 **400 final tasks**: 200 single-turn BFCL, 150 stateful BFCL multi-turn and 50 tau2
-telecom solo, plus 40 development tasks. Its task sets and static validation are
-ready; the complete execution adapter and official gold replays still need work.
+telecom solo, plus 40 development tasks. The shared drivers support local grading;
+the [CUDA collection guide](docs/integration/PHASE1_RTX.md) describes the RTX runner,
+offline preparation, resource guards and result export. Run official gold replays
+in each grading environment before collecting model results.
 The earlier [200 short tasks](benchmarks/edge_tasks/README.md) and historical
 mixed-precision experiments remain research records.
 

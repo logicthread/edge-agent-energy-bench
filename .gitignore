@@ -43,3 +43,11 @@ results/*phase1*/**/energy_trace_*.txt
 results/*phase1*/**/transcripts.jsonl
 results/*phase1*/**/soak_*/trace_*.txt
 results/*phase1*/**/server.log
+
+# CUDA bookings: keep verified raw export archives locally; commit compact metrics and receipts.
+results/phase1-rtx-*/*.zip
+results/phase1-rtx-*/*.part
+results/phase1-rtx-*/**/nvml-samples.jsonl
+
+# Preserve this booking's verified raw findings at the user's request.
+!results/phase1-rtx-20261027/*.zip

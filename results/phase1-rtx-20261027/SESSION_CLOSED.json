@@ -1,0 +1,23 @@
+{
+  "closed_at": "2026-10-27T19:52:13.253934+05:30",
+  "gpu_work_stopped_at": "2026-10-27T19:50:00+05:30",
+  "gpu_work_stopped": true,
+  "complete_configurations": 5,
+  "partial_configurations": [
+    {
+      "config": "rtx-gguf-qwen3-8b-q4_k_m__think-on",
+      "attempted_tasks": 108,
+      "successful_tasks": 87
+    }
+  ],
+  "not_started": [
+    "m4-gguf-minicpm5-q8_0"
+  ],
+  "final_archive": {
+    "name": "final-20261027.zip",
+    "sha256": "e963b40370790feaebbc68471c4f01e37f22f54b8cca5323272f1e4d0c0b5a63",
+    "bytes": 3510990
+  },
+  "ssh_control_closed": true,
+  "local_download_queue": "continues independently; model payloads remain ignored by Git"
+}
