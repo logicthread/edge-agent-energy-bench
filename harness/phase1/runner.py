@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import ctypes
 import glob
+import hashlib
 import json
 import os
 import shlex
@@ -42,7 +43,8 @@ VARIANTS = os.path.join(ROOT, "configs", "phase1-variants.json")
 STAGED = os.path.join(ROOT, "models", "phase1")
 BENCH = os.path.join(ROOT, "benchmarks", "phase1")
 PAUSE = os.path.join(ROOT, "work", "phase1", "PAUSE")
-DEFAULT_OUT = os.path.join(ROOT, "results", "2026-10-27_phase1_m4")
+# second M4 unit (D-087) writes its own folder: PHASE1_OUT=results/2026-10-27_phase1_m4b
+DEFAULT_OUT = os.path.join(ROOT, os.environ.get("PHASE1_OUT", os.path.join("results", "2026-10-27_phase1_m4")))
 SETS = {"final": ["single_turn_200", "multi_turn_200"], "dev": ["dev_single_turn_20", "dev_multi_turn_20"]}
 TEMPLATE = {"minicpm5-2b": "minicpm5-2b", "lfm25-2.6b": "lfm25-2.6b", "granite42-3b": "granite42-3b",
             "nemotron3-nano-4b": "nemotron3-nano-4b", "qwen3-8b": "qwen3-8b"}
@@ -81,13 +83,23 @@ def batt():
     return out.strip(), pct_, "AC Power" in out
 
 
+def host():
+    """Which physical machine (D-087: two M4 Airs). Serial is hashed, not stored."""
+    sh = lambda *a: subprocess.run(list(a), capture_output=True, text=True).stdout.strip()
+    serial = next((l.split(":", 1)[1].strip() for l in sh("system_profiler", "SPHardwareDataType").splitlines()
+                   if "Serial Number" in l), "")
+    return {"hostname": sh("scutil", "--get", "LocalHostName") or sh("hostname"), "hw_model": sh("sysctl", "-n", "hw.model"),
+            "chip": sh("sysctl", "-n", "machdep.cpu.brand_string"), "memsize": int(sh("sysctl", "-n", "hw.memsize") or 0),
+            "macos": sh("sw_vers", "-productVersion"), "serial_sha256_12": hashlib.sha256(serial.encode()).hexdigest()[:12]}
+
+
 def conditions(path, note):
     b, _, _ = batt()
     lpm = subprocess.run(["pmset", "-g"], capture_output=True, text=True).stdout
     lpm = next((l.split()[-1] for l in lpm.splitlines() if "lowpowermode" in l), "?")
     with open(path, "w") as f:
         json.dump({"date": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "epoch": time.time(), "note": note, "pmset_batt": b,
-                   "lowpowermode": lpm, "therm": therm(),
+                   "lowpowermode": lpm, "therm": therm(), "host": host(),
                    "brightness": os.environ.get("PHASE1_BRIGHTNESS", "user-set (recorded by the operator)")}, f, indent=1)
 
 
@@ -183,7 +195,7 @@ def run_one(out, key, sets, subset=None):
             "template": os.path.relpath(template, ROOT), "ctx": CTX, "server_cmd": server.cmd, "runtime_version": server.version(),
             "staged": json.load(open(os.path.join(sdir, "STAGED.json"))), "sets": sets,
             "load": {"t_start": t_load0, "t_ready": t_ready, "load_s": load_s},
-            "footprint_after_load_bytes": fp_after_load, "git_commit": subprocess.run(
+            "footprint_after_load_bytes": fp_after_load, "host": host(), "git_commit": subprocess.run(
                 ["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}
     bfcl = D.Worker(".venv-bfcl", "bfcl_worker.py", os.path.join(rd, "bfcl_worker.log"))
     tau2 = D.Worker(".venv-tau2", "tau2_worker.py", os.path.join(rd, "tau2_worker.log"))

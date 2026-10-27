@@ -90,9 +90,12 @@ def small_file(repo, revision, name, out):
     subprocess.run(["curl", "-sfL", "--retry", "5", "-o", out, url], check=True)
 
 
-def stage(cfg, conns, local=None):
+def stage(cfg, conns, local=None, dest=None):
+    """dest: download the checkpoint there instead of models/phase1/<id>/ (conversion sources, D-087)."""
     cid, repo, rev = cfg["id"], cfg["repo"], cfg["revision"]
-    d = os.path.join(DEST, cid)
+    if cfg.get("build") and dest is None:
+        raise SystemExit(f"{cid} is built locally, not downloaded: python3 {cfg['build']['script']} {cid}")
+    d = dest or os.path.join(DEST, cid)
     os.makedirs(d, exist_ok=True)
     files = repo_files(repo, rev)
     if cfg.get("file") and cfg["file"].endswith(".gguf"):
@@ -128,7 +131,7 @@ def stage(cfg, conns, local=None):
     record["staged_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     with open(os.path.join(d, "STAGED.json"), "w") as f:
         json.dump(record, f, indent=1, sort_keys=True)
-    log(f"STAGED {cid}")
+    log(f"STAGED {cid}" + (f" -> {d}" if dest else ""))
 
 
 def main(argv):

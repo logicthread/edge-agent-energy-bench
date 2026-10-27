@@ -485,3 +485,28 @@ Every quantization and runtime of a model uses that pinned base-repo template (l
 
   Chosen from upstream metadata only, blind to recorded results. Every remaining config runs exactly these 150 tasks. The resumed MiniCPM5 run reuses its already finished subset tasks (same protocol, same run).
 - Subset numbers are compared only with subset numbers (`report --subset subset_150`), never with full-400 aggregates.
+
+**D-087 · ACCEPTED (user, 2026-10-27) + PROPOSED details.** **Second M4 Air runs Nemotron 3 Nano 4B and Qwen3-8B** (user: "i have another m4 … get started with nemotron and qwen runs"). This lifts the D-086 deferral for these two models, on the second unit only. Same protocol as D-085/D-086: thinking on, one pass, `subset_150`, 16K, greedy, prefix cache on, heat-soaked.
+- **Runs (m4b), in queue order:**
+  1. Nemotron 3 Nano 4B Q4_K_M (vendor PTQ GGUF);
+  2. Qwen3-8B Q4_K_M (vendor PTQ GGUF);
+  3. Nemotron 3 Nano 4B Q8_0 (**our PTQ**);
+  4. Qwen3-8B Q8_0 (vendor PTQ GGUF).
+- **Nemotron Q8_0 is built by us.** NVIDIA ships no Q8_0 GGUF. `scripts/build_converted_variant.py` builds it:
+  - pinned BF16 safetensors (`dfaf35de…`);
+  - llama.cpp b11146 `convert_hf_to_gguf.py --outtype bf16`;
+  - `llama-quantize` Q8_0 (no imatrix);
+  - every hash (source files, intermediate BF16 GGUF, output) plus the converter env go in `STAGED.json`.
+
+  Labelled "our-PTQ", not vendor. Checked on unit 1: a vocab-only conversion works at b11146.
+- **Qwen3-8B Q8_0 may not fit.** Estimate: 8.1 GiB weights + 2.25 GiB f16 KV at 16K, plus compute buffers, against the 10.67 GiB Metal working set. If it fails to load or OOMs, keep it as a `*_FAILED_*` record. KV precision is **not** changed to make it fit (that is a separate ablation, needs user approval).
+- **Two physical units are a confound for energy.** Silicon, battery and thermal differences between units are unmeasured.
+  - Every run now records `host` (model, chip, macOS, hashed serial) in `meta.json` and `conditions*.json`.
+  - Unit 2 writes `results/2026-10-27_phase1_m4b/` (`PHASE1_OUT`) on branch `phase1/m4b`.
+  - Cross-unit anchor (PROPOSED): both units heat-soak on the identical workload (LFM2.5 Q4_K_M `sustain.py` decode). Steady-state tok/s and W from the soak are compared before any cross-unit energy claim.
+  - A shared-config anchor run (the same config's subset on both units) is optional, the user's call.
+  - Accuracy is unit-independent (greedy, same binary and weights). Energy and latency comparisons across units are labelled as such.
+- **Setup is reproducible:**
+  - `scripts/setup_phase1_m4.sh` sets up llama.cpp b11146 (prebuilt + source tree at `7fe450e1…`), builds `calib`, creates `.venv-bfcl` / `.venv-tau2` / `.venv-convert`, stages the weights and verifies (unit tests + both gold replays).
+  - Env freezes are cleaned of terminal colour codes (they were unusable as requirement files); `.venv-bfcl` and `.venv-tau2` on unit 1 match them exactly.
+  - Runbook: `docs/phase1-second-m4.md`.

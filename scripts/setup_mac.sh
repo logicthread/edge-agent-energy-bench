@@ -26,6 +26,6 @@ echo "llama-server: $BIN"; "$BIN" --version 2>&1 | tail -2
 echo "Free disk:"; df -h . | tail -1
 echo "Host: $(sysctl -n hw.model) / $(sysctl -n machdep.cpu.brand_string) / $(( $(sysctl -n hw.memsize) / 1073741824 )) GiB / macOS $(sw_vers -productVersion)"
 python3 --version
-python3 scripts/fetch_models.py
+[ -n "$SKIP_ROSTER" ] || python3 scripts/fetch_models.py   # SKIP_ROSTER=1: Phase 1 hosts (old roster not needed)
 python3 -m unittest discover tests
 echo "SETUP DONE"
