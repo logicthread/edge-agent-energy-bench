@@ -30,6 +30,7 @@ python3 benchmarks/phase1/validate.py work/upstream          # Phase 1 BFCL/τ²
 python3 -m harness.phase1.runner soak|run|status|report      # Phase 1 M4 runner (D-085); pause: touch work/phase1/PAUSE
 python3 -m harness.phase1.runner run --list --subset subset_150 --modes on --passes 1 --configs <ids>   # current queue (D-086)
 bash scripts/setup_phase1_m4.sh             # second M4 (Nemotron + Qwen, D-087); runbook docs/phase1-second-m4.md; PHASE1_OUT picks results dir
+bash scripts/setup_phase1_rtx.sh            # Linux + NVIDIA RTX (D-088; NVML energy via harness/phase1/nvprobe.py); runbook docs/phase1-rtx.md
 ```
 Phase 1 final tasks = `benchmarks/phase1/` (200 single-turn BFCL v4, 200 multi-turn BFCL + τ² telecom solo, 20+20 dev; DECISIONS §P). Gold lives in `benchmarks/phase1/answers/`; never feed it, `source_id` or category to a model. Tune only on the dev sets.
 `harness/` is stdlib Python (system `python3`); `tools/` scripts that need extra deps use `.venv/bin/python`. No linter configured. `models/`, `third_party/`, `work/` are git-ignored (only `models/manifest.json` and `models/src/{fetch.py,sources.json}` tracked).

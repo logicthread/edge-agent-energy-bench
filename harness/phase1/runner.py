@@ -35,6 +35,7 @@ sys.path.insert(0, ROOT)
 from harness.phase1 import drivers as D  # noqa: E402
 from harness.phase1.backends import CTX, LlamaServer, MlxServer  # noqa: E402
 from harness.phase1.metrics import pct, wilson  # noqa: E402
+from harness.phase1 import nvprobe as NV  # noqa: E402  (imports nothing NVIDIA until called)
 
 EC = os.path.join(ROOT, "tools", "energy_calib")
 CALIB = os.path.join(EC, "calib")
@@ -44,7 +45,10 @@ STAGED = os.path.join(ROOT, "models", "phase1")
 BENCH = os.path.join(ROOT, "benchmarks", "phase1")
 PAUSE = os.path.join(ROOT, "work", "phase1", "PAUSE")
 # second M4 unit (D-087) writes its own folder: PHASE1_OUT=results/2026-10-27_phase1_m4b
-DEFAULT_OUT = os.path.join(ROOT, os.environ.get("PHASE1_OUT", os.path.join("results", "2026-10-27_phase1_m4")))
+MAC = sys.platform == "darwin"
+# m4 = Apple M4 Air (calib/IOReport energy); rtx = Linux + NVIDIA (NVML energy, D-088). Same configs/weights/protocol.
+DEVICE = os.environ.get("PHASE1_DEVICE", "m4" if MAC else "rtx")
+DEFAULT_OUT = os.path.join(ROOT, os.environ.get("PHASE1_OUT", os.path.join("results", f"2026-10-27_phase1_{DEVICE}")))
 SETS = {"final": ["single_turn_200", "multi_turn_200"], "dev": ["dev_single_turn_20", "dev_multi_turn_20"]}
 TEMPLATE = {"minicpm5-2b": "minicpm5-2b", "lfm25-2.6b": "lfm25-2.6b", "granite42-3b": "granite42-3b",
             "nemotron3-nano-4b": "nemotron3-nano-4b", "qwen3-8b": "qwen3-8b"}
@@ -54,7 +58,7 @@ TIED = {"lfm25-2.6b"}  # tie_word_embeddings=true -> D-065 token_embd placement 
 MIN_BATT = 15
 
 # ------------------------------------------------------------------------------------------------ helpers
-libc = ctypes.CDLL("/usr/lib/libSystem.B.dylib")
+libc = ctypes.CDLL("/usr/lib/libSystem.B.dylib") if MAC else None
 
 
 class _RU(ctypes.Structure):
@@ -62,7 +66,20 @@ class _RU(ctypes.Structure):
 
 
 def footprint(pid):
-    """(current phys_footprint, lifetime max phys_footprint) in bytes; as tools/energy_calib/footprint.py."""
+    """(current, lifetime max) memory of the server in bytes.
+    M4: kernel phys_footprint (unified memory; as tools/energy_calib/footprint.py).
+    RTX: GPU memory held by the process (nvidia-smi) + host RSS (now) / host VmHWM (max); GPU memory of llama-server
+    is allocated at load (weights, KV, compute buffers) and does not grow, so its current value is also its max."""
+    if not MAC:
+        if pid is None:
+            return None, None
+        try:
+            stat = dict(l.split(":", 1) for l in open(f"/proc/{pid}/status") if ":" in l)
+        except OSError:
+            return None, None
+        kb = lambda k: int(stat[k].split()[0]) * 1024 if k in stat else 0
+        gpu = NV.proc_gpu_mem(pid) or 0
+        return gpu + kb("VmRSS"), gpu + kb("VmHWM")
     buf = _RU()
     if pid is None or libc.proc_pid_rusage(pid, 6, ctypes.byref(buf)) != 0:
         return None, None
@@ -70,6 +87,8 @@ def footprint(pid):
 
 
 def therm():
+    if not MAC:
+        return NV.therm()
     out = subprocess.run([CALIB, "therm"], capture_output=True, text=True, env=CALIB_ENV).stdout
     try:
         return {k: float(v) for k, v in (kv.split("=") for kv in out.split())}
@@ -78,13 +97,23 @@ def therm():
 
 
 def batt():
+    if not MAC:
+        return "n/a (desktop)", None, True
     out = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout
     pct_ = int(out.split("%")[0].split()[-1]) if "%" in out else None
     return out.strip(), pct_, "AC Power" in out
 
 
 def host():
-    """Which physical machine (D-087: two M4 Airs). Serial is hashed, not stored."""
+    """Which physical machine (D-087: two M4 Airs; D-088: RTX box). Serials are hashed, not stored."""
+    sh = lambda *a: subprocess.run(list(a), capture_output=True, text=True).stdout.strip()
+    if not MAC:
+        cpu = next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), "")
+        g = NV.gpu_info()
+        return {"hostname": sh("hostname"), "cpu": cpu, "memsize": os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES"),
+                "kernel": sh("uname", "-r"), "os": sh("sh", "-c", ". /etc/os-release 2>/dev/null; echo $PRETTY_NAME"),
+                "gpu": {k: v for k, v in g.items() if k != "uuid"},
+                "gpu_uuid_sha256_12": hashlib.sha256((g.get("uuid") or "").encode()).hexdigest()[:12]}
     sh = lambda *a: subprocess.run(list(a), capture_output=True, text=True).stdout.strip()
     serial = next((l.split(":", 1)[1].strip() for l in sh("system_profiler", "SPHardwareDataType").splitlines()
                    if "Serial Number" in l), "")
@@ -94,6 +123,11 @@ def host():
 
 
 def conditions(path, note):
+    if not MAC:
+        with open(path, "w") as f:
+            json.dump({"date": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "epoch": time.time(), "note": note, "therm": therm(),
+                       "host": host(), "load_avg": os.getloadavg()}, f, indent=1)
+        return
     b, _, _ = batt()
     lpm = subprocess.run(["pmset", "-g"], capture_output=True, text=True).stdout
     lpm = next((l.split()[-1] for l in lpm.splitlines() if "lowpowermode" in l), "?")
@@ -130,8 +164,11 @@ def queue(passes=2, only=None, modes=None):
                       1 if "8" in c["family"].split()[0] else 2)
     cfgs = [c for c in v["configs"] if c["device"] == "m4" and "*" not in c["id"]
             and os.path.exists(os.path.join(STAGED, c["id"], "STAGED.json"))]
+    if DEVICE == "rtx":  # same GGUF files as the m4-gguf configs ("rtx-gguf-*" in the matrix); CUDA build of b11146
+        cfgs = [dict(c, id=c["id"].replace("m4-", "rtx-", 1), device="rtx", staged_id=c["id"],
+                     runtime=c["runtime"].replace("Metal", "CUDA")) for c in cfgs if c["id"].startswith("m4-gguf-")]
     if only:
-        cfgs = [c for c in cfgs if c["id"] in only]
+        cfgs = [c for c in cfgs if c["id"] in only or c.get("staged_id") in only]
     model_order = list(models)
     cfgs.sort(key=lambda c: (bits(c), model_order.index(c["model"]), c["id"]))
     q = []
@@ -178,7 +215,7 @@ def run_one(out, key, sets, subset=None):
     attempts_path, tr_path = os.path.join(rd, "attempts.jsonl"), os.path.join(rd, "transcripts.jsonl")
     done = {a["task_id"] for a in jsonl(attempts_path)}
     model = cfg["model"]
-    sdir = os.path.join(STAGED, cfg["id"])
+    sdir = os.path.join(STAGED, cfg.get("staged_id", cfg["id"]))
     template = os.path.join(ROOT, "configs", "chat_templates", TEMPLATE[model] + ".jinja")
     tkw = {} if mode == "on" and model == "lfm25-2.6b" else {"enable_thinking": mode == "on"}
     if cfg["runtime"].startswith("mlx"):
@@ -268,7 +305,14 @@ def run_one(out, key, sets, subset=None):
 
 
 # ------------------------------------------------------------------------------------------------ orchestration
+class _NoAwake:
+    def terminate(self):
+        pass
+
+
 def keep_awake():
+    if not MAC:  # desktop: disable suspend in the OS settings instead (runbook)
+        return _NoAwake()
     caf = subprocess.Popen(["caffeinate", "-dis", "-w", str(os.getpid())])
 
     def pulse():  # -d alone did not hold the display state (D-061)
@@ -277,6 +321,15 @@ def keep_awake():
             time.sleep(20)
     threading.Thread(target=pulse, daemon=True).start()
     return caf
+
+
+def energy_wrap(cmd, trace):
+    """argv that runs `cmd` under the platform energy probe. M4: calib prints the trace to stdout (-> trace file).
+    RTX: nvprobe writes the JSONL trace itself (stdout then only carries the probe's own messages)."""
+    if MAC:
+        return [CALIB, "run", cmd]
+    return [sys.executable, "-m", "harness.phase1.nvprobe", "run", "--out", trace + ("" if trace.endswith(".jsonl") else ".jsonl"),
+            "--", cmd]
 
 
 def commit(out, msg):
@@ -314,15 +367,15 @@ def run(out, sets, only, passes, modes=None, subset=None, list_only=False):
         conditions(os.path.join(rd, f"conditions_before_{int(time.time())}.json"), item["key"])
         cmd = (f"{shlex.quote(sys.executable)} -m harness.phase1.runner run-one --out {shlex.quote(out)} --key {item['key']} "
                f"--sets {sets}" + (f" --subset {subset}" if subset else ""))
-        trace = os.path.join(rd, f"energy_trace_{int(time.time())}.txt")
+        trace = os.path.join(rd, f"energy_trace_{int(time.time())}.{'txt' if MAC else 'jsonl'}")
         log(out, f"start {item['key']}")
-        with open(trace, "w") as f:
-            rc = subprocess.run([CALIB, "run", cmd + f" >> {shlex.quote(os.path.join(rd, 'console.log'))} 2>&1"],
+        with open(trace if MAC else trace[:-len(".jsonl")] + ".probe.log", "w") as f:
+            rc = subprocess.run(energy_wrap(cmd + f" >> {shlex.quote(os.path.join(rd, 'console.log'))} 2>&1", trace),
                                 stdout=f, stderr=subprocess.STDOUT, env=CALIB_ENV, cwd=ROOT).returncode
         conditions(os.path.join(rd, f"conditions_after_{int(time.time())}.json"), item["key"])
         a = [x for x in jsonl(os.path.join(rd, "attempts.jsonl")) if x["task_id"] in want]
         log(out, f"end {item['key']}: calib rc={rc}, {len(a)}/{n_tasks} tasks, {sum(x['success'] for x in a)} successes")
-        commit(out, f"Phase 1 M4: {item['key']} ({len(a)}/{n_tasks} {subset or 'final'} tasks)")
+        commit(out, f"Phase 1 {DEVICE.upper()}: {item['key']} ({len(a)}/{n_tasks} {subset or 'final'} tasks)")
         if os.path.exists(PAUSE):
             log(out, "paused")
             break
@@ -346,8 +399,9 @@ def soak(out, min_s=900, block_s=300, max_s=3600):
         secs = min_s if not blocks else block_s
         jl = os.path.join(sd, "soak.jsonl")
         n0 = len(jsonl(jl))
-        with open(os.path.join(sd, f"trace_{len(blocks)}.txt"), "w") as f:
-            subprocess.run([CALIB, "run", f"python3 {EC}/sustain.py {model} {secs} {jl} tg"], stdout=f,
+        tpath = os.path.join(sd, f"trace_{len(blocks)}.txt")
+        with open(tpath, "w") as f:
+            subprocess.run(energy_wrap(f"python3 {EC}/sustain.py {model} {secs} {jl} tg", tpath + ".jsonl"), stdout=f,
                            stderr=subprocess.STDOUT, env=CALIB_ENV, cwd=ROOT)
         rows = jsonl(jl)[n0:]
         tail = [r for r in rows if "avg_ts" in r and r["t_end_epoch"] > time.time() - block_s - 30]
@@ -385,10 +439,17 @@ def report(out, subset=None):
     import analyze as A  # noqa: E402
     import campaign_report as CR  # noqa: E402
     chans = A.calib(os.path.join(ROOT, "results", "2026-10-16_ac_campaign_bright0", "A1_cool_bench_1"), [])[0]["chans"]
+    nv_mode = bool(glob.glob(os.path.join(out, "p*__*", "energy_trace_*.jsonl")))
     sub = subset_ids(subset)
     rows, runs = [], []
     for rd in sorted(glob.glob(os.path.join(out, "p*__*"))):
-        traces = [CR.load_trace(t, chans) for t in sorted(glob.glob(os.path.join(rd, "energy_trace_*.txt")))]
+        if nv_mode:  # RTX: NVML energy counter traces (D-088)
+            traces = [NV.load_trace(t) for t in sorted(glob.glob(os.path.join(rd, "energy_trace_*.jsonl")))]
+            for t in traces:
+                if t:
+                    t["idle_pstr"], t["ts"] = t["idle_w"], [dict(x, _epoch=x["t"]) for x in t["ts"]]
+        else:
+            traces = [CR.load_trace(t, chans) for t in sorted(glob.glob(os.path.join(rd, "energy_trace_*.txt")))]
         traces = [t for t in traces if t]
         att = jsonl(os.path.join(rd, "attempts.jsonl"))
         if not att:
@@ -398,7 +459,7 @@ def report(out, subset=None):
         def energy(t0, t1):
             for tr in traces:
                 if tr["ts"] and tr["ts"][0]["_epoch"] - 1 <= t0 and t1 <= tr["ts"][-1]["_epoch"] + 1:
-                    return CR.integrate(tr, t0, t1, chans, (floor, floor))
+                    return NV.integrate(tr, t0, t1, floor) if nv_mode else CR.integrate(tr, t0, t1, chans, (floor, floor))
             return None
         for a in att:
             e = energy(a["t_start"], a["t_end"])
@@ -411,7 +472,8 @@ def report(out, subset=None):
                                      "model_time_s", "env_time_s", "ttft_first_s", "ttft_mean_s", "itl_mean_ms",
                                      "decode_tok_s_median", "prefill_tok_s_median", "max_context_used")}
             row.update(e_task_raw_j=round(e["E_pstr"], 2) if e else None, e_task_above_floor_j=round(e["cE_pstr"], 2) if e else None,
-                       e_task_gpu_j=round(e["dE_gpu"], 2) if e else None, e_task_dram_j=round(e["dE_dram"], 2) if e else None,
+                       e_task_gpu_j=round(e["dE_gpu"], 2) if e else None, e_task_dram_j=round(e["dE_dram"], 2) if e and e["dE_dram"] is not None else None,
+                       e_task_cpu_rapl_j=round(e["E_cpu_rapl"], 2) if e and e.get("E_cpu_rapl") is not None else None,
                        e_infer_raw_j=round(sum(x["E_pstr"] for x in inf), 2) if inf else None,
                        e_infer_above_floor_j=round(sum(x["cE_pstr"] for x in inf), 2) if inf else None,
                        mean_power_w=round(e["E_pstr"] / max(a["task_latency_s"], 1e-9), 3) if e else None,
@@ -444,7 +506,10 @@ def report(out, subset=None):
             for r in rows:
                 f.write(",".join("" if r[c] is None else str(r[c]).replace(",", ";") for c in cols) + "\n")
     json.dump(runs, open(os.path.join(out, "runs.json"), "w"), indent=1)
-    md = ["# Phase 1 M4 runs (auto-generated by harness/phase1/runner.py report)\n",
+    md = [f"# Phase 1 {DEVICE.upper()} runs (auto-generated by harness/phase1/runner.py report)\n",
+          ("Energy = NVML GPU board energy counter over each task's epoch window, raw and above the trace's own idle floor "
+           "(GPU board only; CPU package in tasks.csv when RAPL is readable; D-088). Peak memory = GPU memory of the server "
+           "process + host VmHWM.\n") if nv_mode else
           "Energy = SMC PSTR integrated over each task's epoch window (lag-corrected), raw and above the trace's own idle floor "
           "(measured hot, D-079). Per-task rows: tasks.csv. Peak footprint = kernel lifetime-max phys_footprint of the server.\n",
           "| run | tasks | success | 95% CI | J/task | J/success | peak GiB | latency p50 / p90 s | overflow |",

@@ -510,3 +510,26 @@ Every quantization and runtime of a model uses that pinned base-repo template (l
   - `scripts/setup_phase1_m4.sh` sets up llama.cpp b11146 (prebuilt + source tree at `7fe450e1…`), builds `calib`, creates `.venv-bfcl` / `.venv-tau2` / `.venv-convert`, stages the weights and verifies (unit tests + both gold replays).
   - Env freezes are cleaned of terminal colour codes (they were unusable as requirement files); `.venv-bfcl` and `.venv-tau2` on unit 1 match them exactly.
   - Runbook: `docs/phase1-second-m4.md`.
+
+**D-088 · ACCEPTED (user, 2026-10-27) + PROPOSED details.** **RTX box runs the Phase 1 subset** (user: teammate "gonna run on rtx card … test the new subset of tasks").
+- **Same runner, tasks, weights, templates, checkers and protocol** as the M4s (D-085/D-086): `subset_150`, thinking on, one pass, 16K, greedy, prefix cache on, heat soak first.
+  - Configs are the `m4-gguf-*` GGUF files run on llama.cpp b11146 **CUDA**, built from the same tag. The matrix's `rtx-gguf-*` entry; keys are `p1__rtx-gguf-…`.
+  - Default queue: all five models at Q4 and Q8: MiniCPM5 Q4_K_M/Q8_0, LFM2.5 QAD Q4_0/Q8_0, Granite 4.2 Q4_K_M/Q8_0, Nemotron 3 Nano 4B Q4_K_M / Q8_0 (our build, D-087), Qwen3-8B Q4_K_M/Q8_0.
+- **Platform layer** (the runner picks it from the OS; `PHASE1_DEVICE` overrides):
+  - **Energy:** `harness/phase1/nvprobe.py` (stdlib ctypes NVML) runs an idle phase (20 s), then the run.
+    - Each sample records the board's cumulative energy counter (mJ), power, temperature, SM/memory clocks, used memory, clock-event reasons, and CPU package energy from RAPL when readable.
+    - Task energy = counter difference between the task's start and end epochs, interpolated, so it is not an integral of power readings.
+    - "Above floor" subtracts the idle phase's mean power, as on the M4.
+  - **Boundary: GPU board only (+ CPU package when RAPL is readable).** It is not the M4's SoC+DRAM PSTR, so energy is never compared across devices as if it were the same quantity.
+  - **Memory:** llama-server's GPU memory (nvidia-smi per-process) plus host RSS / VmHWM.
+  - **Thermal:** NVML temperature, clocks and throttle reasons (`therm_frac` = share of samples power- or thermally limited).
+- **Tied embeddings (LFM2.5):** the D-065 override names the backend device, `CUDA0` instead of `MTL0`, so `token_embd` (and therefore the tied output head) stays on the GPU.
+- `scripts/setup_phase1_rtx.sh` does the setup: CUDA build at b11146, shared env setup with the M4 (`scripts/phase1_common.sh`), weights, the Nemotron Q8_0 build, NVML selftest, gold replays.
+  - Linux wheels may differ from the macOS freeze. `STRICT_FREEZE=0` records the diff instead of failing.
+  - Runbook: `docs/phase1-rtx.md`.
+- **Checked on the M4 only (no NVIDIA hardware here):**
+  - the M4 code path is unchanged (tests pass, the report reproduces);
+  - the counter/RAPL-wrap integration math is unit-tested on synthetic traces;
+  - `rtx` config derivation was checked against the staged files.
+
+  The CUDA build, NVML calls and the full run are first exercised by the RTX dev smoke.

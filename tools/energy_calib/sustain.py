@@ -10,7 +10,9 @@ Run it under `calib run` to get the power/temperature trace for the same period.
 import json, os, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BENCH = os.path.join(ROOT, "third_party/llama-b11146/llama-b11146/llama-bench")
+_P = os.path.join(ROOT, "third_party", "llama-server.path")
+BENCH = os.path.join(os.path.dirname(open(_P).read().strip()), "llama-bench") if os.path.exists(_P) \
+    else os.path.join(ROOT, "third_party/llama-b11146/llama-b11146/llama-bench")
 
 
 def main():

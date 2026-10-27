@@ -11,17 +11,21 @@ import json
 import os
 import socket
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
 from typing import List, Optional
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LLAMA_DIR = os.path.join(ROOT, "third_party", "llama-b11146", "llama-b11146")
+_PATH_FILE = os.path.join(ROOT, "third_party", "llama-server.path")  # written by setup_mac.sh / setup_phase1_rtx.sh
+LLAMA_DIR = (os.path.dirname(open(_PATH_FILE).read().strip()) if os.path.exists(_PATH_FILE)
+             else os.path.join(ROOT, "third_party", "llama-b11146", "llama-b11146"))
+GPU_DEV = "MTL0" if sys.platform == "darwin" else "CUDA0"  # llama.cpp backend device name (Metal / CUDA)
 CTX = 16384  # D-073
 D034 = ["--load-mode", "none", "--cache-ram", "0", "--fit", "off", "-fa", "on", "-ctk", "f16", "-ctv", "f16",
         "--cache-reuse", "0"]
-D065_TIED = ["-ot", r"^token_embd\.weight=MTL0"]
+D065_TIED = ["-ot", rf"^token_embd\.weight={GPU_DEV}"]  # tied embeddings stay on the GPU (D-065)
 SLOT_DIR = os.path.join(ROOT, "work", "phase1", "slots")
 os.makedirs(SLOT_DIR, exist_ok=True)
 
