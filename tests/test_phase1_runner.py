@@ -119,3 +119,29 @@ class TestQueue(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSubset(unittest.TestCase):
+    def test_subset_frozen_and_composed(self):
+        import json
+        import sys
+        sys.path.insert(0, os.path.join(R.ROOT, "benchmarks", "phase1"))
+        import make_subset
+        frozen = json.load(open(os.path.join(R.BENCH, "subset_150.json")))
+        rebuilt = make_subset.make()
+        self.assertEqual(rebuilt["task_ids_sha256"], frozen["task_ids_sha256"])
+        t = R.tasks_for("final", "subset_150")
+        self.assertEqual(len(t), 150)
+        kinds = [("telecom" if r["source"] == "tau2_bench" else "single" if r["kind"] == "single_turn" else "multi") for _, r, _ in t]
+        self.assertEqual((kinds.count("single"), kinds.count("multi"), kinds.count("telecom")), (100, 30, 20))
+        irr = sum(r["scoring"] == "bfcl_irrelevance" for _, r, _ in t)
+        self.assertEqual(irr, 15)
+
+    def test_queue_modes_and_configs(self):
+        ids = ["m4-gguf-minicpm5-q4_k_m", "m4-gguf-lfm25-qad-q4_0", "m4-gguf-granite42-q4_k_m",
+               "m4-gguf-minicpm5-q8_0", "m4-gguf-lfm25-q8_0", "m4-gguf-granite42-q8_0"]
+        q = R.queue(passes=1, only=ids, modes=["on"])
+        if len(q) < 6:
+            self.skipTest("configs not staged")
+        self.assertEqual([x["config"]["id"] for x in q], ids)
+        self.assertTrue(all(x["mode"] == "on" for x in q))

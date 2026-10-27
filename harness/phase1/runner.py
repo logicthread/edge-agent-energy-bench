@@ -46,6 +46,8 @@ DEFAULT_OUT = os.path.join(ROOT, "results", "2026-10-27_phase1_m4")
 SETS = {"final": ["single_turn_200", "multi_turn_200"], "dev": ["dev_single_turn_20", "dev_multi_turn_20"]}
 TEMPLATE = {"minicpm5-2b": "minicpm5-2b", "lfm25-2.6b": "lfm25-2.6b", "granite42-3b": "granite42-3b",
             "nemotron3-nano-4b": "nemotron3-nano-4b", "qwen3-8b": "qwen3-8b"}
+SINGLE_CATS = {"simple_python", "multiple", "parallel", "parallel_multiple", "live_simple", "live_multiple",
+               "live_parallel", "live_parallel_multiple", "irrelevance", "live_irrelevance"}
 TIED = {"lfm25-2.6b"}  # tie_word_embeddings=true -> D-065 token_embd placement (llama.cpp only)
 MIN_BATT = 15
 
@@ -108,7 +110,7 @@ def downloads_running():
 
 
 # ------------------------------------------------------------------------------------------------ queue
-def queue(passes=2, only=None):
+def queue(passes=2, only=None, modes=None):
     v = json.load(open(VARIANTS))
     models = v["models"]
     bits = lambda c: (3 if c["runtime"].startswith("mlx") else
@@ -124,17 +126,29 @@ def queue(passes=2, only=None):
     for p in range(1, passes + 1):
         for c in cfgs:
             for mode in sorted(models[c["model"]]["thinking_modes"], key=lambda m: m != "off"):
+                if modes and mode not in modes:
+                    continue
                 q.append({"pass": p, "config": c, "mode": mode, "key": f"p{p}__{c['id']}__think-{mode}"})
     return q
 
 
-def tasks_for(sets):
+def subset_ids(subset):
+    """Frozen task-id subset (benchmarks/phase1/<subset>.json, D-086), or None for the full sets."""
+    if not subset:
+        return None
+    return set(json.load(open(os.path.join(BENCH, f"{subset}.json")))["task_ids"])
+
+
+def tasks_for(sets, subset=None):
     out = []
     for name in SETS[sets]:
         recs = jsonl(os.path.join(BENCH, f"{name}.jsonl"))
         gold = {g["task_id"]: g for g in jsonl(os.path.join(BENCH, "answers", f"{name}.jsonl"))}
         out += [(name, r, gold[r["task_id"]]) for r in recs]
     order = {"bfcl_ast": 0, "bfcl_irrelevance": 0, "bfcl_multi_turn_state_and_response": 1, "tau2_reward_basis": 2}
+    keep = subset_ids(subset)
+    if keep is not None:
+        out = [x for x in out if x[1]["task_id"] in keep]
     only = os.environ.get("PHASE1_TASK_IDS")  # dev smoke only: comma-separated task ids
     if only:
         if sets != "dev":
@@ -144,7 +158,7 @@ def tasks_for(sets):
 
 
 # ------------------------------------------------------------------------------------------------ run-one
-def run_one(out, key, sets):
+def run_one(out, key, sets, subset=None):
     item = next(x for x in queue(passes=int(key.split("__")[0][1:])) if x["key"] == key)
     cfg, mode = item["config"], item["mode"]
     rd = os.path.join(out, key)
@@ -177,7 +191,7 @@ def run_one(out, key, sets):
     signal.signal(signal.SIGTERM, lambda *a: stop.update(flag=True))
     paused = False
     try:
-        for set_name, rec, gold in tasks_for(sets):
+        for set_name, rec, gold in tasks_for(sets, subset):
             if rec["task_id"] in done:
                 continue
             if stop["flag"] or os.path.exists(PAUSE):
@@ -259,17 +273,23 @@ def commit(out, msg):
                    capture_output=True, text=True)  # local only: no push while measuring (network = energy noise)
 
 
-def run(out, sets, only, passes):
+def run(out, sets, only, passes, modes=None, subset=None, list_only=False):
     os.makedirs(out, exist_ok=True)
+    q = queue(passes, only, modes)
+    want = {r["task_id"] for _, r, _ in tasks_for(sets, subset)}
+    n_tasks = len(want)
+    if list_only:
+        for item in q:
+            done = {a["task_id"] for a in jsonl(os.path.join(out, item["key"], "attempts.jsonl"))}
+            print(f"{item['key']:52} remaining {len(want - done):3}/{n_tasks}")
+        return
     if downloads_running():
         sys.exit(f"refusing to start: downloads running ({downloads_running()}) (D-082)")
     caf = keep_awake()
-    q = queue(passes, only)
-    log(out, f"queue: {len(q)} runs, sets={sets}: " + ", ".join(x["key"] for x in q))
-    n_tasks = len(tasks_for(sets))
+    log(out, f"queue: {len(q)} runs, sets={sets}, subset={subset}: " + ", ".join(x["key"] for x in q))
     for item in q:
         rd = os.path.join(out, item["key"])
-        if len(jsonl(os.path.join(rd, "attempts.jsonl"))) >= n_tasks:
+        if not (want - {a["task_id"] for a in jsonl(os.path.join(rd, "attempts.jsonl"))}):
             continue
         if os.path.exists(PAUSE):
             log(out, "PAUSE file present: stopping before " + item["key"])
@@ -280,16 +300,17 @@ def run(out, sets, only, passes):
             break
         os.makedirs(rd, exist_ok=True)
         conditions(os.path.join(rd, f"conditions_before_{int(time.time())}.json"), item["key"])
-        cmd = f"{shlex.quote(sys.executable)} -m harness.phase1.runner run-one --out {shlex.quote(out)} --key {item['key']} --sets {sets}"
+        cmd = (f"{shlex.quote(sys.executable)} -m harness.phase1.runner run-one --out {shlex.quote(out)} --key {item['key']} "
+               f"--sets {sets}" + (f" --subset {subset}" if subset else ""))
         trace = os.path.join(rd, f"energy_trace_{int(time.time())}.txt")
         log(out, f"start {item['key']}")
         with open(trace, "w") as f:
             rc = subprocess.run([CALIB, "run", cmd + f" >> {shlex.quote(os.path.join(rd, 'console.log'))} 2>&1"],
                                 stdout=f, stderr=subprocess.STDOUT, env=CALIB_ENV, cwd=ROOT).returncode
         conditions(os.path.join(rd, f"conditions_after_{int(time.time())}.json"), item["key"])
-        a = jsonl(os.path.join(rd, "attempts.jsonl"))
+        a = [x for x in jsonl(os.path.join(rd, "attempts.jsonl")) if x["task_id"] in want]
         log(out, f"end {item['key']}: calib rc={rc}, {len(a)}/{n_tasks} tasks, {sum(x['success'] for x in a)} successes")
-        commit(out, f"Phase 1 M4: {item['key']} ({len(a)}/{n_tasks} tasks)")
+        commit(out, f"Phase 1 M4: {item['key']} ({len(a)}/{n_tasks} {subset or 'final'} tasks)")
         if os.path.exists(PAUSE):
             log(out, "paused")
             break
@@ -336,21 +357,23 @@ def soak(out, min_s=900, block_s=300, max_s=3600):
 
 
 # ------------------------------------------------------------------------------------------------ status / report
-def status(out, sets="final"):
-    n = len(tasks_for(sets))
+def status(out, sets="final", subset=None):
+    want = {r["task_id"] for _, r, _ in tasks_for(sets, subset)}
+    n = len(want)
     for item in queue(2):
-        a = jsonl(os.path.join(out, item["key"], "attempts.jsonl"))
+        a = [x for x in jsonl(os.path.join(out, item["key"], "attempts.jsonl")) if x["task_id"] in want]
         if a:
             k = sum(x["success"] for x in a)
             print(f"{item['key']:58} {len(a):4}/{n}  success {k:4}  last {time.strftime('%H:%M', time.localtime(a[-1]['t_end']))}")
     print("PAUSE file present" if os.path.exists(PAUSE) else "running/idle (no PAUSE file)")
 
 
-def report(out):
+def report(out, subset=None):
     sys.path.insert(0, EC)
     import analyze as A  # noqa: E402
     import campaign_report as CR  # noqa: E402
     chans = A.calib(os.path.join(ROOT, "results", "2026-10-16_ac_campaign_bright0", "A1_cool_bench_1"), [])[0]["chans"]
+    sub = subset_ids(subset)
     rows, runs = [], []
     for rd in sorted(glob.glob(os.path.join(out, "p*__*"))):
         traces = [CR.load_trace(t, chans) for t in sorted(glob.glob(os.path.join(rd, "energy_trace_*.txt")))]
@@ -382,7 +405,8 @@ def report(out):
                        mean_power_w=round(e["E_pstr"] / max(a["task_latency_s"], 1e-9), 3) if e else None,
                        j_per_output_token=round(e["cE_pstr"] / out_tok, 4) if e and out_tok else None,
                        tmax_mean=round(e["tmax"], 1) if e else None, therm_frac=round(e["therm_frac"], 3) if e else None,
-                       footprint_now_gib=round((a.get("footprint_now_bytes") or 0) / 2 ** 30, 3))
+                       footprint_now_gib=round((a.get("footprint_now_bytes") or 0) / 2 ** 30, 3),
+                       in_subset=(a["task_id"] in sub) if sub is not None else None)
             rows.append(row)
         metas = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(rd, "run_*.json")))]
         fpmax = max([m.get("footprint_lifetime_max_bytes") or 0 for m in metas] or [0])
@@ -417,6 +441,21 @@ def report(out):
         md.append(f"| {r['key']} | {r['n']} | {r['success']} ({100 * (r['success_rate'] or 0):.1f}%) | {r['wilson95']} | "
                   f"{r['j_per_task_above_floor']} | {r['j_per_success_above_floor']} | {r['peak_footprint_gib']} | "
                   f"{r['task_latency_p50_s']} / {r['task_latency_p90_s']} | {r['context_overflow']} |")
+    if sub is not None:  # identical tasks for every config: the comparable view (D-086)
+        md += ["", f"## Subset `{subset}` ({len(sub)} tasks, identical for every run)", "",
+               "| run | source | tasks | success | J/task | J/success | latency p50 s | overflow |", "|---|---|---|---|---|---|---|---|"]
+        src_of = lambda r: "single_turn" if r["category"] in SINGLE_CATS else "telecom" if r["category"] == "telecom_solo" else "bfcl_multi"
+        for key in dict.fromkeys(r["key"] for r in rows):
+            rr = [r for r in rows if r["key"] == key and r["in_subset"]]
+            for src in ("all", "single_turn", "bfcl_multi", "telecom"):
+                sel = rr if src == "all" else [r for r in rr if src_of(r) == src]
+                if not sel:
+                    continue
+                k = sum(r["success"] for r in sel)
+                ec = [r["e_task_above_floor_j"] for r in sel if r["e_task_above_floor_j"] is not None]
+                md.append(f"| {key} | {src} | {len(sel)} | {k} ({100 * k / len(sel):.1f}%) | "
+                          f"{(sum(ec) / len(ec)) if ec else float('nan'):.1f} | {(sum(ec) / k) if ec and k else float('nan'):.1f} | "
+                          f"{pct([r['task_latency_s'] for r in sel], 50):.1f} | {sum(r['failure'] == 'context_overflow' for r in sel)} |")
     open(os.path.join(out, "report.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))
 
@@ -429,18 +468,22 @@ def main():
     ap.add_argument("--configs", default=None)
     ap.add_argument("--passes", type=int, default=2)
     ap.add_argument("--key", default=None)
+    ap.add_argument("--subset", default=None, help="frozen task subset, e.g. subset_150 (D-086)")
+    ap.add_argument("--modes", default=None, help="thinking modes to queue, e.g. on")
+    ap.add_argument("--list", action="store_true", help="run: print the queue with remaining tasks, run nothing")
     a = ap.parse_args()
     out = os.path.abspath(a.out)
     if a.cmd == "run-one":
-        sys.exit(run_one(out, a.key, a.sets))
+        sys.exit(run_one(out, a.key, a.sets, a.subset))
     if a.cmd == "run":
-        run(out, a.sets, a.configs.split(",") if a.configs else None, a.passes)
+        run(out, a.sets, a.configs.split(",") if a.configs else None, a.passes,
+            a.modes.split(",") if a.modes else None, a.subset, a.list)
     elif a.cmd == "soak":
         soak(out)
     elif a.cmd == "status":
-        status(out, a.sets)
+        status(out, a.sets, a.subset)
     else:
-        report(out)
+        report(out, a.subset)
 
 
 if __name__ == "__main__":

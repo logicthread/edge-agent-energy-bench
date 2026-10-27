@@ -472,3 +472,16 @@ Every quantization and runtime of a model uses that pinned base-repo template (l
 - **Recorded per task:** official success and detail, a failure category, steps, token totals, task latency split into model vs. environment time, footprint now.
 - **Recorded per run:** load time, footprint after load, peak `phys_footprint` (lifetime max), conditions (pmset, thermal state) before and after.
 - **Git:** raw traces (~10 MB/h) and transcripts stay local (gitignored); attempts, run metadata, conditions and reports are committed locally after each run. **Nothing is pushed while measuring**, because network traffic is energy noise.
+
+**D-086 · ACCEPTED (user, 2026-10-27).** **Scope cut for time.** After run 2 (MiniCPM5 Q4_K_M think-on, 225/400) the measured thinking-on cost was ~21 h per full 400-task run. User decisions:
+- **Thinking-off dropped** from further testing. The finished MiniCPM5 Q4_K_M think-off run (400/400) stays as recorded data.
+- **Q4 and Q8 GGUF only.** No 16-bit and no MLX configs for now. LFM2.5 keeps **only QAD Q4_0** at 4-bit, so the QAD-vs-PTQ Q4_0 twin comparison is deferred.
+- **Staged models only** (MiniCPM5, LFM2.5, Granite 4.2). Nemotron and Qwen3-8B are deferred. One pass; pass 2 is dropped.
+- **Remaining runs** (thinking on, in this order): MiniCPM5 Q4_K_M (resumed), LFM2.5 QAD Q4_0, Granite 4.2 Q4_K_M, MiniCPM5 Q8_0, LFM2.5 Q8_0, Granite 4.2 Q8_0.
+- **Fixed subset `subset_150`** (`benchmarks/phase1/make_subset.py`, seed 20261027, task-id sha256 `59c30d55aafc2f49…`):
+  - 100 single-turn: half of each D-070 quota by largest remainder; 15 abstention items;
+  - 30 BFCL multi-turn: 10 each of base / miss_func / miss_param;
+  - 20 telecom: proportional over the issue × fault-count bins.
+
+  Chosen from upstream metadata only, blind to recorded results. Every remaining config runs exactly these 150 tasks. The resumed MiniCPM5 run reuses its already finished subset tasks (same protocol, same run).
+- Subset numbers are compared only with subset numbers (`report --subset subset_150`), never with full-400 aggregates.

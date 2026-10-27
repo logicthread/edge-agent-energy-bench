@@ -47,6 +47,9 @@ Abstention items are 15% of the set. Live items take at most one item per contri
 
 **Context:** **16K (16,384 tokens) for every task, single-turn and multi-turn** (D-073, accepted). Overflowing it is recorded as a failure (`context_overflow`), never truncated.
 
+## Subset for the M4 queue (D-086)
+`subset_150.json` is a fixed, seeded, stratified subset of the final sets: 100 single-turn (15 abstention), 30 BFCL multi-turn (10 per variant) and 20 telecom. Rebuild it with `python3 benchmarks/phase1/make_subset.py`. The remaining thinking-on configs run only these tasks. Report them with `report --subset subset_150`, and don't compare them with full-400 aggregates.
+
 ## Excluded on purpose
 - **BFCL:** web_search (live network), memory_* (memory backends), format_sensitivity (non-scoring), live_relevance (no argument check), simple_java/simple_javascript (outside scope), multi_turn_long_context (conflicts with a fixed memory budget).
 - **τ²:** airline (needs an LLM user simulator) and retail (graded by a GPT-4.1 judge).
