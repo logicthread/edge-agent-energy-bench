@@ -1,0 +1,86 @@
+{
+ "key": "p1__m4-gguf-minicpm5-q4_k_m__think-on",
+ "pass": 1,
+ "config": {
+  "id": "m4-gguf-minicpm5-q4_k_m",
+  "device": "m4",
+  "runtime": "llama.cpp b11146 Metal",
+  "model": "minicpm5-2b",
+  "family": "INT4 (Q4_K_M)",
+  "label": "vendor-PTQ",
+  "repo": "openbmb/MiniCPM5-2B-GGUF",
+  "revision": "2079a22f3beaa4e306449978533478fe0522f4b3",
+  "file": "MiniCPM5-2B-Q4_K_M.gguf",
+  "size_gb": 1.56,
+  "status": "download"
+ },
+ "thinking_mode": "on",
+ "template_kwargs": {
+  "enable_thinking": true
+ },
+ "template": "configs/chat_templates/minicpm5-2b.jinja",
+ "ctx": 16384,
+ "server_cmd": [
+  "/Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/third_party/llama-b11146/llama-b11146/llama-server",
+  "-m",
+  "/Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/models/phase1/m4-gguf-minicpm5-q4_k_m/MiniCPM5-2B-Q4_K_M.gguf",
+  "-c",
+  "16384",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "58233",
+  "-ngl",
+  "99",
+  "-np",
+  "1",
+  "--seed",
+  "0",
+  "--jinja",
+  "--chat-template-file",
+  "/Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/configs/chat_templates/minicpm5-2b.jinja",
+  "--reasoning-format",
+  "auto",
+  "--no-context-shift",
+  "--slot-save-path",
+  "/Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/work/phase1/slots",
+  "--load-mode",
+  "none",
+  "--cache-ram",
+  "0",
+  "--fit",
+  "off",
+  "-fa",
+  "on",
+  "-ctk",
+  "f16",
+  "-ctv",
+  "f16",
+  "--cache-reuse",
+  "0"
+ ],
+ "runtime_version": "version: 0.5.0-dev (build 11146, commit 7fe450e19) | built with AppleClang 21.0.0.21000101 for Darwin arm64",
+ "staged": {
+  "files": {
+   "MiniCPM5-2B-Q4_K_M.gguf": {
+    "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "size": 1561318368
+   }
+  },
+  "id": "m4-gguf-minicpm5-q4_k_m",
+  "repo": "openbmb/MiniCPM5-2B-GGUF",
+  "revision": "2079a22f3beaa4e306449978533478fe0522f4b3",
+  "staged_at": "2026-10-26T23:38:25+0530"
+ },
+ "sets": "final",
+ "load": {
+  "t_start": 1793067979.2994611,
+  "t_ready": 1793067980.077704,
+  "load_s": 0.7780301570892334
+ },
+ "footprint_after_load_bytes": 2390280808,
+ "git_commit": "a10b94c73894ed12adddff620d72795e17f2228f",
+ "footprint_lifetime_max_bytes": 2461272752,
+ "t_stop": 1793085579.768487,
+ "paused": true
+}
