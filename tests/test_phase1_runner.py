@@ -143,5 +143,37 @@ class TestSubset(unittest.TestCase):
         q = R.queue(passes=1, only=ids, modes=["on"])
         if len(q) < 6:
             self.skipTest("configs not staged")
-        self.assertEqual([x["config"]["id"] for x in q], ids)
+        expected_ids = [cid.replace("m4-", "rtx-", 1) for cid in ids] if R.DEVICE == "rtx" else ids
+        self.assertEqual([x["config"]["id"] for x in q], expected_ids)
+        if R.DEVICE == "rtx":
+            self.assertEqual([x["config"]["staged_id"] for x in q], ids)
         self.assertTrue(all(x["mode"] == "on" for x in q))
+
+
+class TestNvprobe(unittest.TestCase):
+    """RTX energy math (D-088): cumulative counters interpolated at task boundaries; idle floor from the idle phase."""
+
+    def test_integrate_counter(self):
+        import json
+        import tempfile
+        from harness.phase1 import nvprobe as NV
+        rows = [{"phase": "meta", "rapl_range_uj": 1000}]
+        # idle: 20 W for 2 s; run: 120 W from t=2; CPU counter wraps at 1000 µJ
+        for i in range(0, 21):
+            t = i * 0.5
+            e = 20 * min(t, 2) + 120 * max(t - 2, 0)
+            rows.append({"phase": "idle" if t <= 2 else "run", "t": 100 + t, "e_mj": e * 1e3, "p_mw": 0, "temp_c": 50 + i,
+                         "reasons": 0x20 if i > 18 else 1, "cpu_uj": int(i * 100) % 1000})
+        with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as f:
+            f.write("\n".join(json.dumps(r) for r in rows))
+        tr = NV.load_trace(f.name)
+        self.assertAlmostEqual(tr["idle_w"], 20.0)
+        e = NV.integrate(tr, 104.25, 106.25, tr["idle_w"])
+        self.assertAlmostEqual(e["E_pstr"], 240.0)
+        self.assertAlmostEqual(e["cE_pstr"], 200.0)
+        self.assertEqual(e["tmax"], 50 + 12)
+        self.assertIsNone(e["dE_dram"])
+        c = NV.integrate(tr, 104.5, 105.5, 0)["E_cpu_rapl"]  # 900 -> 1100 across the wrap: 200 µJ
+        self.assertAlmostEqual(c, 200e-6)
+        self.assertAlmostEqual(NV.integrate(tr, 109.0, 110.0, 0)["therm_frac"], 2 / 3)
+        os.remove(f.name)
