@@ -1,0 +1,56 @@
+[
+ {
+  "key": "p1__m4-gguf-minicpm5-q4_k_m__think-off",
+  "n": 400,
+  "success": 156,
+  "success_rate": 0.39,
+  "wilson95": [
+   0.3435,
+   0.4386
+  ],
+  "peak_footprint_gib": 2.302,
+  "load_s": 1.0304510593414307,
+  "load_energy_raw_j": 8.8,
+  "floor_w": 2.628,
+  "j_per_task_above_floor": 219.13,
+  "j_per_success_above_floor": 561.86,
+  "task_latency_p50_s": 15.069,
+  "task_latency_p90_s": 49.321,
+  "context_overflow": 7,
+  "failures": {
+   "agent_error": 44,
+   "context_overflow": 7,
+   "no_call": 41,
+   "spurious_call": 1,
+   "step_cap": 7,
+   "wrong_call": 18,
+   "wrong_state_or_response": 126
+  }
+ },
+ {
+  "key": "p1__m4-gguf-minicpm5-q4_k_m__think-on",
+  "n": 225,
+  "success": 173,
+  "success_rate": 0.7689,
+  "wilson95": [
+   0.7096,
+   0.8192
+  ],
+  "peak_footprint_gib": 2.292,
+  "load_s": 0.7780301570892334,
+  "load_energy_raw_j": 8.0,
+  "floor_w": 2.634,
+  "j_per_task_above_floor": 829.43,
+  "j_per_success_above_floor": 1078.74,
+  "task_latency_p50_s": 15.604,
+  "task_latency_p90_s": 256.03,
+  "context_overflow": 18,
+  "failures": {
+   "context_overflow": 18,
+   "no_call": 1,
+   "spurious_call": 7,
+   "wrong_call": 21,
+   "wrong_state_or_response": 5
+  }
+ }
+]
