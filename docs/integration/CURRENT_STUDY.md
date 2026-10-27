@@ -1,111 +1,74 @@
-# Current study: uniform quantization and 200 short agentic tasks
+# Current study: Phase 1 function calling and telecom tasks
 
-All new work lives in `edge-agent-energy-bench-unified/` on
-`integration/m4-rtx-unified`. Historical mixed-layer work is preserved as evidence,
-but its next-run queue is inactive. There is no mixed-layer search in this study.
+Work in this repository on `integration/m4-rtx-unified`. The active design is
+recorded in `DECISIONS.md` sections P and Q. Historical mixed-layer experiments
+and the October 25 short-task study remain research records.
 
-## Dataset and success criterion
+## Frozen workloads and configuration matrix
 
-`benchmarks/edge_tasks/tasks-200.json` contains exactly 200 original tasks: 50 each
-for formatting, workspace, serialized multi-turn tracking and programmatic rejection.
-The first 20-task preview remains unchanged. SHA-256:
-`cbb8f49062b98a5653f3c1f5679b99470f150c6090c4b66e641dc708be40657d`.
-Fixture SHA-256:
-`cad079324bb0bcc31b9bd9b350706acd3dd0deea2a447a7c28e0f167df4e859e`.
+[`benchmarks/phase1/`](../../benchmarks/phase1/README.md) contains 400 final items:
+200 single-turn BFCL tasks, 150 stateful BFCL multi-turn tasks, and 50 tau2 telecom
+solo tasks. The separate 20 + 20 development items are for parser/template work.
+Keep gold and environment initialization private; expose only the intended user
+messages, policy, offered tools and visible tool results. Do not tune on final
+outputs or call these subset scores official leaderboard scores.
 
-Task success is deterministic schema/value correctness, bounded SQL/regex fixture
-correctness or explicit command syntax/token conformance. Report the scoring mode
-with every result. All 200 reference answers pass the scorer and all 50 workspace
-references have independent effect checks. Do not execute generated shell directly.
-The benchmark measures short-context tool-use reliability, not long-horizon autonomous
-interaction. It is not an official BFCL or tau-bench evaluation.
+All tasks use a 16,384-token context limit. Overflow is a failure, never silent
+truncation. The existing screening counts use historical tokenizers and omit full
+tool trajectories, so validate actual templates and context use on each new model.
 
-Accuracy is successful tasks divided by the fixed scheduled task count, overall
-and by category. Keep failed, invalid, timed-out and unfinished cases visible.
-Do not combine repeated requests into a larger independent accuracy dataset.
+The roster is MiniCPM5-2B, LFM2.5-2.6B, Granite 4.2 3B, Nemotron 3 Nano 4B and
+Qwen3-8B. Base checkpoints are pinned in `configs/agentic-models.json`; the planned
+GGUF, MLX and RTX variants are in `configs/phase1-variants.json`. Wildcards and
+unverified runtime versions in that matrix are planning entries, not executable
+configuration locks. Mixed-layer policy search remains deferred.
 
-## Updated roster
+## Implementation and staging status
 
-Verified publisher repositories/revisions are in `configs/agentic-models.json`:
+The new task sets have builders, renderings and static checks. Their complete
+execution adapter, simulator integration and official gold replays still require
+implementation/verification. The legacy `harness.core.run` executes the earlier
+10 personal-files tasks. `scripts/run_agentic_uniform.py` executes the historical
+200 short tasks; it cannot consume the new Phase 1 JSONL files directly.
 
-| Model | Repository | BF16 weight download |
-|---|---|---:|
-| MiniCPM5-2B | `openbmb/MiniCPM5-2B` | 5.03 GB |
-| LFM2.5-2.6B | `LiquidAI/LFM2.5-2.6B` | 5.39 GB |
-| Granite 4.2 3B | `ibm-granite/granite-4.2-3b` | 7.32 GB |
-| Nemotron 3 Nano 4B | `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` | 7.95 GB |
-| Qwen3-8B | `Qwen/Qwen3-8B` | 16.38 GB |
+All five HF base checkpoints are staged locally in ignored `artifacts/` with
+verified clean transfer directories. See [LOCAL_MODEL_STAGING.md](LOCAL_MODEL_STAGING.md).
+This does not establish that the new GGUF/vendor-format matrix or its runtimes is
+ready. Dependencies are installed separately following [INSTALL.md](INSTALL.md).
+Hardware detection with `python3 scripts/adapter.py detect` is read-only; do not
+launch remote inference or GPU polling without an active allocation.
 
-These are distinct from cached Qwen3-4B and Granite 4.0 Micro. Cached proposal
-models can supply supplementary runs with their own exact identities, but there
-was zero exact checkpoint overlap with the updated roster at initial preflight.
+## Measurement requirements
 
-BF16 means the unquantized 16-bit baseline, not FP32. NF4 is applied uniformly to
-eligible linear weights during loading; normal embeddings, norms and other exempt
-components can remain higher precision. It is not a mixed-layer policy search.
-Vendor QAD, FP8, GPTQ, AWQ and GGUF are separate recipes, not aliases for NF4.
-Published vendor scores on other datasets remain background, not our measurements.
+Run one configuration at a time, with no downloads during measured energy
+windows. The accepted protocol targets sustained warmed operation with no
+cooldowns; define and log a stability gate before measurement. Record runtime,
+checkpoint/tokenizer hashes, template, quantization and KV dtypes, cache policy,
+limits, granted memory and thermal conditions. Reject infeasible configurations
+rather than silently offloading; Qwen3-8B BF16 exceeds a 12 GiB GPU allowance.
 
-Qwen3-8B's BF16 weights alone exceed the current 12 GiB allowance; report that cell
-as infeasible rather than using hidden CPU offload. Nemotron declares custom
-`auto_map` code: its runtime dependencies/code require review before admission.
-An export's Transformers version does not prove compatibility with this server;
-record actual loading results and unsupported configurations honestly.
+Report full-task success by source/category, failed and unfinished cases,
+trajectory latency, energy per attempt and peak memory with their boundaries.
+Include failed-attempt energy in amortized J/success. Keep M4 and RTX energy/memory
+scopes separate; see [COMPARABILITY.md](COMPARABILITY.md). Independent repetitions
+improve timing estimates without increasing the number of accuracy questions.
 
-## Installation, staging and bounded execution
+There are no measured Phase 1 model runtimes yet. Calibrate on representative
+development trajectories before scheduling final runs; the current telecom dev
+set contains easier single-fault tickets. See the
+[runtime and implementation review](../../results/phase1-review-20261026/REVIEW.md).
 
-Use `scripts/adapter.py detect` to inspect hardware without importing Torch.
-The new GPU dataset collector is `scripts/run_agentic_uniform.py`; the older
-`benchmark_selected.py` remains the imported proposal-model pilot.
-Use the current GPU environment or follow `INSTALL.md` to install dependencies.
-Do not copy wheelhouses or environments as part of the source repository.
-
-The user explicitly authorized local model download followed by SCP because the
-server connection to model hosting is slow. `scripts/download_agentic_snapshot.py`
-downloads exact revisions and verifies publisher SHA-256; weights stay under ignored
-`artifacts/agentic-models/`. `scripts/stream_agentic_parts.py` pipelines complete
-chunks to the server. The remote checkpoint must pass final SHA verification before
-loading; completed chunks survive connection interruptions. No credentials belong
-in source files, command arguments or exports.
-
-Example invocation after staging (replace every placeholder):
+## Local validation and historical results
 
 ```bash
-python scripts/run_agentic_uniform.py \
-  --dataset benchmarks/edge_tasks/tasks-200.json \
-  --workspace-fixtures benchmarks/edge_tasks/workspace-fixtures.json \
-  --model-dir /absolute/path/to/verified/checkpoint \
-  --model-repo openbmb/MiniCPM5-2B \
-  --model-revision f97400052a43d642bbc6e9975e2397e3ae6a6b52 \
-  --recipe bf16 --output results/new-acquisition \
-  --device-index 0 --max-vram-gib GRANTED_GIB \
-  --absolute-end YYYY-MM-DDTHH:MM:SS+05:30
+python3 benchmarks/phase1/validate.py
+python3 -m unittest discover -s tests -v
 ```
 
-Use a fresh output directory per model/recipe/acquisition. NF4 is a separate run
-with `--recipe nf4`. Greedy decoding and disabled thinking, where the tokenizer
-supports it, are the controlled project protocol; they are not necessarily each
-vendor's recommended leaderboard settings. Record all actual chat-template kwargs,
-versions, maximum output tokens and source/checkpoint/dataset/fixture hashes.
+Static validation without `work/upstream/` skips upstream telecom source checks;
+it does not establish official-checker or model-inference success.
 
-## Energy and provenance
-
-The collector measures NVML GPU-device energy around generation, including prefill
-and decode, excluding model loading, scoring and tool execution. Keep counter
-availability/resolution, energy coverage, timeouts, memory and isolation flags.
-Report J/attempt and amortized J/success including failed-attempt energy. Do not
-turn missing counters into zero energy. Incomplete runs are partial, with their
-scheduled denominator retained.
-
-Quiet and `transfer_overlap` runs are separate execution cohorts. Earlier cached
-model runs overlapping model SCP are supplementary; never silently pool their
-latency/energy with quiet runs. Preserve raw task responses/JSONL and summary CSV/JSON.
-
-## Current allocation and resumption
-
-The user authorized the 25 October booking until **22:00 IST**, using the previous
-**12 GiB** cap. GPU work stops by **21:50 IST** for export. These dates are historical
-instructions after that time: do not reconnect, poll or launch automatically for
-a later allocation. The testing agent owns remote execution; a separate coordinator
-maintains `results/agentic-uniform-20261025/LIVE_STATUS.md`. Reconnect by checking
-existing PIDs and verified artifacts before launching another worker.
+The [October 25 protocol](SHORT_TASK_STUDY_20261025.md),
+[`benchmarks/edge_tasks/`](../../benchmarks/edge_tasks/README.md), and
+`results/agentic-uniform-20261025/` preserve earlier measurements. Keep their
+frozen code, source hashes, exclusions and raw results unchanged.

@@ -53,3 +53,15 @@ binaries; Q8_0 and Q4_K_M by llama-quantize without imatrix. Quality is WikiText
 `-c 384 -b 384 --ppl-stride 256`, which strided mode turns into 512-token windows with the last 256 tokens of each scored; plain `-c 512` became a 3072 window and failed to decode. Unlike the HF loop, the first 256 tokens of the first window are not scored and llama.cpp adds BOS, so absolute PPL is not comparable across groups (SmolLM3 BF16: 10.04 vs 9.78); compare within group only. Re-tokenized by llama.cpp from the decoded first 32,768 HF tokens) plus KL / top-1
 agreement vs the BF16 GGUF. No ARC: llama.cpp's multiple-choice mode needs its own binary task format. Timed runs go
 through llama-server (streamed tokens, cache_prompt off), so latency includes local HTTP.
+
+**R-012 · Cooldown gate and frozen sensors.** The pre-run cooldown (run_perf.py) waits until the hottest SMC
+sensor is below threshold, up to 15 min. Some sensors freeze at a constant value (58.3, 64.72, 68.03 C) while the
+mean is normal (~35-42 C); the gate then times out ("reached": false) although the machine is cool. Others report a
+near-zero mean (tmean < 5) while the max is normal. 14 of 40 timed runs are flagged this way (list in
+`results/2026-10-17_repro_quant_tradeoffs/notes.md`); their energies sit in line with neighbouring runs but should be
+re-run with a gate that ignores a frozen max.
+
+**R-013 · MLX conversions deleted after group X finished.** Group L's GGUFs need ~60 GB and only 37 GB was free, so
+`work/repro/mlx` (59 GB) was deleted on 2026-10-25 once all 15 MLX quality and energy results existed. Conversion is
+deterministic (`mlx_group.py convert <model>`, about 1 min per model); `slots.py` counts a convert job as done once all
+three MLX results for that model exist.

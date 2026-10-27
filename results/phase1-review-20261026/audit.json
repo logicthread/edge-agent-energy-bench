@@ -1,0 +1,270 @@
+{
+  "reviewed_head": "14bca7917a0ac75ddde682e9c3a14602e360832f",
+  "runtime_status": "No real-model Phase 1 inference timings exist; scenarios are assumptions, not measured results or confidence bounds.",
+  "formula": "T_setup + 200*t_single + 60*t_base + 45*t_miss_func + 45*t_miss_param + 50*t_telecom",
+  "scheduling_scenarios": [
+    {
+      "scenario": "fast",
+      "assumed_single_turn_task_s": 1,
+      "assumed_bfcl_multiturn_task_s": 8,
+      "assumed_telecom_task_s": 20,
+      "task_loop_s": 2400,
+      "task_loop_minutes": 40.0
+    },
+    {
+      "scenario": "planning",
+      "assumed_single_turn_task_s": 2,
+      "assumed_bfcl_multiturn_task_s": 20,
+      "assumed_telecom_task_s": 60,
+      "task_loop_s": 6400,
+      "task_loop_minutes": 106.66666666666667
+    },
+    {
+      "scenario": "slow",
+      "assumed_single_turn_task_s": 5,
+      "assumed_bfcl_multiturn_task_s": 45,
+      "assumed_telecom_task_s": 120,
+      "task_loop_s": 13750,
+      "task_loop_minutes": 229.16666666666666
+    }
+  ],
+  "initial_m4_heat_soak_seconds": {
+    "first_stage": 1200,
+    "conditional_extra": 1200,
+    "source": "tools/energy_calib/campaign.py soak()"
+  },
+  "workload": {
+    "single_turn_200": {
+      "simple_python": {
+        "n": 30,
+        "screen_tokens_mean": 191.2,
+        "screen_tokens_max": 285
+      },
+      "multiple": {
+        "n": 25,
+        "screen_tokens_mean": 373.28,
+        "screen_tokens_max": 546
+      },
+      "parallel": {
+        "n": 20,
+        "screen_tokens_mean": 214,
+        "screen_tokens_max": 335
+      },
+      "parallel_multiple": {
+        "n": 20,
+        "screen_tokens_mean": 461.7,
+        "screen_tokens_max": 750
+      },
+      "live_simple": {
+        "n": 30,
+        "screen_tokens_mean": 271.8333333333333,
+        "screen_tokens_max": 605
+      },
+      "live_multiple": {
+        "n": 35,
+        "screen_tokens_mean": 707.8285714285714,
+        "screen_tokens_max": 1833
+      },
+      "live_parallel": {
+        "n": 5,
+        "screen_tokens_mean": 230.6,
+        "screen_tokens_max": 337
+      },
+      "live_parallel_multiple": {
+        "n": 5,
+        "screen_tokens_mean": 1247.6,
+        "screen_tokens_max": 2357
+      },
+      "irrelevance": {
+        "n": 12,
+        "screen_tokens_mean": 175.25,
+        "screen_tokens_max": 273
+      },
+      "live_irrelevance": {
+        "n": 18,
+        "screen_tokens_mean": 659.2777777777778,
+        "screen_tokens_max": 1532
+      }
+    },
+    "multi_turn_200": {
+      "base": {
+        "n": 60,
+        "screen_tokens_mean": 5509.966666666666,
+        "screen_tokens_max": 7223,
+        "user_turns_total": 214,
+        "gold_tool_calls_total": 328
+      },
+      "miss_func": {
+        "n": 45,
+        "screen_tokens_mean": 5517.266666666666,
+        "screen_tokens_max": 7428,
+        "user_turns_total": 218,
+        "gold_tool_calls_total": 280
+      },
+      "miss_param": {
+        "n": 45,
+        "screen_tokens_mean": 5462.666666666667,
+        "screen_tokens_max": 7474,
+        "user_turns_total": 211,
+        "gold_tool_calls_total": 256
+      },
+      "telecom_solo": {
+        "n": 50,
+        "screen_tokens_mean": 9528.62,
+        "screen_tokens_max": 9551,
+        "fault_count": {
+          "min": 2,
+          "median": 4.0,
+          "max": 9,
+          "distribution": {
+            "2": 13,
+            "3": 9,
+            "4": 9,
+            "5": 6,
+            "6": 4,
+            "7": 5,
+            "8": 2,
+            "9": 2
+          }
+        }
+      }
+    },
+    "dev_single_turn_20": {
+      "simple_python": {
+        "n": 2,
+        "screen_tokens_mean": 163,
+        "screen_tokens_max": 166
+      },
+      "multiple": {
+        "n": 2,
+        "screen_tokens_mean": 303.5,
+        "screen_tokens_max": 318
+      },
+      "parallel": {
+        "n": 2,
+        "screen_tokens_mean": 200.5,
+        "screen_tokens_max": 214
+      },
+      "parallel_multiple": {
+        "n": 2,
+        "screen_tokens_mean": 328,
+        "screen_tokens_max": 370
+      },
+      "live_simple": {
+        "n": 2,
+        "screen_tokens_mean": 267,
+        "screen_tokens_max": 360
+      },
+      "live_multiple": {
+        "n": 3,
+        "screen_tokens_mean": 560.6666666666666,
+        "screen_tokens_max": 600
+      },
+      "live_parallel": {
+        "n": 1,
+        "screen_tokens_mean": 304,
+        "screen_tokens_max": 304
+      },
+      "live_parallel_multiple": {
+        "n": 1,
+        "screen_tokens_mean": 286,
+        "screen_tokens_max": 286
+      },
+      "irrelevance": {
+        "n": 2,
+        "screen_tokens_mean": 143,
+        "screen_tokens_max": 163
+      },
+      "live_irrelevance": {
+        "n": 3,
+        "screen_tokens_mean": 1257,
+        "screen_tokens_max": 1966
+      }
+    },
+    "dev_multi_turn_20": {
+      "base": {
+        "n": 4,
+        "screen_tokens_mean": 5384,
+        "screen_tokens_max": 6081,
+        "user_turns_total": 13,
+        "gold_tool_calls_total": 24
+      },
+      "miss_func": {
+        "n": 3,
+        "screen_tokens_mean": 4730.666666666667,
+        "screen_tokens_max": 4897,
+        "user_turns_total": 13,
+        "gold_tool_calls_total": 18
+      },
+      "miss_param": {
+        "n": 3,
+        "screen_tokens_mean": 4801.333333333333,
+        "screen_tokens_max": 6337,
+        "user_turns_total": 18,
+        "gold_tool_calls_total": 18
+      },
+      "telecom_solo": {
+        "n": 10,
+        "screen_tokens_mean": 9538.8,
+        "screen_tokens_max": 9551,
+        "fault_count": {
+          "min": 1,
+          "median": 1.0,
+          "max": 1,
+          "distribution": {
+            "1": 10
+          }
+        }
+      }
+    }
+  },
+  "negative_static_validation_probe": {
+    "task_id": "p1-mt-001",
+    "invalid_call": "authenticate_travel()",
+    "required_parameters": [
+      "client_id",
+      "client_secret",
+      "refresh_token",
+      "grant_type",
+      "user_first_name",
+      "user_last_name"
+    ],
+    "reported_errors": [],
+    "scope": "in-memory negative test only; no frozen data changed"
+  },
+  "screened_tokenizers": [
+    "LFM2.5-2.6B-QAD-Q4_0",
+    "gemma-4-E2B_q4_0-it",
+    "Qwen3.5-4B-Q4_K_M",
+    "granite-4.0-h-micro-Q4_0"
+  ],
+  "worst_case_approximate_95pct_binary_accuracy_margin_pp": {
+    "400": 4.9,
+    "200": 6.929646455628165,
+    "50": 13.85929291125633
+  },
+  "source_sha256": {
+    "benchmarks/phase1/token_counts.json": "9339c1ca2b3121918507c790168d5fd17897e3ae96eb8924b687396172cfafee",
+    "benchmarks/phase1/manifest.json": "ef015832d46f4c6c1fda4bf4e301b927f2250eed4af85a4ea58abb6afd4524b8",
+    "benchmarks/phase1/single_turn_200.jsonl": "af67a5c23698bb1258216ff95f60468c950ef74570f0a67252db076ce7d39f5e",
+    "benchmarks/phase1/dev_single_turn_20.jsonl": "e33db257890ae5866f47a962399f130c780bcfc6b0a55969f57ef30d7e62a686",
+    "benchmarks/phase1/multi_turn_200.jsonl": "3a6deddbd4d76795a4fda15ca0d4014b9a60a3eac33617be065c415e33437631",
+    "benchmarks/phase1/dev_multi_turn_20.jsonl": "b3ddb5d5ad4210bb0e548b8dc4f5a3ea168ee284250031c5ba6fb9cd4a757077",
+    "benchmarks/phase1/answers/single_turn_200.jsonl": "11f1f10486014cfd46ebff41128054d50efef72a16e2265d63d1445e03be8439",
+    "benchmarks/phase1/answers/dev_single_turn_20.jsonl": "fec07ef80e556bd72ced259d56803c400d876ae4c9c3533440f60c1c89dc2f5c",
+    "benchmarks/phase1/answers/multi_turn_200.jsonl": "5c461028bcec924b90a1496c0b5a1e366df405579f245178ff9a257542636ea7",
+    "benchmarks/phase1/answers/dev_multi_turn_20.jsonl": "72a1b699fc9d4c99fee6e828444ff3302883e70ae3e9e0b7b1c92fc60603d423",
+    "benchmarks/phase1/measure_tokens.py": "4859a97249e116d019f4c8002cd1f0c8d0df699eab4c51f909b91cef66424cc0",
+    "benchmarks/phase1/render.py": "a137df360ccf023370e5174c18aeee8240b12f7961c81d4891ca87620afbaed2",
+    "benchmarks/phase1/validate.py": "cf7f4ae1e287a62b1bd428025dcd08cef6d590a01c59654158048e86a4c4f9a4",
+    "benchmarks/phase1/replay_gold_bfcl.py": "0b04c87f7526765180438637a2615e2e85bff4b8e440acdb54213b2468f3288d",
+    "benchmarks/phase1/build.py": "9837910f7bf9157e5512320ecac719f4b0703bfe8ce86ab8806f36dddce40f88",
+    "DECISIONS.md": "2b2c91da254622bc3a6b228361e21536efdadf54a6ae794fce8923bcaffbd6a7",
+    "harness/core/run.py": "20fa3e8f0a44e708aca67919261ee4a7f26478c0a03ecd4ca2999ff211d7e537",
+    "harness/backends/llamacpp.py": "5019a6bbed71079103af7d294cf5c3d8f4244724056505bb2e5c7a4670c3a691",
+    "configs/phase1-variants.json": "47c0a255b0658efebfdf90d9eb83e0d0d55740f84b6b9ff78e554170119c08e0",
+    "tools/energy_calib/campaign.py": "892b1ff2aefc440933a548e6dbd5b1cb36c2978da93a772d087548c3d52f3512"
+  },
+  "no_server_contact": true,
+  "frozen_tasks_modified": false
+}
