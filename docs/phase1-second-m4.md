@@ -1,5 +1,15 @@
 # Phase 1 on the second M4 Air (D-087): Nemotron 3 Nano 4B + Qwen3-8B
 
+**Active m4b override (D-090, operator 2026-10-28):** use the existing local
+FP8 checkpoint to build a separately labelled
+`m4-gguf-nemotron3-q8_0-from-fp8` GGUF instead of the D-087 BF16-derived Q8_0.
+The pinned converter dequantizes ModelOpt FP8 to BF16 GGUF before Q8_0
+requantization. Source FP8 KV settings are not used: runtime KV remains f16.
+No model downloads. Omit LFM and the LFM heat soak; no cross-unit thermal anchor
+is established. Setup and dev smoke must still pass before the operator's
+separate measured-run go-ahead. References below to the BF16-derived Q8_0 and
+the original heat soak describe the earlier D-087 procedure.
+
 This unit ("m4b") runs Nemotron and Qwen. Unit 1 runs MiniCPM5, LFM2.5 and Granite.
 
 Both units follow the same protocol (D-085/D-086):
@@ -32,7 +42,7 @@ It ends with:
 - the queue listing for this unit:
   - `p1__m4-gguf-nemotron3-q4_k_m__think-on`
   - `p1__m4-gguf-qwen3-8b-q4_k_m__think-on`
-  - `p1__m4-gguf-nemotron3-q8_0__think-on`
+  - `p1__m4-gguf-nemotron3-q8_0-from-fp8__think-on` (D-090)
   - `p1__m4-gguf-qwen3-8b-q8_0__think-on`
 
   Each shows 150 tasks remaining.
@@ -41,7 +51,7 @@ It ends with:
 ```bash
 PHASE1_TASK_IDS=p1-dst-001,p1-dst-017,p1-dmt-006,p1-dmt-013 python3 -m harness.phase1.runner run \
   --out work/phase1_dev_m4b --sets dev --modes on --passes 1 \
-  --configs m4-gguf-nemotron3-q4_k_m,m4-gguf-qwen3-8b-q4_k_m,m4-gguf-nemotron3-q8_0,m4-gguf-qwen3-8b-q8_0
+  --configs m4-gguf-nemotron3-q4_k_m,m4-gguf-qwen3-8b-q4_k_m,m4-gguf-nemotron3-q8_0-from-fp8,m4-gguf-qwen3-8b-q8_0
 ```
 
 Check each `work/phase1_dev_m4b/p1__*/attempts.jsonl`:
@@ -52,14 +62,18 @@ Check each `work/phase1_dev_m4b/p1__*/attempts.jsonl`:
 Qwen3-8B Q8_0 may not fit in the 10.67 GiB Metal working set at 16K. If it fails to load, that is a recorded result (D-087). Do not quantize the KV cache to make it fit.
 
 ## 4. Measured runs (no downloads, no git push while running)
+Run only after the operator explicitly approves the dev smoke. D-090 omits the
+original LFM soak; record this limitation with any eventual measurements.
 ```bash
 export PHASE1_OUT=results/2026-10-27_phase1_m4b
-nohup sh -c 'python3 -m harness.phase1.runner soak && python3 -m harness.phase1.runner run --subset subset_150 --modes on --passes 1 \
-  --configs m4-gguf-nemotron3-q4_k_m,m4-gguf-qwen3-8b-q4_k_m,m4-gguf-nemotron3-q8_0,m4-gguf-qwen3-8b-q8_0' \
+nohup sh -c 'python3 -m harness.phase1.runner run --subset subset_150 --modes on --passes 1 \
+  --configs m4-gguf-nemotron3-q4_k_m,m4-gguf-qwen3-8b-q4_k_m,m4-gguf-nemotron3-q8_0-from-fp8,m4-gguf-qwen3-8b-q8_0' \
   > work/phase1_m4b.nohup.log 2>&1 &
 ```
 
-The soak heats the machine to its throttled steady state on the same LFM2.5 Q4_K_M workload as unit 1. That soak is also the cross-unit energy anchor.
+The original D-087 LFM soak was intended to establish throttled steady state and
+a cross-unit energy anchor. It is omitted under D-090; those conditions are not
+established by this procedure.
 
 - Pause: `touch work/phase1/PAUSE`. The current task finishes, then the run stops.
 - Resume: `rm work/phase1/PAUSE`, then the same `run` command (finished tasks are skipped).

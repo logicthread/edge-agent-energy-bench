@@ -533,3 +533,16 @@ Every quantization and runtime of a model uses that pinned base-repo template (l
   - `rtx` config derivation was checked against the staged files.
 
   The CUDA build, NVML calls and the full run are first exercised by the RTX dev smoke.
+
+**D-089 · PROPOSED (2026-10-28; operator decision pending).** **Provision the missing m4b artifacts without changing D-087.** The operator requires no model downloads and confirms that LFM is absent; the additional local Nemotron folder is `models/rtx-vllm-nemotron3-fp8/`.
+- That folder's `STAGED.json` identifies `nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8` at `3fe6dab75665a93884214ad4b1b95cf02717d081`; its `hf_quant_config.json` declares ModelOpt FP8 weights and FP8 KV cache. It is not the pinned BF16 source required by the Nemotron Q8_0 build. Do not substitute it or label a conversion from it as the D-087 Q8_0 artifact.
+- The local LFM2.5 QAD Q4_0 file is not the specified LFM2.5 Q4_K_M heat-soak anchor. Do not substitute it or change the soak workload without operator approval.
+- Proposed resolution: provide local copies of the pinned Nemotron BF16 source (`dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f`) and LFM2.5 Q4_K_M GGUF (`e7caca5d835a3901a8e0d63e94009429bafafdfc`), preserving source hashes and provenance. Alternatively, the operator can explicitly authorize downloads of these missing artifacts.
+- Setup remains incomplete. No dev smoke, heat soak or measured run has started; no benchmark outcome or load failure is inferred from missing files. No protocol change is implemented by this proposal.
+
+**D-090 · ACCEPTED (operator, 2026-10-28) + PROPOSED conversion details.** **Use the existing FP8 checkpoint and omit LFM on m4b.** Operator: "go ahead with fp8 checkpoint. dont go for LFM, record them and go ahead".
+- Supersedes D-089's proposed provisioning: no BF16 source or LFM model download. Reuse the local vendor GGUFs and `models/rtx-vllm-nemotron3-fp8/` at its recorded revision. Setup dependencies remain necessary under the original setup authorization.
+- Omit the LFM heat soak and cross-unit anchor. No shared thermal anchor is established; do not make cross-unit energy comparability claims from this campaign.
+- Proposed implementation detail: if the pinned b11146 converter supports this ModelOpt FP8 checkpoint, derive a separately named GGUF Q8_0 artifact, labelled requantized from vendor FP8, with complete source and conversion provenance. Never identify it as the D-087 BF16-derived Q8_0. If unsupported, preserve the failure and stop for the operator's next decision.
+- Keep tasks, subset, gold, templates, checkers, decoding, context and f16 KV unchanged. Complete setup and dev smoke, then stop for the explicit measured-run go-ahead required by the original instructions.
+- Implementation check: the pinned converter successfully produced `m4-gguf-nemotron3-q8_0-from-fp8`; its local `STAGED.json` records output sha256 `4d95c0e466ed28825bc4279c73fb9c36fb6cd54b9c5732aa44ee3d6ad84d56bc`, the intermediate BF16 hash, all source hashes and converter environment. This establishes conversion completion, not accuracy or runtime compatibility. The source checkpoint is retained unchanged.
