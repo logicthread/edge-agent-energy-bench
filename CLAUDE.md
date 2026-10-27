@@ -4,7 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Working in this repo (current state, 2026-10-26)
 
-Part A's "nothing built yet" and its Phase 1 plan (MLX, LFM2.5-1.2B) are out of date. Scope narrowed by D-026/D-027: **MacBook Air M4 16 GB, llama.cpp Metal only, four models** (`configs/models.json`). `README.md` status table + `DECISIONS.md` (latest sections L–O) are source of truth for where things stand. Part C rules still govern.
+Parts A/B and the four-model Mac campaigns below are historical. The active scope is
+`DECISIONS.md` sections P/Q: five models, M4 and RTX deployment stacks, and 400
+BFCL/telecom final tasks under `benchmarks/phase1/`. D-073 and D-075–D-082 supersede
+older context, memory-tier, cooldown and roster rules for this study. Follow
+`docs/integration/CURRENT_STUDY.md` for current implementation status: data/static
+checks exist, while complete Phase 1 execution and official gold replay still need
+verification. Legacy commands below remain specific to their historical protocols.
 
 ### Commands
 ```bash
@@ -66,6 +72,8 @@ Phase 1 final tasks = `benchmarks/phase1/` (200 single-turn BFCL v4, 200 multi-t
 > **Update 2026-10-15 (calibration run 1, on battery):** Done. See `results/2026-10-15_energy_calib_battery/summary.md` and `DECISIONS.md` §L. C1–C4 pass: the DRAM channel tracks DRAM traffic. C5a passes, C5b fails (small idle base). Proposed headline boundary: idle-subtracted PSTR (D-054, pending approval). Repeat run 2 reproduces it (D-056a). The charger re-run is still to do.
 
 > **Update 2026-10-16 (AC campaigns):** Two unattended campaigns on AC: `results/2026-10-15_ac_campaign/` (max brightness, display toggled) and `results/2026-10-16_ac_campaign_bright0/` (brightness 0, clean). The thermal result reproduces: heat-soaked runs did identical work for 11–20% less total task energy (Granite 25–34%). Calibration is stable over 8 runs. Open: an unexplained slow-clock window (D-062), the analyzer window fix (D-063), and proposals D-057–D-062 pending approval. Read each folder's `notes.md` first.
+
+> **Update 2026-10-26 (branch `energy-accuracy-and-latency-tradeoffs-of-llm-quantization`, parallel direction):** Reproduction of the paper *Energy, Accuracy, and Latency Tradeoffs of LLM Quantization* on the M4 is complete: 5 models × paper stack (PyTorch MPS + bitsandbytes NF4), MLX and llama.cpp, quality and energy. Start with `results/2026-10-17_repro_quant_tradeoffs/notes.md` (findings, learnings, open issues), then `repro/PLAN.md` and `repro/DEVIATIONS.md`. Headline: quality reproduces; NF4 on MPS costs ~3× decode energy, whereas MLX/llama.cpp 4–8-bit save 32–61%.
 
 1. Read Part C in full. All of its rules apply: phase gates, "verify, don't assume," never fabricate results, DECISIONS.md, and the fairness and quantization rules.
 2. **Re-verify the Part B findings on this machine before relying on them.** They came from web research on 2026-09-28, and model repos and runtimes change monthly. Where anything differs, tell the user and update DECISIONS.md.

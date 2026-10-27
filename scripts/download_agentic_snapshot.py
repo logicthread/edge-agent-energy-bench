@@ -14,12 +14,51 @@ from pathlib import Path
 from urllib.parse import quote
 
 
+def snapshot_file(name):
+    path = Path(name)
+    if path.is_absolute() or ".." in path.parts or not path.parts:
+        raise ValueError("Unsafe snapshot path")
+    return path.suffix in {
+        ".json",
+        ".jinja",
+        ".safetensors",
+        ".py",
+        ".txt",
+        ".model",
+        ".tiktoken",
+        ".md",
+    } or path.name in {"LICENSE", "NOTICE", "COPYING"}
+
+
+def verify_snapshot_layout(directory, names):
+    names = set(names)
+    if "config.json" not in names or not any(name.endswith(".safetensors") for name in names):
+        raise ValueError("Snapshot lacks model configuration or weights")
+    if not any(name in names for name in ["tokenizer.json", "tokenizer.model", "vocab.json"]):
+        raise ValueError("Snapshot lacks tokenizer data")
+    for name in names:
+        if name.endswith(".safetensors.index.json"):
+            index = json.loads((directory / name).read_text())
+            missing = set(index["weight_map"].values()) - names
+            if missing:
+                raise ValueError(f"Weight index refers to missing shards: {sorted(missing)}")
+    config = json.loads((directory / "config.json").read_text())
+    for reference in (config.get("auto_map") or {}).values():
+        for value in reference if isinstance(reference, list) else [reference]:
+            if value and "--" not in value:
+                module = value.rsplit(".", 1)[0].replace(".", "/") + ".py"
+                if module not in names:
+                    raise ValueError(f"Custom model code missing: {module}")
+
+
 def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def ranged_file(url, destination, size, expected_sha256, workers=16, part_bytes=64 * 1024**2):
+def ranged_file(
+    url, destination, size, expected_sha256, workers=16, part_bytes=64 * 1024**2, retries=20
+):
     import requests
 
     parts = destination.parent / ".parts" / destination.name
@@ -48,7 +87,7 @@ def ranged_file(url, destination, size, expected_sha256, workers=16, part_bytes=
         part = parts / f"{index:05d}"
         if part.exists() and part.stat().st_size == hi - lo + 1:
             return hi - lo + 1
-        for attempt in range(5):
+        for attempt in range(retries):
             temporary = part.with_suffix(".tmp")
             try:
                 with requests.get(
@@ -69,11 +108,26 @@ def ranged_file(url, destination, size, expected_sha256, workers=16, part_bytes=
                     raise RuntimeError("Range byte count mismatch")
                 os.replace(temporary, part)
                 return hi - lo + 1
-            except Exception:
+            except Exception as exc:
                 temporary.unlink(missing_ok=True)
-                if attempt == 4:
-                    raise
-                time.sleep(min(5, attempt + 1))
+                if attempt == retries - 1:
+                    raise RuntimeError(
+                        f"Range {lo}-{hi} failed after {retries} attempts ({type(exc).__name__})"
+                    ) from None
+                delay = min(30, 2 ** min(attempt, 5))
+                print(
+                    json.dumps(
+                        {
+                            "event": "range_retry",
+                            "part": index,
+                            "attempt": attempt + 1,
+                            "error_type": type(exc).__name__,
+                            "wait_seconds": delay,
+                        }
+                    ),
+                    flush=True,
+                )
+                time.sleep(delay)
 
     completed = 0
     started = time.monotonic()
@@ -111,18 +165,32 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--workers", type=int, default=16)
     args = parser.parse_args()
+    if not 1 <= args.workers <= 64:
+        parser.error("Choose between 1 and 64 parallel range workers")
     info = HfApi().model_info(args.repo, revision=args.revision, files_metadata=True)
     if info.sha != args.revision:
         raise ValueError("Requested revision must be an immutable exact commit")
     args.output.mkdir(parents=True, exist_ok=True)
+    identity = {"repo": args.repo, "revision": args.revision}
+    identity_path = args.output / ".snapshot-identity.json"
+    existing_manifest = args.output / "checkpoint-manifest.json"
+    if identity_path.exists() and json.loads(identity_path.read_text()) != identity:
+        raise ValueError("Snapshot directory belongs to a different checkpoint revision")
+    if existing_manifest.exists():
+        previous = json.loads(existing_manifest.read_text())
+        if any(previous[key] != value for key, value in identity.items()):
+            raise ValueError("Existing checkpoint manifest identifies a different snapshot")
+    identity_path.write_text(json.dumps(identity, indent=2) + "\n")
     files = []
-    for entry in info.siblings:
+    for entry in sorted(
+        info.siblings, key=lambda entry: (entry.rfilename.endswith(".safetensors"), entry.rfilename)
+    ):
         name = entry.rfilename
-        if "/" in name or not (
-            name.endswith((".json", ".jinja", ".safetensors")) or name == "README.md"
-        ):
+        if not snapshot_file(name):
             continue
         path = args.output / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        print(json.dumps({"event": "file_started", "name": name, "bytes": entry.size}), flush=True)
         if name.endswith(".safetensors"):
             if not entry.lfs or not entry.lfs.sha256:
                 raise ValueError("Weight file lacks provider SHA-256")
@@ -135,7 +203,34 @@ def main():
                 ranged_file(url, path, entry.size, entry.lfs.sha256, workers=args.workers)
         else:
             hf_hub_download(args.repo, name, revision=info.sha, local_dir=args.output)
-        files.append({"name": name, "bytes": path.stat().st_size, "sha256": digest(path)})
+        actual_sha256 = digest(path)
+        if entry.size is not None and path.stat().st_size != entry.size:
+            raise ValueError(f"Provider byte count differs: {name}")
+        if entry.lfs and entry.lfs.sha256:
+            if actual_sha256 != entry.lfs.sha256:
+                raise ValueError(f"Provider SHA-256 differs: {name}")
+        elif entry.blob_id:
+            git_hash = hashlib.sha1()
+            git_hash.update(f"blob {path.stat().st_size}\0".encode())
+            with path.open("rb") as stream:
+                while chunk := stream.read(1024 * 1024):
+                    git_hash.update(chunk)
+            if git_hash.hexdigest() != entry.blob_id:
+                raise ValueError(f"Pinned Git blob hash differs: {name}")
+        files.append(
+            {
+                "name": name,
+                "bytes": path.stat().st_size,
+                "sha256": actual_sha256,
+                "provider_sha256": entry.lfs.sha256 if entry.lfs else None,
+                "git_blob_id": entry.blob_id,
+            }
+        )
+        print(
+            json.dumps({"event": "file_verified", "name": name, "bytes": path.stat().st_size}),
+            flush=True,
+        )
+    verify_snapshot_layout(args.output, [entry["name"] for entry in files])
     manifest = {
         "repo": args.repo,
         "revision": info.sha,

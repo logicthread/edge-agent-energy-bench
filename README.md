@@ -2,11 +2,13 @@
 
 ## Unified M4 and NVIDIA adapter
 
-The current study uses **uniform model quantization**; mixed-layer policy search
-is deferred. The new [agentic task benchmark](benchmarks/edge_tasks/README.md) is
-available as a frozen 200-task candidate, with exactly 50 tasks per category.
-Historical mixed-precision code/results remain research records, and the imported
-mixed-policy next-run draft is no longer the active execution plan.
+The current study compares model quantization recipes; mixed-layer policy search
+is deferred. The active [Phase 1 benchmark](benchmarks/phase1/README.md) has
+**400 final tasks**: 200 single-turn BFCL, 150 stateful BFCL multi-turn and 50 tau2
+telecom solo, plus 40 development tasks. Its task sets and static validation are
+ready; the complete execution adapter and official gold replays still need work.
+The earlier [200 short tasks](benchmarks/edge_tasks/README.md) and historical
+mixed-precision experiments remain research records.
 
 The active team roster is MiniCPM5-2B, LFM2.5-2.6B, Granite 4.2 3B, Nemotron 3 Nano
 4B and Qwen3-8B. Exact publisher revisions are pinned in
@@ -14,6 +16,10 @@ The active team roster is MiniCPM5-2B, LFM2.5-2.6B, Granite 4.2 3B, Nemotron 3 N
 [current study instructions](docs/integration/CURRENT_STUDY.md) for the new task
 benchmark. Cached earlier models are labelled supplementary and are not substitutes
 for these checkpoints. The adapter-pilot commands below describe the imported study.
+
+Local checkpoint preparation and clean SCP paths are documented in
+[`LOCAL_MODEL_STAGING.md`](docs/integration/LOCAL_MODEL_STAGING.md). Model weights
+and resumable download chunks stay outside Git.
 
 This branch combines the M4 harness, the latest five-model reproduction, and the
 CUDA quantization/energy study. Our imported implementation, reports, figures and
