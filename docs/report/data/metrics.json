@@ -1140,6 +1140,48 @@
    "mlx-bf16",
    "mlx-q8",
    "mlx-q4"
+  ],
+  "footprint_decomposition": [
+   {
+    "label": "Granite 4.2 3B Q4_K_M",
+    "family": "granite",
+    "device": "M4",
+    "weights_gib": 2.086162567138672,
+    "kv16k_gib": 1.25,
+    "rest_gib": 0.18583743286132792,
+    "measured_gib": 3.522,
+    "arch": "dense GQA, 40/40 layers attention"
+   },
+   {
+    "label": "LFM2.5 2.6B QAD Q4_0",
+    "family": "lfm25",
+    "device": "M4",
+    "weights_gib": 1.4808028936386108,
+    "kv16k_gib": 0.25,
+    "rest_gib": 0.1881971063613892,
+    "measured_gib": 1.919,
+    "arch": "conv+attention hybrid, 8/30 layers attention"
+   },
+   {
+    "label": "MiniCPM5 2B Q4_K_M",
+    "family": "minicpm5",
+    "device": "M4",
+    "weights_gib": 1.4528632164001465,
+    "kv16k_gib": 0.65625,
+    "rest_gib": 0.18388678359985366,
+    "measured_gib": 2.293,
+    "arch": "dense GQA, 42/42 layers attention"
+   },
+   {
+    "label": "Qwen3-8B Q4_K_M",
+    "family": "qwen3",
+    "device": "RTX",
+    "weights_gib": 4.684552550315857,
+    "kv16k_gib": 2.25,
+    "rest_gib": 0.16896307468414307,
+    "measured_gib": 7.103515625,
+    "arch": "dense GQA, 36/36 layers attention"
+   }
   ]
  }
 }

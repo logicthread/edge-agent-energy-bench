@@ -32,5 +32,7 @@
  "26_repro_runtime_format_energy": "From results/2026-10-17_repro_quant_tradeoffs/summary.json (e_dec_pstr). PyTorch-MPS NF4 dequantises in Python-level kernels: 2–4× worse.",
  "27_m4_pj_per_byte_vs_flop": "Calibration micro-kernels, results/2026-10-15_energy_calib_battery/notes.md (repeat within 0.4%). Why decode is memory-bound.",
  "28_m4_bandwidth_roofline": "Upper bound tok/s = measured DRAM bandwidth ÷ weight bytes. Gap below = throttling, KV reads, kernel efficiency; hybrid/recurrent layers read less KV.",
- "29_single_turn_accuracy_energy": "Single-turn subset only (n=100) so the partial Qwen3-8B run compares fairly. Labels show peak memory."
+ "29_single_turn_accuracy_energy": "Single-turn subset only (n=100) so the partial Qwen3-8B run compares fairly. Labels show peak memory.",
+ "30_footprint_decomposition": "KV = 2 × attention layers × KV heads × head_dim × 16384 × 2 B (from GGUF metadata). Remainder = measured − weights − KV ≈ 0.18 GiB on M4.",
+ "31_memory_vs_context": "Computed, not measured: Q4 weight bytes + f16 KV for each context. Excludes runtime buffers (~0.2 GiB) and recurrent/conv state (KB-scale)."
 }

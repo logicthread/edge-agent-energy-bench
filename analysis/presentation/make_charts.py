@@ -643,6 +643,45 @@ for ax, D, keys, t, u in [(axs[0], M["m4"], m4k, "M4: BFCL single-turn 100", "So
     ax.set_xscale("log"); ax.set_xlabel(f"Mean J per single-turn task ({u}), log"); ax.set_ylabel("Passed (%)"); ax.set_title(t)
 save(fig, "29_single_turn_accuracy_energy", "Single-turn subset only (n=100) so the partial Qwen3-8B run compares fairly. Labels show peak memory.")
 
+# 30/31 footprint decomposition: weights + f16 KV cache (from GGUF metadata) + runtime remainder
+# KV bytes = 2 (K,V) × Σ_attention_layers n_kv_heads × head_dim × n_ctx × 2 bytes (f16)
+ARCH = {  # attention layers with KV, kv heads, head_dim  (GGUF metadata read 2026-10-29; Qwen3 from model card)
+    "granite": (40, 8, 64, "dense GQA, 40/40 layers attention"),
+    "lfm25": (8, 8, 64, "conv+attention hybrid, 8/30 layers attention"),
+    "minicpm5": (42, 2, 128, "dense GQA, 42/42 layers attention"),
+    "qwen3": (36, 8, 128, "dense GQA, 36/36 layers attention"),
+}
+def kv_gib(fam, ctx): L, h, d, _ = ARCH[fam]; return 2 * L * h * d * ctx * 2 / 2 ** 30
+GIB = 1e9 / 2 ** 30
+decomp = []
+for lab, fam, meas, dev in [("Granite 4.2 3B Q4_K_M", "granite", M["m4"][m4k[0]]["peak_footprint_gib"], "M4"),
+                            ("LFM2.5 2.6B QAD Q4_0", "lfm25", M["m4"][m4k[1]]["peak_footprint_gib"], "M4"),
+                            ("MiniCPM5 2B Q4_K_M", "minicpm5", M["m4"][m4k[2]]["peak_footprint_gib"], "M4"),
+                            ("Qwen3-8B Q4_K_M", "qwen3", M["rtx"][rtxk[5]]["peak_footprint_gib"], "RTX")]:
+    w = SIZE[fam] * GIB; kv = kv_gib(fam, 16384)
+    decomp.append({"label": lab, "family": fam, "device": dev, "weights_gib": w, "kv16k_gib": kv,
+                   "rest_gib": meas - w - kv, "measured_gib": meas, "arch": ARCH[fam][3]})
+M["notes"]["footprint_decomposition"] = decomp
+fig, ax = plt.subplots(figsize=(10, 3.8))
+for i, d in enumerate(decomp):
+    ax.barh(i, d["weights_gib"], color=MODEL_COLOR[d["family"]], height=.6, edgecolor=SURF, lw=2)
+    ax.barh(i, d["kv16k_gib"], left=d["weights_gib"], color=MODEL_COLOR[d["family"]], alpha=.45, height=.6, edgecolor=SURF, lw=2)
+    ax.barh(i, max(d["rest_gib"], 0), left=d["weights_gib"] + d["kv16k_gib"], color=GRID, height=.6, edgecolor=SURF, lw=2)
+    ax.text(d["measured_gib"], i, f'  measured {d["measured_gib"]:.2f} ({d["device"]}) = W {d["weights_gib"]:.2f} + KV {d["kv16k_gib"]:.2f} + {d["rest_gib"]:.2f}', va="center", fontsize=8.5)
+ax.set_yticks(range(len(decomp)), [f'{d["label"]}\n{d["arch"]}' for d in decomp], fontsize=8.5); ax.invert_yaxis(); ax.set_xlim(0, 11.5)
+ax.set_xlabel("GiB"); ax.set_title("Where the memory goes at 16K context: weights + KV cache + runtime"); ax.grid(axis="y", visible=False)
+ax.legend(handles=[Line2D([], [], color=INK2, lw=8, label="weights (GGUF file)"), Line2D([], [], color=INK2, alpha=.45, lw=8, label="f16 KV cache @16K (computed)"),
+                   Line2D([], [], color=GRID, lw=8, label="runtime / compute buffers (remainder)")], fontsize=8, loc="lower right")
+save(fig, "30_footprint_decomposition", "KV = 2 × attention layers × KV heads × head_dim × 16384 × 2 B (from GGUF metadata). Remainder = measured − weights − KV ≈ 0.18 GiB on M4.")
+fig, ax = plt.subplots(figsize=(8.5, 4.4))
+ctxs = [2048, 4096, 8192, 16384, 32768, 65536, 131072]
+for fam, lab in [("granite", "Granite 4.2 3B"), ("lfm25", "LFM2.5 2.6B (hybrid)"), ("minicpm5", "MiniCPM5 2B"), ("qwen3", "Qwen3-8B")]:
+    ax.plot(ctxs, [SIZE[fam] * GIB + kv_gib(fam, c) for c in ctxs], color=MODEL_COLOR[fam], marker="o", ms=5, label=lab)
+ax.axvline(16384, color=INK2, ls=":", lw=1); ax.text(16384, .5, " our setting (16K)", fontsize=8.5, color=INK2)
+ax.set_xscale("log", base=2); ax.set_xticks(ctxs, [f"{c//1024}K" for c in ctxs]); ax.set_ylabel("Weights + f16 KV (GiB), computed")
+ax.set_xlabel("Context length"); ax.legend(fontsize=8.5); ax.set_title("Attention-light hybrids keep memory flat as context grows")
+save(fig, "31_memory_vs_context", "Computed, not measured: Q4 weight bytes + f16 KV for each context. Excludes runtime buffers (~0.2 GiB) and recurrent/conv state (KB-scale).")
+
 json.dump(M, open(os.path.join(DATA, "metrics.json"), "w"), indent=1, default=float)
 json.dump(CAPTIONS, open(os.path.join(DATA, "captions.json"), "w"), indent=1, ensure_ascii=False)
 print(f"{len(CAPTIONS)} charts -> {OUT}")
