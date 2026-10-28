@@ -21,6 +21,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 _PATH_FILE = os.path.join(ROOT, "third_party", "llama-server.path")  # written by setup_mac.sh / setup_phase1_rtx.sh
 LLAMA_DIR = (os.path.dirname(open(_PATH_FILE).read().strip()) if os.path.exists(_PATH_FILE)
              else os.path.join(ROOT, "third_party", "llama-b11146", "llama-b11146"))
+def llama_dir(build: Optional[str] = None) -> str:
+    """Directory of the llama.cpp binaries. None = the pinned default (b11146); a config may name a newer build
+    when its architecture needs it (D-089): Mac prebuilt in third_party/llama-<b>/llama-<b>/, Linux CUDA build in
+    third_party/llama.cpp-<b>-src/build-cuda/bin/."""
+    if not build:
+        return LLAMA_DIR
+    d = (os.path.join(ROOT, "third_party", f"llama-{build}", f"llama-{build}") if sys.platform == "darwin"
+         else os.path.join(ROOT, "third_party", f"llama.cpp-{build}-src", "build-cuda", "bin"))
+    if not os.path.exists(os.path.join(d, "llama-server")):
+        raise FileNotFoundError(f"llama.cpp {build} not installed at {d}")
+    return d
+
+
 GPU_DEV = "MTL0" if sys.platform == "darwin" else "CUDA0"  # llama.cpp backend device name (Metal / CUDA)
 CTX = 16384  # D-073
 D034 = ["--load-mode", "none", "--cache-ram", "0", "--fit", "off", "-fa", "on", "-ctk", "f16", "-ctv", "f16",
@@ -179,9 +192,13 @@ class LlamaServer(Server):
     kind = "llama-server"
     RESET_PATH = "/slots/0?action=erase"
 
+    def __init__(self, log_path: str, build: Optional[str] = None):
+        super().__init__(log_path)
+        self.dir = llama_dir(build)
+
     def start(self, gguf: str, template: str, tied_embeddings: bool) -> float:
         self.port = free_port()
-        cmd = [os.path.join(LLAMA_DIR, "llama-server"), "-m", gguf, "-c", str(CTX), "--host", "127.0.0.1",
+        cmd = [os.path.join(self.dir, "llama-server"), "-m", gguf, "-c", str(CTX), "--host", "127.0.0.1",
                "--port", str(self.port), "-ngl", "99", "-np", "1", "--seed", "0", "--jinja",
                "--chat-template-file", template, "--reasoning-format", "auto", "--no-context-shift",
                "--slot-save-path", SLOT_DIR] + D034  # slot path only enables the erase action (no files written)
@@ -190,7 +207,7 @@ class LlamaServer(Server):
         return self._launch(cmd)
 
     def version(self) -> str:
-        out = subprocess.run([os.path.join(LLAMA_DIR, "llama-server"), "--version"], capture_output=True, text=True)
+        out = subprocess.run([os.path.join(self.dir, "llama-server"), "--version"], capture_output=True, text=True)
         lines = [l.strip() for l in (out.stdout + out.stderr).splitlines() if l.strip().startswith(("version:", "built with"))]
         return " | ".join(lines)[:200]
 

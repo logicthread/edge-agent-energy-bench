@@ -533,3 +533,18 @@ Every quantization and runtime of a model uses that pinned base-repo template (l
   - `rtx` config derivation was checked against the staged files.
 
   The CUDA build, NVML calls and the full run are first exercised by the RTX dev smoke.
+
+**D-089 · ACCEPTED (user, 2026-10-28) + PROPOSED details.** **Q8 runs dropped for now; LFM3-1.7B added at Q4.** User: "dont do Q8 of these now. add LFM3-1.7B and run for Q4".
+- **Queue on unit 1 after Granite 4.2 Q4_K_M:**
+  - The MiniCPM5 / LFM2.5 / Granite Q8_0 runs are not started. The queue is paused right after the Granite run ends.
+  - Then **LFM3-1.7B QAD Q4_0**, same protocol: `subset_150`, thinking on, one pass, 16K, greedy, prefix cache on, heat-soaked.
+- **Model.** `LiquidAI/LFM3-1.7B`, released 2026-10-27; base revision `40ebe0aa…`, GGUF repo revision `b3f2ae5d…`.
+  - Hybrid architecture: conv + full-attention + sliding-window attention, 24 layers, tied embeddings (D-065 override applies).
+  - Template-switchable thinking (`enable_thinking`, default on). Granite-style XML tool calls (`<tool_call><function=…><parameter=…>`).
+  - The pinned chat template from the base revision is `configs/chat_templates/lfm3-1.7b.jinja`.
+  - Vendor files at Q4: QAD Q4_0 and PTQ Q4_K_M. **QAD Q4_0 is run**, matching the LFM2.5 choice (D-086). Q4_K_M is listed, not scheduled.
+- **Runtime confound.** Architecture `lfm3` is not in llama.cpp b11146. Support was merged 2026-10-27 (PR 31252); the first release containing it is b11935.
+  - LFM3 runs on **llama.cpp b11946** (prebuilt macOS arm64, newest release when added). Configs carry `llama_build`; every other config stays on b11146.
+  - Any LFM3-vs-others energy/latency difference therefore mixes model and runtime version (≈800 builds apart).
+  - **Anchor (PROPOSED, user's call):** re-run LFM2.5 QAD Q4_0 `subset_150` on b11946 (~2 h) to measure the runtime-version effect on an otherwise identical config.
+  - The D-034 server flags must still exist in b11946; checked before the run.

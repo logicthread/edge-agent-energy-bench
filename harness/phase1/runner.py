@@ -51,10 +51,10 @@ DEVICE = os.environ.get("PHASE1_DEVICE", "m4" if MAC else "rtx")
 DEFAULT_OUT = os.path.join(ROOT, os.environ.get("PHASE1_OUT", os.path.join("results", f"2026-10-27_phase1_{DEVICE}")))
 SETS = {"final": ["single_turn_200", "multi_turn_200"], "dev": ["dev_single_turn_20", "dev_multi_turn_20"]}
 TEMPLATE = {"minicpm5-2b": "minicpm5-2b", "lfm25-2.6b": "lfm25-2.6b", "granite42-3b": "granite42-3b",
-            "nemotron3-nano-4b": "nemotron3-nano-4b", "qwen3-8b": "qwen3-8b"}
+            "nemotron3-nano-4b": "nemotron3-nano-4b", "qwen3-8b": "qwen3-8b", "lfm3-1.7b": "lfm3-1.7b"}
 SINGLE_CATS = {"simple_python", "multiple", "parallel", "parallel_multiple", "live_simple", "live_multiple",
                "live_parallel", "live_parallel_multiple", "irrelevance", "live_irrelevance"}
-TIED = {"lfm25-2.6b"}  # tie_word_embeddings=true -> D-065 token_embd placement (llama.cpp only)
+TIED = {"lfm25-2.6b", "lfm3-1.7b"}  # tie_word_embeddings=true -> D-065 token_embd placement (llama.cpp only)
 MIN_BATT = 15
 
 # ------------------------------------------------------------------------------------------------ helpers
@@ -223,7 +223,7 @@ def run_one(out, key, sets, subset=None):
         t_load0 = time.time()
         load_s = server.start(sdir, template)
     else:
-        server = LlamaServer(os.path.join(rd, "server.log"))
+        server = LlamaServer(os.path.join(rd, "server.log"), cfg.get("llama_build"))
         t_load0 = time.time()
         load_s = server.start(os.path.join(sdir, cfg["file"]), template, model in TIED)
     t_ready = time.time()
