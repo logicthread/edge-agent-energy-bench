@@ -1,0 +1,85 @@
+{
+  "scope": "Post-hoc local CPU tool replay with the official EnvironmentEvaluator, bypassing only its termination gate; ENV only, excludes ACTION/COMMUNICATE and does not replace strict scores.",
+  "inputs": [
+    {
+      "name": "final-20261027.zip",
+      "sha256": "e963b40370790feaebbc68471c4f01e37f22f54b8cca5323272f1e4d0c0b5a63"
+    },
+    {
+      "name": "preflight-20261027.zip",
+      "sha256": "148cd8d6f71cc6fa6a3857f8a3a5482cf95f1f825b63b3c4d65284f9d7bea44a"
+    },
+    {
+      "name": "session-01__rtx-gguf-granite42-q4_k_m__think-on.zip",
+      "sha256": "e566373bd870a4397ea91b6702d1c373dd04121945ac8625ceb2d108e1d086ce"
+    },
+    {
+      "name": "session-01__rtx-gguf-lfm25-q4_0__think-on.zip",
+      "sha256": "a3373d0baf3b51e4bb579840870a2cf80081565fcaa817b6f216b7c2b56bb38f"
+    },
+    {
+      "name": "session-01__rtx-gguf-lfm25-qad-q4_0__think-on.zip",
+      "sha256": "ccd3e2de2602bd38c99157f5989196297acfae5c744b0097758b7e2365cb2fd6"
+    },
+    {
+      "name": "session-01__rtx-gguf-minicpm5-q4_k_m__think-on.zip",
+      "sha256": "24900f0e951460e88f12c765a7dd52cc47eae6da1244c773716d0ac628e698aa"
+    },
+    {
+      "name": "session-01__rtx-gguf-nemotron3-q4_k_m__think-on.zip",
+      "sha256": "aff51f1faf48ddfd8468b09cb4588345f1f90bd8451cd51736e95d79701735b5"
+    }
+  ],
+  "summaries": [
+    {
+      "config": "rtx-gguf-granite42-q4_k_m__think-on",
+      "started_epoch": 1793106820.0909698,
+      "tasks": 20,
+      "strict_successes": 4,
+      "environment_goal_successes": 4,
+      "goal_success_without_strict_success": 0,
+      "diagnostic_errors": 0
+    },
+    {
+      "config": "rtx-gguf-minicpm5-q4_k_m__think-on",
+      "started_epoch": 1793103608.4485104,
+      "tasks": 20,
+      "strict_successes": 3,
+      "environment_goal_successes": 5,
+      "goal_success_without_strict_success": 2,
+      "diagnostic_errors": 0
+    },
+    {
+      "config": "rtx-gguf-lfm25-qad-q4_0__think-on",
+      "started_epoch": 1793106098.2503066,
+      "tasks": 20,
+      "strict_successes": 0,
+      "environment_goal_successes": 14,
+      "goal_success_without_strict_success": 14,
+      "diagnostic_errors": 0
+    },
+    {
+      "config": "rtx-gguf-lfm25-q4_0__think-on",
+      "started_epoch": 1793105444.348644,
+      "tasks": 20,
+      "strict_successes": 0,
+      "environment_goal_successes": 15,
+      "goal_success_without_strict_success": 15,
+      "diagnostic_errors": 0
+    },
+    {
+      "config": "rtx-gguf-nemotron3-q4_k_m__think-on",
+      "started_epoch": 1793109043.8650596,
+      "tasks": 20,
+      "strict_successes": 1,
+      "environment_goal_successes": 4,
+      "goal_success_without_strict_success": 3,
+      "diagnostic_errors": 0
+    }
+  ],
+  "source_sha256": {
+    "scripts/diagnose_phase1_telecom.py": "20730951a8ee34c2a8ae5ff0b25d448d636ab513a71fbff44ae8f0053f40327f",
+    "harness/phase1/workers/tau2_worker.py": "18bd50f9e95b79e674213e6552a731af36a34d9a95e1512e937a8722358e25c3",
+    "artifacts/rtx-session-20261027/tau2-src/src/tau2/evaluator/evaluator_env.py": "b53ebfe6b0b06d7a2071b5f9dd03ee6ca8ac6000b0ef44f3bd345b346c30d8ac"
+  }
+}

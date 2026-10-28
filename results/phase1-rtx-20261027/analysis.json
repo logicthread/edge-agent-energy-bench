@@ -1,0 +1,220 @@
+{
+  "inputs": [
+    {
+      "name": "final-20261027.zip",
+      "sha256": "e963b40370790feaebbc68471c4f01e37f22f54b8cca5323272f1e4d0c0b5a63"
+    },
+    {
+      "name": "preflight-20261027.zip",
+      "sha256": "148cd8d6f71cc6fa6a3857f8a3a5482cf95f1f825b63b3c4d65284f9d7bea44a"
+    },
+    {
+      "name": "session-01__rtx-gguf-granite42-q4_k_m__think-on.zip",
+      "sha256": "e566373bd870a4397ea91b6702d1c373dd04121945ac8625ceb2d108e1d086ce"
+    },
+    {
+      "name": "session-01__rtx-gguf-lfm25-q4_0__think-on.zip",
+      "sha256": "a3373d0baf3b51e4bb579840870a2cf80081565fcaa817b6f216b7c2b56bb38f"
+    },
+    {
+      "name": "session-01__rtx-gguf-lfm25-qad-q4_0__think-on.zip",
+      "sha256": "ccd3e2de2602bd38c99157f5989196297acfae5c744b0097758b7e2365cb2fd6"
+    },
+    {
+      "name": "session-01__rtx-gguf-minicpm5-q4_k_m__think-on.zip",
+      "sha256": "24900f0e951460e88f12c765a7dd52cc47eae6da1244c773716d0ac628e698aa"
+    },
+    {
+      "name": "session-01__rtx-gguf-nemotron3-q4_k_m__think-on.zip",
+      "sha256": "aff51f1faf48ddfd8468b09cb4588345f1f90bd8451cd51736e95d79701735b5"
+    }
+  ],
+  "configurations": [
+    {
+      "config": "rtx-gguf-granite42-q4_k_m__think-on",
+      "label": "Granite 4.2 Q4_K_M",
+      "started_epoch": 1793106820.0909698,
+      "archive": "session-01__rtx-gguf-granite42-q4_k_m__think-on.zip",
+      "complete": true,
+      "attempted_tasks": 150,
+      "scheduled_tasks": 150,
+      "successes": 107,
+      "accuracy_percent": 71.33333333333333,
+      "valid_task_energy_count": 150,
+      "task_energy_coverage_percent": 100.0,
+      "sum_valid_task_gpu_j": 655083.361,
+      "sequence_energy_valid": true,
+      "sequence_energy_invalid_reason": null,
+      "sequence_gpu_j": 655331.795,
+      "sequence_gpu_j_per_task": 4368.878633333334,
+      "sequence_gpu_j_per_success": 6124.596214953272,
+      "mean_task_latency_s": 14.590818449656169,
+      "median_task_latency_s": 1.922878623008728,
+      "peak_gpu_process_gib": 3.673828125,
+      "failures": {
+        "wrong_call": 9,
+        "no_call": 1,
+        "spurious_call": 2,
+        "wrong_state_or_response": 15,
+        "wrong_state": 14,
+        "context_overflow": 2
+      },
+      "pareto_four_objective": true
+    },
+    {
+      "config": "rtx-gguf-minicpm5-q4_k_m__think-on",
+      "label": "MiniCPM5 Q4_K_M",
+      "started_epoch": 1793103608.4485104,
+      "archive": "session-01__rtx-gguf-minicpm5-q4_k_m__think-on.zip",
+      "complete": true,
+      "attempted_tasks": 150,
+      "scheduled_tasks": 150,
+      "successes": 100,
+      "accuracy_percent": 66.66666666666667,
+      "valid_task_energy_count": 146,
+      "task_energy_coverage_percent": 97.33333333333333,
+      "sum_valid_task_gpu_j": 532338.009,
+      "sequence_energy_valid": true,
+      "sequence_energy_invalid_reason": null,
+      "sequence_gpu_j": 532783.997,
+      "sequence_gpu_j_per_task": 3551.893313333333,
+      "sequence_gpu_j_per_success": 5327.83997,
+      "mean_task_latency_s": 12.006843307813009,
+      "median_task_latency_s": 2.706695556640625,
+      "peak_gpu_process_gib": 2.423828125,
+      "failures": {
+        "wrong_call": 8,
+        "spurious_call": 2,
+        "context_overflow": 21,
+        "wrong_state_or_response": 2,
+        "agent_error": 17
+      },
+      "pareto_four_objective": false
+    },
+    {
+      "config": "rtx-gguf-lfm25-qad-q4_0__think-on",
+      "label": "LFM2.5 QAD-Q4_0",
+      "started_epoch": 1793106098.2503066,
+      "archive": "session-01__rtx-gguf-lfm25-qad-q4_0__think-on.zip",
+      "complete": true,
+      "attempted_tasks": 150,
+      "scheduled_tasks": 150,
+      "successes": 106,
+      "accuracy_percent": 70.66666666666667,
+      "valid_task_energy_count": 147,
+      "task_energy_coverage_percent": 98.0,
+      "sum_valid_task_gpu_j": 205260.657,
+      "sequence_energy_valid": true,
+      "sequence_energy_invalid_reason": null,
+      "sequence_gpu_j": 205732.057,
+      "sequence_gpu_j_per_task": 1371.5470466666666,
+      "sequence_gpu_j_per_success": 1940.868462264151,
+      "mean_task_latency_s": 4.579895191192627,
+      "median_task_latency_s": 0.6732577085494995,
+      "peak_gpu_process_gib": 2.205078125,
+      "failures": {
+        "wrong_call": 10,
+        "context_overflow": 1,
+        "spurious_call": 1,
+        "wrong_state_or_response": 12,
+        "agent_error": 20
+      },
+      "pareto_four_objective": true
+    },
+    {
+      "config": "rtx-gguf-qwen3-8b-q4_k_m__think-on",
+      "label": "Qwen3 8B-Q4_K_M",
+      "started_epoch": 1793110285.5173626,
+      "archive": "final-20261027.zip",
+      "complete": false,
+      "attempted_tasks": 108,
+      "scheduled_tasks": 150,
+      "successes": 87,
+      "accuracy_percent": null,
+      "valid_task_energy_count": 108,
+      "task_energy_coverage_percent": 100.0,
+      "sum_valid_task_gpu_j": 144086.074,
+      "sequence_energy_valid": false,
+      "sequence_energy_invalid_reason": "incomplete, duplicated or mismatched scheduled task IDs",
+      "sequence_gpu_j": null,
+      "sequence_gpu_j_per_task": null,
+      "sequence_gpu_j_per_success": null,
+      "mean_task_latency_s": 4.458154603287026,
+      "median_task_latency_s": 1.9981491565704346,
+      "peak_gpu_process_gib": 7.103515625,
+      "failures": {
+        "wrong_call": 13,
+        "context_overflow": 1,
+        "spurious_call": 2,
+        "wrong_state_or_response": 4,
+        "allocation_end": 1
+      },
+      "pareto_four_objective": null
+    },
+    {
+      "config": "rtx-gguf-lfm25-q4_0__think-on",
+      "label": "LFM2.5 Q4_0",
+      "started_epoch": 1793105444.348644,
+      "archive": "session-01__rtx-gguf-lfm25-q4_0__think-on.zip",
+      "complete": true,
+      "attempted_tasks": 150,
+      "scheduled_tasks": 150,
+      "successes": 100,
+      "accuracy_percent": 66.66666666666667,
+      "valid_task_energy_count": 147,
+      "task_energy_coverage_percent": 98.0,
+      "sum_valid_task_gpu_j": 184975.719,
+      "sequence_energy_valid": true,
+      "sequence_energy_invalid_reason": null,
+      "sequence_gpu_j": 185369.213,
+      "sequence_gpu_j_per_task": 1235.7947533333333,
+      "sequence_gpu_j_per_success": 1853.69213,
+      "mean_task_latency_s": 4.127782645225525,
+      "median_task_latency_s": 0.7146308422088623,
+      "peak_gpu_process_gib": 2.205078125,
+      "failures": {
+        "wrong_call": 12,
+        "spurious_call": 3,
+        "wrong_state_or_response": 15,
+        "agent_error": 20
+      },
+      "pareto_four_objective": true
+    },
+    {
+      "config": "rtx-gguf-nemotron3-q4_k_m__think-on",
+      "label": "Nemotron 3 Nano Q4_K_M",
+      "started_epoch": 1793109043.8650596,
+      "archive": "session-01__rtx-gguf-nemotron3-q4_k_m__think-on.zip",
+      "complete": true,
+      "attempted_tasks": 150,
+      "scheduled_tasks": 150,
+      "successes": 93,
+      "accuracy_percent": 62.0,
+      "valid_task_energy_count": 150,
+      "task_energy_coverage_percent": 100.0,
+      "sum_valid_task_gpu_j": 350461.289,
+      "sequence_energy_valid": true,
+      "sequence_energy_invalid_reason": null,
+      "sequence_gpu_j": 351141.923,
+      "sequence_gpu_j_per_task": 2340.9461533333333,
+      "sequence_gpu_j_per_success": 3775.719602150538,
+      "mean_task_latency_s": 8.028999951680502,
+      "median_task_latency_s": 0.9099996089935303,
+      "peak_gpu_process_gib": 3.27734375,
+      "failures": {
+        "wrong_call": 20,
+        "spurious_call": 2,
+        "context_overflow": 21,
+        "wrong_state_or_response": 7,
+        "step_cap": 1,
+        "wrong_state": 5,
+        "agent_error": 1
+      },
+      "pareto_four_objective": false
+    }
+  ],
+  "analysis_source_sha256": {
+    "scripts/analyze_phase1_rtx.py": "5ca6e8ae1b18868fe6c1ce315cdef9125038a5deb94df323a404f3a856a064b4",
+    "harness/phase1/rtx_reporting.py": "cf9f6159b972f5ba9ddcec53af2eca434d82b46df02fa7a13d7dc71fa54685ab"
+  }
+}

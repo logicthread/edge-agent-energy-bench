@@ -143,7 +143,10 @@ class TestSubset(unittest.TestCase):
         q = R.queue(passes=1, only=ids, modes=["on"])
         if len(q) < 6:
             self.skipTest("configs not staged")
-        self.assertEqual([x["config"]["id"] for x in q], ids)
+        expected_ids = [cid.replace("m4-", "rtx-", 1) for cid in ids] if R.DEVICE == "rtx" else ids
+        self.assertEqual([x["config"]["id"] for x in q], expected_ids)
+        if R.DEVICE == "rtx":
+            self.assertEqual([x["config"]["staged_id"] for x in q], ids)
         self.assertTrue(all(x["mode"] == "on" for x in q))
 
 
