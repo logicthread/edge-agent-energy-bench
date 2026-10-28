@@ -4,5 +4,28 @@ Energy = SMC PSTR integrated over each task's epoch window (lag-corrected), raw 
 
 | run | tasks | success | 95% CI | J/task | J/success | peak GiB | latency p50 / p90 s | overflow |
 |---|---|---|---|---|---|---|---|---|
+| p1__m4-gguf-granite42-q4_k_m__think-on | 150 | 108 (72.0%) | [0.6433, 0.7857] | 1990.65 | 2764.8 | 3.522 | 20.197 / 630.387 | 4 |
+| p1__m4-gguf-lfm25-qad-q4_0__think-on | 150 | 103 (68.7%) | [0.6086, 0.7555] | 551.6 | 803.3 | 1.919 | 7.489 / 138.198 | 0 |
 | p1__m4-gguf-minicpm5-q4_k_m__think-off | 400 | 156 (39.0%) | [0.3435, 0.4386] | 219.13 | 561.86 | 2.302 | 15.069 / 49.321 | 7 |
-| p1__m4-gguf-minicpm5-q4_k_m__think-on | 225 | 173 (76.9%) | [0.7096, 0.8192] | 829.43 | 1078.74 | 2.292 | 15.604 / 256.03 | 18 |
+| p1__m4-gguf-minicpm5-q4_k_m__think-on | 271 | 180 (66.4%) | [0.606, 0.7178] | 1290.05 | 1942.25 | 2.293 | 26.098 / 461.883 | 36 |
+
+## Subset `subset_150` (150 tasks, identical for every run)
+
+| run | source | tasks | success | J/task | J/success | latency p50 s | overflow |
+|---|---|---|---|---|---|---|---|
+| p1__m4-gguf-granite42-q4_k_m__think-on | all | 150 | 108 (72.0%) | 1990.7 | 2764.8 | 20.2 | 4 |
+| p1__m4-gguf-granite42-q4_k_m__think-on | single_turn | 100 | 89 (89.0%) | 222.1 | 249.5 | 12.9 | 0 |
+| p1__m4-gguf-granite42-q4_k_m__think-on | bfcl_multi | 30 | 13 (43.3%) | 5208.9 | 12020.4 | 394.7 | 1 |
+| p1__m4-gguf-granite42-q4_k_m__think-on | telecom | 20 | 6 (30.0%) | 6006.2 | 20020.6 | 601.4 | 3 |
+| p1__m4-gguf-lfm25-qad-q4_0__think-on | all | 150 | 103 (68.7%) | 551.6 | 803.3 | 7.5 | 0 |
+| p1__m4-gguf-lfm25-qad-q4_0__think-on | single_turn | 100 | 85 (85.0%) | 74.8 | 88.0 | 5.1 | 0 |
+| p1__m4-gguf-lfm25-qad-q4_0__think-on | bfcl_multi | 30 | 18 (60.0%) | 1891.7 | 3152.8 | 137.5 | 0 |
+| p1__m4-gguf-lfm25-qad-q4_0__think-on | telecom | 20 | 0 (0.0%) | 925.2 | nan | 71.4 | 0 |
+| p1__m4-gguf-minicpm5-q4_k_m__think-off | all | 150 | 77 (51.3%) | 191.1 | 372.3 | 5.1 | 4 |
+| p1__m4-gguf-minicpm5-q4_k_m__think-off | single_turn | 100 | 74 (74.0%) | 41.6 | 56.3 | 3.1 | 0 |
+| p1__m4-gguf-minicpm5-q4_k_m__think-off | bfcl_multi | 30 | 3 (10.0%) | 239.4 | 2394.2 | 25.2 | 0 |
+| p1__m4-gguf-minicpm5-q4_k_m__think-off | telecom | 20 | 0 (0.0%) | 865.9 | nan | 56.2 | 4 |
+| p1__m4-gguf-minicpm5-q4_k_m__think-on | all | 150 | 98 (65.3%) | 1369.6 | 2096.4 | 26.7 | 20 |
+| p1__m4-gguf-minicpm5-q4_k_m__think-on | single_turn | 100 | 89 (89.0%) | 211.7 | 237.8 | 12.7 | 1 |
+| p1__m4-gguf-minicpm5-q4_k_m__think-on | bfcl_multi | 30 | 5 (16.7%) | 5131.0 | 30785.8 | 455.0 | 19 |
+| p1__m4-gguf-minicpm5-q4_k_m__think-on | telecom | 20 | 4 (20.0%) | 1517.3 | 7586.7 | 126.0 | 0 |

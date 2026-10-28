@@ -1,5 +1,57 @@
 [
  {
+  "key": "p1__m4-gguf-granite42-q4_k_m__think-on",
+  "n": 150,
+  "success": 108,
+  "success_rate": 0.72,
+  "wilson95": [
+   0.6433,
+   0.7857
+  ],
+  "peak_footprint_gib": 3.522,
+  "load_s": 1.287471055984497,
+  "load_energy_raw_j": 12.1,
+  "floor_w": 1.843,
+  "j_per_task_above_floor": 1990.65,
+  "j_per_success_above_floor": 2764.8,
+  "task_latency_p50_s": 20.197,
+  "task_latency_p90_s": 630.387,
+  "context_overflow": 4,
+  "failures": {
+   "context_overflow": 4,
+   "no_call": 2,
+   "spurious_call": 2,
+   "wrong_call": 7,
+   "wrong_state": 11,
+   "wrong_state_or_response": 16
+  }
+ },
+ {
+  "key": "p1__m4-gguf-lfm25-qad-q4_0__think-on",
+  "n": 150,
+  "success": 103,
+  "success_rate": 0.6867,
+  "wilson95": [
+   0.6086,
+   0.7555
+  ],
+  "peak_footprint_gib": 1.919,
+  "load_s": 1.0296177864074707,
+  "load_energy_raw_j": 8.6,
+  "floor_w": 1.84,
+  "j_per_task_above_floor": 551.6,
+  "j_per_success_above_floor": 803.3,
+  "task_latency_p50_s": 7.489,
+  "task_latency_p90_s": 138.198,
+  "context_overflow": 0,
+  "failures": {
+   "agent_error": 20,
+   "spurious_call": 2,
+   "wrong_call": 13,
+   "wrong_state_or_response": 12
+  }
+ },
+ {
   "key": "p1__m4-gguf-minicpm5-q4_k_m__think-off",
   "n": 400,
   "success": 156,
@@ -29,28 +81,29 @@
  },
  {
   "key": "p1__m4-gguf-minicpm5-q4_k_m__think-on",
-  "n": 225,
-  "success": 173,
-  "success_rate": 0.7689,
+  "n": 271,
+  "success": 180,
+  "success_rate": 0.6642,
   "wilson95": [
-   0.7096,
-   0.8192
+   0.606,
+   0.7178
   ],
-  "peak_footprint_gib": 2.292,
+  "peak_footprint_gib": 2.293,
   "load_s": 0.7780301570892334,
   "load_energy_raw_j": 8.0,
-  "floor_w": 2.634,
-  "j_per_task_above_floor": 829.43,
-  "j_per_success_above_floor": 1078.74,
-  "task_latency_p50_s": 15.604,
-  "task_latency_p90_s": 256.03,
-  "context_overflow": 18,
+  "floor_w": 3.096,
+  "j_per_task_above_floor": 1290.05,
+  "j_per_success_above_floor": 1942.25,
+  "task_latency_p50_s": 26.098,
+  "task_latency_p90_s": 461.883,
+  "context_overflow": 36,
   "failures": {
-   "context_overflow": 18,
+   "agent_error": 16,
+   "context_overflow": 36,
    "no_call": 1,
    "spurious_call": 7,
    "wrong_call": 21,
-   "wrong_state_or_response": 5
+   "wrong_state_or_response": 10
   }
  }
 ]
