@@ -148,7 +148,7 @@ Numbers come from `data/metrics.json` and finding IDs (F#) refer to `FINDINGS_CA
    - The energy differences are large (3–7×) and consistent on both devices.
 8. **Why is LFM2.5 so efficient?** Three reasons that multiply:
    - it writes about half the tokens (1,766 vs 3,600–4,000 per task);
-   - its tokens are cheap, since it reads 1.5 GB per token vs 2.1 for Granite;
+   - its tokens are cheap, since it reads 1.6 GB of weights per token vs 2.2 GB for Granite;
    - it has the fastest decode (49.8 tok/s).
    - Its memory is small because only 8 of 30 layers keep a KV cache.
 9. **Why does Granite cost so much?**
