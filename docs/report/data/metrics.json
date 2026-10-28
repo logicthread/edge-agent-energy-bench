@@ -1,0 +1,1145 @@
+{
+ "m4": {
+  "p1__m4-gguf-granite42-q4_k_m__think-on": {
+   "n": 150,
+   "success": 108,
+   "success_rate": 0.72,
+   "wilson95": [
+    0.6433420194970179,
+    0.7856706792788659
+   ],
+   "j_per_task": 1990.6526666666668,
+   "energy_n": 150,
+   "j_per_success": 2764.7953703703706,
+   "success_per_kj": 0.36169042046176475,
+   "lat_mean": 195.694858,
+   "lat_p50": 20.1972,
+   "lat_p90": 630.38733,
+   "out_tok_mean": 3634.66,
+   "edp_js": 389560.49093065475,
+   "by_source": {
+    "single": {
+     "n": 100,
+     "success": 89,
+     "success_rate": 0.89,
+     "wilson95": [
+      0.8136853697209698,
+      0.9374586804477487
+     ],
+     "j_per_task": 222.0837,
+     "j_per_success": 249.53224719101124,
+     "lat_mean": 18.441796999999998,
+     "out_tok_mean": 471.48
+    },
+    "bfcl_multi": {
+     "n": 30,
+     "success": 13,
+     "success_rate": 0.43333333333333335,
+     "wilson95": [
+      0.2737723743061511,
+      0.6080299045459127
+     ],
+     "j_per_task": 5208.861333333333,
+     "j_per_success": 12020.44923076923,
+     "lat_mean": 474.5534933333334,
+     "out_tok_mean": 10405.166666666666
+    },
+    "telecom": {
+     "n": 20,
+     "success": 6,
+     "success_rate": 0.3,
+     "wilson95": [
+      0.14547527396899385,
+      0.5189767762289793
+     ],
+     "j_per_task": 6006.1845,
+     "j_per_success": 20020.615,
+     "lat_mean": 663.67221,
+     "out_tok_mean": 9294.8
+    }
+   },
+   "label": "Granite 4.2 3B Q4_K_M",
+   "family": "granite",
+   "thinking": "on",
+   "quant": "vendor PTQ",
+   "peak_footprint_gib": 3.522,
+   "floor_w": 1.843,
+   "decode_tok_s_median": 29.485,
+   "prefill_tok_s_median": 230.865,
+   "mean_power_w": 13.300133333333333,
+   "reasoning_share": 0.8901960568526355,
+   "prompt_tok_mean": 34095.73333333333,
+   "j_per_out_tok_median": 0.49695,
+   "tool_calls_mean": 4.38,
+   "llm_calls_mean": 5.16,
+   "max_ctx_p90": 13286.8,
+   "tmax_mean": 77.22466666666668,
+   "e_gpu_share": 0.2661586371765957,
+   "e_dram_share": 0.14498364069019193,
+   "failures": {
+    "success": 108,
+    "wrong_call": 7,
+    "no_call": 2,
+    "spurious_call": 2,
+    "wrong_state_or_response": 16,
+    "context_overflow": 4,
+    "wrong_state": 11
+   },
+   "by_category": {
+    "simple_python": {
+     "n": 15,
+     "success": 15,
+     "j_per_task": 274.2126666666666
+    },
+    "multiple": {
+     "n": 13,
+     "success": 11,
+     "j_per_task": 239.99846153846153
+    },
+    "parallel": {
+     "n": 10,
+     "success": 9,
+     "j_per_task": 273.232
+    },
+    "parallel_multiple": {
+     "n": 10,
+     "success": 8,
+     "j_per_task": 248.39000000000001
+    },
+    "live_simple": {
+     "n": 15,
+     "success": 13,
+     "j_per_task": 177.27466666666666
+    },
+    "live_multiple": {
+     "n": 17,
+     "success": 16,
+     "j_per_task": 205.27588235294118
+    },
+    "live_parallel": {
+     "n": 2,
+     "success": 1,
+     "j_per_task": 284.175
+    },
+    "live_parallel_multiple": {
+     "n": 3,
+     "success": 3,
+     "j_per_task": 295.8433333333333
+    },
+    "irrelevance": {
+     "n": 6,
+     "success": 6,
+     "j_per_task": 114.15666666666665
+    },
+    "live_irrelevance": {
+     "n": 9,
+     "success": 7,
+     "j_per_task": 163.2611111111111
+    },
+    "base": {
+     "n": 10,
+     "success": 6,
+     "j_per_task": 3759.404
+    },
+    "miss_func": {
+     "n": 10,
+     "success": 3,
+     "j_per_task": 7334.591
+    },
+    "miss_param": {
+     "n": 10,
+     "success": 4,
+     "j_per_task": 4532.589
+    },
+    "telecom_solo": {
+     "n": 20,
+     "success": 6,
+     "j_per_task": 6006.1845
+    }
+   }
+  },
+  "p1__m4-gguf-lfm25-qad-q4_0__think-on": {
+   "n": 150,
+   "success": 103,
+   "success_rate": 0.6866666666666666,
+   "wilson95": [
+    0.6085587615654109,
+    0.7554520131535207
+   ],
+   "j_per_task": 551.5964666666666,
+   "energy_n": 150,
+   "j_per_success": 803.2958252427185,
+   "success_per_kj": 1.2448714017626654,
+   "lat_mean": 45.63451533333333,
+   "lat_p50": 7.48875,
+   "lat_p90": 138.19818999999998,
+   "out_tok_mean": 1765.8333333333333,
+   "edp_js": 25171.837415912487,
+   "by_source": {
+    "single": {
+     "n": 100,
+     "success": 85,
+     "success_rate": 0.85,
+     "wilson95": [
+      0.7671626666784216,
+      0.906940968088377
+     ],
+     "j_per_task": 74.84100000000001,
+     "j_per_success": 88.04823529411765,
+     "lat_mean": 6.052606,
+     "out_tok_mean": 241.54
+    },
+    "bfcl_multi": {
+     "n": 30,
+     "success": 18,
+     "success_rate": 0.6,
+     "wilson95": [
+      0.42320052498273836,
+      0.7540960567391659
+     ],
+     "j_per_task": 1891.698,
+     "j_per_success": 3152.83,
+     "lat_mean": 156.57049,
+     "out_tok_mean": 6664.3
+    },
+    "telecom": {
+     "n": 20,
+     "success": 0,
+     "success_rate": 0.0,
+     "wilson95": [
+      -1.3877787807814457e-17,
+      0.16113012549493322
+     ],
+     "j_per_task": 925.2215,
+     "j_per_success": null,
+     "lat_mean": 77.14009999999999,
+     "out_tok_mean": 2039.6
+    }
+   },
+   "label": "LFM2.5 2.6B QAD Q4_0",
+   "family": "lfm25",
+   "thinking": "on",
+   "quant": "vendor QAD",
+   "peak_footprint_gib": 1.919,
+   "floor_w": 1.84,
+   "decode_tok_s_median": 49.795,
+   "prefill_tok_s_median": 270.275,
+   "mean_power_w": 14.10104,
+   "reasoning_share": 0.8678017932987259,
+   "prompt_tok_mean": 22233.346666666668,
+   "j_per_out_tok_median": 0.30889999999999995,
+   "tool_calls_mean": 3.96,
+   "llm_calls_mean": 4.226666666666667,
+   "max_ctx_p90": 11352.6,
+   "tmax_mean": 78.57866666666666,
+   "e_gpu_share": 0.2836691468235237,
+   "e_dram_share": 0.16223995800810384,
+   "failures": {
+    "success": 103,
+    "wrong_call": 13,
+    "spurious_call": 2,
+    "wrong_state_or_response": 12,
+    "agent_error": 20
+   },
+   "by_category": {
+    "simple_python": {
+     "n": 15,
+     "success": 12,
+     "j_per_task": 78.82666666666667
+    },
+    "multiple": {
+     "n": 13,
+     "success": 9,
+     "j_per_task": 61.49615384615385
+    },
+    "parallel": {
+     "n": 10,
+     "success": 10,
+     "j_per_task": 76.75399999999999
+    },
+    "parallel_multiple": {
+     "n": 10,
+     "success": 10,
+     "j_per_task": 89.67999999999999
+    },
+    "live_simple": {
+     "n": 15,
+     "success": 13,
+     "j_per_task": 56.906
+    },
+    "live_multiple": {
+     "n": 17,
+     "success": 15,
+     "j_per_task": 69.53941176470589
+    },
+    "live_parallel": {
+     "n": 2,
+     "success": 1,
+     "j_per_task": 56.42
+    },
+    "live_parallel_multiple": {
+     "n": 3,
+     "success": 2,
+     "j_per_task": 111.52
+    },
+    "irrelevance": {
+     "n": 6,
+     "success": 6,
+     "j_per_task": 94.86666666666667
+    },
+    "live_irrelevance": {
+     "n": 9,
+     "success": 7,
+     "j_per_task": 87.28333333333333
+    },
+    "base": {
+     "n": 10,
+     "success": 9,
+     "j_per_task": 1005.851
+    },
+    "miss_func": {
+     "n": 10,
+     "success": 5,
+     "j_per_task": 2185.347
+    },
+    "miss_param": {
+     "n": 10,
+     "success": 4,
+     "j_per_task": 2483.8959999999997
+    },
+    "telecom_solo": {
+     "n": 20,
+     "success": 0,
+     "j_per_task": 925.2215
+    }
+   }
+  },
+  "p1__m4-gguf-minicpm5-q4_k_m__think-on": {
+   "n": 150,
+   "success": 98,
+   "success_rate": 0.6533333333333333,
+   "wilson95": [
+    0.5742027248462458,
+    0.7248061258157337
+   ],
+   "j_per_task": 1369.6261333333334,
+   "energy_n": 150,
+   "j_per_success": 2096.3665306122452,
+   "success_per_kj": 0.4770158201810012,
+   "lat_mean": 127.97931466666667,
+   "lat_p50": 26.72115,
+   "lat_p90": 464.3382199999999,
+   "out_tok_mean": 3979.1266666666666,
+   "edp_js": 175283.81389355662,
+   "by_source": {
+    "single": {
+     "n": 100,
+     "success": 89,
+     "success_rate": 0.89,
+     "wilson95": [
+      0.8136853697209698,
+      0.9374586804477487
+     ],
+     "j_per_task": 211.6832,
+     "j_per_success": 237.84629213483146,
+     "lat_mean": 25.609333000000003,
+     "out_tok_mean": 816.97
+    },
+    "bfcl_multi": {
+     "n": 30,
+     "success": 5,
+     "success_rate": 0.16666666666666666,
+     "wilson95": [
+      0.07336434240351683,
+      0.33564705185680177
+     ],
+     "j_per_task": 5130.966333333333,
+     "j_per_success": 30785.798,
+     "lat_mean": 462.4496066666667,
+     "out_tok_mean": 15122.2
+    },
+    "telecom": {
+     "n": 20,
+     "success": 4,
+     "success_rate": 0.2,
+     "wilson95": [
+      0.0806563532712,
+      0.41602172202575993
+     ],
+     "j_per_task": 1517.3305,
+     "j_per_success": 7586.6525,
+     "lat_mean": 138.123785,
+     "out_tok_mean": 3075.3
+    }
+   },
+   "label": "MiniCPM5 2B Q4_K_M",
+   "family": "minicpm5",
+   "thinking": "on",
+   "quant": "vendor PTQ",
+   "peak_footprint_gib": 2.293,
+   "floor_w": 3.096,
+   "decode_tok_s_median": 36.825,
+   "prefill_tok_s_median": 293.32000000000005,
+   "mean_power_w": 12.28646,
+   "reasoning_share": 0.9637223578373144,
+   "prompt_tok_mean": 19700.406666666666,
+   "j_per_out_tok_median": 0.28015,
+   "tool_calls_mean": 3.033333333333333,
+   "llm_calls_mean": 3.32,
+   "max_ctx_p90": 16384.0,
+   "tmax_mean": 75.70133333333334,
+   "e_gpu_share": 0.26309148970019136,
+   "e_dram_share": 0.1229388433972882,
+   "failures": {
+    "success": 98,
+    "wrong_call": 8,
+    "spurious_call": 2,
+    "context_overflow": 20,
+    "wrong_state_or_response": 6,
+    "agent_error": 16
+   },
+   "by_category": {
+    "simple_python": {
+     "n": 15,
+     "success": 13,
+     "j_per_task": 141.83866666666665
+    },
+    "multiple": {
+     "n": 13,
+     "success": 12,
+     "j_per_task": 131.32461538461538
+    },
+    "parallel": {
+     "n": 10,
+     "success": 9,
+     "j_per_task": 184.036
+    },
+    "parallel_multiple": {
+     "n": 10,
+     "success": 10,
+     "j_per_task": 141.853
+    },
+    "live_simple": {
+     "n": 15,
+     "success": 15,
+     "j_per_task": 131.44333333333333
+    },
+    "live_multiple": {
+     "n": 17,
+     "success": 14,
+     "j_per_task": 193.7129411764706
+    },
+    "live_parallel": {
+     "n": 2,
+     "success": 1,
+     "j_per_task": 253.665
+    },
+    "live_parallel_multiple": {
+     "n": 3,
+     "success": 3,
+     "j_per_task": 136.56
+    },
+    "irrelevance": {
+     "n": 6,
+     "success": 6,
+     "j_per_task": 73.16
+    },
+    "live_irrelevance": {
+     "n": 9,
+     "success": 6,
+     "j_per_task": 828.21
+    },
+    "base": {
+     "n": 10,
+     "success": 3,
+     "j_per_task": 4070.4610000000002
+    },
+    "miss_func": {
+     "n": 10,
+     "success": 1,
+     "j_per_task": 6051.752
+    },
+    "miss_param": {
+     "n": 10,
+     "success": 1,
+     "j_per_task": 5270.686
+    },
+    "telecom_solo": {
+     "n": 20,
+     "success": 4,
+     "j_per_task": 1517.3305
+    }
+   }
+  },
+  "p1__m4-gguf-minicpm5-q4_k_m__think-off": {
+   "n": 150,
+   "success": 77,
+   "success_rate": 0.5133333333333333,
+   "wilson95": [
+    0.4340164856450284,
+    0.5919842839777524
+   ],
+   "j_per_task": 191.0936,
+   "energy_n": 150,
+   "j_per_success": 372.26025974025976,
+   "success_per_kj": 2.6862926510010454,
+   "lat_mean": 20.768838666666667,
+   "lat_p50": 5.09945,
+   "lat_p90": 49.3784,
+   "out_tok_mean": 357.32,
+   "edp_js": 3968.7921486325336,
+   "by_source": {
+    "single": {
+     "n": 100,
+     "success": 74,
+     "success_rate": 0.74,
+     "wilson95": [
+      0.6462882736813838,
+      0.8159542187301354
+     ],
+     "j_per_task": 41.634499999999996,
+     "j_per_success": 56.262837837837836,
+     "lat_mean": 4.479901,
+     "out_tok_mean": 119.72
+    },
+    "bfcl_multi": {
+     "n": 30,
+     "success": 3,
+     "success_rate": 0.1,
+     "wilson95": [
+      0.03459925995971615,
+      0.25621441315266624
+     ],
+     "j_per_task": 239.41766666666666,
+     "j_per_success": 2394.1766666666667,
+     "lat_mean": 26.173416666666665,
+     "out_tok_mean": 465.3333333333333
+    },
+    "telecom": {
+     "n": 20,
+     "success": 0,
+     "success_rate": 0.0,
+     "wilson95": [
+      -1.3877787807814457e-17,
+      0.16113012549493322
+     ],
+     "j_per_task": 865.903,
+     "j_per_success": null,
+     "lat_mean": 94.10666,
+     "out_tok_mean": 1383.3
+    }
+   },
+   "label": "MiniCPM5 2B Q4_K_M (think off)",
+   "family": "minicpm5",
+   "thinking": "off",
+   "quant": "vendor PTQ",
+   "peak_footprint_gib": 2.302,
+   "floor_w": 2.628,
+   "decode_tok_s_median": 41.275,
+   "prefill_tok_s_median": 304.755,
+   "mean_power_w": 11.841186666666665,
+   "reasoning_share": 0.0,
+   "prompt_tok_mean": 19951.153333333332,
+   "j_per_out_tok_median": 0.4794,
+   "tool_calls_mean": 2.8466666666666667,
+   "llm_calls_mean": 3.7866666666666666,
+   "max_ctx_p90": 11209.9,
+   "tmax_mean": 75.25666666666666,
+   "e_gpu_share": 0.3555316927714489,
+   "e_dram_share": 0.09554439848280455,
+   "failures": {
+    "success": 77,
+    "no_call": 20,
+    "wrong_call": 5,
+    "spurious_call": 1,
+    "wrong_state_or_response": 25,
+    "step_cap": 2,
+    "agent_error": 16,
+    "context_overflow": 4
+   },
+   "by_category": {
+    "simple_python": {
+     "n": 15,
+     "success": 11,
+     "j_per_task": 45.336
+    },
+    "multiple": {
+     "n": 13,
+     "success": 10,
+     "j_per_task": 30.689230769230768
+    },
+    "parallel": {
+     "n": 10,
+     "success": 6,
+     "j_per_task": 52.977999999999994
+    },
+    "parallel_multiple": {
+     "n": 10,
+     "success": 7,
+     "j_per_task": 72.27900000000001
+    },
+    "live_simple": {
+     "n": 15,
+     "success": 12,
+     "j_per_task": 31.812
+    },
+    "live_multiple": {
+     "n": 17,
+     "success": 10,
+     "j_per_task": 33.794117647058826
+    },
+    "live_parallel": {
+     "n": 2,
+     "success": 1,
+     "j_per_task": 18.555
+    },
+    "live_parallel_multiple": {
+     "n": 3,
+     "success": 3,
+     "j_per_task": 54.73666666666667
+    },
+    "irrelevance": {
+     "n": 6,
+     "success": 6,
+     "j_per_task": 59.501666666666665
+    },
+    "live_irrelevance": {
+     "n": 9,
+     "success": 8,
+     "j_per_task": 24.65222222222222
+    },
+    "base": {
+     "n": 10,
+     "success": 2,
+     "j_per_task": 208.60299999999998
+    },
+    "miss_func": {
+     "n": 10,
+     "success": 1,
+     "j_per_task": 284.409
+    },
+    "miss_param": {
+     "n": 10,
+     "success": 0,
+     "j_per_task": 225.24099999999999
+    },
+    "telecom_solo": {
+     "n": 20,
+     "success": 0,
+     "j_per_task": 865.903
+    }
+   }
+  }
+ },
+ "rtx": {
+  "rtx-gguf-granite42-q4_k_m__think-on": {
+   "n": 150,
+   "success": 107,
+   "success_rate": 0.7133333333333334,
+   "wilson95": [
+    0.6363493407951355,
+    0.7796629731693578
+   ],
+   "j_per_task": 4367.222406666667,
+   "energy_n": 150,
+   "j_per_success": 6122.274401869159,
+   "success_per_kj": 0.1633379908118289,
+   "lat_mean": 14.590818449656169,
+   "lat_p50": 1.922878623008728,
+   "lat_p90": 50.08799703121184,
+   "out_tok_mean": 3403.8733333333334,
+   "edp_js": 63721.34926494382,
+   "by_source": {
+    "single": {
+     "n": 100,
+     "success": 88,
+     "success_rate": 0.88,
+     "wilson95": [
+      0.8018773199709163,
+      0.9300066263473222
+     ],
+     "j_per_task": 499.82451999999995,
+     "j_per_success": 567.9824090909091,
+     "lat_mean": 1.6723335695266723,
+     "out_tok_mean": 440.17
+    },
+    "bfcl_multi": {
+     "n": 30,
+     "success": 15,
+     "success_rate": 0.5,
+     "wilson95": [
+      0.33153851227173764,
+      0.6684614877282624
+     ],
+     "j_per_task": 11874.272733333333,
+     "j_per_success": 23748.545466666666,
+     "lat_mean": 39.59856650034587,
+     "out_tok_mean": 9601.366666666667
+    },
+    "telecom": {
+     "n": 20,
+     "success": 4,
+     "success_rate": 0.2,
+     "wilson95": [
+      0.0806563532712,
+      0.41602172202575993
+     ],
+     "j_per_task": 12443.63635,
+     "j_per_success": 62218.18175,
+     "lat_mean": 41.6716207742691,
+     "out_tok_mean": 8926.15
+    }
+   },
+   "label": "Granite 4.2 3B Q4_K_M",
+   "family": "granite",
+   "thinking": "on",
+   "quant": "vendor PTQ",
+   "complete": true,
+   "peak_footprint_gib": 3.673828125,
+   "seq_j_per_task": 4368.878633333334,
+   "seq_j_per_success": 6124.596214953272,
+   "mean_power_w": 299.31305236476163,
+   "agg_tok_s": 233.54654587539898,
+   "failures": {
+    "success": 107,
+    "wrong_call": 9,
+    "no_call": 1,
+    "spurious_call": 2,
+    "wrong_state_or_response": 15,
+    "wrong_state": 14,
+    "context_overflow": 2
+   }
+  },
+  "rtx-gguf-lfm25-qad-q4_0__think-on": {
+   "n": 150,
+   "success": 106,
+   "success_rate": 0.7066666666666667,
+   "wilson95": [
+    0.6293750243784035,
+    0.7736369047746994
+   ],
+   "j_per_task": 1396.3310000000001,
+   "energy_n": 147,
+   "j_per_success": 1975.9400943396229,
+   "success_per_kj": 0.5060882173830321,
+   "lat_mean": 4.579895191192627,
+   "lat_p50": 0.6732577085494995,
+   "lat_p90": 14.091957783699035,
+   "out_tok_mean": 1925.4733333333334,
+   "edp_js": 6395.049632213192,
+   "by_source": {
+    "single": {
+     "n": 100,
+     "success": 88,
+     "success_rate": 0.88,
+     "wilson95": [
+      0.8018773199709163,
+      0.9300066263473222
+     ],
+     "j_per_task": 273.0299793814433,
+     "j_per_success": 310.2613402061856,
+     "lat_mean": 0.8952223110198975,
+     "out_tok_mean": 391.87
+    },
+    "bfcl_multi": {
+     "n": 30,
+     "success": 18,
+     "success_rate": 0.6,
+     "wilson95": [
+      0.42320052498273836,
+      0.7540960567391659
+     ],
+     "j_per_task": 4168.669966666666,
+     "j_per_success": 6947.783277777777,
+     "lat_mean": 13.917619633674622,
+     "out_tok_mean": 5998.2
+    },
+    "telecom": {
+     "n": 20,
+     "success": 0,
+     "success_rate": 0.0,
+     "wilson95": [
+      -1.3877787807814457e-17,
+      0.16113012549493322
+     ],
+     "j_per_task": 2685.8325,
+     "j_per_success": null,
+     "lat_mean": 8.996672928333282,
+     "out_tok_mean": 3484.4
+    }
+   },
+   "label": "LFM2.5 2.6B QAD Q4_0",
+   "family": "lfm25",
+   "thinking": "on",
+   "quant": "vendor QAD",
+   "complete": true,
+   "peak_footprint_gib": 2.205078125,
+   "seq_j_per_task": 1371.5470466666666,
+   "seq_j_per_success": 1940.868462264151,
+   "mean_power_w": 299.0229169785205,
+   "agg_tok_s": 421.4386970203036,
+   "failures": {
+    "success": 106,
+    "wrong_call": 10,
+    "context_overflow": 1,
+    "spurious_call": 1,
+    "wrong_state_or_response": 12,
+    "agent_error": 20
+   }
+  },
+  "rtx-gguf-lfm25-q4_0__think-on": {
+   "n": 150,
+   "success": 100,
+   "success_rate": 0.6666666666666666,
+   "wilson95": [
+    0.5878960768592673,
+    0.7371135434254931
+   ],
+   "j_per_task": 1258.338224489796,
+   "energy_n": 147,
+   "j_per_success": 1887.507336734694,
+   "success_per_kj": 0.529799265167338,
+   "lat_mean": 4.127782645225525,
+   "lat_p50": 0.7146308422088623,
+   "lat_p90": 12.126435208320617,
+   "out_tok_mean": 1714.58,
+   "edp_js": 5194.1466848728805,
+   "by_source": {
+    "single": {
+     "n": 100,
+     "success": 85,
+     "success_rate": 0.85,
+     "wilson95": [
+      0.7671626666784216,
+      0.906940968088377
+     ],
+     "j_per_task": 194.32773195876288,
+     "j_per_success": 228.62086112795635,
+     "lat_mean": 0.6410936808586121,
+     "out_tok_mean": 283.42
+    },
+    "bfcl_multi": {
+     "n": 30,
+     "success": 15,
+     "success_rate": 0.5,
+     "wilson95": [
+      0.33153851227173764,
+      0.6684614877282624
+     ],
+     "j_per_task": 3240.499333333333,
+     "j_per_success": 6480.998666666666,
+     "lat_mean": 10.816324734687806,
+     "out_tok_mean": 4627.6
+    },
+    "telecom": {
+     "n": 20,
+     "success": 0,
+     "success_rate": 0.0,
+     "wilson95": [
+      -1.3877787807814457e-17,
+      0.16113012549493322
+     ],
+     "j_per_task": 3445.5474500000005,
+     "j_per_success": null,
+     "lat_mean": 11.528414332866669,
+     "out_tok_mean": 4500.85
+    }
+   },
+   "label": "LFM2.5 2.6B Q4_0 (PTQ)",
+   "family": "lfm25",
+   "thinking": "on",
+   "quant": "vendor PTQ",
+   "complete": true,
+   "peak_footprint_gib": 2.205078125,
+   "seq_j_per_task": 1235.7947533333333,
+   "seq_j_per_success": 1853.69213,
+   "mean_power_w": 298.99215381871534,
+   "agg_tok_s": 416.5466119298048,
+   "failures": {
+    "success": 100,
+    "wrong_call": 12,
+    "spurious_call": 3,
+    "wrong_state_or_response": 15,
+    "agent_error": 20
+   }
+  },
+  "rtx-gguf-minicpm5-q4_k_m__think-on": {
+   "n": 150,
+   "success": 100,
+   "success_rate": 0.6666666666666666,
+   "wilson95": [
+    0.5878960768592673,
+    0.7371135434254931
+   ],
+   "j_per_task": 3646.150746575342,
+   "energy_n": 146,
+   "j_per_success": 5469.226119863012,
+   "success_per_kj": 0.18284122434949662,
+   "lat_mean": 12.006843307813009,
+   "lat_p50": 2.706695556640625,
+   "lat_p90": 48.76678426265716,
+   "out_tok_mean": 3846.96,
+   "edp_js": 43778.76069079555,
+   "by_source": {
+    "single": {
+     "n": 100,
+     "success": 90,
+     "success_rate": 0.9,
+     "wilson95": [
+      0.8256326956323347,
+      0.9447714583868639
+     ],
+     "j_per_task": 589.6927083333334,
+     "j_per_success": 655.2141203703704,
+     "lat_mean": 1.9593139696121216,
+     "out_tok_mean": 720.28
+    },
+    "bfcl_multi": {
+     "n": 30,
+     "success": 7,
+     "success_rate": 0.23333333333333334,
+     "wilson95": [
+      0.11792239210501232,
+      0.40928672330324267
+     ],
+     "j_per_task": 13912.262733333333,
+     "j_per_success": 59623.98314285714,
+     "lat_mean": 46.74780114491781,
+     "out_tok_mean": 14890.366666666667
+    },
+    "telecom": {
+     "n": 20,
+     "success": 3,
+     "success_rate": 0.15,
+     "wilson95": [
+      0.05236779195949584,
+      0.36042329588695743
+     ],
+     "j_per_task": 2917.98135,
+     "j_per_success": 19453.209,
+     "lat_mean": 10.133053243160248,
+     "out_tok_mean": 2915.25
+    }
+   },
+   "label": "MiniCPM5 2B Q4_K_M",
+   "family": "minicpm5",
+   "thinking": "on",
+   "quant": "vendor PTQ",
+   "complete": true,
+   "peak_footprint_gib": 2.423828125,
+   "seq_j_per_task": 3551.893313333333,
+   "seq_j_per_success": 5327.83997,
+   "mean_power_w": 295.68119655811626,
+   "agg_tok_s": 320.72051121952654,
+   "failures": {
+    "success": 100,
+    "wrong_call": 8,
+    "spurious_call": 2,
+    "context_overflow": 21,
+    "wrong_state_or_response": 2,
+    "agent_error": 17
+   }
+  },
+  "rtx-gguf-nemotron3-q4_k_m__think-on": {
+   "n": 150,
+   "success": 93,
+   "success_rate": 0.62,
+   "wilson95": [
+    0.5402429290748867,
+    0.6937639975301408
+   ],
+   "j_per_task": 2336.408593333333,
+   "energy_n": 150,
+   "j_per_success": 3768.4009569892473,
+   "success_per_kj": 0.2653645435858681,
+   "lat_mean": 8.028999951680502,
+   "lat_p50": 0.9099996089935303,
+   "lat_p90": 22.632198619842523,
+   "out_tok_mean": 2107.1066666666666,
+   "edp_js": 18759.024482979243,
+   "by_source": {
+    "single": {
+     "n": 100,
+     "success": 78,
+     "success_rate": 0.78,
+     "wilson95": [
+      0.6892946528499969,
+      0.849988254963442
+     ],
+     "j_per_task": 251.37126,
+     "j_per_success": 322.27084615384615,
+     "lat_mean": 0.8670683479309083,
+     "out_tok_mean": 223.96
+    },
+    "bfcl_multi": {
+     "n": 30,
+     "success": 14,
+     "success_rate": 0.4666666666666667,
+     "wilson95": [
+      0.30232127224128236,
+      0.6385798671847496
+     ],
+     "j_per_task": 7001.105,
+     "j_per_success": 15002.367857142857,
+     "lat_mean": 24.08540242513021,
+     "out_tok_mean": 6402.966666666666
+    },
+    "telecom": {
+     "n": 20,
+     "success": 1,
+     "success_rate": 0.05,
+     "wilson95": [
+      0.008881219432873136,
+      0.23613589351256675
+     ],
+     "j_per_task": 5764.55065,
+     "j_per_success": 115291.013,
+     "lat_mean": 19.754054260253906,
+     "out_tok_mean": 5079.05
+    }
+   },
+   "label": "Nemotron 3 Nano 4B Q4_K_M",
+   "family": "nemotron",
+   "thinking": "on",
+   "quant": "vendor PTQ",
+   "complete": true,
+   "peak_footprint_gib": 3.27734375,
+   "seq_j_per_task": 2340.9461533333333,
+   "seq_j_per_success": 3775.719602150538,
+   "mean_power_w": 290.9962146461732,
+   "agg_tok_s": 262.8510001762231,
+   "failures": {
+    "success": 93,
+    "wrong_call": 20,
+    "spurious_call": 2,
+    "context_overflow": 21,
+    "wrong_state_or_response": 7,
+    "step_cap": 1,
+    "wrong_state": 5,
+    "agent_error": 1
+   }
+  },
+  "rtx-gguf-qwen3-8b-q4_k_m__think-on": {
+   "n": 108,
+   "success": 87,
+   "success_rate": 0.8055555555555556,
+   "wilson95": [
+    0.7209631215448654,
+    0.8691571914692545
+   ],
+   "j_per_task": 1334.1303148148147,
+   "energy_n": 108,
+   "j_per_success": 1656.1617701149426,
+   "success_per_kj": 0.6038057501656962,
+   "lat_mean": 4.458154603287026,
+   "lat_p50": 1.9981491565704346,
+   "lat_p90": 5.199680542945857,
+   "out_tok_mean": 694.4444444444445,
+   "edp_js": 5947.759204376435,
+   "by_source": {
+    "single": {
+     "n": 100,
+     "success": 84,
+     "success_rate": 0.84,
+     "wilson95": [
+      0.7557955544110557,
+      0.8990479765052628
+     ],
+     "j_per_task": 976.5486999999999,
+     "j_per_success": 1162.5579761904762,
+     "lat_mean": 3.263304235935211,
+     "out_tok_mean": 517.58
+    },
+    "bfcl_multi": {
+     "n": 8,
+     "success": 3,
+     "success_rate": 0.375,
+     "wilson95": [
+      0.13684175946152105,
+      0.6942621454161981
+     ],
+     "j_per_task": 5803.9005,
+     "j_per_success": 15477.068,
+     "lat_mean": 19.393784195184708,
+     "out_tok_mean": 2905.25
+    }
+   },
+   "label": "Qwen3-8B Q4_K_M (partial 108/150)",
+   "family": "qwen3",
+   "thinking": "on",
+   "quant": "vendor PTQ",
+   "complete": false,
+   "peak_footprint_gib": 7.103515625,
+   "seq_j_per_task": null,
+   "seq_j_per_success": null,
+   "mean_power_w": 299.2561796379049,
+   "agg_tok_s": 156.0462620990469,
+   "failures": {
+    "success": 87,
+    "wrong_call": 13,
+    "context_overflow": 1,
+    "spurious_call": 2,
+    "wrong_state_or_response": 4,
+    "allocation_end": 1
+   }
+  }
+ },
+ "notes": {
+  "qad_vs_ptq_rtx": {
+   "qad_only": 13,
+   "ptq_only": 7,
+   "both": 93,
+   "neither": 37,
+   "mcnemar_exact_p": 0.26317596435546875
+  },
+  "cross_device_task_agreement": {
+   "Granite 4.2 3B Q4_K_M": {
+    "n": 150,
+    "agree": 137,
+    "agree_rate": 0.9133333333333333,
+    "m4_only": 7,
+    "rtx_only": 6,
+    "mcnemar_exact_p": 1.0
+   },
+   "LFM2.5 2.6B QAD Q4_0": {
+    "n": 150,
+    "agree": 141,
+    "agree_rate": 0.94,
+    "m4_only": 3,
+    "rtx_only": 6,
+    "mcnemar_exact_p": 0.5078125
+   },
+   "MiniCPM5 2B Q4_K_M": {
+    "n": 150,
+    "agree": 138,
+    "agree_rate": 0.92,
+    "m4_only": 5,
+    "rtx_only": 7,
+    "mcnemar_exact_p": 0.7744140625
+   }
+  },
+  "minicpm5_think_on_vs_off": {
+   "on_only": 26,
+   "off_only": 5,
+   "mcnemar_exact_p": 0.00019219517707824707
+  },
+  "m4_loglog_r_energy_vs_output_tokens": 0.9753929567579379,
+  "m4_loglog_r_energy_vs_latency": 0.995347362533593,
+  "m4_energy_share_top10pct_tasks": {
+   "Granite 4.2 3B Q4_K_M": 0.48463679751264155,
+   "LFM2.5 2.6B QAD Q4_0": 0.4900071271909283,
+   "MiniCPM5 2B Q4_K_M": 0.4681297942523682,
+   "MiniCPM5 2B Q4_K_M (think off)": 0.5261857714404529
+  },
+  "repro_formats": [
+   "bf16",
+   "nf4",
+   "gguf-BF16",
+   "gguf-Q8_0",
+   "gguf-Q4_K_M",
+   "mlx-bf16",
+   "mlx-q8",
+   "mlx-q4"
+  ]
+ }
+}
