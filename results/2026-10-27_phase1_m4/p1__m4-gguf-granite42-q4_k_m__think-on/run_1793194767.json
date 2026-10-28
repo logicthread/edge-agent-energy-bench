@@ -1,0 +1,94 @@
+{
+ "key": "p1__m4-gguf-granite42-q4_k_m__think-on",
+ "pass": 1,
+ "config": {
+  "id": "m4-gguf-granite42-q4_k_m",
+  "device": "m4",
+  "runtime": "llama.cpp b11146 Metal",
+  "model": "granite42-3b",
+  "family": "INT4 (Q4_K_M)",
+  "label": "vendor-PTQ",
+  "repo": "ibm-granite/granite-4.2-3b-GGUF",
+  "revision": "c40945d71cd90f249a56985e8155551a9188dc30",
+  "file": "granite-4.2-3b-Q4_K_M.gguf",
+  "size_gb": 2.24,
+  "status": "download"
+ },
+ "thinking_mode": "on",
+ "template_kwargs": {
+  "enable_thinking": true
+ },
+ "template": "configs/chat_templates/granite42-3b.jinja",
+ "ctx": 16384,
+ "server_cmd": [
+  "/Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/third_party/llama-b11146/llama-b11146/llama-server",
+  "-m",
+  "/Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/models/phase1/m4-gguf-granite42-q4_k_m/granite-4.2-3b-Q4_K_M.gguf",
+  "-c",
+  "16384",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "50077",
+  "-ngl",
+  "99",
+  "-np",
+  "1",
+  "--seed",
+  "0",
+  "--jinja",
+  "--chat-template-file",
+  "/Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/configs/chat_templates/granite42-3b.jinja",
+  "--reasoning-format",
+  "auto",
+  "--no-context-shift",
+  "--slot-save-path",
+  "/Users/clickershit/iiith/pai_proj/edge-agent-energy-bench/work/phase1/slots",
+  "--load-mode",
+  "none",
+  "--cache-ram",
+  "0",
+  "--fit",
+  "off",
+  "-fa",
+  "on",
+  "-ctk",
+  "f16",
+  "-ctv",
+  "f16",
+  "--cache-reuse",
+  "0"
+ ],
+ "runtime_version": "version: 0.5.0-dev (build 11146, commit 7fe450e19) | built with AppleClang 21.0.0.21000101 for Darwin arm64",
+ "staged": {
+  "files": {
+   "granite-4.2-3b-Q4_K_M.gguf": {
+    "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
+    "size": 2244011552
+   }
+  },
+  "id": "m4-gguf-granite42-q4_k_m",
+  "repo": "ibm-granite/granite-4.2-3b-GGUF",
+  "revision": "c40945d71cd90f249a56985e8155551a9188dc30",
+  "staged_at": "2026-10-27T00:57:48+0530"
+ },
+ "sets": "final",
+ "load": {
+  "t_start": 1793165411.234448,
+  "t_ready": 1793165412.522076,
+  "load_s": 1.287471055984497
+ },
+ "footprint_after_load_bytes": 3696266720,
+ "host": {
+  "hostname": "clickershits-MacBook-Air",
+  "hw_model": "Mac16,12",
+  "chip": "Apple M4",
+  "memsize": 17179869184,
+  "macos": "15.5",
+  "serial_sha256_12": "7e25fbb846cb"
+ },
+ "git_commit": "980b9f487f7f305dcea8f002c8a613f7addbc64b",
+ "footprint_lifetime_max_bytes": 3781463592,
+ "t_stop": 1793194767.213278,
+ "paused": false
+}
