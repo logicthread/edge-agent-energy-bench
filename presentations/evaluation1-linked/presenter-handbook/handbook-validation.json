@@ -1,0 +1,136 @@
+{
+  "slides_covered": 15,
+  "talk_seconds": 600,
+  "script_words": 1025,
+  "script_words_by_slide": {
+    "1": 57,
+    "2": 70,
+    "3": 74,
+    "4": 69,
+    "5": 87,
+    "6": 82,
+    "7": 72,
+    "8": 75,
+    "9": 69,
+    "10": 67,
+    "11": 71,
+    "12": 69,
+    "13": 62,
+    "14": 62,
+    "15": 39
+  },
+  "question_bank_answers": 32,
+  "configuration_rows": [
+    {
+      "device": "M4",
+      "name": "LFM QAD",
+      "n": 150,
+      "successes": 103,
+      "run_j_task": 551.5964666666666,
+      "j_success": 803.2958252427185,
+      "peak_gib": 1.919,
+      "energy_valid_n": 150
+    },
+    {
+      "device": "M4",
+      "name": "Granite",
+      "n": 150,
+      "successes": 108,
+      "run_j_task": 1990.6526666666664,
+      "j_success": 2764.79537037037,
+      "peak_gib": 3.522,
+      "energy_valid_n": 150
+    },
+    {
+      "device": "M4",
+      "name": "MiniCPM",
+      "n": 150,
+      "successes": 98,
+      "run_j_task": 1369.6261333333334,
+      "j_success": 2096.366530612245,
+      "peak_gib": 2.293,
+      "energy_valid_n": 150
+    },
+    {
+      "device": "M4",
+      "name": "MiniCPM off",
+      "n": 150,
+      "successes": 77,
+      "run_j_task": 191.0936,
+      "j_success": 372.2602597402597,
+      "peak_gib": 2.302,
+      "energy_valid_n": 150
+    },
+    {
+      "device": "RTX",
+      "name": "LFM PTQ",
+      "n": 150,
+      "successes": 100,
+      "run_j_task": 1235.7947533333331,
+      "j_success": 1853.69213,
+      "peak_gib": 2.205078125,
+      "energy_valid_n": 147
+    },
+    {
+      "device": "RTX",
+      "name": "LFM QAD",
+      "n": 150,
+      "successes": 106,
+      "run_j_task": 1371.5470466666666,
+      "j_success": 1940.868462264151,
+      "peak_gib": 2.205078125,
+      "energy_valid_n": 147
+    },
+    {
+      "device": "RTX",
+      "name": "Granite",
+      "n": 150,
+      "successes": 107,
+      "run_j_task": 4368.878633333334,
+      "j_success": 6124.596214953272,
+      "peak_gib": 3.673828125,
+      "energy_valid_n": 150
+    },
+    {
+      "device": "RTX",
+      "name": "MiniCPM",
+      "n": 150,
+      "successes": 100,
+      "run_j_task": 3551.893313333333,
+      "j_success": 5327.83997,
+      "peak_gib": 2.423828125,
+      "energy_valid_n": 146
+    },
+    {
+      "device": "RTX",
+      "name": "Nemotron",
+      "n": 150,
+      "successes": 93,
+      "run_j_task": 2340.9461533333333,
+      "j_success": 3775.719602150538,
+      "peak_gib": 3.27734375,
+      "energy_valid_n": 150
+    }
+  ],
+  "input_sha256": {
+    "presentations/evaluation1-linked/presenter-handbook/content.md": "0951a60e0e722b864f6b76a7e07370e1bbeda6b14c2a9d638d2fbe121a32d6cd",
+    "presentations/evaluation1-linked/presenter-handbook/style.tex": "4bf084a2bbf5a20a17c3283eb8f3e58de583daebb2806ecc2f2e11f014f2e2d5",
+    "presentations/evaluation1-linked/presenter-handbook/build_handbook.py": "0f74fb124cf0646e66f5a5ec3676726b59fa2be7da4354f5fa5b66ef9644982f",
+    "presentations/evaluation1-linked/presentation.pdf": "d465f193dd30cabf7996fcf75d2ce21e3565db19e13ce70209b752e7b2b27db5",
+    "presentations/evaluation1-linked/presentation.pptx": "63aac615e14cb461bbbabbd1864403977c08e350afbb7446565353a014789d53",
+    "presentations/evaluation1-linked/slide-outline.md": "b54352818e0873df4cb3599cad6cc11d832238cea0e0dd87b492122e78164909",
+    "presentations/evaluation1-linked/data/m4-summary.csv": "a65674fe7197631b56bb52cde1cdd6ef25aaec6c63392e29383f1e163cbb0d86",
+    "presentations/evaluation1-linked/data/rtx-summary.csv": "a83aa26a721e4cd8a9603fc13ffcc828daf4b378b26637a351ee7097d0212f42",
+    "presentations/evaluation1-linked/data/task-distributions.csv": "c826e36a65ad9df38001952ff80d71a37351baa9bd1027c6332d708cdd7da0b4",
+    "presentations/evaluation1-linked/data/verified-statistics.json": "997cff4b3ca12a754ce774d9c4717731b9152e0bac4f3d305d264e4ade8685a4",
+    "presentations/evaluation1-linked/data/model-architectures.json": "cc6d9464f0ff161566f7637332af24a9f41dd8e53a5834f11cc97afb09ce4b46",
+    "presentations/evaluation1-linked/data/historical-runtime-ratios.csv": "ebbbacc52b55de18307a2f499d7ca22e3c7a8439341e5d27109e78c5e9dc4a0b",
+    "results/phase1-rtx-20261027/tasks.csv": "9bb2bdf68c056c447d2b17ca4ce66f32f818470a83e1c182bba23598d4779c7c",
+    "results/phase1-rtx-20261027/diagnostics/telecom-environment-summary.csv": "13ae50bc14e3b882c36aa0c75b9c6fd4dc22f74257336fb6fd38d84db95e2856"
+  },
+  "output_sha256": {
+    "handbook.md": "372a6fd731aeabcc3611b95a2c986933f9f7b6b5ea26def604d1fee9968c051c",
+    "handbook.docx": "16a20d4d686b51d40e053cf1f41806d7813bad46c47635f39d5183d64b4f9106",
+    "handbook.pdf": "84278c722d6fb0103d1a980d42b27be79bc5828886970fbaec17c370c99c87f8"
+  }
+}

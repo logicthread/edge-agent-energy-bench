@@ -1,0 +1,74 @@
+device,name,metric,unit,source_column,scheduled_n,n,mean,median,p90
+M4,Granite,energy,J,e_task_above_floor_j,150,150,1990.6526666666664,241.55,6270.783999999998
+M4,Granite,latency,s,task_latency_s,150,150,195.69485799999995,20.1972,630.38733
+M4,Granite,output,tokens,completion_tokens,150,150,3634.66,511.0,12221.4
+M4,Granite,model_time,s,model_time_s,150,150,195.66476266666663,20.19625,630.34061
+M4,Granite,ttft_first,s,ttft_first_s,150,150,12.481024666666666,2.62525,58.34278
+M4,Granite,reasoning,tokens,reasoning_tokens,150,150,3235.56,450.5,11140.699999999999
+M4,Granite,decode_task_median,tokens/s,decode_tok_s_median,150,150,27.37036666666667,29.485,31.364
+M4,Granite,power_task_mean,W,mean_power_w,150,150,13.300133333333333,13.753499999999999,13.9493
+M4,Granite,environment_time,s,env_time_s,150,150,0.030095333333333325,0.0011,0.10249
+M4,Granite,itl_task_mean,ms,itl_mean_ms,150,150,38.74049333333334,33.9675,59.55229999999999
+M4,Granite,prefill_task_median,tokens/s,prefill_tok_s_median,150,150,201.18073333333334,230.865,257.582
+M4,Granite,max_context,tokens,max_context_used,150,150,4010.8533333333335,1236.5,13286.8
+M4,LFM QAD,energy,J,e_task_above_floor_j,150,150,551.5964666666666,90.10499999999999,1657.5949999999996
+M4,LFM QAD,latency,s,task_latency_s,150,150,45.634515333333326,7.48875,138.19818999999998
+M4,LFM QAD,output,tokens,completion_tokens,150,150,1765.8333333333333,287.5,5678.199999999999
+M4,LFM QAD,model_time,s,model_time_s,150,150,45.61739599999999,7.48695,138.16538999999997
+M4,LFM QAD,ttft_first,s,ttft_first_s,150,150,6.270353333333333,1.4865499999999998,26.8398
+M4,LFM QAD,reasoning,tokens,reasoning_tokens,150,150,1532.3933333333334,235.5,4734.7
+M4,LFM QAD,decode_task_median,tokens/s,decode_tok_s_median,150,150,50.03966666666666,49.795,54.148999999999994
+M4,LFM QAD,power_task_mean,W,mean_power_w,150,150,14.10104,13.937999999999999,14.5049
+M4,LFM QAD,environment_time,s,env_time_s,150,150,0.017119333333333334,0.0016,0.02842
+M4,LFM QAD,itl_task_mean,ms,itl_mean_ms,150,150,20.168793333333333,20.139000000000003,21.699299999999997
+M4,LFM QAD,prefill_task_median,tokens/s,prefill_tok_s_median,150,150,268.3074333333334,270.275,336.09799999999996
+M4,LFM QAD,max_context,tokens,max_context_used,150,150,3149.0133333333333,753.5,11352.6
+M4,MiniCPM,energy,J,e_task_above_floor_j,150,150,1369.6261333333334,223.32,5054.273
+M4,MiniCPM,latency,s,task_latency_s,150,150,127.97931466666661,26.72115,464.3382199999999
+M4,MiniCPM,output,tokens,completion_tokens,150,150,3979.1266666666666,911.0,15375.3
+M4,MiniCPM,model_time,s,model_time_s,150,150,127.95280866666666,26.719749999999998,464.32106999999996
+M4,MiniCPM,ttft_first,s,ttft_first_s,150,150,7.134607333333333,1.9497,31.05489
+M4,MiniCPM,reasoning,tokens,reasoning_tokens,150,150,3834.7733333333335,846.5,15009.4
+M4,MiniCPM,decode_task_median,tokens/s,decode_tok_s_median,150,150,36.835699999999996,36.825,39.43
+M4,MiniCPM,power_task_mean,W,mean_power_w,150,150,12.28646,11.4655,14.164299999999999
+M4,MiniCPM,environment_time,s,env_time_s,150,150,0.026506,0.0014,0.043719999999999995
+M4,MiniCPM,itl_task_mean,ms,itl_mean_ms,150,150,28.018999999999995,27.48,32.1142
+M4,MiniCPM,prefill_task_median,tokens/s,prefill_tok_s_median,150,150,278.7837666666666,293.32000000000005,334.91200000000003
+M4,MiniCPM,max_context,tokens,max_context_used,150,150,5121.3133333333335,1508.0,16384.0
+M4,MiniCPM off,energy,J,e_task_above_floor_j,150,150,191.09359999999998,46.42,455.95099999999996
+M4,MiniCPM off,latency,s,task_latency_s,150,150,20.76883866666667,5.09945,49.3784
+M4,MiniCPM off,output,tokens,completion_tokens,150,150,357.32,135.5,642.9999999999998
+M4,MiniCPM off,model_time,s,model_time_s,150,150,20.759178,5.09875,49.326589999999996
+M4,MiniCPM off,ttft_first,s,ttft_first_s,150,150,7.812808,1.9423,34.5337
+M4,MiniCPM off,reasoning,tokens,reasoning_tokens,150,150,0.0,0.0,0.0
+M4,MiniCPM off,decode_task_median,tokens/s,decode_tok_s_median,150,150,42.13473333333334,41.275,51.3
+M4,MiniCPM off,power_task_mean,W,mean_power_w,150,150,11.841186666666665,11.7995,12.515899999999998
+M4,MiniCPM off,environment_time,s,env_time_s,150,150,0.009660666666666665,0.0007,0.04596
+M4,MiniCPM off,itl_task_mean,ms,itl_mean_ms,150,150,25.154479999999996,24.7415,33.909800000000004
+M4,MiniCPM off,prefill_task_median,tokens/s,prefill_tok_s_median,150,150,286.5611666666667,304.755,381.738
+M4,MiniCPM off,max_context,tokens,max_context_used,150,150,3018.6266666666666,752.5,11209.9
+RTX,Granite,energy,J,task_gpu_j,150,150,4367.222406666667,583.0070000000001,15000.100799999997
+RTX,Granite,latency,s,task_latency_s,150,150,14.590818449656169,1.922878623008728,50.08799703121184
+RTX,Granite,output,tokens,completion_tokens,150,150,3403.8733333333334,510.5,11590.5
+RTX,Granite,model_time,s,model_time_s,150,150,14.574710666666666,1.9186999999999999,50.071089999999984
+RTX,Granite,ttft_first,s,ttft_first_s,150,150,0.1998033333333333,0.049350000000000005,0.88392
+RTX,MiniCPM,energy,J,task_gpu_j,150,146,3646.150746575342,770.3895,14637.423
+RTX,MiniCPM,latency,s,task_latency_s,150,150,12.006843307813009,2.706695556640625,48.76678426265716
+RTX,MiniCPM,output,tokens,completion_tokens,150,150,3846.96,1030.0,15606.4
+RTX,MiniCPM,model_time,s,model_time_s,150,150,11.994742666666664,2.7024,48.74264999999999
+RTX,MiniCPM,ttft_first,s,ttft_first_s,150,150,0.13286466666666666,0.038400000000000004,0.5611
+RTX,LFM QAD,energy,J,task_gpu_j,150,147,1396.3309999999997,207.926,4250.0446
+RTX,LFM QAD,latency,s,task_latency_s,150,150,4.579895191192627,0.6732577085494995,14.091957783699034
+RTX,LFM QAD,output,tokens,completion_tokens,150,150,1925.4733333333334,294.5,6064.299999999999
+RTX,LFM QAD,model_time,s,model_time_s,150,150,4.56881,0.66905,14.077679999999999
+RTX,LFM QAD,ttft_first,s,ttft_first_s,150,150,0.10466466666666664,0.0249,0.43781000000000003
+RTX,LFM PTQ,energy,J,task_gpu_j,150,147,1258.338224489796,210.376,3658.9674000000005
+RTX,LFM PTQ,latency,s,task_latency_s,150,150,4.127782645225525,0.7146308422088623,12.126435208320615
+RTX,LFM PTQ,output,tokens,completion_tokens,150,150,1714.58,306.5,5089.2
+RTX,LFM PTQ,model_time,s,model_time_s,150,150,4.1161780000000014,0.71035,12.110109999999999
+RTX,LFM PTQ,ttft_first,s,ttft_first_s,150,150,0.10471933333333333,0.02525,0.4376
+RTX,Nemotron,energy,J,task_gpu_j,150,150,2336.4085933333326,262.3795,6629.488999999999
+RTX,Nemotron,latency,s,task_latency_s,150,150,8.028999951680502,0.9099996089935303,22.632198619842523
+RTX,Nemotron,output,tokens,completion_tokens,150,150,2107.1066666666666,226.0,6027.999999999999
+RTX,Nemotron,model_time,s,model_time_s,150,150,8.016354,0.9058999999999999,22.598069999999993
+RTX,Nemotron,ttft_first,s,ttft_first_s,150,150,0.2596733333333333,0.13185,0.78538

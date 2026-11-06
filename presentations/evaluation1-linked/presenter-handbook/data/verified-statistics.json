@@ -1,0 +1,57 @@
+{
+  "m4_rows": 600,
+  "rtx_attempts": 858,
+  "complete_rtx_configs": 5,
+  "thinking_paired": {
+    "n": 150,
+    "a_only": 26,
+    "b_only": 5,
+    "agreement": 0.7933333333333333,
+    "mcnemar_p": 0.00019219517707824707
+  },
+  "qad_paired": {
+    "n": 150,
+    "a_only": 13,
+    "b_only": 7,
+    "agreement": 0.8666666666666667,
+    "mcnemar_p": 0.26317596435546875
+  },
+  "cross_device": {
+    "Granite": {
+      "n": 150,
+      "a_only": 7,
+      "b_only": 6,
+      "agreement": 0.9133333333333333,
+      "mcnemar_p": 1
+    },
+    "LFM QAD": {
+      "n": 150,
+      "a_only": 3,
+      "b_only": 6,
+      "agreement": 0.94,
+      "mcnemar_p": 0.5078125
+    },
+    "MiniCPM": {
+      "n": 150,
+      "a_only": 5,
+      "b_only": 7,
+      "agreement": 0.92,
+      "mcnemar_p": 0.7744140625
+    }
+  },
+  "m4_top10_energy_share": {
+    "Granite": 0.48463679751264166,
+    "LFM QAD": 0.4900071271909283,
+    "MiniCPM": 0.4681297942523683,
+    "MiniCPM off": 0.5261857714404531
+  },
+  "distribution_method": "Equal-task mean, median and linear-interpolated p90; includes failures. RTX energy uses valid windows only; sequence totals remain separate.",
+  "distribution_rows": 73,
+  "rtx_task_energy_n": {
+    "Granite": 150,
+    "MiniCPM": 146,
+    "LFM QAD": 147,
+    "LFM PTQ": 147,
+    "Nemotron": 150
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "slides": 15,
+  "main_slides": 15,
+  "backups": 0,
+  "conclusion_slide": 15,
+  "architecture_models": [
+    "MiniCPM5-2B",
+    "LFM2.5-2.6B",
+    "Granite 4.2 3B",
+    "Nemotron 3 Nano 4B",
+    "Qwen3-8B"
+  ],
+  "talk_seconds": 600,
+  "task_distribution_rows": 73,
+  "percentile_method": "linear interpolation, across task records including failures",
+  "rtx_task_energy_valid_n": {
+    "Granite": 150,
+    "MiniCPM": 146,
+    "LFM QAD": 147,
+    "LFM PTQ": 147,
+    "Nemotron": 150
+  },
+  "native_powerpoint_fonts_verified": true,
+  "layout_warnings": [],
+  "editable_textboxes": 337,
+  "embedded_plots": 6,
+  "source_branch": "36806484335a073dbe7654a145ee46faa698cbe2",
+  "report_branch": "30c4cf8a72dfb629e940d8c3b210df80207cfd46",
+  "build_sources_sha256": {
+    "layout.py": "3f162748d93fdc3fc6686949bcede2e69437b595fdbd60e474d2339386d03ce1",
+    "build.py": "0ff1421af4ba7cdeb47af7d5bf4ddf4887a52bf579d8692eaf8c98b0abbb58ab",
+    "charts.py": "7e527bc23c15358afe1d1faa573e6e4eb7f51facb13b8983e5f5804b078d9a3f"
+  },
+  "sources_sha256": {
+    "document-02.txt": "526d9a972ed9a24a4c5ab90bb8f2d34ea0f2f1065efa0689883c100080d814ad",
+    "document-01.txt": "fe176fb2e4307e646f7693c9ead793d20069c7468a4541cefb792aa0db77ded3",
+    "document-03.txt": "56c452db557dffb897506a7227fe54c0de1ab3f377b2fd4d703877b976301f7e",
+    "document-04.txt": "1cee89a40610bd1681cc96434edd363589d1d5a2f9207afbf8fe35360a2b2ed5"
+  }
+}

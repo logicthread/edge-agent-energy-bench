@@ -1,0 +1,124 @@
+﻿Literature and spec research: energy per agentic task on edge devices
+Compiled 2026-10-28 for the "Programming AI Accelerators" final project (M4 Air + RTX PRO 5000 Blackwell, llama.cpp GGUF Q4_K_M / Q4_0 / Q8_0). Every claim carries a URL. UNVERIFIED marks anything the primary page did not confirm. Numbers quoted from a search-engine snippet rather than the primary page are marked (snippet).
+
+
+________________
+
+
+1. Related work and what is new here
+* ML.ENERGY Benchmark + Leaderboard (Chung et al., 2025). GPU J per response, from steady-state J/token × mean output length, on datacenter GPUs (H100/B200) with batched serving. No peak footprint; not agentic. Reasoning ("Problem Solving") uses ~25× the energy per response of text conversation (10× more tokens plus higher J/token). arXiv 2505.06371
+* "Where Do the Joules Go?" (Chung et al., 2026). Time and energy across 46 models, 7 tasks and 1,858 configs on H100/B200, with memory as a "latent metric". Up to 25× energy spread by task type, 3–5× from GPU utilization. arXiv 2601.22076
+* MELODI / "The Price of Prompting" (Husom et al., 2024). Energy per prompt vs prompt length and complexity on a workstation and laptop. arXiv 2407.16893
+* "From Words to Watts" (Samsi et al., 2023). Energy per second and per response on V100/A100. arXiv 2310.03003
+* "Energy, Accuracy, and Latency Tradeoffs of LLM Quantization", the paper our repo reproduced on the M4. UNVERIFIED: I could not find this exact title online. Closest verifiable work:
+   * arXiv 2508.16712: 11 PTQ methods, 7B–70B, A100/H100.
+   * arXiv 2601.22362: H100, bitsandbytes int8/NF4.
+* Sustainable LLM Inference for Edge AI (2025). Energy, accuracy and latency for 28 quantized LLMs on a Raspberry Pi 4. arXiv 2504.03360
+* GreenBench (2026). mJ/token via powermetrics on an Apple M4 Pro with Ollama. Smaller 3–3.8B models gave up to 62% less energy per token. arXiv 2608.28667
+* Silicon Showdown (2026). Apple Silicon vs Blackwell consumer GPUs, tokens/J. NVFP4 151 vs BF16 92 tok/s; Apple up to 23× tokens/J (M3 Ultra vs RTX 5090). arXiv 2605.00519
+* LLM Inference at the Edge, sustained load (2026). Hailo-10H, Galaxy S24 Ultra, iPhone 16 Pro and RTX 4050 laptop running Qwen2.5-1.5B 4-bit. The iPhone 16 Pro loses nearly half its throughput within two iterations; the S24 Ultra hits an OS GPU frequency floor. arXiv 2603.23640
+* Understanding LLMs in Your Pockets (2024). Phone and Jetson throughput and energy. arXiv 2410.03613
+* Energy per Successful Goal (EpG), A-LEMS (Panigrahy et al., 2026). J per successful goal on x86 and NVIDIA GB10 with TinyLlama-1B, GSM8K and calculator tasks. Agentic mean EpG 752.9 J vs 173.5 J linear (4.34×). alphaXiv 2605.22883
+* Towards Sustainable Web Agents (Krupp et al., 2025). Web-agent energy in the cloud. arXiv 2502.17903
+* BFCL v4 (Patil et al., ICML 2025). Accuracy only. ICML 2025
+* τ²-bench (Barres et al., 2025). pass^k success in dual-control domains, including telecom. arXiv 2506.07982
+
+
+How this project differs
+
+
+* Unit: J per successful task on deterministically checked agentic suites. Prior work reports J/token or J/response; EpG is closest but uses toy tasks on servers.
+* Memory: measured peak footprint, including the 16K KV cache and compute buffers. None of the energy papers above report one.
+* Steady state: heat-soaked fanless M4.
+* Architecture diversity: dense GQA, conv+attention hybrid and Mamba-2 hybrid; thinking on/off; QAD vs PTQ at the same format.
+* Hardware pairing: the same llama.cpp stack on a 16 GB unified-memory laptop and a 300 W Blackwell card, each with its own probe; never pooled.
+
+
+________________
+
+
+2. Hardware precision support
+* Apple M4 (MacBook Air 2025)
+   * 16–32 GB unified LPDDR5X, 120 GB/s; 10-core CPU, 10-core GPU, 16-core Neural Engine. Apple newsroom, Apple tech specs
+   * GPU: Apple9 family. bfloat in MSL ≥3.1; FP16/FP32 native. No FP8/FP4 tensor hardware; a dedicated INT8 matrix path is UNVERIFIED. GPU "neural accelerators" arrive with A19 Pro / M5. GPU FP16 TFLOPS is UNVERIFIED. Metal feature sets
+   * Neural Engine: 38 TOPS. A secondary source says the ANE is an FP16 datapath, with INT8/INT4 weights dequantized to FP16. ANE guide
+* NVIDIA RTX PRO 5000 Blackwell
+   * 48 or 72 GB GDDR7 ECC, 1,344 GB/s, 300 W; 5th-gen Tensor Cores with FP4; 2,064 AI TOPS. Which memory SKU the team has is UNVERIFIED. NVIDIA product page
+   * Blackwell tensor cores: FP64, TF32, FP16/BF16, INT8/FP8, FP6, FP4; MXFP4/MXFP6; NVFP4 = E2M1 values with one E4M3 scale per 16 elements plus an FP32 tensor scale. NVIDIA NVFP4 blog
+* Snapdragon 8 Elite Gen 5: LPDDR5X ~84.8 GB/s (snippet); Hexagon NPU with INT2/INT4/INT8/INT16/FP8 (snippet). Hackster
+* MediaTek Dimensity 9500: ~85 GB/s (snippet); NPU 990; explicit FP8 support is UNVERIFIED. HotHardware
+* Apple A19 Pro (iPhone 17 Pro): 12 GB LPDDR5X-9600, 76.8 GB/s; 16-core Neural Engine plus GPU neural accelerators. Wikipedia: Apple A19
+
+
+Why our numbers are bandwidth-bound: dequantize-in-kernel
+
+
+* llama.cpp k-quants store 256-weight super-blocks; Q4_K = 4.5 bits/weight.
+* Kernels dequantize to float in registers and compute in FP16/FP32. They do not use 4-bit tensor-core math. llama.cpp PR #1684
+* So 4-bit mainly saves bytes moved per token.
+
+
+Runtimes that do use native low precision
+
+
+* vLLM: FP8 and NVFP4 (ModelOpt), with SM120 NVFP4 kernels. vLLM ModelOpt docs
+* TensorRT-LLM: FP8/NVFP4.
+* MLX: affine 2–8 bit, mxfp4, mxfp8 and nvfp4, decoded in-kernel on Apple. MLX quantize docs
+* LiteRT-LM: CPU/GPU/NPU. GitHub
+* ExecuTorch 1.0: QNN, Core ML and Vulkan backends. ExecuTorch backends
+* Qualcomm QNN/Genie: HTP INT4/INT8. Qualcomm GENIE
+
+
+________________
+
+
+3. Training-free techniques: published evidence
+* Speculative decoding
+   * Medusa: 2.2–3.6×. arXiv 2401.10774
+   * EAGLE-3: up to 6.5×. arXiv 2503.01840
+   * DeepSeek-V3 MTP: 1.8× TPS. arXiv 2412.19437
+   * Liquid AI DSpark: ~300M-parameter drafters. LFM2.5-2.6B gets 2.67× on H100 and 2.27× on an M4 Max (61→139 tok/s) in llama.cpp. Measured at BF16/FP16; quantized targets and energy were not reported. Liquid AI blog
+   * MiniCPM5-2B also ships a DSpark drafter. Artificial Analysis
+   * llama.cpp supports draft models, EAGLE-3, DSpark, MTP and n-gram/lookup modes. speculative.md
+* KV-cache quantization
+   * KIVI 2-bit: 2.6× less peak memory, 2.35–3.47× throughput. arXiv 2402.02750
+   * llama.cpp q8_0 KV: <0.1% PPL (community, not peer-reviewed).
+* Constrained decoding
+   * XGrammar: near-zero overhead. arXiv 2411.15100 XGrammar-2: a constrained 3B model beats an unconstrained 70B on function calling. arXiv 2601.04426
+   * Small models: schema validity rises from 78.6–92.9% to 100%, but semantic errors remain. arXiv 2609.23742
+   * "Constraint tax": −8.7 points accuracy for sub-3B models. alphaXiv 2605.26128
+* Thinking budget / overthinking
+   * s1 budget forcing. arXiv 2501.19393
+   * Qwen3 thinking budget: accuracy rises with budget up to saturation. arXiv 2505.09388
+   * o1-like models use up to 1,953% more tokens on trivial questions. arXiv 2412.21187
+* Prefix caching: SGLang RadixAttention, up to 6.4× throughput on agent workloads. arXiv 2312.07104
+* Tool-schema pruning / retrieval: ~95% fewer tool tokens (snippet). arXiv 2604.21816
+* Batching: amortises weight reads in memory-bound decode. 2505.06371
+* Routing / cascades: RouteLLM, >2× cost reduction. arXiv 2406.18665
+* MoE on edge: LFM2-8B-A1B has 8.3B total and ~1.5B active parameters. Liquid docs
+* DVFS / power capping: SM-clock tuning gives up to 30% inference energy savings. arXiv 2501.08219
+
+
+________________
+
+
+4. Small-model facts
+* LFM2.5-2.6B (2.69B). Hybrid: 22 double-gated short-conv blocks + 8 GQA attention layers; 128K context; LFM Open License v1.0; always thinks; vendor BFCLv4 56.88. HF
+* LFM2.5-2.6B QAD Q4_0. A quantization-aware distilled checkpoint, separate from the PTQ Q4_0. HF GGUF
+* LFM3-1.7B (1.73B, released 2026-10-27). Tri-hybrid, 24 layers: 13 short-conv + 5 sliding-window + 6 global attention; 256K context; thinking on by default; vendor BFCL v4 71.39; ~1 GB at Q4_0. HF
+* Granite 4.2 3B (released 2026-08-25). Dense transformer, 40 layers, GQA 40 Q / 8 KV heads; 128K context; Apache-2.0; vendor BFCL v4 52.41. HF
+* Nemotron 3 Nano 4B (3.97B, released 2026-03-16). Hybrid Mamba-2 + Transformer with 4 attention layers; up to 262K context; NVIDIA Open Model License. HF
+* MiniCPM5-2B (2.5B, released 2026-09-07). Dense, 42 layers, GQA 16 Q / 2 KV heads; 128K context; Apache-2.0; ships a DSpark drafter. HF
+* Qwen3-8B (8.2B). Dense, 36 layers, GQA 32 Q / 8 KV heads; 32K native context; Apache-2.0; enable_thinking switch. HF
+
+
+________________
+
+
+5. Mobile runtimes, status 2026
+* llama.cpp on Android: CPU (NEON/i8mm), OpenCL for Adreno, Vulkan, and an experimental Hexagon NPU backend. Hexagon docs
+* LiteRT-LM (Google): v0.18.0, CPU/GPU/NPU on Android, iOS and desktop. LFM/Nemotron/MiniCPM support is UNVERIFIED. GitHub
+* ExecuTorch (PyTorch): 1.x, with QNN, Core ML and Vulkan backends. Backends
+* MLC-LLM: TVM-compiled; 2026 activity is UNVERIFIED.
+* Qualcomm AI Hub / Genie: NPU INT4/INT8; models must be pre-compiled per SoC. GenieX
+* Phone energy caveat: phones throttle heavily (arXiv 2603.23640). Phone J/task would need the same heat-soak protocol as our M4 Air.

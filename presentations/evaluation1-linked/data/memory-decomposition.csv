@@ -1,0 +1,5 @@
+label,family,device,weights_gib,kv16k_gib,rest_gib,measured_gib,arch
+Granite 4.2 3B Q4_K_M,granite,M4,2.086162567138672,1.25,0.18583743286132792,3.522,"dense GQA, 40/40 layers attention"
+LFM2.5 2.6B QAD Q4_0,lfm25,M4,1.4808028936386108,0.25,0.1881971063613892,1.919,"conv+attention hybrid, 8/30 layers attention"
+MiniCPM5 2B Q4_K_M,minicpm5,M4,1.4528632164001465,0.65625,0.18388678359985366,2.293,"dense GQA, 42/42 layers attention"
+Qwen3-8B Q4_K_M,qwen3,RTX,4.684552550315857,2.25,0.16896307468414307,7.103515625,"dense GQA, 36/36 layers attention"
