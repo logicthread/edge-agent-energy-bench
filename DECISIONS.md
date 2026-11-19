@@ -616,3 +616,21 @@ current work and push."
   rejected; unchanged-parent payload and byte-identical rebuild checks pass.
   These are dataset/runner checks, not new model accuracy measurements. Final
   evaluation remains gated and requires asking the operator before launch.
+
+**D-095 · ACCEPTED (user, 2026-11-20). Mac-only remaining campaign.**
+User: "we are done benchmarking on nvidia ... We are only benchmarking on mac so
+just focus on that."
+
+- Remaining work targets this MacBook Air M4, 16 GiB, using Metal and the local
+  Apple energy probe. Local detection reports Darwin/arm64 and Apple M4; no
+  NVIDIA device is reported.
+- NVIDIA benchmarking is complete per the operator. Preserve its existing
+  implementation/results as historical work. No RTX allocation, remote GPU
+  polling, NVIDIA measurement implementation or Linux validation is pending for
+  the current campaign.
+- Use the Mac/root and relevant local collector/dataset checks for admission.
+  Do not rerun the imported Linux/NVIDIA suite for Mac-only changes or treat its
+  Linux-specific process-test failures on macOS as a Mac blocker. Revisit that
+  component only for a relevant change or explicit future NVIDIA work.
+- Keep D-094's physical 200+50 tasks, separate reporting, ST 100 s / complete MT
+  150 s deadlines and operator approval before final evaluation unchanged.

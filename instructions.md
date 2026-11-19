@@ -24,6 +24,17 @@ quantization search remains out of scope. “Hybrid configurations” below mean
 combined inference interventions, not mixed weight precision or hybrid model
 architectures.
 
+## Current hardware scope
+
+**The remaining campaign is Mac-only (D-095).** NVIDIA benchmarking is complete
+per the operator. This machine is a MacBook Air M4 with 16 GiB unified memory;
+local detection reports no NVIDIA device. Focus on Metal, the existing local
+weights and the Apple power/memory probes. Preserve completed NVIDIA work as
+historical evidence. Do not seek a GPU booking, contact/poll the RTX server,
+implement NVIDIA collection or run the imported Linux test suite for this work.
+Use Mac/root tests and the relevant local dataset/collector checks. Final
+evaluation still needs development selection and the operator's go-ahead.
+
 ## Current state and files to read
 
 - `benchmarks/edge_bfcl_250/README.md`: active dataset and scoring contract.
@@ -33,8 +44,9 @@ architectures.
   under `benchmarks/edge_bfcl_300/validation/`.
 - `harness/hardware_adapter.py`, `harness/phase1/` and `scripts/adapter.py`:
   reusable hardware detection, measurement and local simulator integration.
-- `docs/integration/INSTALL.md`, `COMPARABILITY.md`, `LOCAL_MODEL_STAGING.md`
-  and `PHASE1_RTX.md`: setup, measurement boundaries and transfer workflow.
+- `docs/integration/INSTALL.md`, `COMPARABILITY.md`, `LOCAL_MODEL_STAGING.md`:
+  local setup, measurement boundaries and staging.
+  `PHASE1_RTX.md` and the imported CUDA project are historical references.
 - `configs/agentic-models.json` and `configs/phase1-variants.json`: checkpoint
   provenance and historical variant inventory. Wildcards and unpinned runtime
   entries are planning material, not executable experiment locks.
@@ -198,40 +210,33 @@ effect from an unpaired change of model, runtime or weight format.
    traces. Do not record synthetic values as measurements.
 3. Detect hardware and runtime capabilities. Produce a supported/infeasible/
    unsupported matrix. Pin model/runtime dependencies and prepare locally;
-   keep weights, wheelhouses, environments and secrets outside Git and under
-   `/home`, not the root filesystem. Provide user-run installation instructions.
+   keep weights, wheelhouses, environments and secrets outside Git. Use the
+   existing local model/environment paths; installation and downloads remain
+   user-run actions. Do not prepare a remote environment.
 4. Use only the 40 development tasks for smoke tests, parameter screening and
    time estimates. Estimate a full configuration as loading/warmup plus the
    measured development-weighted single/multi-turn cost; include margin and
    clearly label uncertainty. Do not promise a fixed runtime without calibration.
-5. Obtain the active GPU allocation's date, start/end time and permitted VRAM.
-   Previous server access was `team05@10.4.25.63`; this is historical context,
-   not evidence of a current booking. Use the configured SSH key; never put
-   credentials in this file or commits. No current booking is established here.
-   Prepare locally until a booking is confirmed; do not poll or run GPU work.
-6. Once allocated, probe device/time/quota and competing processes without
-   killing another user's jobs. Copy the first required model/runtime payload
-   from local staging and start once ready. Transfer subsequent artifacts between
-   measured configurations, or flag/exclude windows contaminated by transfer,
-   installation or other GPU activity. The server network was historically slow.
-7. Run S0 and supported standalone settings, then the development-selected
-   hybrids. Every completed configuration evaluates all 200 + 50 items. Use a
-   reproducible task order shared across settings and counterbalance configuration
-   order across independent acquisitions. Warm each configuration using a logged
-   stability gate; record warmup/load costs separately from steady-state tasks.
-8. Prefer at least three independent acquisitions for confirmed baseline and
-   promising combinations if booking time permits. Repeated requests from one
-   load do not create additional distinct accuracy tasks. Stop cleanly before
-   the booking ends, reserving export time; checkpoint partial runs explicitly.
-9. Save results to a new `results/config-study-YYYYMMDD/<device>/<run-id>/`
-   directory. Never overwrite historical data or merge attempts from different
-   acquisitions into an apparently complete single run. Resume only with the
-   identical configuration and dataset hashes and logged segment boundaries.
-10. ZIP the metrics, manifests, traces and transcripts; SCP back to local and
-    verify SHA-256 plus record counts before declaring export complete. Preserve
-    server copies until local verification succeeds. Notify the user through
-    `notify-send` for milestones or requested input when available; also report
-    important status in the conversation.
+5. Verify local acquisition conditions: AC power, battery 100%, brightness zero,
+   one collector/server at a time and no unrelated heavy work. Keep model files
+   local. No downloads, Git transfers or installation during measurement.
+6. After development selection and operator go-ahead, run S0 and supported
+   standalone settings, then the development-selected hybrids. Every completed
+   configuration evaluates 200 single-turn tasks and 50 complete multi-turn
+   scenarios, sequentially. Keep task order shared across settings and
+   counterbalance configuration order across independent acquisitions. Warm
+   each configuration using its logged gate; record load/warmup separately.
+   No scheduled cooldowns or concurrent stress workload.
+7. Prefer independent acquisitions for confirmed controls/promising combinations
+   if the operator's time budget permits. Repeated requests within one model
+   load are not independent acquisitions. Checkpoint partial runs explicitly;
+   pause with `touch work/config-study/PAUSE`, not process killing.
+8. Save to new local `results/config-study-YYYYMMDD/m4b/<run-id>/` paths, preserving
+   append-only raw records, configuration/dataset hashes and load-segment
+   boundaries. Retain full traces/transcripts in ignored local archives; publish
+   compact sanitized evidence and source hashes. Verify archive checksums and
+   record counts before declaring archival complete. No remote transfer or
+   NVIDIA scheduling is required.
 
 ## Metrics, records and energy boundaries
 
@@ -253,23 +258,19 @@ waits within the declared boundary. Synchronize asynchronous execution before
 closing windows. Report first-token and generation timing separately if available.
 Record load/startup energy separately; do not mix it into only some settings.
 
-- **RTX:** prefer verified cumulative NVML GPU-board energy counters; record
-  units, counter resets, foreign work, start/end boundaries and sampling fallback.
-  This is GPU energy, not CPU-inclusive or wall-plug energy. Distinguish per-task
-  windows from sequence totals including gaps. Missing/contaminated measurements
-  remain invalid, not zero or silently imputed.
-- **Apple:** reuse the validated local probe with its declared lag correction,
-  idle subtraction and sustained thermal protocol. PSTR is system energy and can
-  include display/SSD. Keep device energy scopes separate; do not calculate an
-  M4-versus-RTX energy ratio as if boundaries matched.
-- **Memory:** report peak process GPU usage and device allocation on RTX, and
-  the documented process/unified-memory scope on Apple. Include draft model,
-  weights, KV and runtime state. Distinguish file size, reserved memory and
-  observed peak; record sampling interval. Never infer a VRAM allowance from
-  physical capacity or silently offload an infeasible GPU configuration.
-- Nsight is optional diagnostic evidence if accessible without elevated access.
-  Run it in separate profiled acquisitions; profiler overhead must not enter
-  primary latency/energy results. Lack of Nsight does not block the core study.
+- **Apple energy:** use the local probe with declared lag correction and
+  sustained thermal protocol. PSTR is system energy and may include display/SSD.
+  Preserve raw energy and validity. Apply idle subtraction only with a compatible
+  measured floor; do not automatically subtract the cool charging-state baseline
+  from hot inference windows. Preserve timestamp-adjustment diagnostics (D-092).
+- **Apple memory:** report observed peak process physical footprint/unified-memory
+  scope, including draft model, weights, KV and runtime state. Distinguish file
+  size, reserved memory and observed peak, including sampling limitations. Do
+  not silently offload an infeasible configuration or change K/V precision.
+- Completed NVIDIA results are historical and use a different energy boundary.
+  Do not reinterpret GPU-board energy as Apple system energy or merge old
+  protocol results with the new 250-task acquisition. No new NVML/Nsight work is
+  scheduled for this Mac campaign.
 
 ## Analysis and new findings
 
@@ -284,7 +285,7 @@ configuration peak memory as a peak, not a manufactured per-task distribution.
 Compute amortized **J/success = all valid attempted energy / successful tasks**
 only with complete, compatible energy coverage; zero successes makes it
 undefined. If coverage is incomplete, label it and do not manufacture total cost
-from available cases. Keep unfinished bookings separate from complete frontier
+from available cases. Keep unfinished acquisitions separate from complete frontier
 points, while showing scheduled denominators and missingness in coverage tables.
 
 Generate reproducible figures under a separate `figures/` directory:
@@ -324,5 +325,4 @@ export commands, verified local raw export, analysis script, tables, figures,
 report, slide sources/PDF and a short remaining-work handoff. Report the actual
 completed configuration/task/acquisition counts. Commit task-related code and
 compact findings when requested; do not include unrelated uncommitted files or
-push automatically. Continue useful local implementation while awaiting missing
-hardware booking details or the S5 method.
+push automatically. Continue useful local implementation while awaiting the missing S5 method.

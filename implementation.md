@@ -2,6 +2,11 @@
 
 Updated: 20 November 2026. Active branch: `integration/m4-rtx-unified`.
 
+**Current hardware scope (D-095): Mac-only. NVIDIA benchmarking is complete per
+the operator. No RTX booking, remote polling, NVML implementation or Linux test
+validation is pending for this campaign.** Use root/Mac and relevant local
+collector/dataset checks. Preserve the NVIDIA code/results as historical work.
+
 **Current protocol (D-094): Edge BFCL 250, physically stored as 200 single-turn
 and 50 multi-turn scenarios. Whole-task deadlines: single-turn 100 s, multi-turn
 150 s. Use `configs/config-study/m4b-nemotron-q4-dev-250.json`.** Older dataset,
@@ -220,7 +225,8 @@ unchanged and analysis source files were copied into the derived report archive.
 - Validate pause/resume and failure exports on actual runtime paths. Keep load
   failures, failed admissions and segment boundaries visible.
 - Finish runtime controls/admission for the remaining knobs and models; exact
-  speculation, RTX collection and the undefined S5 transform remain blocked.
+  speculation and the undefined S5 transform remain pending. RTX collection is
+  outside the remaining Mac-only campaign (D-095).
 - Validate task energy/memory scope and current sensor lag; keep Apple PSTR system
   energy separate from RTX NVML GPU-board energy. Separate load/warmup from task
   costs. The charging-state idle floor is not automatically subtracted from
@@ -238,7 +244,7 @@ unchanged and analysis source files were copied into the derived report archive.
   expected-versus-actual findings with verified exports.
 
 Pending inputs are the exact S5 weight-space recipe/calibration requirements,
-verified speculation/backend support, an active RTX booking and VRAM allowance,
+verified Mac speculation/backend support,
 and any accuracy-loss tolerance or deployment constraint used to name a winner.
 Only 40 evaluation multi-turn scenarios are historically unused; report that
 stratum separately and retain the overlap disclosure. New-study inference
@@ -322,7 +328,8 @@ selection freeze are not complete. The operator must be asked before 300 tasks.
 - **Still pending:** full 20+20 dev screening, admitted remaining knob/model
   matrix, runtime estimates, final selection freeze and analyses. Exact S1
   speculation and S5 transformation are not implemented; S5 needs its recipe.
-  No current RTX allocation is established. No new-study 300-task scores exist.
+  NVIDIA work is complete and not a remaining dependency (D-095). No final
+  250-task model evaluation scores exist.
 - **Verification receipts:** `work/config-study-preflight/` holds gold replay,
   negative controls, tests and timestamp audit. The new 21-test suite passes;
   the last complete root-suite receipt has 119 tests/5 skips. Run root checks
@@ -438,3 +445,21 @@ physical dataset and validation, tests, updated scope/instructions/decision logs
 idle evidence and compact historical development/provenance records. Weights,
 environments, caches and raw local archives remain excluded by repository policy.
 No final benchmark was launched as part of publication.
+
+
+## Scope correction for future agents: Mac only (D-095)
+
+The operator explicitly confirmed that NVIDIA benchmarking is already complete.
+Local hardware detection reports Apple M4, 17,179,869,184 bytes unified memory
+(16 GiB), Darwin/arm64 and no NVIDIA device. The remaining campaign uses the
+Mac's Metal runtime and Apple sensors only. Old RTX booking/validation to-dos in
+historical notes are superseded. The six imported Linux process-test failures
+are an earlier cross-platform test observation, not a Mac admission requirement.
+Do not rerun or fix that unrelated suite for current Mac-only changes. Root/Mac
+and relevant dataset/collector checks remain required; CPU checks alone still
+do not establish physical sensor compatibility.
+
+`AGENTS.md`, `instructions.md`, `Scop.md` and the collector README now reflect this
+scope. Continue the local 200+50 configuration study, with ST 100 s / complete MT
+150 s, sequential tasks, mmap disabled and final-evaluation operator approval.
+No new benchmark or remote activity was started by this documentation correction.

@@ -82,9 +82,11 @@ an official BFCL leaderboard evaluation.
 ## 4. Models, hardware and fair comparisons
 
 The established model roster is MiniCPM5-2B, LFM2.5-2.6B, Granite 4.2 3B,
-Nemotron 3 Nano 4B and Qwen3-8B. Target platforms are Apple Silicon/M4 and an
-allocated NVIDIA RTX system. Final supported model/runtime/weight combinations
-remain to be locked; the inventory is not evidence that every combination runs.
+Nemotron 3 Nano 4B and Qwen3-8B. The **remaining benchmarking is on this MacBook Air M4 only**. The operator
+reports NVIDIA benchmarking is complete; retain those results as historical
+evidence without scheduling more NVIDIA work. Final supported model/runtime/weight
+combinations remain to be locked; the inventory is not evidence that every
+combination runs.
 
 Use 100 seconds per single-turn task and 150 seconds per complete multi-turn
 scenario, shared across configurations. Timeouts count as failures; report
@@ -129,9 +131,9 @@ the necessary controls. No assumption of additive savings is justified in advanc
 | Mechanism diagnostics | Input/output/reasoning tokens, tool calls, context use, speculative acceptance and draft overhead. |
 | Failure/coverage diagnostics | Parse errors, wrong calls/state, timeouts, step exhaustion, overflow, OOM, unsupported configurations and incomplete acquisitions. |
 
-**Energy boundaries differ:** Apple PSTR is system energy, including possible
-display/SSD activity; RTX NVML is GPU-board energy. Use separate device plots,
-not a cross-device efficiency ratio. Keep load/warmup separate and invalid energy
+**Current energy boundary:** Apple PSTR system energy, including possible
+display/SSD activity. Completed historical NVIDIA results use GPU-board energy
+and must remain separate if cited; the active measurement campaign is Mac-only. Keep load/warmup separate and invalid energy
 explicitly missing, never zero-filled.
 
 Show paired changes and independent-acquisition variability. Repeated requests
@@ -157,7 +159,7 @@ Suggested result-slide template, repeated separately for each task split:
   adapters, full development screening and final admission are incomplete.
   The historical Phase 1 runner selects old data and cannot be reused unchanged.
 - **Pending:** exact S5 method; verified speculation/backend compatibility;
-  locked parameters and interactions; current RTX allocation and VRAM allowance;
+  locked Mac parameters and interactions;
   any accuracy-loss tolerance or deployment target used to choose a winner.
 - **New-study performance findings:** `[PENDING]`. Historical Phase 1/dev scores
   are not measurements on Edge BFCL 250 and must not fill this gap.
@@ -165,7 +167,7 @@ Suggested result-slide template, repeated separately for each task split:
 Order: runner/config locks -> correctness/measurement checks -> individual-knob
 development tests -> select/freeze interactions -> individual and combined evaluation
 -> verified exports and analysis. Repeat independent acquisitions when time permits.
-No current remote allocation is assumed.
+No further remote/NVIDIA benchmarking or booking is planned for this campaign.
 
 ## 8. Suggested slide story and source map
 

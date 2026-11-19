@@ -3,8 +3,9 @@
 This is a new, development-only Apple collector. It explicitly loads the new
 Edge BFCL development splits. The historical Phase 1 runner and its measurements
 are preserved. Final evaluation is blocked until development selection and the
-configuration matrix are frozen. RTX measurements and speculation are not yet
-implemented here; the unspecified S5 transformation is also blocked.
+configuration matrix are frozen. The active campaign is Mac-only; NVIDIA
+benchmarking is complete and has no pending validation or booking dependency
+here. Speculation and the unspecified S5 transformation are not implemented.
 The operator must be asked before the final evaluation (currently 250 tasks) starts. Development
 authorization does not authorize that launch.
 
