@@ -1,0 +1,85 @@
+{
+  "architectures": [
+    {
+      "model": "MiniCPM5-2B",
+      "family": "Dense Transformer",
+      "composition": "42 attention + feed-forward blocks",
+      "heads": "16 / 2",
+      "dimension": "d = 128",
+      "kv": "0.66 GiB",
+      "coverage": "M4 + RTX: complete"
+    },
+    {
+      "model": "LFM2.5-2.6B",
+      "family": "Convolution / attention hybrid",
+      "composition": "22 short-conv + 8 attention blocks",
+      "heads": "32 / 8",
+      "dimension": "d = 64",
+      "kv": "0.25 GiB",
+      "coverage": "M4 QAD; RTX PTQ/QAD: complete"
+    },
+    {
+      "model": "Granite 4.2 3B",
+      "family": "Dense Transformer",
+      "composition": "40 attention + feed-forward blocks",
+      "heads": "40 / 8",
+      "dimension": "d = 64",
+      "kv": "1.25 GiB",
+      "coverage": "M4 + RTX: complete"
+    },
+    {
+      "model": "Nemotron 3 Nano 4B",
+      "family": "Mamba-2 / attention hybrid",
+      "composition": "21 Mamba-2 + 4 attention + 17 MLP stages",
+      "heads": "40 / 8",
+      "dimension": "d = 128",
+      "kv": "0.25 GiB",
+      "coverage": "RTX: complete"
+    },
+    {
+      "model": "Qwen3-8B",
+      "family": "Dense Transformer",
+      "composition": "36 attention + feed-forward blocks",
+      "heads": "32 / 8",
+      "dimension": "d = 128",
+      "kv": "2.25 GiB",
+      "coverage": "RTX: 108 attempts; partial"
+    }
+  ],
+  "devices": [
+    {
+      "title": "M4 · laptop-class edge",
+      "figure": "assets/frontier-m4.svg",
+      "coverage": "Energy and latency: all 150 tasks; system energy above idle (PSTR).",
+      "rows": [
+        {
+          "name": "LFM QAD",
+          "energy": "552 / 90 / 1,658",
+          "latency": "45.6 / 7.5 / 138.2"
+        },
+        {
+          "name": "Granite",
+          "energy": "1,991 / 242 / 6,271",
+          "latency": "195.7 / 20.2 / 630.4"
+        }
+      ]
+    },
+    {
+      "title": "RTX · desktop reference",
+      "figure": "assets/frontier-rtx.svg",
+      "coverage": "Energy windows: LFM 147/150, Granite 150/150; latency: all 150 tasks.",
+      "rows": [
+        {
+          "name": "LFM QAD",
+          "energy": "1,396 / 208 / 4,250",
+          "latency": "4.6 / 0.7 / 14.1"
+        },
+        {
+          "name": "Granite",
+          "energy": "4,367 / 583 / 15,000",
+          "latency": "14.6 / 1.9 / 50.1"
+        }
+      ]
+    }
+  ]
+}
