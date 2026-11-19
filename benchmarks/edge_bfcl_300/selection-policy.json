@@ -1,0 +1,56 @@
+{
+  "context_policy": "Dataset has no hidden truncation. Configured context is an experimental knob; actual tokenizer/chat-template lengths must be preflighted. Overflow counts as failure.",
+  "dev_multi_quotas": {
+    "base": 8,
+    "miss_func": 6,
+    "miss_param": 6
+  },
+  "dev_single_quotas": {
+    "irrelevance": 2,
+    "live_irrelevance": 3,
+    "live_multiple": 3,
+    "live_parallel": 1,
+    "live_parallel_multiple": 1,
+    "live_simple": 2,
+    "multiple": 2,
+    "parallel": 2,
+    "parallel_multiple": 2,
+    "simple_python": 2
+  },
+  "excluded_categories": [
+    "simple_java",
+    "simple_javascript",
+    "live_relevance",
+    "format_sensitivity",
+    "web_search",
+    "memory",
+    "multi_turn_long_context",
+    "tau2_telecom"
+  ],
+  "multi_selection": "Require at least two nonempty user turns; empty-message tool-restoration steps are not user turns. Prefer historically unused underlying scenario indices for final, then unused variants of historical scenarios; no scenario repeats across new final/development sets. Historical scenario overlap is declared.",
+  "multi_turn_quotas": {
+    "base": 34,
+    "miss_func": 33,
+    "miss_param": 33
+  },
+  "seed": 20261119,
+  "single_turn_max_canonical_utf8_bytes": 16000,
+  "single_turn_max_user_utf8_bytes": 800,
+  "single_turn_message_policy": "Exactly one user message, optional official system instruction, no prior assistant history.",
+  "single_turn_quotas": {
+    "irrelevance": 12,
+    "live_irrelevance": 18,
+    "live_multiple": 35,
+    "live_parallel": 5,
+    "live_parallel_multiple": 5,
+    "live_simple": 30,
+    "multiple": 25,
+    "parallel": 20,
+    "parallel_multiple": 20,
+    "simple_python": 30
+  },
+  "source_archive_sha256": "4a3869673721fa59be93d8f55ca92d69ab5797058aed792149c6adafda064bc1",
+  "source_package": "bfcl-eval==2026.3.23",
+  "study_id": "edge-bfcl-300-v1",
+  "token_profile": "Model-neutral prompt/tool text only; no generated assistant/tool responses or chat-template overhead. Token profiles do not prove an entire trajectory fits."
+}

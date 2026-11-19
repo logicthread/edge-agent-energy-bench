@@ -2,15 +2,16 @@
 
 ## Unified M4 and NVIDIA adapter
 
-The current study compares model quantization recipes; mixed-layer policy search
-is deferred. The active [Phase 1 benchmark](benchmarks/phase1/README.md) has
-**400 final tasks**: 200 single-turn BFCL, 150 stateful BFCL multi-turn and 50 tau2
-telecom solo, plus 40 development tasks. The shared drivers support local grading;
-the [CUDA collection guide](docs/integration/PHASE1_RTX.md) describes the RTX runner,
-offline preparation, resource guards and result export. Run official gold replays
-in each grading environment before collecting model results.
-The earlier [200 short tasks](benchmarks/edge_tasks/README.md) and historical
-mixed-precision experiments remain research records.
+The active [Edge BFCL 300 benchmark](benchmarks/edge_bfcl_300/README.md) contains
+**200 short single-turn tasks and 100 multi-turn scenarios**, plus 40 separate
+development tasks. It supports the next configuration study of model, weight
+quantization, runtime and decoding/cache settings. Mixed-layer policy search is
+deferred. The new workload has its own loader, pinned source hashes and scoring
+checks; the historical Phase 1 runner must be adapted before collecting new data.
+The [previous Phase 1 benchmark](benchmarks/phase1/README.md),
+[earlier 200 short tasks](benchmarks/edge_tasks/README.md) and their measurements
+remain historical records and are not inputs to the new study. Run official gold
+replays in each grading environment before collecting model results.
 
 The active team roster is MiniCPM5-2B, LFM2.5-2.6B, Granite 4.2 3B, Nemotron 3 Nano
 4B and Qwen3-8B. Exact publisher revisions are pinned in

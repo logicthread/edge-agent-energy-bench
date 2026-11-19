@@ -1,5 +1,13 @@
 # Current study: Phase 1 function calling and telecom tasks
 
+> **Superseded workload, 2026-11-19:** The next configuration study uses
+> [Edge BFCL 300](../../benchmarks/edge_bfcl_300/README.md), comprising 200 short
+> single-turn and 100 multi-turn BFCL tasks, with separate development splits.
+> The Phase 1 workload and fixed-context assumptions below describe the previous
+> study. Preserve them for reproduction; do not select them for new runs.
+> Use the new loader explicitly. Existing Phase 1 runner defaults still select
+> historical data and require adaptation before the new study can run.
+
 Work in this repository on `integration/m4-rtx-unified`. The active design is
 recorded in `DECISIONS.md` sections P and Q. Historical mixed-layer experiments
 and the October 25 short-task study remain research records.
