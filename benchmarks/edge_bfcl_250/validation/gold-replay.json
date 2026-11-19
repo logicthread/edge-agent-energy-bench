@@ -1,0 +1,2050 @@
+{
+  "checker_sha256": {
+    "ast_checker.py": "2aae7a68461a8f76c0be3894c8901b66b56967a1989d3ab066051e3fb97f1538",
+    "multi_turn_checker.py": "b3b787515eda3bf0e365e39634a8fc7f831763f010f716d35d86f96fd5aab1b5"
+  },
+  "dataset_manifest_sha256": "5c61371d7a8ec9eeb1c75c81ae2c78d78371d67422156c9fe2fb992d266e3962",
+  "failed": 0,
+  "model_inference": false,
+  "negative_controls_rejected": {
+    "call_on_abstention_turn": true,
+    "missing_required_multi_turn_calls": true,
+    "unknown_single_turn_function": true
+  },
+  "note": "Gold self-replay verifies scoring/environment compatibility, not model accuracy or unique correctness of each prompt.",
+  "passed": 290,
+  "results": [
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_113",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-001",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_463-128-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-002",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_153",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-003",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_272",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-004",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_77-35-1",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-005",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_45",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-006",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_195-87-2",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-007",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_12",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-008",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_215-117-7",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-009",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_375-81-36",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-010",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_42",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-011",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_174",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-012",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_867-182-4",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-013",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_522-150-10",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-014",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_121",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-015",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_71",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-016",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_146",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-017",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_257-137-1",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-018",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_5",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-019",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_120",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-020",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_257",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-021",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_98",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-022",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_240-125-3",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-023",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_768-277-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-024",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_8",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-025",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_73-36-1",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-026",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_parallel_multiple_9-8-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-027",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_104",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-028",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_121-77-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-029",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_169",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-030",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_91",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-031",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_148",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-032",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_134",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-033",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_593-188-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-034",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_885-184-2",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-035",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_70",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-036",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_parallel_multiple_16-14-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-037",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_166-99-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-038",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_1041-268-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-039",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_114",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-040",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_849-339-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-041",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_75",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-042",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_143",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-043",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_106",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-044",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_1",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-045",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_121",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-046",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_1018-247-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-047",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_305-131-4",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-048",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_8",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-049",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_235",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-050",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_95",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-051",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_88-38-5",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-052",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_41",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-053",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_730-167-1",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-054",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_187-112-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-055",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_229-120-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-056",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_67",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-057",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_13",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-058",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_328-76-26",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-059",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_48",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-060",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_95-56-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-061",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_18",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-062",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_53",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-063",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_771-171-4",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-064",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_93-54-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-065",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_23",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-066",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_129-83-1",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-067",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_36",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-068",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_147",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-069",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_159-95-16",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-070",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_103-43-1",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-071",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_432-141-21",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-072",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_125",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-073",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_190",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-074",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_617-159-10",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-075",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_107",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-076",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_3",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-077",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_141",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-078",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_150-15-3",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-079",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_119",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-080",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_48-21-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-081",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_60-29-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-082",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_37",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-083",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_138-91-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-084",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_134-87-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-085",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_346",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-086",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_372",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-087",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_248-130-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-088",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_102",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-089",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_312-132-2",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-090",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_94-2-82",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-091",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_313",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-092",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_11",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-093",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_186",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-094",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_117",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-095",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_201-90-3",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-096",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_185",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-097",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_81",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-098",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_parallel_12-8-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-099",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_55",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-100",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_51",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-101",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_parallel_multiple_15-13-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-102",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_parallel_5-2-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-103",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_34-11-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-104",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_154",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-105",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_4-3-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-106",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_107-64-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-107",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_710-234-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-108",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_parallel_10-6-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-109",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_762-170-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-110",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_478-135-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-111",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_99",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-112",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_403-139-7",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-113",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_114",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-114",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_97",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-115",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_253",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-116",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_618-195-6",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-117",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_32",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-118",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_88",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-119",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_169",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-120",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_1045-272-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-121",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_parallel_6-3-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-122",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_25-5-3",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-123",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_127",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-124",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_363",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-125",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_145",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-126",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_167",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-127",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_140",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-128",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_96",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-129",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_446-116-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-130",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_194",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-131",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_66",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-132",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_317",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-133",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_16",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-134",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_38",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-135",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_108-65-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-136",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_738-168-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-137",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_172",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-138",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_70-30-1",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-139",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_116-72-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-140",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_6-0-6",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-141",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_190",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-142",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_228-119-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-143",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_64",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-144",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_1001-232-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-145",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_174-100-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-146",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_65",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-147",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_parallel_multiple_11-10-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-148",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_120",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-149",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_99",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-150",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_parallel_multiple_21-18-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-151",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_27",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-152",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_38",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-153",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_63",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-154",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_131",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-155",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_45",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-156",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_921-191-9",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-157",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_30",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-158",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_384",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-159",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_38-15-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-160",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_111-67-1",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-161",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_205",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-162",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_16",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-163",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_250",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-164",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_parallel_3-0-3",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-165",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_115-71-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-166",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_92-53-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-167",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_826-319-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-168",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_23-5-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-169",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_115",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-170",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_216-92-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-171",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_428-103-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-172",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_101",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-173",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_837-327-1",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-174",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_832-178-7",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-175",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_278-128-1",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-176",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_209-91-3",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-177",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_990-221-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-178",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_189",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-179",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_110",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-180",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_701-164-17",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-181",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_162",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-182",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_2",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-183",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_192",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-184",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_93-41-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-185",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_169",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-186",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_122",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-187",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_9",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-188",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_82",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-189",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_30",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-190",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_64",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-191",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_336-79-1",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-192",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_940-194-2",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-193",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_179-104-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-194",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_19",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-195",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_79-40-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-196",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_354-133-18",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-197",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_644-204-0",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-198",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_186",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-199",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_220-94-2",
+      "split": "single_turn_200",
+      "task_id": "edge1-st-200",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_48",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-002",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_155",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-004",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_87",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-006",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_171",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-008",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_139",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-009",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_182",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-012",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_22",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-013",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_7",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-014",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_60",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-015",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_114",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-016",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_36",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-017",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_17",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-019",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_104",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-020",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_5",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-021",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_199",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-025",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_89",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-028",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_128",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-029",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_61",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-030",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_27",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-032",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_94",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-035",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_181",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-036",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_34",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-038",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_43",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-040",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_126",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-041",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_59",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-042",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_76",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-051",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_178",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-053",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_187",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-056",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_96",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-060",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_116",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-062",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_14",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-063",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_38",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-069",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_80",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-070",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_83",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-071",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_129",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-073",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_144",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-074",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_18",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-075",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_74",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-077",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_193",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-078",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_21",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-079",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_55",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-080",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_63",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-081",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_107",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-082",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_62",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-084",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_81",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-087",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_197",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-089",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_112",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-090",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_120",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-092",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_151",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-094",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_10",
+      "split": "multi_turn_50",
+      "task_id": "edge1-mt-098",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_195",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-001",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_parallel_13-9-0",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-002",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_255-136-1",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-003",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_533-165-0",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-004",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_15",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-005",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_133",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-006",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_simple_185-110-0",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-007",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_125",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-008",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_multiple_60",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-009",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_850-179-4",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-010",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_parallel_multiple_6-5-0",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-011",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_256-55-0",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-012",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_228-102-0",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-013",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "irrelevance_136",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-014",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_101",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-015",
+      "valid": true
+    },
+    {
+      "checker": "explicit_no_call_rule",
+      "source_id": "live_irrelevance_861-349-1",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-016",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "parallel_55",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-017",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "multiple_147",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-018",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "live_multiple_858-180-6",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-019",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_ast",
+      "source_id": "simple_python_107",
+      "split": "dev_single_turn_20",
+      "task_id": "edge1-dst-020",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_95",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-001",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_30",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-002",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_186",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-003",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_90",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-004",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_122",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-005",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_29",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-006",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_185",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-007",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_133",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-008",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_24",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-009",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_92",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-010",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_32",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-011",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_57",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-012",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_46",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-013",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_70",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-014",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_base_173",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-015",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_103",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-016",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_158",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-017",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_param_31",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-018",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_177",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-019",
+      "valid": true
+    },
+    {
+      "checker": "official_bfcl_multi_turn",
+      "source_id": "multi_turn_miss_func_16",
+      "split": "dev_multi_turn_20",
+      "task_id": "edge1-dmt-020",
+      "valid": true
+    }
+  ],
+  "study_id": "edge-bfcl-250-v1",
+  "tasks_checked": 290
+}

@@ -1,5 +1,9 @@
 # Edge BFCL 300 — configuration study v1
 
+**Historical version:** future configuration-study runs now use the physical
+[Edge BFCL 250](../edge_bfcl_250/README.md) dataset (D-094). Files here remain frozen
+for earlier provenance; the original composition and contract are recorded below.
+
 This is the active workload for the next edge-model configuration study:
 **200 short single-turn tasks and 100 multi-turn scenarios**. The previous
 `benchmarks/phase1/` and `benchmarks/edge_tasks/` remain historical records;

@@ -26,10 +26,11 @@ architectures.
 
 ## Current state and files to read
 
-- `benchmarks/edge_bfcl_300/README.md`: active dataset and scoring contract.
-- `benchmarks/edge_bfcl_300/dataset.py`: explicit loader and safe turn exposure.
-- `benchmarks/edge_bfcl_300/manifest.json` and `validation/`: frozen hashes,
-  composition, gold replay and five-model tokenizer profiles.
+- `benchmarks/edge_bfcl_250/README.md`: active dataset and scoring contract.
+- `benchmarks/edge_bfcl_250/dataset.py`: explicit loader and safe turn exposure.
+- `benchmarks/edge_bfcl_250/manifest.json` and `validation/`: frozen hashes,
+  composition and new gold replay; parent five-model tokenizer profiles remain
+  under `benchmarks/edge_bfcl_300/validation/`.
 - `harness/hardware_adapter.py`, `harness/phase1/` and `scripts/adapter.py`:
   reusable hardware detection, measurement and local simulator integration.
 - `docs/integration/INSTALL.md`, `COMPARABILITY.md`, `LOCAL_MODEL_STAGING.md`
@@ -42,15 +43,23 @@ architectures.
 - `presentations/evaluation1-typst-preview/`: four-page editable Typst preview,
   PDF and layout style available for the final presentation.
 
-The new dataset is built and validated; **the new configuration-study runner is
-not implemented yet**. The historical `harness.phase1.runner` hardcodes previous
-datasets. Reuse suitable components through an explicit new runner; do not launch
-it unchanged. Historical benchmark directories, raw results and frozen campaign
-code must remain intact and must not supply new-study task scores.
+The active physical dataset is now Edge BFCL 250 (200 single-turn + 50 multi-turn),
+derived by deterministic metadata-only selection from the preserved 300-task parent.
+It is built and validated. A **development-only Apple collector**
+now exists at `harness/config_study/`; read its README and `implementation.md`
+for current validation, failures, active-run checks and agent handoff. One
+single-shot and one multi-turn development item have been attempted with the
+corrected collector. Full development screening, the remaining knob adapters and
+final evaluation admission are not complete. Ask the operator before starting
+any final evaluation (currently 250 tasks). The historical `harness.phase1.runner` hardcodes previous
+datasets; do not launch it unchanged for this study. Historical benchmark
+directories, raw results and frozen campaign code must remain intact and must
+not supply new-study task scores.
 
-Prior dataset checks: 340/340 gold self-replays passed, three deliberately wrong
-traces were rejected, reconstruction was byte-identical, and tokenizer profiles
-were produced for five models. These are dataset checks, not model accuracy.
+Current physical-dataset checks: 290/290 gold self-replays passed and all three
+wrong controls were rejected. Retained task/answer lines are byte-identical to
+the parent, whose earlier 340-task replay and five tokenizer profiles remain
+historical evidence. These are dataset checks, not model accuracy.
 Replay gold again in the actual deployment environment; the local checker receipt
 documents a NumPy version differing from the upstream dependency pin.
 
@@ -61,10 +70,10 @@ Run both evaluation splits for every supported confirmed configuration:
 | Split | Count | Composition |
 |---|---:|---|
 | `single_turn_200` | 200 tasks | Function selection, parameters, parallel calls and abstention |
-| `multi_turn_100` | 100 complete scenarios | 34 base, 33 missing-function, 33 missing-parameter |
+| `multi_turn_50` | 50 complete scenarios | 17 base, 17 missing-function, 16 missing-parameter |
 
 Multi-turn means an evolving conversation with executed local tools, not
-multiple independent shots or demonstrations. There are 2–7 actual user turns
+multiple independent shots or demonstrations. The selected set has 2–6 actual user turns
 per scenario; some scenarios also have empty tool-restoration steps. Separate
 `dev_single_turn_20` and `dev_multi_turn_20` splits are for implementation checks,
 parameter selection and timing calibration. They are not evaluation tasks.
@@ -82,11 +91,11 @@ For multi-turn require both official state/response and irrelevance checkers.
 Award success only for a complete scenario; report partial-turn completion as
 diagnostics. Keep strict scoring unchanged across all settings.
 
-Report success/200 and success/100 separately, plus category breakdowns. No old
-source IDs or exact payloads are reused, but only 40 evaluation multi-turn
-scenarios are historically unused: the remaining 60 are alternative variants
+Report success/200 and success/50 separately, plus category breakdowns. No old
+source IDs or exact payloads are reused, but only 20 evaluation multi-turn
+scenarios are historically unused: the remaining 30 are alternative variants
 of previously sampled scenarios. Preserve this disclosure and report the
-40-scenario stratum separately. Do not describe the set as fully unseen or
+20-scenario stratum separately. Do not describe the set as fully unseen or
 claim these are official BFCL leaderboard scores.
 
 ## Models, runtimes and experimental controls
@@ -127,6 +136,12 @@ Resolve baseline context capacity on development trajectories, initially trying
 schemas can already approach 7,100 tokens before runtime template and generated
 history. Context overflow, generation/step-limit exhaustion and OOM must be
 visible. Predeclare limits from development runs and apply them consistently.
+The operator subsequently selected **100 seconds for each single-turn task and
+150 seconds for each complete multi-turn scenario** (D-094), with only 50
+evaluation multi-turn scenarios. Use the physical `edge_bfcl_250` dataset and
+apply these deadlines consistently across configurations. Exhaustion is failure.
+Preserve older 900-second and uniform-100-second development protocols separately.
+Current config: `configs/config-study/m4b-nemotron-q4-dev-250.json`.
 
 For S2, screen K/V precision and context capacity independently on development
 tasks before selecting a combined S2 recipe; otherwise their effects cannot be
@@ -164,7 +179,7 @@ study. These are proposed combinations, not established winners:
 | H5 | S5 + S4 | Can weight-space hesitation suppression reduce cost while retaining task success? |
 | H6 | Best compatible combination selected on development data | Does the combined recipe improve the observed tradeoff beyond its constituent settings? |
 
-Freeze exact parameters and selected hybrids before evaluating the 300 tasks.
+Freeze exact parameters and selected hybrids before evaluating the 250 tasks.
 Run each selected hybrid's supported constituents as controls. Report all
 confirmed configurations, including regressions; do not select winners using
 evaluation answers. Do not run every possible interaction. If S5 is undefined
@@ -200,7 +215,7 @@ effect from an unpaired change of model, runtime or weight format.
    measured configurations, or flag/exclude windows contaminated by transfer,
    installation or other GPU activity. The server network was historically slow.
 7. Run S0 and supported standalone settings, then the development-selected
-   hybrids. Every completed configuration evaluates all 200 + 100 items. Use a
+   hybrids. Every completed configuration evaluates all 200 + 50 items. Use a
    reproducible task order shared across settings and counterbalance configuration
    order across independent acquisitions. Warm each configuration using a logged
    stability gate; record warmup/load costs separately from steady-state tasks.

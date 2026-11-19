@@ -1,0 +1,42 @@
+{
+  "study_id": "edge-bfcl-300-v1",
+  "stage": "development",
+  "config_id": "nemotron3-q4-s0-dev-v1",
+  "setting": "S0 reference control, development admission only",
+  "hypothesis": "Reference for independently measured single-turn and multi-turn workloads; no performance improvement is claimed.",
+  "model": {
+    "name": "nemotron3-nano-4b",
+    "repo": "nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+    "revision": "ba223d14e45525f7fae81db77ea8cabeb2fc6c25",
+    "artifact_manifest": "models/m4-gguf-nemotron3-q4_k_m/STAGED.json",
+    "file": "models/m4-gguf-nemotron3-q4_k_m/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
+    "template": "configs/chat_templates/nemotron3-nano-4b.jinja"
+  },
+  "runtime": {
+    "executable": "third_party/llama-b11146/llama-b11146/llama-server",
+    "context": 16384,
+    "kv_k": "f16",
+    "kv_v": "f16",
+    "thinking": true,
+    "flash_attention": "off",
+    "load_mode": "none",
+    "speculation": "none",
+    "max_output_tokens": 4096,
+    "max_tool_steps_per_turn": 20,
+    "task_timeout_s": 900,
+    "memory_budget_gib": 12,
+    "commit": "7fe450e19305b828c199d602c23a8337aaa1f03b"
+  },
+  "hesitation_transform": null,
+  "grading_python": ".venv-bfcl/bin/python",
+  "warmup": {
+    "min_s": 180,
+    "max_s": 900,
+    "block_s": 60,
+    "throughput_drift_fraction": 0.02,
+    "temperature_range_c": 1.0,
+    "power_drift_fraction": 0.05,
+    "status": "initial development gate; not yet validated or frozen for evaluation",
+    "task_id": "edge1-dmt-002"
+  }
+}

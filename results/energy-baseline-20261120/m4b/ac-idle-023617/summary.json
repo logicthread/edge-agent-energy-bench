@@ -1,0 +1,23 @@
+{
+  "scope": "AC-powered idle system power, SMC PSTR; charging state preserved",
+  "mean_power_w": 2.5833079285132237,
+  "integrated_energy_j": 775.4701293128236,
+  "integration_duration_s": 300.1849375963211,
+  "probe_run_duration_s": 300.2010830640793,
+  "probe_arithmetic_mean_power_w": 2.583272651672363,
+  "sample_count": 1125,
+  "valid_sample_count": 1125,
+  "sample_interval_median_s": 0.2672700881958008,
+  "power_sample_median_w": 2.4889955520629883,
+  "power_sample_p90_w": 3.0089635848999023,
+  "first_60s_mean_w": 2.7055304619781393,
+  "last_60s_mean_w": 2.5148846543414476,
+  "relative_endpoint_drift": 0.0704652231109243,
+  "stable_under_10_percent_drift": true,
+  "thermal_state_values": [
+    0
+  ],
+  "raw_trace_sha256": "96583479f109e9b3086f92ae3099800133c65e85cbae3398719779fc3f4007ec",
+  "analysis": "PSTR energy = sum(power sample * recorded dt); no idle subtraction or thermal lag shift for this idle reference",
+  "validity": "Observed session reference while charging; not validated as a fully charged, uncontaminated steady-state baseline"
+}

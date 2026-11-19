@@ -48,25 +48,25 @@ Verify effective settings; record unsupported controls and infeasible configurat
 
 ## 3. Workload: two separately reported evaluation splits
 
-The active dataset is **Edge BFCL 300**, a frozen custom subset of
+The active dataset is **Edge BFCL 250**, a frozen custom subset of
 `bfcl-eval==2026.3.23`. It contains:
 
 | Evaluation split | Count | Meaning | Primary accuracy denominator |
 |---|---:|---|---|
 | Single-turn / single-shot | 200 tasks | One user turn; function selection, arguments, parallel calls and abstention | Successful tasks / 200 |
-| Multi-turn | 100 complete scenarios | Evolving conversations with local tool execution; 34 base, 33 missing-function and 33 missing-parameter scenarios | Successful complete scenarios / 100 |
+| Multi-turn | 50 complete scenarios | Evolving conversations with local tool execution; 17 base, 17 missing-function and 16 missing-parameter scenarios | Successful complete scenarios / 50 |
 
-Multi-turn scenarios have 2–7 actual user turns, plus occasional empty steps that
+Multi-turn scenarios have 2–6 actual user turns, plus occasional empty steps that
 restore tools. Partial completion is diagnostic, not full success. “Single-shot”
 means one user-turn task, not the number of demonstrations or repetitions.
 
 There are **20 single-turn + 20 multi-turn development tasks**, separate from the
-300 evaluation tasks. Use development tasks to check execution, choose parameters,
+250 evaluation tasks. Use development tasks to check execution, choose parameters,
 screen interactions and estimate runtime. Freeze the selected recipes before final
 evaluation; do not optimize using evaluation answers or outcomes.
 
 **Report accuracy, energy, latency and memory separately for single-turn and
-multi-turn workloads. Do not replace these with one headline score over 300.**
+multi-turn workloads. Do not replace these with one headline score over 250.**
 
 Use official AST scoring and strict abstention for single-turn, and both official
 state/response and irrelevance checks for multi-turn. Parse failure is not valid
@@ -74,8 +74,8 @@ abstention. Tools run locally without a remote judge; `live_*` does not imply
 internet access. Gold, future turns and private simulator/scoring state stay hidden.
 
 Limitation to disclose: no historical source IDs or exact task payloads are
-reused, but only **40 evaluation multi-turn scenarios are historically unused**;
-60 are alternative variants of previously sampled scenarios. Report the 40-scenario
+reused, but only **20 evaluation multi-turn scenarios are historically unused**;
+30 are alternative variants of previously sampled scenarios. Report the 20-scenario
 stratum separately. Do not call the dataset fully unseen, contamination-free, or
 an official BFCL leaderboard evaluation.
 
@@ -85,6 +85,10 @@ The established model roster is MiniCPM5-2B, LFM2.5-2.6B, Granite 4.2 3B,
 Nemotron 3 Nano 4B and Qwen3-8B. Target platforms are Apple Silicon/M4 and an
 allocated NVIDIA RTX system. Final supported model/runtime/weight combinations
 remain to be locked; the inventory is not evidence that every combination runs.
+
+Use 100 seconds per single-turn task and 150 seconds per complete multi-turn
+scenario, shared across configurations. Timeouts count as failures; report
+success within these budgets. Use the same frozen 50 scenarios for every setting.
 
 Hold model, weights, tokenizer, template, runtime, hardware, task order, decoding
 and limits fixed except for the declared intervention. Weight formats get separate
@@ -117,7 +121,7 @@ the necessary controls. No assumption of additive savings is justified in advanc
 
 | Metric | Required presentation treatment |
 |---|---|
-| Task success | Separate success/200 and success/100, Wilson intervals and category breakdowns. |
+| Task success | Separate success/200 and success/50, Wilson intervals and category breakdowns. |
 | Energy | Joules per attempted task: mean, median, p90 and valid coverage. Include failures. |
 | Energy per success | Sum of all attempted energy / successful tasks, only with complete compatible energy coverage; undefined with zero successes. |
 | Latency | Whole-task mean, median and p90; first-token/generation timing where available. |
@@ -144,17 +148,19 @@ Suggested result-slide template, repeated separately for each task split:
 
 - **Available:** frozen dataset/loader, validation receipts, gold replay tooling,
   tokenizer profiles, historical measurement/runtime components and presentation assets.
-- **Dataset validation:** stored receipt reports 340/340 gold self-replays and
+- **Dataset validation:** new physical-set receipt reports 290/290 gold self-replays and
   three wrong traces rejected. This is checker validation, not model accuracy.
   Replay in each deployment environment; a NumPy pin difference is disclosed.
-- **Planned:** new runner/config locks, strict simulator/grader integration,
-  effective-setting checks, resumable records, resource guards and analysis.
+- **Implemented for Apple development:** explicit runner/config locks, strict
+  simulator/grader integration, effective-setting checks, append-only records,
+  resource guards, per-split reports and timing projections. Remaining knob
+  adapters, full development screening and final admission are incomplete.
   The historical Phase 1 runner selects old data and cannot be reused unchanged.
 - **Pending:** exact S5 method; verified speculation/backend compatibility;
   locked parameters and interactions; current RTX allocation and VRAM allowance;
   any accuracy-loss tolerance or deployment target used to choose a winner.
 - **New-study performance findings:** `[PENDING]`. Historical Phase 1/dev scores
-  are not measurements on Edge BFCL 300 and must not fill this gap.
+  are not measurements on Edge BFCL 250 and must not fill this gap.
 
 Order: runner/config locks -> correctness/measurement checks -> individual-knob
 development tests -> select/freeze interactions -> individual and combined evaluation
@@ -166,7 +172,7 @@ No current remote allocation is assumed.
 1. **Problem:** efficient tokens do not guarantee efficient successful agent tasks.
 2. **Question and contribution:** controlled configuration study across accuracy,
    energy, latency and memory.
-3. **Workload and scoring:** 200 single-turn versus 100 complete multi-turn
+3. **Workload and scoring:** 200 single-turn versus 50 complete multi-turn
    scenarios, shown as separate evaluation tracks.
 4. **Five individual knobs:** mechanisms, controls and hypotheses.
 5. **Four or five interactions:** predicted reinforcement, diminishing returns,
@@ -185,11 +191,11 @@ specific energy-savings claims without corresponding measurements and uncertaint
 Primary repository sources:
 
 - [Implementation handoff](instructions.md).
-- [Active dataset and scoring contract](benchmarks/edge_bfcl_300/README.md),
-  [safe loader](benchmarks/edge_bfcl_300/dataset.py),
-  [manifest](benchmarks/edge_bfcl_300/manifest.json), and
-  [historical-overlap disclosure](benchmarks/edge_bfcl_300/overlap-audit.json).
-- [Dataset validation receipts](benchmarks/edge_bfcl_300/validation/).
+- [Active dataset and scoring contract](benchmarks/edge_bfcl_250/README.md),
+  [safe loader](benchmarks/edge_bfcl_250/dataset.py),
+  [manifest](benchmarks/edge_bfcl_250/manifest.json), and
+  [historical-overlap disclosure](benchmarks/edge_bfcl_250/overlap-audit.json).
+- [Dataset validation receipts](benchmarks/edge_bfcl_250/validation/).
 - [Measurement comparability](docs/integration/COMPARABILITY.md).
 - [Model provenance](configs/agentic-models.json) and
   [historical variant inventory](configs/phase1-variants.json).

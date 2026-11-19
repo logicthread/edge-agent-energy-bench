@@ -1,0 +1,46 @@
+{
+  "both_splits": {
+    "budget_with_margin_s": 13506.27333624363,
+    "projected_s": 10389.441027879715
+  },
+  "caveat": "Selected pilot tasks may be unrepresentative. Timeout cleanup can add overhead. New accuracy and energy require a new acquisition; original outcomes remain unchanged.",
+  "evaluation_scope": "200 single-turn + 50 multi-turn, edge-bfcl-250-v1",
+  "kind": "counterfactual timeout planning; not a new measurement",
+  "multi_turn_timeout_s": 150.0,
+  "planning_margin_fraction": 0.3,
+  "projection_source_sha256": {
+    "reporting.py": "ce60d947952638c0b0c694e93d3869a28e47358bbf909a2f7a63adbf71f584f4",
+    "runner.py": "356249c3682d739c64a21961d907ba4823a331c2e817b17114be040ea17a71cc"
+  },
+  "separate_split_components": {
+    "dev_multi_turn_20": {
+      "counterfactual_capped_mean_s": 150.0,
+      "evaluation_tasks": 50,
+      "projected_task_s": 7500.0,
+      "source_observed_mean_s": 345.8039610385895,
+      "source_observed_tasks": 1,
+      "task_timeout_s": 150.0
+    },
+    "dev_single_turn_20": {
+      "counterfactual_capped_mean_s": 11.569156169891357,
+      "evaluation_tasks": 200,
+      "projected_task_s": 2313.8312339782715,
+      "source_observed_mean_s": 11.569156169891357,
+      "source_observed_tasks": 1,
+      "task_timeout_s": 100.0
+    }
+  },
+  "single_turn_only": {
+    "budget_with_margin_s": 3756.2733362436297,
+    "projected_s": 2889.441027879715
+  },
+  "source_input_sha256": {
+    "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/work/config-study-dev/nemotron-q4-S0-20261120-033704/analysis/timestamp-jitter-v1/dev_multi_turn_20/derived_tasks.json": "a2d81a7f4e7f4a4236840e248b41f17c0d59011b7147224986871a2960282707",
+    "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/work/config-study-dev/nemotron-q4-S0-20261120-033704/analysis/timestamp-jitter-v1/dev_multi_turn_20/summary.json": "c0b3fc82b1ce647448bcd76610e87a72a6f4b591d00db4fcb910afcc2683ec92",
+    "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/work/config-study-dev/nemotron-q4-S0-20261120-033704/analysis/timestamp-jitter-v1/dev_single_turn_20/derived_tasks.json": "c4d1c09823bfd4c0260a9fa89911ab27477a0e49dc3b2ad221be9ad976f8cf72",
+    "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/work/config-study-dev/nemotron-q4-S0-20261120-033704/analysis/timestamp-jitter-v1/dev_single_turn_20/summary.json": "917fa8a811de35732fd6ae3166a3cf61fafd81020385205c853176b6b26c4852",
+    "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/work/config-study-dev/nemotron-q4-S0-20261120-033704/analysis/timestamp-jitter-v1/timing_projection.json": "bb6149ce963c2b63a812e1483e7c10175c303cdd4b75dba91de338d107232d67"
+  },
+  "source_observed_loaded_run_overhead_s": 575.6097939014435,
+  "task_timeout_s": 100.0
+}

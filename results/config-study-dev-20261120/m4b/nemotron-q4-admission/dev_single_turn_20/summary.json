@@ -1,0 +1,59 @@
+{
+  "acquisition_state": "complete",
+  "analysis_source_sha256": {
+    "energy.py": "20da959f291970860d1bee7a61e56267e39a8702fa6ecdcdc8cd3a2a1df83384",
+    "reporting.py": "ce80d08b5dfc66da0578aa65c2bb2133179767895cc24a8cd70cb8744f979d06",
+    "runner.py": "367c1738675819d1a99f8a2c15a28e11347a698d015b9f6c37a17c8bf31e94ab"
+  },
+  "categories": {
+    "live_simple": {
+      "completed": 1,
+      "success": 1
+    }
+  },
+  "complete": true,
+  "complete_independent_acquisition": true,
+  "completed": 1,
+  "config_id": "nemotron3-q4-s0-dev-v1",
+  "configuration_memory": {
+    "current_bytes": 4577955656,
+    "lifetime_peak_bytes": 4577955656,
+    "scope": "process phys_footprint"
+  },
+  "dataset_manifest_sha256": "9c40526751f7ed6048068762c708077cdae7369832a96c5b0b3b1dcf9d32b77e",
+  "eligible_for_configuration_comparison": true,
+  "energy_coverage_complete": true,
+  "exclusion": null,
+  "failures": {},
+  "historically_unused_multi_scenarios": {
+    "completed": 0,
+    "success": 0
+  },
+  "j_per_success_undefined_reason": null,
+  "latency_s": {
+    "mean": 11.569156169891357,
+    "median": 11.569156169891357,
+    "n": 1,
+    "p90": 11.569156169891357
+  },
+  "load_segment_count": 1,
+  "memory_note": "acquisition-level process physical-footprint peak, not an independent per-task distribution",
+  "missing": [],
+  "raw_j_per_success": 167.8945913602172,
+  "raw_task_energy_j": {
+    "mean": 167.8945913602172,
+    "median": 167.8945913602172,
+    "n": 1,
+    "p90": 167.8945913602172
+  },
+  "scheduled": 1,
+  "split": "dev_single_turn_20",
+  "success": 1,
+  "success_rate_completed": 1.0,
+  "success_rate_scheduled": 1.0,
+  "valid_energy_tasks": 1,
+  "wilson95_completed": [
+    0.20654329147389294,
+    1.0
+  ]
+}

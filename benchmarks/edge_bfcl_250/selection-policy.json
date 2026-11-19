@@ -1,0 +1,25 @@
+{
+  "gold_used_for_selection": false,
+  "method": "sha256(seed + ':' + task_id), within category/overlap strata; retain parent order",
+  "model_results_used": false,
+  "quotas": {
+    "base": {
+      "historically_sampled": 10,
+      "historically_unused": 7
+    },
+    "miss_func": {
+      "historically_sampled": 10,
+      "historically_unused": 7
+    },
+    "miss_param": {
+      "historically_sampled": 10,
+      "historically_unused": 6
+    }
+  },
+  "seed": "edge-bfcl-250-v1:20261120",
+  "selection_inputs": [
+    "task_id",
+    "source_category",
+    "historical_scenario_overlap"
+  ]
+}

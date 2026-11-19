@@ -1,0 +1,18 @@
+{
+  "scope": "SMC PSTR system power while AC-powered; not wall-socket/adapter power",
+  "purpose": "idle reference, no model loaded",
+  "requested_trace_seconds": 300,
+  "probe_command": [
+    "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/tools/energy_calib/calib",
+    "run",
+    "/bin/sleep 300"
+  ],
+  "probe_binary_sha256": "a0a81bd1abdb02c1a5dc778e2c91329f1016731ca3d5063f6c6bd6fb6c693ce1",
+  "probe_source_sha256": "3c766fc79bf5b154c123a1d642d2c6a721c02bfe83544c194dfa7acca45d651e",
+  "collector_sha256": "54768898efcde86b7258fddb24b4d6c28bdfc83921589bd9d9d92d9450c8ced4",
+  "temperature_keys": "Tg0C,Tg0D,Tg0G,Tg0H,Tg0K,Tg0L,Tg0O,Tg0P,Tg0U,Tg0V,Tg0X,Tg0Y,Tg0d,Tg0e,Tg0j,Tg0k,Tg0m,Tg0n,TCMb",
+  "git_commit": "1b804e1bcf7c51c3d5a971b82872db7bb8d526e8",
+  "settling": "unchanged calib run prelude: 3.5 s settling plus 8 s idle before 300 s trace",
+  "mmap": "not applicable: no model process",
+  "operator_requested_start_while_charging": true
+}

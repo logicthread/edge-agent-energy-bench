@@ -548,3 +548,71 @@ Every quantization and runtime of a model uses that pinned base-repo template (l
   - Any LFM3-vs-others energy/latency difference therefore mixes model and runtime version (≈800 builds apart).
   - **Anchor (PROPOSED, user's call):** re-run LFM2.5 QAD Q4_0 `subset_150` on b11946 (~2 h) to measure the runtime-version effect on an otherwise identical config.
   - The D-034 server flags must still exist in b11946; checked before the run.
+
+**D-092 · PROPOSED details (2026-11-20), measurement-precision tradeoff authorized by the user.**
+The operator requested strictly sequential tasks and said "we can lose some
+precision" because time is short, after being told about small overlaps in the
+probe's sampling timestamps. Tasks already run one at a time through one server
+slot; sensor timestamp overlap does not indicate concurrent tasks.
+
+- Development energy analysis may trim tiny overlapping sample intervals once,
+  assigning the overlap to the earlier sample. Admit at most **5 ms per boundary**
+  and **0.1% of the task window in total**; retain the adjusted duration and fraction
+  in every derived record. Larger overlaps, nonpositive/missing power and inadequate
+  coverage remain invalid. Do not fill gaps or edit the original trace.
+- Preserve the collector's original reports. A corrected analysis of an existing
+  acquisition uses a new `analysis/<tag>/` directory, recording raw-input and
+  analysis-source hashes. Infrastructure-contaminated acquisitions stay excluded
+  regardless of this processing change.
+- This permission concerns measurement precision. Model weights, decoding, task
+  payloads, scoring, context capacity and KV precision are unchanged. The final
+  protocol/matrix still requires development validation and the operator must be
+  asked before the 300-task evaluation starts.
+
+**D-093 · ACCEPTED (user, 2026-11-20). 100-second whole-task deadline for future runs.**
+The operator requested reducing the long failing attempt to 100 seconds. Use a
+100-second deadline for each single-turn task and for each complete multi-turn
+scenario, consistently across future configurations. The deadline covers model
+generation, local tool calls and grading; bounded cleanup may add overhead.
+Any task exhausting it is a timeout failure, including a task that might have
+succeeded given longer. Do not grant 100 seconds separately to each user turn.
+
+- The new development config is
+  `configs/config-study/m4b-nemotron-q4-dev-t100.json`, ID
+  `nemotron3-q4-s0-dev-v2-t100`. Preserve the prior 900-second config and run locks.
+  The earlier 345.8-second failure hit its output-token cap; do not relabel that
+  historical result as a 100-second timeout or recompute its measured energy.
+- The revised scheduling projection is counterfactual planning only. Cap each
+  observed task duration before taking the split mean, then scale to 200 and 100
+  separately and add observed overhead. No inferred accuracy or energy numbers.
+  The two-task pilot remains too small for a reliable mean runtime estimate.
+- Keep task data, checkers, decoding, output-token cap, context and K/V precision
+  unchanged. Deadline versions must remain separate in comparisons. Evaluation
+  still requires its existing development freeze and operator go-ahead.
+
+**D-094 · ACCEPTED (user, 2026-11-20) + PROPOSED selection details. Physical 200+50 task set and a 150-second multi-turn budget.**
+User: "reduce the multi turn from 100 to 50 tasks and increase time from 100 to
+150 seconds", then "make changes in the task set itself. Then commit all the
+current work and push."
+
+- Active dataset is now **`edge-bfcl-250-v1`**, with actual task/answer files under
+  `benchmarks/edge_bfcl_250/`: 200 single-turn tasks and 50 complete multi-turn
+  scenarios. Preserve the 300-task parent, earlier configs and all raw results.
+  Development remains 20 single-turn + 20 multi-turn tasks.
+- Select 17 base, 17 missing-function and 16 missing-parameter scenarios by
+  SHA-256 ranking of fixed seed + task ID inside category/overlap strata; retain
+  parent task order. Selection uses no model results or gold content. Retain
+  20 historically unused scenarios and 30 variants of previously sampled ones.
+  Freeze identical selected IDs for every model/configuration. Every selected
+  task and gold JSONL line is byte-identical to its parent.
+- Single-turn retains its **100-second** whole-task budget; multi-turn gets
+  **150 seconds for the entire scenario**, consistently across configurations.
+  Exhaustion is failure; bounded cleanup may add overhead. Do not change model
+  decoding, context, K/V precision, task content, templates or official checkers.
+- Report success/200 and success/50, with independent split metrics and the
+  20-scenario historical-exposure stratum. Old protocol versions remain separate.
+  The current config is `configs/config-study/m4b-nemotron-q4-dev-250.json`.
+- Validation: 290/290 official gold replays and all three negative controls
+  rejected; unchanged-parent payload and byte-identical rebuild checks pass.
+  These are dataset/runner checks, not new model accuracy measurements. Final
+  evaluation remains gated and requires asking the operator before launch.
