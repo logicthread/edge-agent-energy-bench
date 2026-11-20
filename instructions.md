@@ -1,5 +1,47 @@
 # Continue the Edge Model Configuration Study
 
+## Current handoff: LFM block finished, Qwen next
+
+Ten LFM ST200 configurations completed with full energy coverage; Q4 speculation
+failed dev equivalence and stays excluded. Qwen launch configuration receipt:
+`work/config-study-preflight/qwen-next-launch.json`. After the model-boundary
+Git checkpoint, continue the authorized Qwen queue serially and monitor until
+manual stop. Fresh Qwen charging-authorized acquisitions preserve the earlier47
+full-battery snapshot separately. Do not resume that old frozen source/power
+lock using changed code. Nemotron and multi-turn remain deferred.
+
+
+## Latest override: AC while charging authorized (D-101)
+
+Do not wait for full battery. New configs explicitly use ac_charging_allowed;
+actual battery readings and charging-inclusive PSTR are recorded. Run admitted
+LFM mixtures first, then fresh Qwen charging acquisitions. Preserve the paused
+Qwen47 full-battery snapshot; its frozen lock cannot be resumed under the changed
+power/source protocol. Treat older full-battery and charging regimes separately.
+
+
+## Active restart: LFM mixtures first, then Qwen
+
+Operator explicitly said start again: complete LFM first, then Qwen as time allows.
+Nemotron remains deferred; ST200 only. Current preparation/controller receipt is
+`work/config-study-preflight/lfm-mixture-preparation.json`; stage is recorded in
+`configs/config-study/lfm-mixtures-20261120-183703/preparation-status.json`.
+Three speculative mixtures passed independent checks; spec+KVq4+FA mismatched
+one dev output and is not admitted. Four recipes remain including matched 8K+FA
+control. The first queue stopped before inference because battery was 65% charging.
+The controller waits for AC/100% without weakening the guard, then starts a fresh
+LFM queue under `work/config-study-queues/`. Watch the active queue receipt once
+it launches. Qwen resumes at task 048 afterward using its saved adapter/lock.
+Any new PAUSE request takes priority. Earlier paused-state prose below is history,
+not a prohibition on this newly authorized restart. Keep the agent monitoring.
+
+
+## Latest model scope: LFM and Qwen only
+
+The operator deferred Nemotron. Do not run its admissions or benchmarks.
+Use `work/config-study-preflight/lfm-qwen-only-pending-plan.json` when resuming;
+older frozen queue plans remain historical. All work is still paused.
+
 ## OPERATOR PAUSE — do not restart until asked
 
 The operator explicitly paused the campaign on 2026-11-20. PAUSE is present;

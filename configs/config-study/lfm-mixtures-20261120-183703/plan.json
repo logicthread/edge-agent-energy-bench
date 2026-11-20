@@ -1,0 +1,36 @@
+{
+  "limitations": [
+    "LFM thinking-off unsupported",
+    "S5 undefined; deferred",
+    "KV quantization requires FA; not an independent extra FA interaction",
+    "No full stability gate; acquisition thermal differences retained"
+  ],
+  "operator_authorization": "2026-11-20: LFM all configs first, then Qwen; start",
+  "recipes": [
+    {
+      "config": "configs/config-study/lfm-mixtures-20261120-183703/H1-spec-FA.json",
+      "config_sha256": "6b8342f04de720ad6fc1fefad6f400e03991c42260028fecfdebf94002afc048",
+      "hypothesis": "Speculation x FA: test whether attention reduces verification overhead; latency/energy may fall or overhead may dominate; cache memory similar to f16 control; target verification predicts no systematic accuracy gain.",
+      "id": "lfm25-H1-spec-FA-single"
+    },
+    {
+      "config": "configs/config-study/lfm-mixtures-20261120-183703/H2-spec-KVq8-FA.json",
+      "config_sha256": "bbd2b7eb4b47bab92d2c9c39009cb67059a02fd50c186ccb2317bab20f75c186",
+      "hypothesis": "Speculation x full KVq8 at FA on: lower cache memory; dequantization/verification may offset latency and energy savings; quantization may change accuracy. Compare H1 and existing S4/KVq8 controls.",
+      "id": "lfm25-H2-spec-KVq8-FA-single"
+    },
+    {
+      "config": "configs/config-study/lfm-mixtures-20261120-183703/C1-ctx8K-FA.json",
+      "config_sha256": "eea846777e280bfe5ab833a88395e28d13a7e82a5fd07190d1a666d32c043568",
+      "hypothesis": "Matched context8K+FA control: reduced cache memory; shorter allocated context may have little latency/energy effect when prompts are short; overflow remains a failure.",
+      "id": "lfm25-C1-ctx8K-FA-single"
+    },
+    {
+      "config": "configs/config-study/lfm-mixtures-20261120-183703/H4-spec-ctx8K-FA.json",
+      "config_sha256": "f1cfa071766403c1094753c519346b24c27df6f947190b0e0c098e3ac6fd65cf",
+      "hypothesis": "Context x speculation at FA on: reduced cache allocation; lookup overhead may dominate short prompts; compare H1, C1 and S4 to distinguish memory and latency/energy effects; no systematic accuracy gain predicted.",
+      "id": "lfm25-H4-spec-ctx8K-FA-single"
+    }
+  ],
+  "scope": "LFM remaining feasible mixtures first; ST200; no repeated controls; Qwen resumes only afterward; Nemotron deferred"
+}

@@ -1,0 +1,58 @@
+{
+  "study_id": "edge-bfcl-250-v1",
+  "stage": "development",
+  "config_id": "lfm25-c1-ctx8k-fa-single-dev-v1-st200-t100-charging",
+  "setting": "C1-ctx8K-FA",
+  "hypothesis": "Matched context8K+FA control: reduced cache memory; shorter allocated context may have little latency/energy effect when prompts are short; overflow remains a failure.",
+  "model": {
+    "name": "lfm25-2.6b",
+    "repo": "LiquidAI/LFM2.5-2.6B-GGUF",
+    "revision": "e7caca5d835a3901a8e0d63e94009429bafafdfc",
+    "artifact_manifest": "configs/model-artifacts/lfm25-qad-q4-local.json",
+    "file": "models/LFM2.5-2.6B-QAD-Q4_0.gguf",
+    "template": "configs/chat_templates/lfm25-2.6b.jinja",
+    "tied_embeddings": true
+  },
+  "runtime": {
+    "executable": "third_party/llama-b11146/llama-b11146/llama-server",
+    "context": 8192,
+    "kv_k": "f16",
+    "kv_v": "f16",
+    "thinking": true,
+    "flash_attention": "on",
+    "load_mode": "none",
+    "speculation": "none",
+    "max_output_tokens": 4096,
+    "max_tool_steps_per_turn": 20,
+    "task_timeout_s": 100,
+    "memory_budget_gib": 12,
+    "commit": "7fe450e19305b828c199d602c23a8337aaa1f03b",
+    "task_timeout_s_by_kind": {
+      "single_turn": 100,
+      "multi_turn": 150
+    },
+    "thinking_control": "always_on",
+    "log_verbosity": 5,
+    "log_note": "Debug startup evidence required for tied embedding placement; fixed within this LFM comparison block"
+  },
+  "hesitation_transform": null,
+  "grading_python": ".venv-bfcl/bin/python",
+  "warmup": {
+    "min_s": 180,
+    "max_s": 900,
+    "block_s": 60,
+    "throughput_drift_fraction": 0.02,
+    "temperature_range_c": 1.0,
+    "power_drift_fraction": 0.05,
+    "status": "No stability gate; thermal settling retained and reported",
+    "task_id": "edge1-dmt-002",
+    "mode": "operator_waived",
+    "operator_waiver": "2026-11-20 operator: leave the full stability check; start running; it will get stable with time"
+  },
+  "capability_notes": {
+    "S1": "Prompt-lookup ngram speculation; no external draft weights; target-model greedy verification. Require live activation/counters and development equivalence check."
+  },
+  "workload": "single_turn",
+  "power_protocol": "ac_charging_allowed",
+  "power_protocol_authorization": "2026-11-20 operator: do not wait for full battery; run while charging"
+}

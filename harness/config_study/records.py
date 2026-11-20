@@ -203,6 +203,15 @@ def freeze_evaluation(
 
 
 def validate_config(config):
+    if config.get("power_protocol", "ac_full_battery") not in (
+        "ac_full_battery",
+        "ac_charging_allowed",
+    ):
+        raise ValueError("Unknown power protocol")
+    if config.get("power_protocol") == "ac_charging_allowed" and not config.get(
+        "power_protocol_authorization"
+    ):
+        raise ValueError("Charging protocol requires explicit operator authorization")
     if config.get("study_id") != STUDY_ID:
         raise ValueError("Wrong study identity")
     if config.get("workload", "both") not in ("both", "single_turn"):

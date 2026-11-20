@@ -1,0 +1,654 @@
+{
+  "config": {
+    "capability_notes": {
+      "S1": "Prompt-lookup ngram speculation; no external draft weights; target-model greedy verification. Require live activation/counters and development equivalence check."
+    },
+    "config_id": "lfm25-h3-spec-kvq4-fa-single-dev-v1-st200-t100",
+    "grading_python": ".venv-bfcl/bin/python",
+    "hesitation_transform": null,
+    "hypothesis": "Speculation x full KVq4 at FA on: greater cache memory reduction than q8, possibly more accuracy loss; latency/energy depend on dequantization and acceptance. Compare H1 and existing KVq4 control.",
+    "model": {
+      "artifact_manifest": "configs/model-artifacts/lfm25-qad-q4-local.json",
+      "file": "models/LFM2.5-2.6B-QAD-Q4_0.gguf",
+      "name": "lfm25-2.6b",
+      "repo": "LiquidAI/LFM2.5-2.6B-GGUF",
+      "revision": "e7caca5d835a3901a8e0d63e94009429bafafdfc",
+      "template": "configs/chat_templates/lfm25-2.6b.jinja",
+      "tied_embeddings": true
+    },
+    "runtime": {
+      "commit": "7fe450e19305b828c199d602c23a8337aaa1f03b",
+      "context": 16384,
+      "executable": "third_party/llama-b11146/llama-b11146/llama-server",
+      "flash_attention": "on",
+      "kv_k": "q4_0",
+      "kv_v": "q4_0",
+      "load_mode": "none",
+      "log_note": "Debug startup evidence required for tied embedding placement; fixed within this LFM comparison block",
+      "log_verbosity": 5,
+      "max_output_tokens": 4096,
+      "max_tool_steps_per_turn": 20,
+      "memory_budget_gib": 12,
+      "speculation": "ngram-simple",
+      "speculation_parameters": {
+        "min_hits": 1,
+        "size_m": 4,
+        "size_n": 3
+      },
+      "task_timeout_s": 100,
+      "task_timeout_s_by_kind": {
+        "multi_turn": 150,
+        "single_turn": 100
+      },
+      "thinking": true,
+      "thinking_control": "always_on"
+    },
+    "setting": "H3-spec-KVq4-FA",
+    "stage": "development",
+    "study_id": "edge-bfcl-250-v1",
+    "warmup": {
+      "block_s": 60,
+      "max_s": 900,
+      "min_s": 180,
+      "mode": "operator_waived",
+      "operator_waiver": "2026-11-20 operator: leave the full stability check; start running; it will get stable with time",
+      "power_drift_fraction": 0.05,
+      "status": "No stability gate; thermal settling retained and reported",
+      "task_id": "edge1-dmt-002",
+      "temperature_range_c": 1.0,
+      "throughput_drift_fraction": 0.02
+    },
+    "workload": "single_turn"
+  },
+  "decoding": {
+    "constrained_decoding": false,
+    "repeat_penalty": 1.0,
+    "seed": 0,
+    "task_cache_reset": true,
+    "temperature": 0,
+    "top_k": 1
+  },
+  "energy": {
+    "boundary": "SMC PSTR system energy",
+    "lag_provenance": "historical calibrated local probe; current deployment revalidation pending",
+    "lag_s": 2.7,
+    "max_gap_s": 0.05,
+    "maximum_clipped_fraction": 0.001,
+    "minimum_coverage": 0.995,
+    "overlap_policy": "clip tiny overlaps once; never fill gaps",
+    "timestamp_overlap_tolerance_s": 0.005
+  },
+  "files": {
+    "artifact_manifest": {
+      "path": "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/configs/model-artifacts/lfm25-qad-q4-local.json",
+      "sha256": "8e004ff200ceae9485310a92eaaa948be115a67a92fae846c683fc6250768abd"
+    },
+    "dataset_manifest": {
+      "path": "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/benchmarks/edge_bfcl_250/manifest.json",
+      "sha256": "5c61371d7a8ec9eeb1c75c81ae2c78d78371d67422156c9fe2fb992d266e3962"
+    },
+    "grading_python": {
+      "path": "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/.venv-bfcl/bin/python",
+      "sha256": "f40034620925e25494a05702f0643f855feb78ced86c2872564cbb51fcfec40a"
+    },
+    "parent_dataset_manifest": {
+      "path": "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/benchmarks/edge_bfcl_300/manifest.json",
+      "sha256": "9c40526751f7ed6048068762c708077cdae7369832a96c5b0b3b1dcf9d32b77e"
+    },
+    "probe_binary": {
+      "path": "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/tools/energy_calib/calib",
+      "sha256": "a0a81bd1abdb02c1a5dc778e2c91329f1016731ca3d5063f6c6bd6fb6c693ce1"
+    },
+    "probe_source": {
+      "path": "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/tools/energy_calib/calib.mm",
+      "sha256": "3c766fc79bf5b154c123a1d642d2c6a721c02bfe83544c194dfa7acca45d651e"
+    },
+    "probe_temperature_keys": {
+      "path": "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/tools/energy_calib/tkeys.txt",
+      "sha256": "3bb6cf1349a521ef72dcdc19b5e8ecd86fbbbd9f155c88bca7a0c134c9eade93"
+    },
+    "runtime": {
+      "path": "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/third_party/llama-b11146/llama-b11146/llama-server",
+      "sha256": "41df13c126456f8e5fab2057c86a790067a85ea1dfd8fbc0071cc45fbba56262"
+    },
+    "template": {
+      "path": "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/configs/chat_templates/lfm25-2.6b.jinja",
+      "sha256": "ea663864491de7ade391839479860ca95541f892f72665c73251fbd4643b1bef"
+    },
+    "weights": {
+      "path": "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/models/LFM2.5-2.6B-QAD-Q4_0.gguf",
+      "sha256": "a247afd6414918eac8e520a9e6137dc271235461ecbe1180462221d5b8d40b03"
+    }
+  },
+  "grading": {
+    "checks": [
+      "ast",
+      "multi_turn_state_response",
+      "multi_turn_irrelevance"
+    ],
+    "package": "bfcl-eval==2026.3.23"
+  },
+  "grading_environment": {
+    "bfcl_version": "2026.3.23",
+    "checker_sha256": {
+      "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/.venv-bfcl/lib/python3.12/site-packages/bfcl_eval/eval_checker/ast_eval/ast_checker.py": "2aae7a68461a8f76c0be3894c8901b66b56967a1989d3ab066051e3fb97f1538",
+      "/Users/chaitanyakadupukutla/Assignments/PAA/project/project_final/edge-agent-energy-bench/.venv-bfcl/lib/python3.12/site-packages/bfcl_eval/eval_checker/multi_turn_eval/multi_turn_checker.py": "b3b787515eda3bf0e365e39634a8fc7f831763f010f716d35d86f96fd5aab1b5"
+    },
+    "packages": [
+      [
+        "Jinja2",
+        "3.1.6"
+      ],
+      [
+        "MarkupSafe",
+        "3.0.4"
+      ],
+      [
+        "PyYAML",
+        "6.0.3"
+      ],
+      [
+        "Pygments",
+        "2.21.0"
+      ],
+      [
+        "aiohappyeyeballs",
+        "2.7.1"
+      ],
+      [
+        "aiohttp",
+        "3.14.5"
+      ],
+      [
+        "aiosignal",
+        "1.4.0"
+      ],
+      [
+        "annotated-doc",
+        "0.0.5"
+      ],
+      [
+        "annotated-types",
+        "0.8.0"
+      ],
+      [
+        "anthropic",
+        "2.3.0"
+      ],
+      [
+        "anyio",
+        "4.15.1"
+      ],
+      [
+        "argcomplete",
+        "3.7.2"
+      ],
+      [
+        "attrs",
+        "26.1.0"
+      ],
+      [
+        "beautifulsoup4",
+        "4.15.0"
+      ],
+      [
+        "bfcl_eval",
+        "2026.3.23"
+      ],
+      [
+        "black",
+        "26.10.1"
+      ],
+      [
+        "boto3",
+        "1.43.118"
+      ],
+      [
+        "botocore",
+        "1.43.118"
+      ],
+      [
+        "certifi",
+        "2026.10.23"
+      ],
+      [
+        "cffi",
+        "2.1.1"
+      ],
+      [
+        "charset-normalizer",
+        "3.5.2"
+      ],
+      [
+        "click",
+        "8.5.0"
+      ],
+      [
+        "cohere",
+        "5.18.0"
+      ],
+      [
+        "cryptography",
+        "50.0.2"
+      ],
+      [
+        "dashscope",
+        "2.0.1"
+      ],
+      [
+        "datamodel-code-generator",
+        "0.25.7"
+      ],
+      [
+        "distro",
+        "1.9.0"
+      ],
+      [
+        "dnspython",
+        "2.9.0"
+      ],
+      [
+        "docstring_parser",
+        "0.18.0"
+      ],
+      [
+        "dotenv",
+        "0.9.9"
+      ],
+      [
+        "email-validator",
+        "2.3.0"
+      ],
+      [
+        "eval_type_backport",
+        "0.4.0"
+      ],
+      [
+        "fastapi",
+        "0.162.0"
+      ],
+      [
+        "fastavro",
+        "1.13.1"
+      ],
+      [
+        "filelock",
+        "3.20.0"
+      ],
+      [
+        "frozenlist",
+        "1.8.0"
+      ],
+      [
+        "fsspec",
+        "2026.9.0"
+      ],
+      [
+        "genson",
+        "1.4.0"
+      ],
+      [
+        "google-auth",
+        "2.62.0"
+      ],
+      [
+        "google-genai",
+        "2.33.0"
+      ],
+      [
+        "google_search_results",
+        "2.4.2"
+      ],
+      [
+        "h11",
+        "0.16.0"
+      ],
+      [
+        "hf-xet",
+        "1.7.0"
+      ],
+      [
+        "html2text",
+        "2025.4.15"
+      ],
+      [
+        "httpcore",
+        "1.0.9"
+      ],
+      [
+        "httpcore2",
+        "2.16.0"
+      ],
+      [
+        "httpx",
+        "0.28.1"
+      ],
+      [
+        "httpx-sse",
+        "0.4.0"
+      ],
+      [
+        "httpx2",
+        "2.16.0"
+      ],
+      [
+        "huggingface_hub",
+        "2.3.0"
+      ],
+      [
+        "idna",
+        "3.20"
+      ],
+      [
+        "inflect",
+        "5.6.2"
+      ],
+      [
+        "isort",
+        "5.13.2"
+      ],
+      [
+        "jiter",
+        "0.18.0"
+      ],
+      [
+        "jmespath",
+        "1.1.0"
+      ],
+      [
+        "json5",
+        "0.17.3"
+      ],
+      [
+        "jsonlines",
+        "4.0.0"
+      ],
+      [
+        "jsonschema",
+        "4.26.0"
+      ],
+      [
+        "jsonschema-specifications",
+        "2025.9.1"
+      ],
+      [
+        "markdown-it-py",
+        "4.2.0"
+      ],
+      [
+        "mdurl",
+        "0.1.2"
+      ],
+      [
+        "mistralai",
+        "1.7.0"
+      ],
+      [
+        "mpmath",
+        "1.3.0"
+      ],
+      [
+        "multidict",
+        "7.2.1"
+      ],
+      [
+        "mypy_extensions",
+        "1.1.0"
+      ],
+      [
+        "networkx",
+        "3.3"
+      ],
+      [
+        "numpy",
+        "2.5.4"
+      ],
+      [
+        "openai",
+        "3.38.0"
+      ],
+      [
+        "opentelemetry-api",
+        "1.45.1"
+      ],
+      [
+        "opentelemetry-sdk",
+        "1.45.1"
+      ],
+      [
+        "opentelemetry-semantic-conventions",
+        "0.66b1"
+      ],
+      [
+        "overrides",
+        "7.7.0"
+      ],
+      [
+        "packaging",
+        "26.3"
+      ],
+      [
+        "pandas",
+        "3.1.0"
+      ],
+      [
+        "pathspec",
+        "1.1.1"
+      ],
+      [
+        "pillow",
+        "13.0.0"
+      ],
+      [
+        "platformdirs",
+        "4.13.5"
+      ],
+      [
+        "propcache",
+        "0.5.4"
+      ],
+      [
+        "pyasn1",
+        "0.6.4"
+      ],
+      [
+        "pyasn1_modules",
+        "0.4.2"
+      ],
+      [
+        "pycparser",
+        "3.12"
+      ],
+      [
+        "pydantic",
+        "2.14.1"
+      ],
+      [
+        "pydantic_core",
+        "2.50.1"
+      ],
+      [
+        "python-dateutil",
+        "2.9.0.post0"
+      ],
+      [
+        "python-dotenv",
+        "1.2.4"
+      ],
+      [
+        "pytokens",
+        "0.4.1"
+      ],
+      [
+        "qwen-agent",
+        "0.0.34"
+      ],
+      [
+        "rank-bm25",
+        "0.2.2"
+      ],
+      [
+        "referencing",
+        "0.37.0"
+      ],
+      [
+        "regex",
+        "2026.9.29"
+      ],
+      [
+        "requests",
+        "2.34.2"
+      ],
+      [
+        "rich",
+        "15.0.0"
+      ],
+      [
+        "rpds-py",
+        "2026.9.1"
+      ],
+      [
+        "s3transfer",
+        "0.19.3"
+      ],
+      [
+        "shellingham",
+        "1.5.4"
+      ],
+      [
+        "six",
+        "1.17.0"
+      ],
+      [
+        "sniffio",
+        "1.3.1"
+      ],
+      [
+        "soundfile",
+        "0.14.0"
+      ],
+      [
+        "soupsieve",
+        "3.0.4"
+      ],
+      [
+        "starlette",
+        "1.10.0"
+      ],
+      [
+        "tabulate",
+        "0.10.0"
+      ],
+      [
+        "tenacity",
+        "9.1.4"
+      ],
+      [
+        "tiktoken",
+        "0.14.0"
+      ],
+      [
+        "tokenizers",
+        "0.23.3"
+      ],
+      [
+        "tqdm",
+        "4.70.1"
+      ],
+      [
+        "tree-sitter",
+        "0.21.3"
+      ],
+      [
+        "tree-sitter-java",
+        "0.21.0"
+      ],
+      [
+        "tree-sitter-javascript",
+        "0.21.4"
+      ],
+      [
+        "truststore",
+        "0.10.5"
+      ],
+      [
+        "typer",
+        "0.27.3"
+      ],
+      [
+        "types-requests",
+        "2.33.0.20261006"
+      ],
+      [
+        "typing-inspection",
+        "0.4.4"
+      ],
+      [
+        "typing_extensions",
+        "4.16.0"
+      ],
+      [
+        "urllib3",
+        "2.8.0"
+      ],
+      [
+        "uvicorn",
+        "0.54.0"
+      ],
+      [
+        "websocket-client",
+        "1.9.2"
+      ],
+      [
+        "websockets",
+        "17.3"
+      ],
+      [
+        "writer-sdk",
+        "3.0.0"
+      ],
+      [
+        "yarl",
+        "1.25.1"
+      ]
+    ],
+    "python": "3.12.12 (main, Oct  9 2025, 11:07:00) [Clang 17.0.0 (clang-1700.3.19.1)]"
+  },
+  "mode": "dev",
+  "runtime_version": "0.00.000.062 I srv  llama_server: initializing ...\nversion: 0.5.0-dev (build 11146, commit 7fe450e19)\nbuilt with AppleClang 21.0.0.21000101 for Darwin arm64",
+  "scheduled": {
+    "dev_single_turn_20": [
+      "edge1-dst-003",
+      "edge1-dst-008"
+    ]
+  },
+  "source_hashes": {
+    "benchmarks/edge_bfcl_250/__init__.py": "8c298816ccaecb2d80118eb4678a4fe82214dcbb42ecfd19fb420fce38c5fdd9",
+    "benchmarks/edge_bfcl_250/build.py": "4a1e0b41b18e8958db2b6de8a24a7296962e38845673f9dbbb2bdff4988d5700",
+    "benchmarks/edge_bfcl_250/dataset.py": "49083212a522cb8f15a7f90865dcd680c4c665ba11dc0899e06fad0d72ee690c",
+    "benchmarks/edge_bfcl_250/replay_gold.py": "cd22025aa9761843649369e4ec000efaae0badb351fab03b04c8ac463cb5da87",
+    "benchmarks/edge_bfcl_250/validate.py": "bb17d6f12e6de4f1e12abe647743e7d2856806d42b74356189f9bc324405abb6",
+    "benchmarks/edge_bfcl_300/dataset.py": "e8eef427bb9a1c1f701312996c37b69086ef5163d51bcfe98d1a065380a21ef1",
+    "harness/agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "harness/agents/loop.py": "275da0821b79abd9dfdeeae2f6dfb584784bcc73a58a2b1385624be9943e36b8",
+    "harness/agents/toolparse.py": "56f65e02097d1249fd183bc3b392d35b04e918ddc7a530e3eda3a57ca154d03d",
+    "harness/config_study/__init__.py": "0d1bc2af416986f7f729bac2422e8ab1f2aecd0d7fefb51a7cdb6095d6e7ee69",
+    "harness/config_study/backend.py": "050fb23210a51230625c158111a8bdbf23209cac10928dfcef764ae38c60f0f1",
+    "harness/config_study/bfcl_worker.py": "0c24173e3e8d11210ec8d9bac45d72f1b497e67afbcc8d02cdc166c65a85f5db",
+    "harness/config_study/energy.py": "20da959f291970860d1bee7a61e56267e39a8702fa6ecdcdc8cd3a2a1df83384",
+    "harness/config_study/execution.py": "c4d6de9a1d005bbd5ca2af8e0151cb1b014c58515b1c165fab10cb7d8b09fb75",
+    "harness/config_study/notifications.py": "378fc3dbd1856f0b782aa2835b3e8973711f6bd96fdf295b215639bc08bfb684",
+    "harness/config_study/records.py": "9c44eadf26c5e071209639646ac1b2332ef383bec62664920822f52ca378d036",
+    "harness/config_study/reporting.py": "ce60d947952638c0b0c694e93d3869a28e47358bbf909a2f7a63adbf71f584f4",
+    "harness/config_study/runner.py": "5c732db1b869d3d7f13004036b2028ebb71460ee4a6c89ea17f7241d814e6ace",
+    "harness/phase1/backends.py": "ef9a3cefa944ce01124619146ed92cc2e2947c753c5cfd42f899f29dd464108b",
+    "harness/phase1/metrics.py": "a3388c53afacd8e8686f835e1039c268da47b4e6b94e505a48523fc1c7c94388",
+    "harness/phase1/toolcalls.py": "acac7f2722056b0719e7cc985081dfd26ce5fa9c0d713032de1ca8dd75bd4dc6",
+    "harness/phase1/workers/bfcl_worker.py": "fed0ccbd7c8d2992f477238ff5a727f6dd424bb3dba0e8559e884a9d12a38f62"
+  },
+  "study_id": "edge-bfcl-250-v1",
+  "tokenizer": {
+    "container_sha256": "a247afd6414918eac8e520a9e6137dc271235461ecbe1180462221d5b8d40b03",
+    "source": "embedded GGUF tokenizer; frozen by full container hash"
+  }
+}

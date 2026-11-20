@@ -1,0 +1,51 @@
+{
+  "study_id": "edge-bfcl-250-v1",
+  "stage": "development",
+  "config_id": "qwen3-8b-s4-single-dev-v1-st200-t100-charging",
+  "setting": "S4 single-shot only; multi-turn deferred",
+  "hypothesis": "FA-only control",
+  "model": {
+    "name": "qwen3-8b",
+    "repo": "Qwen/Qwen3-8B-GGUF",
+    "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "artifact_manifest": "models/m4-gguf-qwen3-8b-q4_k_m/STAGED.json",
+    "file": "models/m4-gguf-qwen3-8b-q4_k_m/Qwen3-8B-Q4_K_M.gguf",
+    "template": "configs/chat_templates/qwen3-8b.jinja"
+  },
+  "runtime": {
+    "executable": "third_party/llama-b11146/llama-b11146/llama-server",
+    "context": 16384,
+    "kv_k": "f16",
+    "kv_v": "f16",
+    "thinking": true,
+    "flash_attention": "on",
+    "load_mode": "none",
+    "speculation": "none",
+    "max_output_tokens": 4096,
+    "max_tool_steps_per_turn": 20,
+    "task_timeout_s": 100,
+    "memory_budget_gib": 12,
+    "commit": "7fe450e19305b828c199d602c23a8337aaa1f03b",
+    "task_timeout_s_by_kind": {
+      "single_turn": 100,
+      "multi_turn": 150
+    }
+  },
+  "hesitation_transform": null,
+  "grading_python": ".venv-bfcl/bin/python",
+  "warmup": {
+    "min_s": 180,
+    "max_s": 900,
+    "block_s": 60,
+    "throughput_drift_fraction": 0.02,
+    "temperature_range_c": 1.0,
+    "power_drift_fraction": 0.05,
+    "status": "No stability gate; thermal settling retained and reported",
+    "task_id": "edge1-dmt-002",
+    "mode": "operator_waived",
+    "operator_waiver": "2026-11-20 operator: leave the full stability check; start running; it will get stable with time"
+  },
+  "workload": "single_turn",
+  "power_protocol": "ac_charging_allowed",
+  "power_protocol_authorization": "2026-11-20 operator: run while charging"
+}

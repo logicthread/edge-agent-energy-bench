@@ -77,5 +77,43 @@
       "next_task": "edge1-st-048",
       "note": "Partial snapshot; not a complete independent configuration. Preserve on resume."
     }
+  ],
+  "charging_allowed_single_turn": [
+    {
+      "directory": "lfm25-H1-spec-FA-single-execution",
+      "setting": "Speculation + FA; f16 K/V, 16K",
+      "split": "single_turn_200",
+      "power_protocol": "ac_charging_allowed",
+      "summary_sha256": "6c2a92a9f24bf41e87a2ced11937af4ad79406dc944f18aa6588b7fc1ddfc4bb",
+      "success": 152,
+      "scheduled": 200
+    },
+    {
+      "directory": "lfm25-H2-spec-KVq8-FA-single-execution",
+      "setting": "Speculation + full KVq8 + FA; 16K",
+      "split": "single_turn_200",
+      "power_protocol": "ac_charging_allowed",
+      "summary_sha256": "9cea6bef520eda5a37a32aff725eb1c9da2795c22548f9a29b35e57bf6de4e21",
+      "success": 156,
+      "scheduled": 200
+    },
+    {
+      "directory": "lfm25-C1-ctx8K-FA-single-execution",
+      "setting": "Matched 8K context + FA control; f16 KV, no speculation",
+      "split": "single_turn_200",
+      "power_protocol": "ac_charging_allowed",
+      "summary_sha256": "d0dfb210520515732d44819051c34891d0dc420e3757f1ec5507cf12c2de0498",
+      "success": 152,
+      "scheduled": 200
+    },
+    {
+      "directory": "lfm25-H4-spec-ctx8K-FA-single-execution",
+      "setting": "Speculation + 8K context + FA; f16 KV",
+      "split": "single_turn_200",
+      "power_protocol": "ac_charging_allowed",
+      "summary_sha256": "fd722f6ded518e3ff0a098ca897c6e24485b2374c213ce81e5bc32e7e0456f4a",
+      "success": 152,
+      "scheduled": 200
+    }
   ]
 }

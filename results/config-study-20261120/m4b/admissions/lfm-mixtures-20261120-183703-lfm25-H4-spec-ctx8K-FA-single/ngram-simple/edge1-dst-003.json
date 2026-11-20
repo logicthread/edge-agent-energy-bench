@@ -1,0 +1,54 @@
+{
+  "normalized_output": {
+    "calls": [
+      {
+        "arguments": "{\"user_id\":\"U123456\",\"status\":\"active\"}",
+        "name": "user_mandates"
+      }
+    ],
+    "content": "",
+    "reasoning": "The user wants to get the list of active mandates for a user with ID U123456. I need to use the user_mandates function, which requires the user_id parameter and has an optional status parameter. Since they specifically want \"active\" mandates, I should set the status to \"active\". The user_id is U123456 as provided.\n\nLet me call the user_mandates function with:\n- user_id: \"U123456\"\n- status: \"active\" (to filter for active mandates only)"
+  },
+  "speculation": {
+    "counter_after": {
+      "accepted_tokens": 12.0,
+      "proposed_tokens": 40.0,
+      "verification_steps": 10.0
+    },
+    "counter_before": {
+      "accepted_tokens": 0.0,
+      "proposed_tokens": 0.0,
+      "verification_steps": 0.0
+    },
+    "counter_delta": {
+      "accepted_tokens": 12.0,
+      "proposed_tokens": 40.0,
+      "verification_steps": 10.0
+    },
+    "method": "ngram-simple",
+    "server_timing_draft_n": 40,
+    "server_timing_draft_n_accepted": 12,
+    "valid": true
+  },
+  "timings": {
+    "cache_n": 0,
+    "draft_n": 40,
+    "draft_n_accepted": 12,
+    "predicted_ms": 3260.452,
+    "predicted_n": 129,
+    "predicted_per_second": 39.258360497256206,
+    "predicted_per_token_ms": 25.47228125,
+    "prompt_ms": 508.3,
+    "prompt_n": 211,
+    "prompt_per_second": 415.1091874877041,
+    "prompt_per_token_ms": 2.409004739336493
+  },
+  "usage": {
+    "completion_tokens": 129,
+    "prompt_tokens": 211,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 340
+  }
+}

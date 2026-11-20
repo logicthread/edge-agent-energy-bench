@@ -729,3 +729,14 @@ no inference was restarted. Execution remains blocked by the operator pause unti
 a new go. Resumed segments stay separately identified, and the paused compact
 snapshot is immutable. Three regression checks cover timestamp-only acceptance
 and rejection of real identity/message changes.
+
+
+**D-101 · ACCEPTED (operator, 2026-11-20). AC operation while charging.**
+Operator explicitly said not to wait for full battery and to run while charging.
+New configs opt into `ac_charging_allowed` with the authorization recorded;
+default remains AC/full battery. Actual battery readings stay in admission
+records; no synthetic 100% reading or subtraction of charging energy. PSTR now
+includes charging power, so these acquisitions are distinct from full-battery
+controls. LFM mixtures run first, then Qwen. Preserve the old paused Qwen47
+records; do not append a changed protocol/source lock to them. Qwen charging
+configs use fresh ST200 acquisitions rather than silently mixing the two regimes.

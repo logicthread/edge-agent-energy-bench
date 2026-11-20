@@ -831,3 +831,100 @@ The three added tests reject identity/message changes while allowing only the
 known startup timestamp variation. Ruff format/check passed on the adapter/tests.
 All processes remain stopped. Keep the paused export unchanged when resuming and
 write later resumed reports to a different compact export name.
+
+
+## Scope narrowed while paused
+
+Operator: focus on LFM and Qwen, leave Nemotron. No further Nemotron admission
+or evaluation is scheduled. A new pending plan filters it out without editing
+the historical frozen plan. The local resume handoff points to
+`work/config-study-preflight/lfm-qwen-only-pending-plan.json`. Keep PAUSE present
+until an explicit resume request. The six completed LFM acquisitions and paused
+Qwen S0 records remain unchanged.
+
+
+## Authorized LFM-first restart and battery admission wait
+
+Operator resumed: LFM all feasible configurations first, then Qwen; Nemotron is
+excluded. Predeclared five candidates in
+`configs/config-study/lfm-mixtures-20261120-183703/draft-plan.json`, each with
+latency/energy/memory/accuracy hypotheses before evaluation. S1+FA, S1+KVq8+FA
+and S1+ctx8K+FA passed paired dev checks. S1+KVq4+FA mismatched dev003 (dev008
+matched), so it is preserved and not evaluated; no parameters were tuned to fix it.
+The admitted queue contains those three mixtures plus a context8K+FA matched
+control. Native thinking off and undefined S5 are still not feasible LFM recipes.
+
+The initial queue emitted an alert and stopped before inference: AC was connected
+but battery was 65% charging instead of the required 100%. Preserve its directory
+as `execution_FAILED_battery_admission`. A preparation controller waits for full
+charge while honoring PAUSE, then launches a fresh output directory under work/.
+No measured task was started or repaired. The earlier statement that the queue
+had started meant the supervisor launch; admission prevented scored execution.
+The controller continues Qwen's existing acquisition only after the LFM block,
+retaining its original lock and writing resumed output to a new compact name.
+No downloads, installs, NVIDIA work or parallel model tasks are scheduled.
+
+
+## Operator allows charging: start LFM without battery wait
+
+D-101 supersedes the 100%-battery wait for newly frozen configs only. Added an
+explicit authorized `power_protocol` opt-in, preserved AC/brightness admission,
+and added the power regime to split summaries. Real battery readings remain
+unchanged; charging power is included in raw PSTR. Root tests and Ruff passed.
+No full-battery acquisition is rewritten. The earlier Qwen47 snapshot remains
+preserved; changed charging protocol/source requires fresh Qwen ST200 output.
+Controller runs admitted LFM recipes serially, then Qwen charging configs.
+
+
+## Continue after operator charged battery
+
+Operator requested continuation; observed AC at 99%, not charging. Earlier LFM
+H1 processes were absent with 32 task_end records and unfinished task033. Preserve
+that entire archive as `execution_FAILED_interrupted_process` with an explicit
+exclusion sidecar; do not change its collecting metadata or raw records. Restart
+a fresh independent H1 ST200 using unchanged locked recipe, followed by the other
+admitted LFM recipes and then Qwen. New campaign controller is detached with
+stdio redirected; receipt `work/config-study-preflight/active-campaign-controller.json`.
+AC-charging-allowed authorization remains in configs; actual battery readings
+are recorded, including the current non-charging condition. No completed LFM
+acquisition is rerun and no Nemotron task is scheduled.
+
+
+## H1 complete; H2 active
+
+LFM speculation+FA completed 200 tasks, 152 successes, all 200 energy-valid.
+Runner summary: mean latency 9.71191527724266 s, mean raw PSTR task energy
+163.56314218706396 J, raw J/success 215.21466077245256, process physical-footprint
+peak 2245314744 bytes. Runtime accepted 8192 of 21579 proposed tokens across
+5397 verification steps, no counter error. Export hashes verified. Source:
+`results/config-study-20261120/m4b/lfm25-H1-spec-FA-single-execution/`.
+This is the new charging-allowed protocol; do not attribute differences versus
+old full-battery acquisitions solely to inference settings. Actual start was
+AC/99%, not charging; subsequent samples/admission audits recorded finishing
+charge. Early thermal settling remains reported. H2 speculation+KVq8+FA is
+now active. Six earlier LFM configurations plus H1 are complete; three admitted
+LFM recipes remain including H2. The q4 speculative mismatch remains unadmitted.
+
+
+## H2 complete; context8K+FA control next
+
+Source `results/config-study-20261120/m4b/lfm25-H2-spec-KVq8-FA-single-execution/single_turn_200/summary.json` records 156/200 successes, all 200 energy tasks valid. Mean latency 10.02460828781128 s; mean raw PSTR energy 154.04365015084193 J; raw J/success 197.49185916774604. Process footprint peak 2121533528 bytes. Speculation counters and actual failures retained in the runner summary; compact receipt hashes verified. Power protocol allows charging, while actual audits observed AC/full battery. Eight LFM ST200 configurations are now complete. The C1 context8K+FA matched control is being admitted, then H4 speculation+ctx8K+FA. No q4 speculation evaluation was run.
+
+
+## Context8K+FA control complete; final LFM mixture active
+
+Source `results/config-study-20261120/m4b/lfm25-C1-ctx8K-FA-single-execution/single_turn_200/summary.json` records 152/200 successes with all 200 energy tasks valid. Mean latency 7.726592744588852 s; mean raw PSTR energy 117.22220972304669 J; raw J/success 154.23974963558774. Process footprint peak 2106787928 bytes. Receipt hashes verified. Nine LFM ST200 configurations are complete. H4 speculation+ctx8K+FA is being admitted and is the last admitted LFM recipe before Qwen. Charging-allowed protocol and actual AC/full-battery observations remain distinct metadata.
+
+
+## LFM admitted block complete; Qwen next
+
+Ten LFM ST200 configurations are complete, each with 200 valid-energy tasks.
+Final H4 source `results/config-study-20261120/m4b/lfm25-H4-spec-ctx8K-FA-single-execution/single_turn_200/summary.json`: 152/200 passed, mean latency 10.126948291063309 s, mean raw PSTR energy 156.17472149074254 J, raw J/success 205.4930545930823, process footprint peak 2115242072 bytes. All compact receipt hashes verified. Q4 speculation remains a dev equivalence failure, not an evaluation score. LFM thinking-off and undefined S5 remain unsupported/deferred; ten configurations do not mean ten distinct basic knobs.
+
+At the final LFM boundary PAUSE was requested only after completion, allowing
+Git checkpoint with no model/probe running. The next launch receipt is
+`work/config-study-preflight/qwen-next-launch.json`. Qwen uses a fresh ST200
+charging-authorized acquisition: preserve its prior47 full-battery frozen
+snapshot, do not append a changed source/power lock. Operator is informed.
+Current order: S0, S1 prompt lookup, S3 native thinking-off, S4 FA, full KVq8+FA,
+full KVq4+FA. No Nemotron or multi-turn work is scheduled.

@@ -1,0 +1,32 @@
+{
+  "normalized_output": {
+    "calls": [
+      {
+        "arguments": "{\"user_id\":\"U123456\",\"status\":\"active\"}",
+        "name": "user_mandates"
+      }
+    ],
+    "content": "",
+    "reasoning": "The user wants to get the list of active mandates for a specific user with ID U123456. I have access to the `user_mandates` function which can fetch mandates for a user. The function requires `user_id` as a required parameter, and has an optional `status` parameter that can be used to filter by status.\n\nSince the user specifically asked for \"active\" mandates, I should set the status parameter to \"active\". The user_id is U123456.\n\nLet me call the user_mandates function with these parameters."
+  },
+  "speculation": null,
+  "timings": {
+    "cache_n": 0,
+    "predicted_ms": 2480.478,
+    "predicted_n": 135,
+    "predicted_per_second": 54.02184578940027,
+    "predicted_per_token_ms": 18.51102985074627,
+    "prompt_ms": 506.138,
+    "prompt_n": 211,
+    "prompt_per_second": 416.8823522438544,
+    "prompt_per_token_ms": 2.3987582938388625
+  },
+  "usage": {
+    "completion_tokens": 135,
+    "prompt_tokens": 211,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 346
+  }
+}

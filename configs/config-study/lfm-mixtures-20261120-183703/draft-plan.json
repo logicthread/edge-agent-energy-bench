@@ -1,0 +1,42 @@
+{
+  "scope": "LFM remaining feasible mixtures first; ST200; no repeated controls; Qwen resumes only afterward; Nemotron deferred",
+  "recipes": [
+    {
+      "id": "lfm25-H1-spec-FA-single",
+      "config": "configs/config-study/lfm-mixtures-20261120-183703/H1-spec-FA.json",
+      "hypothesis": "Speculation x FA: test whether attention reduces verification overhead; latency/energy may fall or overhead may dominate; cache memory similar to f16 control; target verification predicts no systematic accuracy gain.",
+      "requires_spec_admission": true
+    },
+    {
+      "id": "lfm25-H2-spec-KVq8-FA-single",
+      "config": "configs/config-study/lfm-mixtures-20261120-183703/H2-spec-KVq8-FA.json",
+      "hypothesis": "Speculation x full KVq8 at FA on: lower cache memory; dequantization/verification may offset latency and energy savings; quantization may change accuracy. Compare H1 and existing S4/KVq8 controls.",
+      "requires_spec_admission": true
+    },
+    {
+      "id": "lfm25-H3-spec-KVq4-FA-single",
+      "config": "configs/config-study/lfm-mixtures-20261120-183703/H3-spec-KVq4-FA.json",
+      "hypothesis": "Speculation x full KVq4 at FA on: greater cache memory reduction than q8, possibly more accuracy loss; latency/energy depend on dequantization and acceptance. Compare H1 and existing KVq4 control.",
+      "requires_spec_admission": true
+    },
+    {
+      "id": "lfm25-C1-ctx8K-FA-single",
+      "config": "configs/config-study/lfm-mixtures-20261120-183703/C1-ctx8K-FA.json",
+      "hypothesis": "Matched context8K+FA control: reduced cache memory; shorter allocated context may have little latency/energy effect when prompts are short; overflow remains a failure.",
+      "requires_spec_admission": false
+    },
+    {
+      "id": "lfm25-H4-spec-ctx8K-FA-single",
+      "config": "configs/config-study/lfm-mixtures-20261120-183703/H4-spec-ctx8K-FA.json",
+      "hypothesis": "Context x speculation at FA on: reduced cache allocation; lookup overhead may dominate short prompts; compare H1, C1 and S4 to distinguish memory and latency/energy effects; no systematic accuracy gain predicted.",
+      "requires_spec_admission": true
+    }
+  ],
+  "limitations": [
+    "LFM thinking-off unsupported",
+    "S5 undefined; deferred",
+    "KV quantization requires FA; not an independent extra FA interaction",
+    "No full stability gate; acquisition thermal differences retained"
+  ],
+  "operator_authorization": "2026-11-20: LFM all configs first, then Qwen; start"
+}

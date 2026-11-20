@@ -1,0 +1,52 @@
+{
+  "scope": "LFM and Qwen only; ST200; operator deferred Nemotron",
+  "operator_authorization": "Proceed with single-shot tasks for each config; KV means both K and V; continue until manual interruption",
+  "recipes": [
+    {
+      "id": "qwen3-8b-S0-single",
+      "config": "configs/config-study/qwen-charging-20261120-215450/qwen3-8b-S0.json",
+      "config_sha256": "672cc76a143082286b744bcafad66b656d01713c0302bfe1e6d075dd662c529a",
+      "hypothesis": "Reference control"
+    },
+    {
+      "id": "qwen3-8b-S1-ngram3x4-single",
+      "config": "configs/config-study/qwen-charging-20261120-215450/m4b-qwen3-8b-s1-ngram-single-dev.json",
+      "config_sha256": "71c5ead1557707af5ef999bcd1fb1526b0c4f8276a0b90bcb05a78ade3d8f0a5",
+      "hypothesis": "Prompt/history reuse may reduce target decode work; lookup overhead may offset gains. No accuracy improvement claimed."
+    },
+    {
+      "id": "qwen3-8b-S3-single",
+      "config": "configs/config-study/qwen-charging-20261120-215450/qwen3-8b-S3.json",
+      "config_sha256": "180d2a2d91aa18555be109e09eb52d87cac8c4d30ae497fbf974f630ac054d3b",
+      "hypothesis": "Native thinking-off contrast"
+    },
+    {
+      "id": "qwen3-8b-S4-single",
+      "config": "configs/config-study/qwen-charging-20261120-215450/qwen3-8b-S4.json",
+      "config_sha256": "482d89a319ffa19232e7e86249ff7e2c6c71bbec20ff47c884fc7df6cbd13e0c",
+      "hypothesis": "FA-only control"
+    },
+    {
+      "id": "qwen3-8b-S2-KVq8-FA-single",
+      "config": "configs/config-study/qwen-charging-20261120-215450/qwen3-8b-S2-KVq8-FA.json",
+      "config_sha256": "9b9bc555529cb8629228d476aa2a228f81bda54532c3dfc14cf022da0e7f8140",
+      "hypothesis": "Both K/V q8 at fixed 16K; compare to S4 because quantized V requires FA"
+    },
+    {
+      "id": "qwen3-8b-S2-KVq4-FA-single",
+      "config": "configs/config-study/qwen-charging-20261120-215450/qwen3-8b-S2-KVq4-FA.json",
+      "config_sha256": "bc19c50c999e29043315cb8da2a8f5362d34e8b545d4c9527a6be75feb41e6cb",
+      "hypothesis": "Both K/V q4 at fixed 16K; compare to S4 and q8 KV"
+    }
+  ],
+  "completed_single_turn_controls": [
+    "LFM: S0, S4, full KVq8+FA, full KVq4+FA, S1 prompt lookup, ctx8K screen"
+  ],
+  "dependency": "Quantized V requires FA in pinned runtime; S4 is the matched f16-KV control; no duplicate H2 recipe",
+  "limitations": [
+    "LFM native thinking-off unsupported",
+    "S5 method undefined, deferred"
+  ],
+  "clock_deadline": null,
+  "speculation_note": "S1 ngram-simple N=3 M=4 min_hits=1 target verification; LFM and Qwen separately admitted; no neural draft model."
+}

@@ -535,6 +535,7 @@ def report(output, analysis_tag=None):
             if lock["config"]["warmup"].get("mode") == "operator_waived"
             else "logged stability gate",
             dataset_manifest_sha256=lock["files"]["dataset_manifest"]["sha256"],
+            power_protocol=lock["config"].get("power_protocol", "ac_full_battery"),
             eligible_for_configuration_comparison=not bool(exclusion and exclusion.get("excluded")),
             exclusion=exclusion,
             analysis_source_sha256={
@@ -616,7 +617,10 @@ def run(args):
     write_json(output / f"admission_{int(time.time())}.json", before, exclusive=True)
     if "AC Power" not in before["battery"]["stdout"] or before["brightness"] != 0:
         raise ValueError("Development measurement requires AC power and verified brightness zero")
-    if "100%" not in before["battery"]["stdout"]:
+    if (
+        "100%" not in before["battery"]["stdout"]
+        and config.get("power_protocol", "ac_full_battery") != "ac_charging_allowed"
+    ):
         raise ValueError("Wait for 100% battery before model energy measurements")
     # Serial measurement guard; no competing server or recorder may already exist.
     procs = command(["ps", "-axo", "comm="])["stdout"].splitlines()
