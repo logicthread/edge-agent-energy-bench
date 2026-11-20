@@ -64,12 +64,18 @@
     {
       "directory": "development",
       "reason": "Development-only records, never evaluation scores."
+    },
+    {
+      "directory": "qwen3-8b-S0-single-execution_FAILED_AC_power",
+      "reason": "Battery-power interval during AC-required acquisition; unplug timestamp unknown; energy excluded",
+      "completed": 71,
+      "success": 57
     }
   ],
   "note": "Original summaries are preserved unchanged; explicit exclusions take precedence over historical summary flags. S0/S4 MT50 records remain separate and are deferred from current scope.",
   "paused_acquisitions": [
     {
-      "directory": "qwen3-8b-S0-single-execution",
+      "directory": "qwen3-8b-S0-single-execution_PAUSED_47",
       "state": "paused",
       "completed": 47,
       "scheduled": 200,

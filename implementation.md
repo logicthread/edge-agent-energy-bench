@@ -928,3 +928,37 @@ charging-authorized acquisition: preserve its prior47 full-battery frozen
 snapshot, do not append a changed source/power lock. Operator is informed.
 Current order: S0, S1 prompt lookup, S3 native thinking-off, S4 FA, full KVq8+FA,
 full KVq4+FA. No Nemotron or multi-turn work is scheduled.
+
+
+## Preserve old Qwen47 export under distinct paused name
+
+Renamed only the compact directory from `qwen3-8b-S0-single-execution` to
+`qwen3-8b-S0-single-execution_PAUSED_47` so the active fresh run can export at its
+predeclared target without collision. Every file hash before/after matches.
+Original records and frozen receipt contents remain untouched; machine-readable
+`results/config-study-20261120/m4b/archive-relocations.json` maps the historical
+path to the preserved snapshot. The old raw acquisition path is unchanged.
+This is not a reclassification, repair or pooling of its partial measurements.
+
+
+## AC power lost during Qwen reference
+
+Audit `work/config-study-preflight/qwen-S0-health-1795195197.json` observed
+Battery Power, discharging, during AC-required Qwen S0. Touched PAUSE so current
+task finishes, no process killed. Added an explicit exclusion sidecar to the
+acquisition because unplug time is unknown; do not report its energy as clean
+AC. Raw attempts/traces remain preserved. Blocker receipt:
+`work/config-study-preflight/ac-power-blocker.json`. Reconnect AC before any
+new scored task. Charging is allowed; battery-only operation is not authorized.
+
+
+## Charger restored; preserve excluded71 Qwen acquisition and retry
+
+Operator confirmed charger reconnected; verified AC/full battery. Qwen stopped
+after 71 recorded tasks, 57 passed. Because a battery-power interval occurred
+with unknown onset, its runner report explicitly excludes energy and comparison.
+Preserve raw folder as `evaluation_FAILED_AC_power` and compact export as
+`qwen3-8b-S0-single-execution_FAILED_AC_power`. Relocations are recorded without
+changing raw attempts, results or receipt contents. Fresh identical ST200 Qwen
+reference retries under restored AC; six completed LFM controls and four LFM
+additions remain untouched. Do not promote this excluded partial acquisition.

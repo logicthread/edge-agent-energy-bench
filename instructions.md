@@ -1,63 +1,46 @@
 # Continue the Edge Model Configuration Study
 
-## Current handoff: LFM block finished, Qwen next
+## Current campaign state — read this before older protocol history
 
-Ten LFM ST200 configurations completed with full energy coverage; Q4 speculation
-failed dev equivalence and stays excluded. Qwen launch configuration receipt:
-`work/config-study-preflight/qwen-next-launch.json`. After the model-boundary
-Git checkpoint, continue the authorized Qwen queue serially and monitor until
-manual stop. Fresh Qwen charging-authorized acquisitions preserve the earlier47
-full-battery snapshot separately. Do not resume that old frozen source/power
-lock using changed code. Nemotron and multi-turn remain deferred.
+The operator explicitly resumed the campaign. Continue serial single-shot runs
+until a new manual stop; there is no clock cutoff. Only LFM and Qwen are in scope.
+Nemotron and multi-turn evaluations are deferred. Do not request launch approval
+again. Use `touch work/config-study/PAUSE` to finish the current task and pause;
+never kill a benchmark to pause it.
 
+LFM's admitted block is complete: ten independent ST200 configurations, all with
+full valid-energy coverage. Speculation+KVq4+FA failed paired dev equivalence and
+was not evaluated. Native LFM thinking-off is unsupported; S5 is still undefined.
+Do not describe these ten configurations as ten basic knobs or all five methods.
 
-## Latest override: AC while charging authorized (D-101)
+The Qwen queue is active. Its authoritative configuration, output path and PID
+are in `work/config-study-preflight/active-queue-plan.json`; inspect that output's
+`status.json` before doing anything. Current plan:
+`configs/config-study/qwen-charging-20261120-215450/plan.json`.
+Order: reference, prompt-lookup speculation, native thinking-off, Flash Attention,
+full KVq8+FA, full KVq4+FA. Each gets dev admission then ST200 evaluation. Keep the
+agent in the loop with periodic health checks; do not leave only a background
+supervisor. Do not mutate collector source, run tests, push Git, download or do
+other heavy work while the probe is active.
 
-Do not wait for full battery. New configs explicitly use ac_charging_allowed;
-actual battery readings and charging-inclusive PSTR are recorded. Run admitted
-LFM mixtures first, then fresh Qwen charging acquisitions. Preserve the paused
-Qwen47 full-battery snapshot; its frozen lock cannot be resumed under the changed
-power/source protocol. Treat older full-battery and charging regimes separately.
+The operator explicitly authorized AC operation while charging (D-101). New
+configs lock `ac_charging_allowed` plus the operator authorization. Log actual
+battery readings without alteration. Actual recent audits show AC/full battery,
+brightness zero, positive PSTR, plausible temperatures and memory below budget.
+The full stability gate remains waived. Preserve actual power and thermal
+conditions; keep raw system energy and do not subtract the charging idle baseline.
 
+The old paused Qwen47 acquisition remains an immutable historical snapshot. The
+new source/power protocol uses a fresh Qwen acquisition; do not append to that
+old lock. Earlier pause/resume receipts and the former campaign-controller PID
+are historical; the active queue receipt above takes precedence. Any new explicit
+operator stop always takes precedence over this instruction to continue.
 
-## Active restart: LFM mixtures first, then Qwen
-
-Operator explicitly said start again: complete LFM first, then Qwen as time allows.
-Nemotron remains deferred; ST200 only. Current preparation/controller receipt is
-`work/config-study-preflight/lfm-mixture-preparation.json`; stage is recorded in
-`configs/config-study/lfm-mixtures-20261120-183703/preparation-status.json`.
-Three speculative mixtures passed independent checks; spec+KVq4+FA mismatched
-one dev output and is not admitted. Four recipes remain including matched 8K+FA
-control. The first queue stopped before inference because battery was 65% charging.
-The controller waits for AC/100% without weakening the guard, then starts a fresh
-LFM queue under `work/config-study-queues/`. Watch the active queue receipt once
-it launches. Qwen resumes at task 048 afterward using its saved adapter/lock.
-Any new PAUSE request takes priority. Earlier paused-state prose below is history,
-not a prohibition on this newly authorized restart. Keep the agent monitoring.
-
-
-## Latest model scope: LFM and Qwen only
-
-The operator deferred Nemotron. Do not run its admissions or benchmarks.
-Use `work/config-study-preflight/lfm-qwen-only-pending-plan.json` when resuming;
-older frozen queue plans remain historical. All work is still paused.
-
-## OPERATOR PAUSE — do not restart until asked
-
-The operator explicitly paused the campaign on 2026-11-20. PAUSE is present;
-all model/probe/queue processes have stopped. Six LFM configurations are complete.
-Qwen S0 is paused after 47/200 tasks, 40 passed; next is `edge1-st-048`.
-Resume from the existing raw directory using `scripts/resume_mac_config_run.py`
-with `--execute` only after a new operator go; it invokes the unchanged runner
-with `--resume`. Never restart recorded tasks. The adapter tolerates only the
-volatile runtime startup-clock text after verifying every other lock field.
-Read `work/config-study-preflight/operator-pause-resume.json` first; a committed
-copy is `results/config-study-20261120/m4b/operator-pause-20261120.json`.
-The former instruction to run continuously is suspended by this explicit pause.
-Do not remove PAUSE, reinstall watchers or launch a model until the operator says
-resume. Preserve the paused compact export; resumed output needs a new export
-name and retains a distinct load segment. Nemotron speculative admission remains
-pending at its later model boundary.
+LFM reports/code are pushed in commit `b41bff1`. Root validation passed 132 tests,
+5 skips, with the documented Mac fixture environment (GNU coreutils PATH and
+COPYFILE_DISABLE=1); Ruff and compact export hashes verified. Raw traces remain
+local, compact reports/hashes are committed. Failed admissions/acquisitions stay
+preserved and excluded. Read `implementation.md` for evidence and failures.
 
 ## Mission and project motivation
 
@@ -94,8 +77,8 @@ recorded. Config/equivalence evidence hashes are locked per model/runtime.
 LFM S1 ST200 is complete (152/200, all energy records valid). Qwen has now
 passed its independent paired dev check and is scheduled as S1 after its S0.
 Its evidence is archived under `results/config-study-20261120/m4b/admissions/`.
-Nemotron S1 still requires its own dev admission at the Qwen-to-Nemotron boundary.
-Do not reuse another model's proof or silently omit this pending step. Inspect
+Nemotron is deferred by the operator; do not schedule its admission.
+Do not reuse another model's proof. Inspect
 the active queue receipt/status for progress; no model/probe is launched in parallel.
 
 ## Latest scope override: single-shot now, full KV (D-098)
@@ -152,7 +135,7 @@ The operator's current Mac model queue, in order, is:
 
 1. LFM2.5-2.6B QAD Q4_0.
 2. Qwen3-8B Q4_K_M.
-3. Nemotron 3 Nano 4B Q4_K_M.
+Nemotron is deferred; do not run it.
 
 Use local weights only. Admit each model's runtime/template controls on
 development tasks before evaluation. Q8 variants are deferred from this queue;

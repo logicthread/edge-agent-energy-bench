@@ -1,0 +1,33 @@
+{
+  "purpose": "Path-only archive relocation; no record edited",
+  "relocations": [
+    {
+      "from": "results/config-study-20261120/m4b/qwen3-8b-S0-single-execution",
+      "to": "results/config-study-20261120/m4b/qwen3-8b-S0-single-execution_PAUSED_47",
+      "reason": "Preserve old paused47 snapshot separately from fresh full acquisition export",
+      "unchanged_file_sha256": {
+        "grading.json": "e2095c27c12683cac8bd6c733f6293316e3b8ad13c3457829cbd668b5f329361",
+        "resume_admission_check_only.json": "fd290d2f608538903918854432fca943761f1062ab4320bb4c328b6cb2b30e91",
+        "lock.json": "3b2733c8a51a2831b9a7658f3595c62f4681789e9df472632b2305591a1f3871",
+        "timing_projection.json": "2eda9e9c26a6aa1dbb4a96e60e9c23c65672cc833b8fa09491d46ea32a6eaa06",
+        "analysis_manifest.json": "9d239250ed39fdf60cc1720eb8e21cef1789ef5234991bb606a371d85c3331f9",
+        "effective_settings.json": "1c7a6f5ac85c3ccff47f1fa453cb27fe844e36d27bb65550b3e069a11b541351",
+        "warmup.json": "c397913a814a576a068058fc6aa9408b2bb1eacd00085837242362daccbdafa1",
+        "run.json": "afa225f54019a56a9d9e712651974ad2e17559300f00391a165282e2fc72d3da",
+        "receipt.json": "e1a763ed33dbbcbed32cb2b3e997d7b9f14be54feea312d2f37dfcc9f1c215b9",
+        "single_turn_200/summary.json": "aa0155486b8ab33cd258cbad1297947eb5c8c22dd5ba61b6cae29e54fc6a89a8",
+        "single_turn_200/derived_tasks.json": "3cb535d169e0d156a232c942d2982e6558e86659543745ca0368006ff1bc0268"
+      }
+    },
+    {
+      "from": "work/config-study-queues/qwen-charging-20261120-215450/execution/01-qwen3-8b-S0-single/evaluation",
+      "to": "work/config-study-queues/qwen-charging-20261120-215450/execution/01-qwen3-8b-S0-single/evaluation_FAILED_AC_power",
+      "reason": "AC-required acquisition stopped after battery-power detection; all raw records preserved"
+    },
+    {
+      "from": "results/config-study-20261120/m4b/qwen3-8b-S0-single-execution",
+      "to": "results/config-study-20261120/m4b/qwen3-8b-S0-single-execution_FAILED_AC_power",
+      "reason": "Excluded partial power-deviation acquisition; raw archive relocation recorded separately"
+    }
+  ]
+}
