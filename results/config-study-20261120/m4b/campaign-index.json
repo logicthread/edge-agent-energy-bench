@@ -66,5 +66,16 @@
       "reason": "Development-only records, never evaluation scores."
     }
   ],
-  "note": "Original summaries are preserved unchanged; explicit exclusions take precedence over historical summary flags. S0/S4 MT50 records remain separate and are deferred from current scope."
+  "note": "Original summaries are preserved unchanged; explicit exclusions take precedence over historical summary flags. S0/S4 MT50 records remain separate and are deferred from current scope.",
+  "paused_acquisitions": [
+    {
+      "directory": "qwen3-8b-S0-single-execution",
+      "state": "paused",
+      "completed": 47,
+      "scheduled": 200,
+      "success": 40,
+      "next_task": "edge1-st-048",
+      "note": "Partial snapshot; not a complete independent configuration. Preserve on resume."
+    }
+  ]
 }

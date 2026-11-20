@@ -711,3 +711,21 @@ agent has executed feasible checks/runs under the instruction to proceed autonom
 - Do not label this neural draft-model speculation. S5 remains deferred because
   its weight-transform/calibration recipe is unspecified. Original data/checkers,
   templates, greedy decoding and task deadlines remain unchanged.
+
+
+**D-100 · PROPOSED (resume setup repair, 2026-11-20). Preserve frozen lock identity across volatile runtime startup-clock output.**
+The explicit operator pause stopped Qwen S0 after task 047. A check-only resume
+admission found one differing lock field: the timestamp prefix in the pinned
+runtime's `--version` initialization log. Its version/build/compiler, binary hash,
+model, configuration, data, grading environment and collector hashes were identical.
+
+`scripts/resume_mac_config_run.py` compares full fresh/original locks while
+normalizing only the clock prefix on that exact startup message. Any other
+version, binary, source, task or configuration change remains rejected. It saves
+both raw version observations in a new admission receipt, preserves the original
+lock/attempts and invokes the unchanged runner with `--resume` only when explicitly
+executed. No frozen measurement implementation is modified. Check-only passed;
+no inference was restarted. Execution remains blocked by the operator pause until
+a new go. Resumed segments stay separately identified, and the paused compact
+snapshot is immutable. Three regression checks cover timestamp-only acceptance
+and rejection of real identity/message changes.

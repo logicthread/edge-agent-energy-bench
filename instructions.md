@@ -1,5 +1,22 @@
 # Continue the Edge Model Configuration Study
 
+## OPERATOR PAUSE — do not restart until asked
+
+The operator explicitly paused the campaign on 2026-11-20. PAUSE is present;
+all model/probe/queue processes have stopped. Six LFM configurations are complete.
+Qwen S0 is paused after 47/200 tasks, 40 passed; next is `edge1-st-048`.
+Resume from the existing raw directory using `scripts/resume_mac_config_run.py`
+with `--execute` only after a new operator go; it invokes the unchanged runner
+with `--resume`. Never restart recorded tasks. The adapter tolerates only the
+volatile runtime startup-clock text after verifying every other lock field.
+Read `work/config-study-preflight/operator-pause-resume.json` first; a committed
+copy is `results/config-study-20261120/m4b/operator-pause-20261120.json`.
+The former instruction to run continuously is suspended by this explicit pause.
+Do not remove PAUSE, reinstall watchers or launch a model until the operator says
+resume. Preserve the paused compact export; resumed output needs a new export
+name and retains a distinct load segment. Nemotron speculative admission remains
+pending at its later model boundary.
+
 ## Mission and project motivation
 
 Continue work in this unified repository, on `integration/m4-rtx-unified`. Read

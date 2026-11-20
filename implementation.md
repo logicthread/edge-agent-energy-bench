@@ -780,3 +780,54 @@ Qwen S1 config is `configs/config-study/m4b-qwen3-8b-s1-ngram-single-dev.json`.
 The next frozen plan puts it immediately after Qwen S0. Nemotron still needs
 its own dev check; schedule a task-safe pause after Qwen's final KVq4 recipe.
 See D-099 for the proposed method and its delegated execution status.
+
+
+## Explicit operator pause: resume Qwen S0 at task 048
+
+The operator requested a temporary stop and continuation later from the same point.
+Touched `work/config-study/PAUSE`; the current task finished normally before the
+collector stopped. No benchmark process was killed. Qwen S0 paused after 47/200
+recorded tasks, 40 successes, with 4 wrong calls, 2 spurious calls and 1 timeout.
+All 47 completed tasks have valid energy records; the full configuration remains
+incomplete. Do not use its partial means as a completed 200-task result or its
+undefined full-configuration J/success as zero.
+
+Raw acquisition:
+`work/config-study-queues/20261120-132913-qwen-spec-admitted/execution/01-qwen3-8b-S0-single/evaluation`.
+Paused compact report:
+`results/config-study-20261120/m4b/qwen3-8b-S0-single-execution/`.
+Resume handoff: `work/config-study-preflight/operator-pause-resume.json`, also
+copied to `results/config-study-20261120/m4b/operator-pause-20261120.json`.
+It contains the exact `run ... --resume` argument vector, lock hash and remaining
+queue plan. The next task is `edge1-st-048` (153 remain). Await a new explicit
+operator resume instruction before removing PAUSE or launching any process.
+
+The existing passive future-model-boundary helper was stopped after validating
+its command/PID. Model, probe, runner and supervisor are stopped. Restore the
+watcher only when resuming the supervisor. Preserve the paused compact snapshot;
+resumed reports must use a new export name to avoid mutating the frozen partial
+archive. Resume appends attempts and creates a new load segment with unchanged
+locks; the report keeps this separate from a single independent acquisition.
+The six completed LFM configurations stay untouched and need no repetition.
+
+
+### Resume admission timestamp issue resolved without restarting
+
+A check-only regeneration found that the original runtime-version field includes
+a volatile startup log timestamp (the only difference). Direct `run --resume`
+would therefore reject an otherwise identical lock. The new external setup
+adapter `scripts/resume_mac_config_run.py` compares fresh and original locks,
+normalizing only that exact initialization clock prefix. It rejects all other
+changes, records the raw old/new version strings and adapter hash in a new receipt,
+and passes the original lock to the unchanged runner only after verification.
+Original locks, raw attempts, transcripts and frozen collector code remain intact.
+The check-only path succeeded with PAUSE still present; no model inference resumed.
+See D-100. The handoff's resume command now uses this adapter with `--execute`,
+which is authorized only after the operator explicitly asks to resume.
+
+Root validation: 132 tests passed, 5 skipped using the documented Mac shell-fixture
+environment; log `work/config-study-preflight/root-tests-pause-resume.log`.
+The three added tests reject identity/message changes while allowing only the
+known startup timestamp variation. Ruff format/check passed on the adapter/tests.
+All processes remain stopped. Keep the paused export unchanged when resuming and
+write later resumed reports to a different compact export name.

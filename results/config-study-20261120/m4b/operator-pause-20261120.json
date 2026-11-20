@@ -1,0 +1,55 @@
+{
+  "state": "operator_paused_do_not_restart_without_new_instruction",
+  "requested_epoch": 1795163289.777507,
+  "configuration": "qwen3-8b-S0-single",
+  "raw_directory": "work/config-study-queues/20261120-132913-qwen-spec-admitted/execution/01-qwen3-8b-S0-single/evaluation",
+  "paused_compact_directory": "results/config-study-20261120/m4b/qwen3-8b-S0-single-execution",
+  "lock_sha256": "3b2733c8a51a2831b9a7658f3595c62f4681789e9df472632b2305591a1f3871",
+  "completed": 47,
+  "passed": 40,
+  "remaining": 153,
+  "next_task": "edge1-st-048",
+  "resume_command_after_operator_go": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/resume_mac_config_run.py",
+    "--config",
+    "work/config-study-queues/20261120-132913-qwen-spec-admitted/execution/01-qwen3-8b-S0-single/evaluation-config.json",
+    "--out",
+    "work/config-study-queues/20261120-132913-qwen-spec-admitted/execution/01-qwen3-8b-S0-single/evaluation",
+    "--execute"
+  ],
+  "remaining_plan": "work/config-study-queues/20261120-132913-qwen-spec-admitted/plan.json",
+  "resume_queue_instructions": [
+    "Do not launch until operator explicitly requests resume. Keep work/config-study/PAUSE present meanwhile.",
+    "Recheck AC/full battery/brightness zero and absence of other servers/probes. Do not change frozen source/data/config.",
+    "After explicit operator go, remove PAUSE and run resume_command_after_operator_go. The checked adapter invokes the unchanged runner with --resume, skipping recorded IDs and creating a new load segment.",
+    "Preserve the committed paused compact report; do not republish resumed results over it. Use a new export name for resumed output.",
+    "Start a new serial supervisor receipt with this resumed PID as initial run, distinct export name, and recipes from remaining_plan excluding qwen3-8b-S0-single. Never rerun completed LFM or Qwen tasks.",
+    "Reinstall the passive boundary watcher for qwen3-8b-S2-KVq4-FA-single only after the resumed supervisor starts. The previous helper was stopped.",
+    "Nemotron S1 still requires separate paired dev admission at model boundary. Resume monitoring until next explicit stop.",
+    "Treat resumed load segments separately; combined independent-acquisition J/success stays undefined under existing report rules."
+  ],
+  "raw_records_unchanged": true,
+  "original_runner_arguments": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-m",
+    "harness.config_study.runner",
+    "run",
+    "--config",
+    "work/config-study-queues/20261120-132913-qwen-spec-admitted/execution/01-qwen3-8b-S0-single/evaluation-config.json",
+    "--mode",
+    "evaluation",
+    "--out",
+    "work/config-study-queues/20261120-132913-qwen-spec-admitted/execution/01-qwen3-8b-S0-single/evaluation",
+    "--resume"
+  ],
+  "resume_adapter_check_command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/resume_mac_config_run.py",
+    "--config",
+    "work/config-study-queues/20261120-132913-qwen-spec-admitted/execution/01-qwen3-8b-S0-single/evaluation-config.json",
+    "--out",
+    "work/config-study-queues/20261120-132913-qwen-spec-admitted/execution/01-qwen3-8b-S0-single/evaluation"
+  ],
+  "resume_admission_note": "Original run lock captures a volatile startup timestamp in --version output. Dedicated adapter verifies all other lock fields and exact artifact/source hashes, records both version observations, then retains original lock identity. No frozen collector or old result is modified."
+}
