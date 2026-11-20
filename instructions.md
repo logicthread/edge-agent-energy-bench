@@ -1,5 +1,13 @@
 # Continue the Edge Model Configuration Study
 
+## Latest operator stop: finish current Qwen S1, then notify and stop
+
+Complete all200 tasks for Qwen S1 ngram3x4. Boundary PAUSE helper is armed;
+do not launch S3 afterward. After probe/report/export closes, send audible Mac
+notification and save/push the result while idle. Then end monitoring and await
+a new go. Receipt: work/config-study-preflight/stop-after-current-config.json.
+
+
 ## Qwen reference complete; continue remaining queue
 
 Qwen S0 completed162/200 across two load segments. All task energy records valid,

@@ -1029,3 +1029,29 @@ AC watchdog restarted, chat check-ins every5 minutes. No NVIDIA or MT work.
 ## Qwen reference ST200 complete across two load segments
 
 Source `results/config-study-20261120/m4b/qwen3-8b-S0-single-resumed-qwen-resume-1795199746/single_turn_200/summary.json`:162/200 passed,7 timeouts,9 spurious calls,22 wrong calls; all200 energy-valid. Runner mean latency35.47382210969925s and mean raw energy515.9870741203927J are task observations across two loads; not a single independent acquisition. Combined raw J/success remains null. The resumed acquisition memory field covers the latest load, not a synthesized whole-study peak. Preserve the earlier101 snapshot and each segment. Receipt hashes verified. Eleven configurations have completed their scheduled tasks,10LFM plus1Qwen. Idle checkpoint then continue Qwen S1,S3,S4,fullKVq8+FA,fullKVq4+FA, no Nemotron orMT.
+
+
+## Stop after current Qwen S1 configuration — operator request
+
+Operator requested finish all tasks of current configuration, then stop and
+notify. Current config Qwen S1 ngram3x4; completion-boundary helper will touch
+PAUSE only after run state complete. Keep task/probe running until then, no
+next config. After probe closes and report/export completes, send audible Mac
+notification, commit/push with nothing running, report final metrics and end
+the chat loop. Do not continue to S3 without a new operator go. Receipt:
+`work/config-study-preflight/stop-after-current-config.json`.
+
+
+## Qwen speculative42 excluded on second AC interruption; final-only retry
+
+AC watchdog observed Battery Power at1795205032 and paused at42tasks/35passed.
+Raw and compact directories preserved with FAILED_AC_power suffixes. Report
+already excludes energy and comparison. Current AC/full battery restored.
+Operator requested finish only this config then stop/notify; next retry plan
+contains only S1, noS3 or later recipe. Do not claim42tasks as complete. Preserve
+all failures; no pooling with retry. Plan receipt: pending-spec-retry.json.
+
+
+## Requested progress commit during Qwen S1
+
+Status-only checkpoint `results/config-study-20261120/m4b/progress-checkpoints/qwen-spec-1795212483.json` records 162/200 attempts, 123 successes at its timestamp. No live trace integration or final energy claim. Original raw acquisition and collector remain untouched. The queue contains S1 only; complete it, notify audibly after probe exit, save final report and stop. Eleven other configurations are complete. Excluded42-task S1 power-deviation export is preserved separately. Local Git checkpoint authorized by operator; do not push while measurements are active.

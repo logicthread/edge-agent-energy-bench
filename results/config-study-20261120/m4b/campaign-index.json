@@ -70,6 +70,12 @@
       "reason": "Battery-power interval during AC-required acquisition; unplug timestamp unknown; energy excluded",
       "completed": 71,
       "success": 57
+    },
+    {
+      "directory": "qwen3-8b-S1-ngram3x4-single-execution_FAILED_AC_power",
+      "reason": "AC watchdog detected Battery Power; excluded partial42 acquisition",
+      "completed": 42,
+      "success": 35
     }
   ],
   "note": "Original summaries are preserved unchanged; explicit exclusions take precedence over historical summary flags. S0/S4 MT50 records remain separate and are deferred from current scope.",

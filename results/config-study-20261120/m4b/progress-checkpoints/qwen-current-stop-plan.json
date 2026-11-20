@@ -1,0 +1,22 @@
+{
+  "scope": "LFM and Qwen only; ST200; operator deferred Nemotron",
+  "operator_authorization": "Proceed with single-shot tasks for each config; KV means both K and V; continue until manual interruption",
+  "recipes": [
+    {
+      "id": "qwen3-8b-S1-ngram3x4-single",
+      "config": "configs/config-study/qwen-charging-20261120-215450/m4b-qwen3-8b-s1-ngram-single-dev.json",
+      "config_sha256": "71c5ead1557707af5ef999bcd1fb1526b0c4f8276a0b90bcb05a78ade3d8f0a5",
+      "hypothesis": "Prompt/history reuse may reduce target decode work; lookup overhead may offset gains. No accuracy improvement claimed."
+    }
+  ],
+  "completed_single_turn_controls": [
+    "LFM: S0, S4, full KVq8+FA, full KVq4+FA, S1 prompt lookup, ctx8K screen"
+  ],
+  "dependency": "Quantized V requires FA in pinned runtime; S4 is the matched f16-KV control; no duplicate H2 recipe",
+  "limitations": [
+    "LFM native thinking-off unsupported",
+    "S5 method undefined, deferred"
+  ],
+  "clock_deadline": null,
+  "speculation_note": "S1 ngram-simple N=3 M=4 min_hits=1 target verification; LFM and Qwen separately admitted; no neural draft model."
+}
