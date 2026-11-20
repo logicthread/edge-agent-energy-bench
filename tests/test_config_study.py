@@ -10,9 +10,18 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from harness.config_study.backend import thinking_evidence
 from harness.config_study.energy import task_energy
 from harness.config_study.execution import TaskEnd, Trajectory, Worker, absolute_deadline
-from harness.config_study.records import read_jsonl, selected_tasks, task_runtime, validate_config
+from harness.config_study.records import (
+    digest,
+    file_hash,
+    read_jsonl,
+    selected_tasks,
+    task_runtime,
+    template_kwargs,
+    validate_config,
+)
 from harness.config_study.reporting import summarize_split, timeout_projection, timing_projection
 from harness.config_study.runner import thermal
 
@@ -148,6 +157,85 @@ class EnergyTests(unittest.TestCase):
 
 
 class AdmissionTests(unittest.TestCase):
+    def test_prompt_lookup_speculation_requires_explicit_bounded_recipe(self):
+        config = json.loads(
+            (ROOT / "configs/config-study/m4b-lfm25-qad-q4-dev-250.json").read_text()
+        )
+        config["runtime"]["speculation"] = "ngram-simple"
+        with self.assertRaisesRegex(ValueError, "prompt-lookup"):
+            validate_config(config)
+        config["runtime"]["speculation_parameters"] = {"size_n": 3, "size_m": 4, "min_hits": 1}
+        validate_config(config)
+        config["runtime"]["speculation_parameters"]["synthetic_acceptance"] = True
+        with self.assertRaises(ValueError):
+            validate_config(config)
+
+    def test_single_turn_scope_never_schedules_multi_turn_or_allows_arbitrary_eval_ids(self):
+        tasks = selected_tasks("evaluation", workload="single_turn")
+        self.assertEqual({s: len(v) for s, v in tasks.items()}, {"single_turn_200": 200})
+        tasks = selected_tasks("dev", ["edge1-dst-003"], "single_turn")
+        self.assertEqual({s: len(v) for s, v in tasks.items()}, {"dev_single_turn_20": 1})
+        with self.assertRaises(ValueError):
+            selected_tasks("evaluation", ["edge1-st-001"], "single_turn")
+        with self.assertRaises(ValueError):
+            selected_tasks("dev", ["edge1-dmt-002"], "single_turn")
+
+    def test_native_thinking_evidence_respects_model_specific_template_contract(self):
+        qwen = {
+            "True": "<|im_start|>assistant\n",
+            "False": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        }
+        self.assertTrue(thinking_evidence(qwen, "qwen3-8b")["verified"])
+        ignored = {"True": "assistant<think>", "False": "assistant<think>"}
+        self.assertFalse(thinking_evidence(ignored, "nemotron3-nano-4b")["verified"])
+        self.assertTrue(thinking_evidence(ignored, "lfm25-2.6b", "always_on")["verified"])
+        self.assertFalse(thinking_evidence(qwen, "unknown")["verified"])
+
+    def test_evaluation_rejects_unfrozen_configs_changed_settings_and_changed_evidence(self):
+        config = json.loads(
+            (ROOT / "configs/config-study/m4b-nemotron-q4-dev-250.json").read_text()
+        )
+        config["stage"] = "evaluation"
+        with self.assertRaisesRegex(ValueError, "frozen development selection"):
+            validate_config(config)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            manifest = root / "benchmarks/edge_bfcl_250/manifest.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text("fixture manifest")
+            evidence = root / "admission.json"
+            evidence.write_text("fixture admission")
+            config["selection_manifest"] = "selection.json"
+            selection = {
+                "status": "frozen_for_evaluation",
+                "selected_config_sha256": digest(config),
+                "dataset_manifest_sha256": file_hash(manifest),
+                "operator_launch_authorization": "test fixture authorization",
+                "development_evidence_sha256": {"admission.json": file_hash(evidence)},
+                "all_runtime_checks_verified": True,
+                "warmup_stable": True,
+            }
+            (root / "selection.json").write_text(json.dumps(selection))
+            with patch("harness.config_study.records.ROOT", root):
+                validate_config(config)
+                bad = copy.deepcopy(config)
+                bad["runtime"]["context"] = 8192
+                with self.assertRaisesRegex(ValueError, "differs from its frozen"):
+                    validate_config(bad)
+                evidence.write_text("changed")
+                with self.assertRaisesRegex(ValueError, "admission evidence changed"):
+                    validate_config(config)
+
+    def test_reasoning_only_model_cannot_claim_a_native_off_switch(self):
+        config = json.loads(
+            (ROOT / "configs/config-study/m4b-lfm25-qad-q4-dev-250.json").read_text()
+        )
+        validate_config(config)
+        self.assertEqual(template_kwargs(config["runtime"]), {})
+        config["runtime"]["thinking"] = False
+        with self.assertRaisesRegex(ValueError, "no native thinking-off"):
+            validate_config(config)
+
     def test_separate_task_deadlines_and_physical_evaluation_schedule(self):
         config = json.loads(
             (ROOT / "configs/config-study/m4b-nemotron-q4-dev-250.json").read_text()
@@ -327,6 +415,16 @@ class FakeServer:
 
 
 class SafeExecutionTests(unittest.TestCase):
+    def test_stream_deadline_is_task_timeout_instead_of_runtime_failure(self):
+        server = FakeServer([])
+        with patch.object(
+            server, "chat", side_effect=TimeoutError("Absolute call deadline reached")
+        ):
+            t = Trajectory(server, FakeWorker(), self.runtime(), lambda _: None)
+            with self.assertRaises(TaskEnd) as exc:
+                t.step([{"role": "user", "content": "fixture"}], [], 0)
+            self.assertEqual(exc.exception.failure, "timeout")
+
     def runtime(self):
         return {
             "thinking": True,

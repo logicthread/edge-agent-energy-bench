@@ -1,0 +1,553 @@
+[
+  {
+    "attempt_id": "8199cbb4192043d3a9990f6ce2365c96_edge1-dmt-002",
+    "category": "base",
+    "completion_tokens": 3153,
+    "config_id": "lfm25-s2-kq8-nowarm-dev-v1-250-st100-mt150",
+    "configuration_memory_so_far": {
+      "current_bytes": 1957840888,
+      "lifetime_peak_bytes": 2187692192,
+      "scope": "process phys_footprint"
+    },
+    "context_peak_tokens": 6272,
+    "dataset_manifest_sha256": "5c61371d7a8ec9eeb1c75c81ae2c78d78371d67422156c9fe2fb992d266e3962",
+    "energy": {
+      "above_idle_j": null,
+      "above_idle_reason": "No matching hot idle floor measured; cool charging baseline is not automatically subtracted",
+      "clipped_fraction": 0.0001924504729367707,
+      "integration": "interval union; earlier sample owns tiny overlaps; gaps remain missing",
+      "lag_s": 2.7,
+      "largest_gap_s": 0.0009679794311523438,
+      "largest_overlap_s": 0.0008788108825683594,
+      "max_gap_s": 0.05,
+      "maximum_clipped_fraction": 0.001,
+      "minimum_coverage": 0.995,
+      "overlap_clipped_s": 0.018011093139648438,
+      "raw_j": 1967.9690718296492,
+      "reason": null,
+      "scope": "SMC PSTR system energy",
+      "temporal_coverage_fraction": 0.9997962181214768,
+      "timestamp_overlap_tolerance_s": 0.005,
+      "valid": true
+    },
+    "failure": "wrong_state_or_response",
+    "historically_unused_scenario": false,
+    "kind": "multi_turn",
+    "lock_sha256": "e351180ddd89aa38e410ff9806d7fccba5ba11d89ac759c9feb59773086a3bd3",
+    "model_time_s": 91.9402,
+    "prompt_tokens": 31158,
+    "reasoning_tokens": 2873,
+    "run_id": "development",
+    "score": {
+      "irrelevance": {
+        "valid": true
+      },
+      "ok": true,
+      "state_response": {
+        "details": {
+          "differences": {
+            "tweets": {
+              "ground_truth": {
+                "0": {
+                  "content": "Excited to announce the discovery of the Apollo Test results!",
+                  "id": 0,
+                  "mentions": [],
+                  "tags": [
+                    "#Apollo",
+                    "#Science",
+                    "#Discovery"
+                  ],
+                  "username": "apollo_scientist"
+                },
+                "1": {
+                  "content": "Stay tuned for more updates on Project Apollo!",
+                  "id": 1,
+                  "mentions": [],
+                  "tags": [
+                    "#Apollo",
+                    "#ProjectApollo",
+                    "#Updates"
+                  ],
+                  "username": "apollo_scientist"
+                },
+                "2": {
+                  "content": "The Apollo Test was a success!",
+                  "id": 2,
+                  "mentions": [],
+                  "tags": [
+                    "#Apollo",
+                    "#Success",
+                    "#Testing"
+                  ],
+                  "username": "apollo_scientist"
+                },
+                "3": {
+                  "content": "{experiment: Apollo Test, result: Success, details: All systems operational.}",
+                  "id": 3,
+                  "mentions": [],
+                  "tags": [],
+                  "username": "apollo_scientist"
+                }
+              },
+              "model": {
+                "0": {
+                  "content": "Excited to announce the discovery of the Apollo Test results!",
+                  "id": 0,
+                  "mentions": [],
+                  "tags": [
+                    "#Apollo",
+                    "#Science",
+                    "#Discovery"
+                  ],
+                  "username": "apollo_scientist"
+                },
+                "1": {
+                  "content": "Stay tuned for more updates on Project Apollo!",
+                  "id": 1,
+                  "mentions": [],
+                  "tags": [
+                    "#Apollo",
+                    "#ProjectApollo",
+                    "#Updates"
+                  ],
+                  "username": "apollo_scientist"
+                },
+                "2": {
+                  "content": "The Apollo Test was a success!",
+                  "id": 2,
+                  "mentions": [],
+                  "tags": [
+                    "#Apollo",
+                    "#Success",
+                    "#Testing"
+                  ],
+                  "username": "apollo_scientist"
+                },
+                "3": {
+                  "content": "{\"experiment\": \"Apollo Test\", \"result\": \"Success\", \"details\": \"All systems operational.\"}",
+                  "id": 3,
+                  "mentions": [],
+                  "tags": [],
+                  "username": "apollo_scientist"
+                }
+              }
+            }
+          },
+          "ground_truth_instance_state": {
+            "authenticated": true,
+            "comments": {},
+            "following_list": [
+              "alice",
+              "bob"
+            ],
+            "password": "Ap0ll0T3st2023!",
+            "retweets": {},
+            "tweet_counter": 4,
+            "tweets": {
+              "0": {
+                "content": "Excited to announce the discovery of the Apollo Test results!",
+                "id": 0,
+                "mentions": [],
+                "tags": [
+                  "#Apollo",
+                  "#Science",
+                  "#Discovery"
+                ],
+                "username": "apollo_scientist"
+              },
+              "1": {
+                "content": "Stay tuned for more updates on Project Apollo!",
+                "id": 1,
+                "mentions": [],
+                "tags": [
+                  "#Apollo",
+                  "#ProjectApollo",
+                  "#Updates"
+                ],
+                "username": "apollo_scientist"
+              },
+              "2": {
+                "content": "The Apollo Test was a success!",
+                "id": 2,
+                "mentions": [],
+                "tags": [
+                  "#Apollo",
+                  "#Success",
+                  "#Testing"
+                ],
+                "username": "apollo_scientist"
+              },
+              "3": {
+                "content": "{experiment: Apollo Test, result: Success, details: All systems operational.}",
+                "id": 3,
+                "mentions": [],
+                "tags": [],
+                "username": "apollo_scientist"
+              }
+            },
+            "username": "apollo_scientist"
+          },
+          "model_instance_state": {
+            "authenticated": true,
+            "comments": {},
+            "following_list": [
+              "alice",
+              "bob"
+            ],
+            "password": "Ap0ll0T3st2023!",
+            "retweets": {},
+            "tweet_counter": 4,
+            "tweets": {
+              "0": {
+                "content": "Excited to announce the discovery of the Apollo Test results!",
+                "id": 0,
+                "mentions": [],
+                "tags": [
+                  "#Apollo",
+                  "#Science",
+                  "#Discovery"
+                ],
+                "username": "apollo_scientist"
+              },
+              "1": {
+                "content": "Stay tuned for more updates on Project Apollo!",
+                "id": 1,
+                "mentions": [],
+                "tags": [
+                  "#Apollo",
+                  "#ProjectApollo",
+                  "#Updates"
+                ],
+                "username": "apollo_scientist"
+              },
+              "2": {
+                "content": "The Apollo Test was a success!",
+                "id": 2,
+                "mentions": [],
+                "tags": [
+                  "#Apollo",
+                  "#Success",
+                  "#Testing"
+                ],
+                "username": "apollo_scientist"
+              },
+              "3": {
+                "content": "{\"experiment\": \"Apollo Test\", \"result\": \"Success\", \"details\": \"All systems operational.\"}",
+                "id": 3,
+                "mentions": [],
+                "tags": [],
+                "username": "apollo_scientist"
+              }
+            },
+            "username": "apollo_scientist"
+          }
+        },
+        "error_message": "Model instance for TwitterAPI does not match the state with ground truth instance.",
+        "error_type": "multi_turn:instance_state_mismatch",
+        "execution_result": [
+          {
+            "ground_truth": [
+              "{\"current_working_directory\": \"project\"}",
+              "{\"file_content\": \"{\\\"experiment\\\": \\\"Apollo Test\\\", \\\"result\\\": \\\"Success\\\", \\\"details\\\": \\\"All systems operational.\\\"}\"}"
+            ],
+            "model": [
+              [
+                "{\"matches\": []}"
+              ],
+              [
+                "{\"matches\": [\"project/test_results.json\"]}"
+              ],
+              [
+                "{\"current_working_directory\": \"project\"}"
+              ],
+              [
+                "{\"file_content\": \"{\\\"experiment\\\": \\\"Apollo Test\\\", \\\"result\\\": \\\"Success\\\", \\\"details\\\": \\\"All systems operational.\\\"}\"}"
+              ]
+            ]
+          },
+          {
+            "ground_truth": [
+              "{\"id\": 3, \"username\": \"apollo_scientist\", \"content\": \"{experiment: Apollo Test, result: Success, details: All systems operational.}\", \"tags\": [], \"mentions\": []}"
+            ],
+            "model": [
+              [
+                "{\"id\": 3, \"username\": \"apollo_scientist\", \"content\": \"{\\\"experiment\\\": \\\"Apollo Test\\\", \\\"result\\\": \\\"Success\\\", \\\"details\\\": \\\"All systems operational.\\\"}\", \"tags\": [], \"mentions\": []}"
+              ]
+            ]
+          }
+        ],
+        "valid": false
+      },
+      "valid": false
+    },
+    "scripted_steps_completed": 2,
+    "scripted_steps_scheduled": 2,
+    "segment_id": "8199cbb4192043d3a9990f6ce2365c96",
+    "split": "dev_multi_turn_20",
+    "steps": [
+      {
+        "answer_tokens": 17,
+        "cached_tokens": 0,
+        "client_decode_tok_s": 40.31,
+        "completion_tokens": 357,
+        "context_frac": 0.285,
+        "context_used": 4670,
+        "decode_ms": 8832.49,
+        "decode_tok_s": 40.42,
+        "finish_reason": "tool_calls",
+        "itl_max_ms": 29.574,
+        "itl_mean_ms": 24.808,
+        "itl_p50_ms": 24.683,
+        "itl_p90_ms": 25.373,
+        "itl_p99_ms": 26.085,
+        "latency_s": 17.9655,
+        "malformed": [],
+        "n_chunks": 349,
+        "parse_source": "server",
+        "prefill_ms": 9121.14,
+        "prefill_tok_s": 472.86,
+        "prompt_processed_tokens": 4313,
+        "prompt_tokens": 4313,
+        "reasoning_tokens": 340,
+        "schema_errors": {
+          "ws0hWjM8TT5o6N6dPt61qcCBwkRZ0VFH": []
+        },
+        "streamed_tokens": 354,
+        "t_end": 1795153938.149169,
+        "t_send": 1795153920.183667,
+        "tool_calls": 1,
+        "truncated": false,
+        "ttfa_s": 17.661,
+        "ttft_s": 9.1316,
+        "turn": 0
+      },
+      {
+        "answer_tokens": 11,
+        "cached_tokens": 4309,
+        "client_decode_tok_s": 39.81,
+        "completion_tokens": 363,
+        "context_frac": 0.2872,
+        "context_used": 4705,
+        "decode_ms": 9094.58,
+        "decode_tok_s": 39.91,
+        "finish_reason": "tool_calls",
+        "itl_max_ms": 28.709,
+        "itl_mean_ms": 25.122,
+        "itl_p50_ms": 25.054,
+        "itl_p90_ms": 25.576,
+        "itl_p99_ms": 26.86,
+        "latency_s": 9.2857,
+        "malformed": [],
+        "n_chunks": 356,
+        "parse_source": "server",
+        "prefill_ms": 164.1,
+        "prefill_tok_s": 201.1,
+        "prompt_processed_tokens": 33,
+        "prompt_tokens": 4342,
+        "reasoning_tokens": 352,
+        "schema_errors": {
+          "JEO1Lvo5re2UeAjewPcq1BSQ5N2L8Cs6": []
+        },
+        "streamed_tokens": 360,
+        "t_end": 1795153947.442561,
+        "t_send": 1795153938.156887,
+        "tool_calls": 1,
+        "truncated": false,
+        "ttfa_s": 9.133,
+        "ttft_s": 0.19,
+        "turn": 0
+      },
+      {
+        "answer_tokens": 12,
+        "cached_tokens": 4338,
+        "client_decode_tok_s": 39.66,
+        "completion_tokens": 372,
+        "context_frac": 0.2894,
+        "context_used": 4742,
+        "decode_ms": 9354.34,
+        "decode_tok_s": 39.77,
+        "finish_reason": "tool_calls",
+        "itl_max_ms": 28.777,
+        "itl_mean_ms": 25.213,
+        "itl_p50_ms": 25.153,
+        "itl_p90_ms": 25.644,
+        "itl_p99_ms": 26.295,
+        "latency_s": 9.5481,
+        "malformed": [],
+        "n_chunks": 364,
+        "parse_source": "server",
+        "prefill_ms": 166.11,
+        "prefill_tok_s": 192.64,
+        "prompt_processed_tokens": 32,
+        "prompt_tokens": 4370,
+        "reasoning_tokens": 360,
+        "schema_errors": {
+          "vrkQmoC0a7ZOCrVWMDDkWTnoFPfPSrH7": []
+        },
+        "streamed_tokens": 369,
+        "t_end": 1795153956.998345,
+        "t_send": 1795153947.4502761,
+        "tool_calls": 1,
+        "truncated": false,
+        "ttfa_s": 9.3684,
+        "ttft_s": 0.1927,
+        "turn": 0
+      },
+      {
+        "answer_tokens": 14,
+        "cached_tokens": 4366,
+        "client_decode_tok_s": 39.99,
+        "completion_tokens": 78,
+        "context_frac": 0.2733,
+        "context_used": 4477,
+        "decode_ms": 1925.56,
+        "decode_tok_s": 40.51,
+        "finish_reason": "tool_calls",
+        "itl_max_ms": 29.202,
+        "itl_mean_ms": 25.003,
+        "itl_p50_ms": 24.922,
+        "itl_p90_ms": 25.222,
+        "itl_p99_ms": 26.646,
+        "latency_s": 2.1203,
+        "malformed": [],
+        "n_chunks": 70,
+        "parse_source": "server",
+        "prefill_ms": 166.41,
+        "prefill_tok_s": 198.31,
+        "prompt_processed_tokens": 33,
+        "prompt_tokens": 4399,
+        "reasoning_tokens": 64,
+        "schema_errors": {
+          "W5i86wUyOKWYoTPlpLtmF5MD2CRSfXNb": []
+        },
+        "streamed_tokens": 75,
+        "t_end": 1795153959.125918,
+        "t_send": 1795153957.005595,
+        "tool_calls": 1,
+        "truncated": false,
+        "ttfa_s": 1.8932,
+        "ttft_s": 0.1937,
+        "turn": 0
+      },
+      {
+        "answer_tokens": 86,
+        "cached_tokens": 4395,
+        "client_decode_tok_s": 39.98,
+        "completion_tokens": 115,
+        "context_frac": 0.2787,
+        "context_used": 4567,
+        "decode_ms": 2851.7,
+        "decode_tok_s": 40.33,
+        "finish_reason": "stop",
+        "itl_max_ms": 28.639,
+        "itl_mean_ms": 25.015,
+        "itl_p50_ms": 24.974,
+        "itl_p90_ms": 25.268,
+        "itl_p99_ms": 25.838,
+        "latency_s": 3.1157,
+        "malformed": [],
+        "n_chunks": 113,
+        "parse_source": null,
+        "prefill_ms": 235.31,
+        "prefill_tok_s": 242.23,
+        "prompt_processed_tokens": 57,
+        "prompt_tokens": 4452,
+        "reasoning_tokens": 29,
+        "schema_errors": {},
+        "streamed_tokens": 114,
+        "t_end": 1795153962.250282,
+        "t_send": 1795153959.134565,
+        "tool_calls": 0,
+        "truncated": false,
+        "ttfa_s": 1.0183,
+        "ttft_s": 0.2632,
+        "turn": 0
+      },
+      {
+        "answer_tokens": 36,
+        "cached_tokens": 4448,
+        "client_decode_tok_s": 37.92,
+        "completion_tokens": 1680,
+        "context_frac": 0.3828,
+        "context_used": 6272,
+        "decode_ms": 44281.12,
+        "decode_tok_s": 37.94,
+        "finish_reason": "tool_calls",
+        "itl_max_ms": 31.876,
+        "itl_mean_ms": 26.371,
+        "itl_p50_ms": 26.327,
+        "itl_p90_ms": 27.454,
+        "itl_p99_ms": 28.226,
+        "latency_s": 44.7626,
+        "malformed": [],
+        "n_chunks": 1671,
+        "parse_source": "server",
+        "prefill_ms": 451.2,
+        "prefill_tok_s": 319.15,
+        "prompt_processed_tokens": 144,
+        "prompt_tokens": 4592,
+        "reasoning_tokens": 1644,
+        "schema_errors": {
+          "YgZLkmSRDYVqoRt4n1CXsU1ZthWbpiK5": []
+        },
+        "streamed_tokens": 1677,
+        "t_end": 1795154007.019804,
+        "t_send": 1795153962.257173,
+        "tool_calls": 1,
+        "truncated": false,
+        "ttfa_s": 43.9564,
+        "ttft_s": 0.4799,
+        "turn": 1
+      },
+      {
+        "answer_tokens": 104,
+        "cached_tokens": 4588,
+        "client_decode_tok_s": 39.46,
+        "completion_tokens": 188,
+        "context_frac": 0.2977,
+        "context_used": 4878,
+        "decode_ms": 4739.16,
+        "decode_tok_s": 39.67,
+        "finish_reason": "stop",
+        "itl_max_ms": 28.946,
+        "itl_mean_ms": 25.341,
+        "itl_p50_ms": 25.183,
+        "itl_p90_ms": 25.829,
+        "itl_p99_ms": 26.801,
+        "latency_s": 5.1423,
+        "malformed": [],
+        "n_chunks": 185,
+        "parse_source": null,
+        "prefill_ms": 373.64,
+        "prefill_tok_s": 272.99,
+        "prompt_processed_tokens": 102,
+        "prompt_tokens": 4690,
+        "reasoning_tokens": 84,
+        "schema_errors": {},
+        "streamed_tokens": 187,
+        "t_end": 1795154012.1718972,
+        "t_send": 1795154007.0296419,
+        "tool_calls": 0,
+        "truncated": false,
+        "ttfa_s": 2.5568,
+        "ttft_s": 0.4027,
+        "turn": 1
+      }
+    ],
+    "study_id": "edge-bfcl-250-v1",
+    "success": false,
+    "t_end": 1795154012.522377,
+    "t_start": 1795153918.934178,
+    "task_id": "edge1-dmt-002",
+    "task_latency_s": 93.58819890022278,
+    "task_sha256": "968928761b411db58c904d76cb6b30b8678e1985690a0705f5cc07ab7aa69f6a",
+    "task_timeout_s": 150,
+    "thermal_before": {
+      "pstr": 22.45,
+      "therm": 0.0,
+      "tmax": 70.81,
+      "tmean": 66.45
+    },
+    "user_turns_scheduled": 2
+  }
+]

@@ -24,6 +24,32 @@ quantization search remains out of scope. “Hybrid configurations” below mean
 combined inference interventions, not mixed weight precision or hybrid model
 architectures.
 
+## Speculative decoding status
+
+S1 is now admitted on LFM as **exact prompt/history lookup speculation**, using
+`ngram-simple`, lookup length 3, draft length 4 and minimum hits 1. No separate
+neural draft checkpoint is used or downloaded. Target-model verification remains
+active; no synthetic acceptance. Two frozen dev prompts matched decoded outputs
+with speculation off/on, and live proposal/acceptance/verification counters were
+recorded. Config/equivalence evidence hashes are locked per model/runtime.
+LFM S1 ST200 is complete (152/200, all energy records valid). Qwen has now
+passed its independent paired dev check and is scheduled as S1 after its S0.
+Its evidence is archived under `results/config-study-20261120/m4b/admissions/`.
+Nemotron S1 still requires its own dev admission at the Qwen-to-Nemotron boundary.
+Do not reuse another model's proof or silently omit this pending step. Inspect
+the active queue receipt/status for progress; no model/probe is launched in parallel.
+
+## Latest scope override: single-shot now, full KV (D-098)
+
+The operator deferred multi-turn work. Future recipe locks schedule only
+`single_turn_200`, with 100-second whole-task deadlines. The physical 200+50
+dataset and completed multi-turn records remain unchanged. Use
+`workload: single_turn`; no arbitrary evaluation-ID subset. Completed LFM S0/S4
+single-turn results remain controls and need not be rerun.
+KV means **both K and V**. Quantized V requires FA in the pinned runtime;
+q8_0/q8_0 and q4_0/q4_0 recipes use FA on and compare with S4 (f16/f16, FA on).
+Do not label these FA-off KV contrasts or duplicate identical KV+FA settings.
+
 ## Current hardware scope
 
 **The remaining campaign is Mac-only (D-095).** NVIDIA benchmarking is complete
@@ -34,6 +60,54 @@ historical evidence. Do not seek a GPU booking, contact/poll the RTX server,
 implement NVIDIA collection or run the imported Linux test suite for this work.
 Use Mac/root tests and the relevant local dataset/collector checks. Final
 evaluation still needs development selection and the operator's go-ahead.
+The operator has now explicitly supplied the go-ahead: **"start benchmarking
+now"**, after confirming the model queue and audible alerts. Do not request the
+same launch approval again. Finish each recipe's development admission and
+immutable selection before launching it; this authorization does not admit
+unsupported settings or permit evaluation outcomes to tune later recipes.
+
+**Latest override (D-097): skip the full stability gate.** The operator wants
+scored tasks to begin immediately and accepts thermal settling during the run.
+Keep logging temperatures/throughput and label this protocol accurately; do not
+claim a verified steady state. Keep AC/battery/display and all task/scoring limits.
+Run as many predeclared feasible configurations as possible, keeping each model
+together, **until the operator manually interrupts**. 10 AM is a tentative waking
+time, not a stop time. No scheduled cutoff. Use `touch work/config-study/PAUSE`
+to stop between tasks; never kill a benchmark to pause it.
+
+The active persistent queue is recorded in
+`work/config-study-preflight/active-queue-plan.json`; its `out/status.json` is
+the authoritative current stage/PID/progress. Check it before launching anything
+or changing collector source. The earlier `active-evaluation.json` describes
+the first LFM run only and becomes historical after the queue advances.
+
+**Operator autonomy update:** when blocked, resolve routine implementation and
+scheduling questions using reasonable assumptions and continue. Keep an append-only
+decision log and summarize assumptions/decisions when the operator returns.
+Preserve failed/infeasible runs and continue feasible configurations. Do not invent
+measurements, alter gold/scoring, claim unsupported knobs worked, or silently mix
+protocols. Defer an undefined intervention with its reason instead of inventing
+a scientific method. Manual pause still takes priority.
+
+The operator's current Mac model queue, in order, is:
+
+1. LFM2.5-2.6B QAD Q4_0.
+2. Qwen3-8B Q4_K_M.
+3. Nemotron 3 Nano 4B Q4_K_M.
+
+Use local weights only. Admit each model's runtime/template controls on
+development tasks before evaluation. Q8 variants are deferred from this queue;
+MiniCPM5-2B and Granite 4.2 3B have no local weights and are not scheduled.
+
+The operator requested **local Mac notifications with sound when blocked or
+needing input**, because brightness will be zero. Use
+`python3 -m harness.config_study.notifications --message "<brief blocker>"`.
+It sends a Notification Center banner and plays three Glass chimes. The runner
+also alerts after a stopped/failed acquisition or setup exception. Do not play
+audio or send banners inside scored energy windows; wait until the task/probe
+has stopped. Keep reporting the blocker in the conversation. Do not change
+volume, Focus settings or brightness automatically. Notification delivery is
+best effort, not proof that the operator heard it.
 
 ## Current state and files to read
 

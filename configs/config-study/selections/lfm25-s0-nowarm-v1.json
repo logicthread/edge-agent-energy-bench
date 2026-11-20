@@ -1,0 +1,25 @@
+{
+  "admission_scope": "runtime-only; operator stopped stability warmup and requested immediate evaluation",
+  "all_runtime_checks_verified": true,
+  "dataset_manifest_sha256": "5c61371d7a8ec9eeb1c75c81ae2c78d78371d67422156c9fe2fb992d266e3962",
+  "development_evidence_sha256": {
+    "results/config-study-dev-20261120/m4b/lfm25-runtime-admission-nowarm/effective_settings.json": "954cd66ae6bd85f4de5672bc20a4df7845c2ce10555ef749f234c9bf29d1fadb",
+    "results/config-study-dev-20261120/m4b/lfm25-runtime-admission-nowarm/grading.json": "e2095c27c12683cac8bd6c733f6293316e3b8ad13c3457829cbd668b5f329361",
+    "results/config-study-dev-20261120/m4b/lfm25-runtime-admission-nowarm/lock.json": "6750aa3b56d300a3e0fc20e944e31ff27c219ab5d5f7a15aec2b7c859f2a1d83",
+    "results/config-study-dev-20261120/m4b/lfm25-runtime-admission-nowarm/run.json": "40463d112e4b00ca54bf07f9622f2b0be43e0d9362a5d1b0197b51adba0fc346",
+    "results/config-study-dev-20261120/m4b/lfm25-runtime-admission-nowarm/warmup.json": "12df71c6880c60982bd92c5ca8e378c1158b1797250920bf169fada4d2a1cf89"
+  },
+  "development_sample_counts": {
+    "dev_multi_turn_20": 0,
+    "dev_single_turn_20": 0
+  },
+  "limitation": "Small runtime-admission sample does not establish general accuracy, context feasibility or timing across all tasks; limits/failures remain recorded.",
+  "operator_launch_authorization": "2026-11-20 operator: start benchmarking now; skip stability gate; run as many configurations as possible by 10 AM",
+  "operator_waiver": "2026-11-20 operator: leave the full stability check; start running; it will get stable with time",
+  "selected_config_sha256": "19c3b6d2a6a2521de758b1645aa32305730051aa3e1754c59fc53aeea9e241ed",
+  "selection_scope": "This exact reference recipe only; no evaluation outcomes used. Other interventions require separate development selection.",
+  "stability_gate_waived": true,
+  "status": "frozen_for_evaluation",
+  "study_id": "edge-bfcl-250-v1",
+  "warmup_stable": false
+}

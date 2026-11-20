@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -56,14 +57,18 @@ def read_jsonl(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
-def selected_tasks(mode, only=()):
+def selected_tasks(mode, only=(), workload="both"):
     if mode not in SPLITS:
         raise ValueError("Explicit dev or evaluation dataset selection required")
     if only and mode != "dev":
         raise ValueError("Task selection is allowed only for development")
+    if workload not in ("both", "single_turn"):
+        raise ValueError("Explicit both or single_turn workload required")
     wanted = set(only)
     result = {}
     for split in SPLITS[mode]:
+        if workload == "single_turn" and "single_turn" not in split:
+            continue
         pairs = load_split(split, include_answers=True)
         result[split] = [(r, a) for r, a in pairs if not wanted or r["task_id"] in wanted]
     found = {r["task_id"] for pairs in result.values() for r, _ in pairs}
@@ -83,18 +88,188 @@ def task_runtime(runtime, kind):
     )
 
 
+def template_kwargs(runtime):
+    return (
+        {}
+        if runtime.get("thinking_control") == "always_on"
+        else {"enable_thinking": runtime["thinking"]}
+    )
+
+
+def freeze_evaluation(
+    config_path, admission, config_out, selection_out, evidence_out, authorization
+):
+    """Freeze an admitted recipe; no evaluation outcomes can select its settings."""
+    config = json.loads(Path(config_path).read_text())
+    validate_config(config)
+    if config["stage"] != "development" or not authorization.strip():
+        raise ValueError("Need development configuration and explicit launch authorization")
+    admission, evidence_out = Path(admission), Path(evidence_out)
+    lock = json.loads((admission / "lock.json").read_text())
+    run = json.loads((admission / "run.json").read_text())
+    effective = json.loads((admission / "effective_settings.json").read_text())
+    warmup = json.loads((admission / "warmup.json").read_text())
+    waived = config["warmup"].get("mode") == "operator_waived" and bool(
+        config["warmup"].get("operator_waiver")
+    )
+    runtime_only = waived and run["state"] == "paused"
+    if (admission / "exclusion.json").exists() or run["state"] not in (
+        ("complete", "paused") if waived else ("complete",)
+    ):
+        raise ValueError("Cannot freeze an excluded or incomplete admission")
+    compared, admitted = dict(config), dict(lock["config"])
+    if runtime_only:
+        for key in ("warmup", "config_id"):
+            compared.pop(key, None)
+            admitted.pop(key, None)
+    if digest(admitted) != digest(compared) or lock["mode"] != "dev":
+        raise ValueError("Admission used a different configuration or evaluation data")
+    for name, evidence in lock["files"].items():
+        if file_hash(evidence["path"]) != evidence["sha256"]:
+            raise ValueError(f"Admitted artifact changed before freeze: {name}")
+    if lock["files"]["dataset_manifest"]["sha256"] != file_hash(
+        ROOT / "benchmarks/edge_bfcl_250/manifest.json"
+    ):
+        raise ValueError("Admission used another dataset version")
+    if not effective["all_verified"] or (not warmup["stable"] and not waived):
+        raise ValueError("Admission lacks verified settings or stable warmup")
+    evidence_files = [
+        "lock.json",
+        "run.json",
+        "effective_settings.json",
+        "warmup.json",
+        "grading.json",
+    ]
+    for split, expected in lock["scheduled"].items():
+        if runtime_only:
+            continue
+        summary = json.loads((admission / split / "summary.json").read_text())
+        if (
+            not expected
+            or summary["completed"] != len(expected)
+            or not summary["complete_independent_acquisition"]
+            or not summary["energy_coverage_complete"]
+        ):
+            raise ValueError("Need complete, energy-covered development admission for both splits")
+        rows = read_jsonl(admission / split / "attempts.jsonl")
+        if any(
+            r.get("failure")
+            in ("runtime_error", "environment_timeout", "memory_limit", "memory_unavailable")
+            for r in rows
+        ):
+            raise ValueError("Infrastructure admission failure cannot be frozen")
+        evidence_files.append(f"{split}/summary.json")
+    if Path(config_out).exists() or Path(selection_out).exists():
+        raise FileExistsError("Frozen config/selection cannot be overwritten")
+    evidence_out.mkdir(parents=True, exist_ok=False)
+    for relative in evidence_files:
+        destination = evidence_out / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(admission / relative, destination)
+    config["stage"] = "evaluation"
+    config["config_id"] = config["config_id"].replace("-dev-", "-eval-")
+    config["selection_manifest"] = str(Path(selection_out).resolve().relative_to(ROOT))
+    selection = {
+        "status": "frozen_for_evaluation",
+        "study_id": STUDY_ID,
+        "selected_config_sha256": digest(config),
+        "dataset_manifest_sha256": file_hash(ROOT / "benchmarks/edge_bfcl_250/manifest.json"),
+        "operator_launch_authorization": authorization,
+        "all_runtime_checks_verified": True,
+        "warmup_stable": bool(warmup["stable"]),
+        "stability_gate_waived": bool(waived),
+        "operator_waiver": config["warmup"].get("operator_waiver"),
+        "admission_scope": "runtime-only; operator stopped stability warmup and requested immediate evaluation"
+        if runtime_only
+        else "development tasks",
+        "development_evidence_sha256": {
+            str((evidence_out / name).resolve().relative_to(ROOT)): file_hash(evidence_out / name)
+            for name in evidence_files
+        },
+        "selection_scope": "This exact reference recipe only; no evaluation outcomes used. Other interventions require separate development selection.",
+        "development_sample_counts": {
+            s: len(read_jsonl(admission / s / "attempts.jsonl")) for s in lock["scheduled"]
+        },
+        "limitation": "Small runtime-admission sample does not establish general accuracy, context feasibility or timing across all tasks; limits/failures remain recorded.",
+    }
+    write_json(selection_out, selection, exclusive=True)
+    validate_config(config)
+    write_json(config_out, config, exclusive=True)
+    return {
+        "config": str(config_out),
+        "selection": str(selection_out),
+        "evidence": str(evidence_out),
+    }
+
+
 def validate_config(config):
     if config.get("study_id") != STUDY_ID:
         raise ValueError("Wrong study identity")
-    if config.get("stage") != "development":
-        raise ValueError("Only development configurations are admitted until selection is frozen")
+    if config.get("workload", "both") not in ("both", "single_turn"):
+        raise ValueError("Unknown workload scope")
+    if config.get("stage") not in ("development", "evaluation"):
+        raise ValueError("Explicit development or frozen evaluation stage required")
+    if config["stage"] == "evaluation":
+        selection_path = config.get("selection_manifest")
+        if not selection_path:
+            raise ValueError("Evaluation requires a frozen development selection")
+        selection = json.loads((ROOT / selection_path).read_text())
+        if selection.get("status") != "frozen_for_evaluation" or selection.get(
+            "selected_config_sha256"
+        ) != digest(config):
+            raise ValueError("Evaluation configuration differs from its frozen selection")
+        if selection.get("dataset_manifest_sha256") != file_hash(
+            ROOT / "benchmarks/edge_bfcl_250/manifest.json"
+        ):
+            raise ValueError("Frozen selection refers to another dataset")
+        if not selection.get("operator_launch_authorization"):
+            raise ValueError("Operator launch authorization must be recorded")
+        for path, expected in selection["development_evidence_sha256"].items():
+            if file_hash(ROOT / path) != expected:
+                raise ValueError("Development admission evidence changed")
+        waived = (
+            selection.get("stability_gate_waived")
+            and config["warmup"].get("mode") == "operator_waived"
+            and selection.get("operator_waiver") == config["warmup"].get("operator_waiver")
+        )
+        if not selection.get("all_runtime_checks_verified") or not (
+            selection.get("warmup_stable") or waived
+        ):
+            raise ValueError("Evaluation requires verified runtime and stable warmup admission")
     runtime = config["runtime"]
     if runtime["load_mode"] != "none":
         raise ValueError("The operator requires mmap disabled")
     if runtime["flash_attention"] not in ("on", "off"):
         raise ValueError("Flash Attention must be explicit, never auto")
-    if runtime["speculation"] != "none":
+    if runtime["speculation"] not in ("none", "ngram-simple"):
         raise ValueError("Speculation requires a separately verified implementation and lock")
+    if runtime["speculation"] == "ngram-simple":
+        params = runtime.get("speculation_parameters", {})
+        if (
+            set(params) != {"size_n", "size_m", "min_hits"}
+            or any(type(v) is not int or v <= 0 for v in params.values())
+            or params["size_m"] > 8
+        ):
+            raise ValueError("Explicit bounded prompt-lookup speculation parameters required")
+        admission = config.get("speculation_admission")
+        if config["stage"] == "evaluation" and not admission:
+            raise ValueError(
+                "Speculative evaluation requires recorded development equivalence evidence"
+            )
+        if admission:
+            path = ROOT / admission["path"]
+            if file_hash(path) != admission["sha256"] or not json.loads(path.read_text()).get(
+                "all_equal"
+            ):
+                raise ValueError("Speculative equivalence admission is invalid or changed")
+            admitted_lock = ROOT / admission["lock_path"]
+            if file_hash(admitted_lock) != admission["lock_sha256"]:
+                raise ValueError("Speculative admission lock changed")
+            admitted_config = json.loads(admitted_lock.read_text())["config"]
+            if digest(admitted_config["model"]) != digest(config["model"]) or digest(
+                admitted_config["runtime"]
+            ) != digest(runtime):
+                raise ValueError("Speculative evidence used a different model/runtime recipe")
     if config.get("hesitation_transform") is not None:
         raise ValueError("Hesitation transformation is not specified/admitted")
     for field in ("context", "max_output_tokens", "max_tool_steps_per_turn"):
@@ -104,6 +279,10 @@ def validate_config(config):
         raise ValueError("Reserve prompt space within the context")
     if not isinstance(runtime["thinking"], bool):
         raise ValueError("Native thinking control must be explicit")
+    if runtime.get("thinking_control", "switch") not in ("switch", "always_on"):
+        raise ValueError("Unknown native thinking capability")
+    if runtime.get("thinking_control") == "always_on" and not runtime["thinking"]:
+        raise ValueError("This model has no native thinking-off control")
     if runtime["kv_k"] not in ("f16", "q8_0", "q4_0") or runtime["kv_v"] not in (
         "f16",
         "q8_0",
@@ -128,8 +307,8 @@ def validate_config(config):
 def lock_inputs(config, mode, only=()):
     validate_config(config)
     verify_hashes()
-    if mode != "dev":
-        raise ValueError("Final evaluation is gated until development selection is frozen")
+    if (mode == "evaluation") != (config["stage"] == "evaluation"):
+        raise ValueError("Final evaluation requires its frozen evaluation configuration")
     artifact = ROOT / config["model"]["artifact_manifest"]
     staged = json.loads(artifact.read_text())
     model = ROOT / config["model"]["file"]
@@ -153,6 +332,10 @@ def lock_inputs(config, mode, only=()):
         "probe_source": ROOT / "tools/energy_calib/calib.mm",
         "probe_temperature_keys": ROOT / "tools/energy_calib/tkeys.txt",
     }
+    if config["stage"] == "evaluation":
+        files["selection_manifest"] = ROOT / config["selection_manifest"]
+    if config.get("speculation_admission"):
+        files["speculation_admission"] = ROOT / config["speculation_admission"]["path"]
     grading_script = """
 import hashlib, importlib.metadata as m, inspect, json, sys
 from bfcl_eval.eval_checker.ast_eval.ast_checker import ast_checker
@@ -188,7 +371,7 @@ print(json.dumps({"python":sys.version,"bfcl_version":m.version("bfcl-eval"),"pa
     ]
     source_paths += list((ROOT / "benchmarks/edge_bfcl_250").glob("*.py"))
     source_hashes = {str(p.relative_to(ROOT)): file_hash(p) for p in sorted(source_paths)}
-    tasks = selected_tasks(mode, only)
+    tasks = selected_tasks(mode, only, config.get("workload", "both"))
     return {
         "study_id": config["study_id"],
         "mode": mode,

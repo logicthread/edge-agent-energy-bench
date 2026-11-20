@@ -12,6 +12,7 @@ import threading
 import time
 
 from benchmarks.edge_bfcl_250.dataset import prompt_for_turn
+from harness.config_study.records import template_kwargs
 from harness.phase1 import toolcalls
 from harness.phase1.backends import ContextOverflow
 from harness.phase1.metrics import call_metrics
@@ -120,7 +121,7 @@ class Trajectory:
         request = {
             "messages": messages,
             "tools": offered["tools"],
-            "chat_template_kwargs": {"enable_thinking": self.runtime["thinking"]},
+            "chat_template_kwargs": template_kwargs(self.runtime),
         }
         # Model request contains only visible history, offered tools and native control.
         self.event({"type": "model_request", "turn": turn, "request": request})
@@ -133,7 +134,13 @@ class Trajectory:
             )
         except ContextOverflow as error:
             raise TaskEnd("context_overflow", str(error)) from error
+        except TimeoutError as error:
+            # A stream/socket deadline can fire just before SIGALRM. It is the
+            # same failed task budget, not a collector failure stopping the queue.
+            raise TaskEnd("timeout", f"Model call deadline: {error}") from error
         metrics = call_metrics(response, self.runtime["context"])
+        if response.get("speculation") is not None:
+            metrics["speculation"] = response["speculation"]
         parsed = toolcalls.extract(response["server_calls"], response["content"], offered["tools"])
         # An empty interrupted output or reasoning-only reply is not valid abstention.
         has_answer = bool(response["content"].strip() or parsed["calls"])

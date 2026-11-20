@@ -1,0 +1,32 @@
+{
+  "normalized_output": {
+    "calls": [
+      {
+        "arguments": "{\"user_id\": \"U123456\", \"status\": \"active\"}",
+        "name": "user_mandates"
+      }
+    ],
+    "content": "",
+    "reasoning": "Okay, the user is asking for the list of active mandates for the user with ID U123456. Let me check the tools provided.\n\nThe available function is user_mandates, which requires the user_id and optionally the status. The status has an enum of active, pending, inactive. The default is active. Since the user specifically asked for active mandates, I can include the status parameter as \"active\". The user_id is given as U123456. So I need to call the function with user_id \"U123456\" and status \"active\". That should fetch the correct list.\n"
+  },
+  "speculation": null,
+  "timings": {
+    "cache_n": 0,
+    "predicted_ms": 8750.756,
+    "predicted_n": 171,
+    "predicted_per_second": 19.42689294502098,
+    "predicted_per_token_ms": 51.475035294117646,
+    "prompt_ms": 1722.963,
+    "prompt_n": 279,
+    "prompt_per_second": 161.93034905566748,
+    "prompt_per_token_ms": 6.175494623655914
+  },
+  "usage": {
+    "completion_tokens": 171,
+    "prompt_tokens": 279,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 450
+  }
+}

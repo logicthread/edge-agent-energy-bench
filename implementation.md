@@ -2,10 +2,32 @@
 
 Updated: 20 November 2026. Active branch: `integration/m4-rtx-unified`.
 
+**LATEST SCOPE — single-shot only (D-098).** The operator deferred multi-turn
+and corrected KV to mean both K and V. Future recipes schedule ST200 only,
+100 seconds each. Existing complete LFM S0/S4 acquisitions remain intact.
+Full KV q8/q4 recipes use FA on, with S4 as the matched f16/f16 FA control.
+Earlier key-only plans are superseded. Read the active queue receipt/status;
+there is no clock cutoff, and an active monitoring agent is still requested.
+
+**LIVE CAMPAIGN — read first (20 November, D-097).** Actual LFM evaluation is
+running, with an unattended serial queue behind it. The operator authorized
+skipping the stability gate and continuing until **manual interruption**.
+**No 10 AM or 9:45 AM stop.** Before touching code or starting processes, inspect
+`work/config-study-preflight/active-queue-plan.json`, then `<out>/status.json`.
+Pause with `touch work/config-study/PAUSE`; finish the current task. Do not kill
+processes, edit live collector source, launch a second benchmark, download or
+push Git during acquisition. Source/config/evidence locks are already frozen.
+
 **Current hardware scope (D-095): Mac-only. NVIDIA benchmarking is complete per
 the operator. No RTX booking, remote polling, NVML implementation or Linux test
 validation is pending for this campaign.** Use root/Mac and relevant local
 collector/dataset checks. Preserve the NVIDIA code/results as historical work.
+
+**Current model queue (operator reversed the proposed order):**
+LFM2.5-2.6B QAD Q4_0 → Qwen3-8B Q4_K_M → Nemotron 3 Nano 4B Q4_K_M.
+All three weights are local. LFM and Qwen still need development admission;
+only Nemotron has completed the earlier live pilot. Q8 is deferred from this
+queue; absent MiniCPM5/Granite weights are not automatically downloaded.
 
 **Current protocol (D-094): Edge BFCL 250, physically stored as 200 single-turn
 and 50 multi-turn scenarios. Whole-task deadlines: single-turn 100 s, multi-turn
@@ -463,3 +485,298 @@ do not establish physical sensor compatibility.
 scope. Continue the local 200+50 configuration study, with ST 100 s / complete MT
 150 s, sequential tasks, mmap disabled and final-evaluation operator approval.
 No new benchmark or remote activity was started by this documentation correction.
+
+## Local operator alerts confirmed
+
+The operator requested macOS notifications with sound for blockers/input requests
+while brightness is zero. `harness/config_study/notifications.py` sends a local
+banner and explicitly plays three Glass chimes via `afplay`; no messages leave
+the Mac. The live test returned success for the banner and all three sound
+playbacks, and the operator confirmed "yep, works." Receipt:
+`work/config-study-preflight/notification-test-20261120.json`. Output was unmuted
+at volume 63 at the preflight check; volume/Focus/brightness were not changed.
+
+The collector alerts after the probe exits on paused/failed acquisition, and on
+setup exceptions. Agents must also invoke the helper for decision/input blockers
+and describe the issue in the conversation. Keep notification/sound activity
+outside measured task/probe windows to avoid energy contamination. Audio routing,
+mute or notification settings can change delivery; past confirmation is not a
+guarantee of future human receipt. No benchmark was launched by this alert test.
+
+
+## Benchmark launch authorized: LFM first
+
+The operator explicitly said "start benchmarking now" after confirming audible
+notifications and the queue reversal. Queue: LFM2.5 QAD Q4_0, Qwen3-8B Q4_K_M,
+Nemotron3 Q4_K_M. This is authorization for the final 200+50 campaign once each
+model's runtime is admitted and its exact configuration is frozen; do not ask
+for the same launch permission again. Native LFM thinking-off is unsupported;
+preserve the pinned template and mark S3 unavailable instead of inventing a switch.
+
+The local LFM artifact was hashed against `models/manifest.json` and matches
+`a247afd6414918eac8e520a9e6137dc271235461ecbe1180462221d5b8d40b03`.
+A portable compact receipt is `configs/model-artifacts/lfm25-qad-q4-local.json`;
+no weights were copied/downloaded. Development config:
+`configs/config-study/m4b-lfm25-qad-q4-dev-250.json`. Tied embeddings remain on
+Metal using D-065's tensor override. Runtime adapter now distinguishes native
+always-on thinking from a real on/off switch and verifies rendered prompts.
+
+The root suite still passes 123 tests (5 skips); Ruff passes. Local adapter detect
+confirms M4/16 GiB. Generic `configure` uses the older reproduction registry and
+does not recognize the agentic LFM model ID; the generic proposal receipt was
+created only as the required setup preflight, with no installs or execution.
+It is not this experiment's GGUF config. The actual runtime controls are frozen
+in the explicit config-study lock. Current admission path/PID are recorded in
+`work/config-study-preflight/active-pilot.json`; inspect it before any launch.
+
+
+## Live queue handoff: no stability wait, no clock cutoff
+
+The operator authorized immediate benchmarking, then explicitly waived the full
+stability check and requested as many configurations as feasible until manually
+interrupted after waking. 10 AM is tentative, not a deadline. The proposed
+9:45 AM stop was never installed and is withdrawn. Stable-state claims do not
+apply: early tasks may include thermal settling. Temperatures/throughput remain
+recorded; raw task data, checkers, decoding and deadlines are unchanged.
+
+The initial LFM admission stopped cleanly through PAUSE during warmup. All
+on-device effective-setting checks passed, including actual tied tensor placement
+shown at debug verbosity 5. The operator's waiver admitted the reference from
+runtime-only evidence: **zero development task scores are claimed**. The freeze
+records `warmup_stable=false`, explicit waiver and actual evidence hashes.
+The source runtime files were preserved; debug logging is fixed for this LFM block.
+
+First actual run:
+`work/config-study-runs/lfm25-S0-20261120-045733/`.
+PID/driver/config receipt: `work/config-study-preflight/active-evaluation.json`.
+At the last checkpoint 29 single-turn attempts existed, 20 strict successes;
+these are partial counts, not completed split metrics. The earlier `045628`
+attempt failed brightness admission before probe/inference and is preserved as
+`*_FAILED_brightness_admission`. Current admission passed brightness zero.
+
+Persistent queue:
+`work/config-study-queues/20261120-050052/plan.json` and
+`work/config-study-queues/20261120-050052/execution/status.json`.
+Supervisor receipt/PID:
+`work/config-study-preflight/active-queue-plan.json` (PID 51443 at launch).
+Supervisor source: `scripts/run_mac_config_queue.py`; its exact copy and frozen
+plan are retained under the execution folder. No deadline exists in the driver.
+It polls small append-only task files for progress every 15 seconds; it never
+integrates a live trace or runs another model concurrently.
+
+Five predeclared LFM recipes (same local QAD Q4_0): reference; FA on; q8_0 key
+cache/f16 value cache at 16K; q8_0 keys + FA at 16K; f16 KV with 8K context.
+Context overflow remains a recorded failure and prompts are not truncated.
+Then Qwen Q4 and Nemotron Q4, each reference/native thinking off/FA/key-q8/FA+key-q8.
+Each candidate first gets a no-wait two-item development runtime admission, then
+an immutable recipe selection and a 200+50 evaluation. Model mistakes and timeouts
+remain results. Infrastructure/admission failure stops the queue and alerts the
+operator; no unsupported setting is silently substituted. Recipes are fixed
+before evaluation scores, so the queue cannot choose parameters based on winners.
+
+This is a feasible attention/cache/thinking queue, **not all five basic knobs**.
+LFM S3 is unsupported; S1 exact speculation is not admitted; S5 still needs the
+user's exact weight-transform recipe. Do not invent either missing intervention.
+The queue contains 15 evaluation recipes including the active LFM reference,
+and stops earlier if manually paused or blocked. Additional research knobs may
+be implemented later using dev data; never change source mid-acquisition.
+
+After a probe and server exit, the supervisor copies separate split summaries,
+derived task records, locks/runtime evidence and checksums into
+`results/config-study-20261120/m4b/<recipe-run>/`. Full traces/transcripts remain
+in ignored `work/` archives. No installs/downloads/Git transfers overlap runs.
+There is no automatic push. Live progress stays under the queue status file;
+energy metrics are derived only after the original trace closes.
+
+The new Mac test receipt before actual evaluation reports 126 root tests,
+5 skipped and no failures; Ruff passes. The queue's owned-child polling was
+checked with a completed process fixture to avoid a zombie PID wait loop.
+Token totals currently cover completed responses; tokens in an interrupted
+stream may be missing. Do not interpret a zero partial-call count as proof the
+model generated no tokens during a timeout. Primary whole-task time/energy and
+strict failures remain recorded.
+
+To pause on the next user request: create `work/config-study/PAUSE`, wait for
+its current task and probe to finish, verify queue state and split reports,
+then report the actual completed/partial counts. Keep local audible alerts for
+blockers; use them outside measured windows. Do not reinstate the old stability
+wait, cutoff, NVIDIA work, previous 300-task protocol or Q8 queue.
+
+
+## Operator delegates routine blocker decisions
+
+The operator instructed the active agent to keep monitoring at intervals until
+manual stop, resolve blockers with reasonable assumptions, proceed, and disclose
+decisions when they return. Decision log:
+`work/config-study-preflight/operator-decisions.jsonl` (append only).
+Preserve failed/infeasible attempts and advance feasible configurations rather
+than waiting on routine questions. Keep scoring/tasks/provenance intact and
+missing data explicit. Undefined S5 remains deferred rather than inventing a
+weight transformation. The active agent remains in the monitoring loop; the
+persistent queue is an aid, not a substitute for those checks.
+
+
+### Live recovery: streaming deadline classification
+
+The first reference stopped after 200 ST attempts (152 passed) and 23 MT
+attempts (4 passed), because one model-call TimeoutError was classified as a
+runtime failure. Original task `edge1-mt-040` remains recorded exactly as written.
+The archive now has `_FAILED_deadline_classification`; its original path is a
+symlink so existing receipts still resolve. No results were rewritten.
+
+The adapter now maps stream/socket deadline exceptions to task timeout, matching
+the existing SIGALRM timeout. A regression check and full root suite passed
+(127 tests, 5 skips); Ruff passed. No weights/scoring/decoding/limits changed.
+A fresh full reference acquisition and the original predeclared queue restarted.
+Read `active-evaluation.json` and `active-queue-plan.json` for current PID/paths;
+the prior literal queue status paths above are historical. The failed acquisition
+will not be pooled into the new one. This autonomous fix and its rationale are
+in `work/config-study-preflight/operator-decisions.jsonl`.
+
+
+## Current recovery and single-shot queue
+
+Full LFM S0/S4 each passed ST 152/200 and MT 9/50; all 250 energy records valid.
+S4 finished 10:50:09 IST. Export failed at 10:50:33 due to a relative path used
+with absolute ROOT.relative_to. The partial export was preserved as
+`_FAILED_export_path`; path normalization repaired export and repeat-export
+checksum checks passed. No measurement was edited or completed run repeated.
+The exact chat/session-limit timestamp is not logged by the benchmark.
+
+An operator-requested heat soak ran 181.3 seconds, ending at thermal state 1 and
+97.99 C, in `work/config-study-soaks/20261120-111526/`; it is not a scored task
+or proof of stability. The next pre-inference admission failed because brightness
+returned to 0.0625. Setup now resets and records brightness immediately before
+admission/model load. That failed attempt is preserved. Root checks passed after
+repair; the ST-only scope change passed 128 tests (5 skips) and Ruff.
+
+Current queue receipt: `work/config-study-preflight/active-queue-plan.json`.
+Current plan: `work/config-study-queues/20261120-112506-single-shot-KV/plan.json`.
+Remaining LFM recipes: full KV q8 + FA, full KV q4 + FA, context-only 8K.
+Then Qwen/Nemotron each S0, S3, S4, full KV q8 + FA, full KV q4 + FA. All new
+work is ST200 only; development admission is ST-only too. The previous key-only
+admission was stopped through PAUSE after its current scenario, not evaluated.
+
+Completed-file analyses live at `work/config-study-preflight/lfm-time-and-failures.json`
+and `lfm-successful-multi-time.json`. MT used ~80.8% of task time. Both MT splits
+failed 41/50; timeouts were S0 33/50 and S4 29/50. Successful MT means: S0 84.904 s,
+S4 76.564 s (9 successes each). These describe the prior full acquisitions.
+Earlier whole-acquisition peak memory includes MT; do not directly compare that
+scope with an ST-only peak. Use labelled common ST-prefix observations if needed.
+
+Continue the active agent monitoring loop until explicit operator stop, keep
+assumptions/repairs in `work/config-study-preflight/operator-decisions.jsonl`,
+and preserve all raw records. A background supervisor does not replace the
+operator's requested agent-in-the-loop checks.
+
+
+## Speculative decoding admitted after operator follow-up
+
+The operator asked about the missing speculative knob. At the q4-KV completion
+boundary, a helper requested PAUSE after the configuration completed, preserving
+all 200 attempts. No scored run was interrupted to add the feature.
+
+The pinned runtime supports `ngram-simple` prompt/history lookup with exact
+source-level target verification and hybrid-context checkpoint rollback. This is
+**not neural-draft-model speculation**. Parameters fixed before evaluation:
+lookup 3, draft 4, min hits 1; f16 K/V, FA off, 16K, original LFM weights/template,
+greedy decoding and ST100 deadline. No new artifact/model was downloaded.
+
+`work/config-study-preflight/spec-equivalence-20261120-122047/` contains paired
+control/spec raw outputs and runtime locks for frozen development tasks 003/008.
+Decoded content/reasoning/calls matched for both prompts. Runtime counters recorded
+164 proposed and 83 accepted tokens across the checks. This small check does not
+prove global bitwise equivalence; the algorithm uses target verification and
+numerical/runtime differences remain empirically testable. The evidence is bound
+to exact model/runtime hashes; evaluation admission rejects reuse for another
+recipe/model. No evaluation outcomes chose these parameters.
+
+S1 config: `configs/config-study/m4b-lfm25-s1-ngram-single-dev.json`.
+Root suite passed 129 tests with 5 skips; Ruff passed. Per-call counter deltas and
+server timing counts are retained in raw task steps/transcripts. Run metadata
+also records cumulative proposals, acceptances and verification steps, including
+failed calls when the runtime counters report them. Incomplete token/stream
+coverage stays disclosed rather than invented. Draft lookup/checkpoint memory
+and whole-process energy are included in the existing measurement boundaries.
+
+Current queue receipt remains `work/config-study-preflight/active-queue-plan.json`;
+current plan is `work/config-study-queues/20261120-122316-with-speculation/plan.json`.
+LFM S1 is first, then context8K and the prior Qwen/Nemotron recipes. **Insert S1
+for Qwen and Nemotron after their own per-model greedy-equivalence/activation
+checks at a safe boundary**; these are not yet admitted or scheduled. Do not
+reuse the LFM evidence, change collector source during an active acquisition,
+or omit this pending step when the agent context changes.
+
+Four LFM configurations now have completed ST200 measurements: S0 152/200,
+S4 152/200, full KVq8+FA 157/200 and full KVq4+FA 155/200. q4 mean latency was
+7.6794 s and mean raw system energy 118.7347 J, all 200 energy records valid.
+S1 evaluation has started with positive actual proposal/acceptance counters.
+Keep raw records and source snapshots immutable; do not treat the extra context
+and precision levels as five distinct intervention types. S5 remains undefined
+and LFM native thinking-off remains unsupported.
+
+
+## LFM speculative ST200 completed; next model admission boundary
+
+The independent S1 `ngram-simple` acquisition completed, exported under
+`results/config-study-20261120/m4b/lfm25-S1-ngram3x4-single-execution/`.
+The runner's `single_turn_200/summary.json` records 152/200 successes, 16 spurious
+calls and 32 wrong calls, with 200/200 valid-energy tasks. Mean latency is
+9.949853165149689 s, mean raw PSTR task energy 154.9563934024268 J and raw
+J/success 203.88999131898265. Acquisition process-physical-footprint peak is
+2249410768 bytes. Runtime totals: 20847 proposed tokens, 7939 accepted tokens,
+5214 verification steps, no counter error. These are actual runner files, not
+inferred counts or repaired results. The strict aggregate success count equals
+S0, but this does not imply per-task or decoded-output identity.
+
+This S1 acquisition is slower and higher-energy than the completed S0 ST200
+control; retain thermal/acquisition differences and the no-stability-gate label.
+Do not report theoretical speculation savings as measured gains. Target-verified
+lookup can have overhead, especially in this hybrid runtime/short-task workload.
+Raw trace/transcripts/attempts are untouched and hashed in the compact receipt.
+
+Five LFM settings now have complete ST200 measurements. The context8K screen
+is active. A local helper (`pause_at_model_boundary.py`) will request PAUSE after
+`lfm25-S2-ctx8K-single` completes; receipt is
+`work/config-study-preflight/spec-qwen-boundary.json`. This creates a safe idle
+boundary for Qwen's own S1 admission, before resuming its benchmark block. It
+never kills a process or changes current task settings. The new generic helper
+`check_speculation_model.py` accepts a development config and fresh output path;
+it compares the same frozen dev tasks 003/008, and records failures/evidence.
+It is prepared but has not been run on Qwen or Nemotron. Nemotron requires its
+own later boundary/admission. Do not reuse LFM's check for either model.
+
+
+## LFM block finished; Qwen S1 independently admitted
+
+Six LFM ST200 acquisitions now have completed reports: S0, S4, full KVq8+FA,
+full KVq4+FA, S1 prompt lookup, and context8K. The last is an extra context screen,
+not a new basic intervention. Its runner summary records 152/200 successes,
+7.8928142619132995 s mean latency, 118.77069868317358 J mean raw task energy,
+156.27723510943892 raw J/success, all 200 energy tasks valid, and acquisition
+process-footprint peak 2108639368 bytes. Source:
+`results/config-study-20261120/m4b/lfm25-S2-ctx8K-single-execution/`.
+
+A task-safe boundary pause completed the LFM block. No model/probe remained
+running. Plain system-PATH root tests exposed historical shell-fixture macOS
+portability issues (BSD chmod rejects the GNU-style option placement; tar emits
+Apple metadata entries). No gold, task or checker was modified. Using the
+already installed GNU coreutils and `COPYFILE_DISABLE=1`, all 129 root tests
+passed with 5 skips. Exact command:
+`COPYFILE_DISABLE=1 PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH" python3 -m unittest discover -s tests -v`.
+Log: `work/config-study-preflight/root-tests-spec-boundary.log`. This environment
+adjustment is for legacy unit-test fixtures only; the BFCL benchmark runtime
+and frozen source remain unchanged. A plain system-PATH suite must not be
+reported as passing without this qualification.
+
+Qwen's paired development check completed independently. Both decoded outputs
+matched with speculation off/on. Its runtime reported cumulative 155 proposed,
+56 accepted tokens and 39 verification steps across those two calls. This is
+development evidence, not evaluation accuracy or a global identity guarantee.
+The original records and checker script are copied unchanged with hashes to
+`results/config-study-20261120/m4b/admissions/qwen3-8b-S1-ngram3x4/`.
+LFM admission evidence is separately archived in the adjacent LFM directory.
+Qwen S1 config is `configs/config-study/m4b-qwen3-8b-s1-ngram-single-dev.json`.
+The next frozen plan puts it immediately after Qwen S0. Nemotron still needs
+its own dev check; schedule a task-safe pause after Qwen's final KVq4 recipe.
+See D-099 for the proposed method and its delegated execution status.

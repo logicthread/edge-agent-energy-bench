@@ -1,0 +1,60 @@
+{
+  "acquisition_state": "complete",
+  "analysis_source_sha256": {
+    "energy.py": "20da959f291970860d1bee7a61e56267e39a8702fa6ecdcdc8cd3a2a1df83384",
+    "reporting.py": "ce60d947952638c0b0c694e93d3869a28e47358bbf909a2f7a63adbf71f584f4",
+    "runner.py": "47c12f688438519e768cd1a10fa1f40f00c12c654f212f05ac40e7a581e3c82d"
+  },
+  "categories": {
+    "live_simple": {
+      "completed": 1,
+      "success": 1
+    }
+  },
+  "complete": true,
+  "complete_independent_acquisition": true,
+  "completed": 1,
+  "config_id": "lfm25-s2-kq8-nowarm-dev-v1-250-st100-mt150",
+  "configuration_memory": {
+    "current_bytes": 1957840888,
+    "lifetime_peak_bytes": 2187692192,
+    "scope": "process phys_footprint"
+  },
+  "dataset_manifest_sha256": "5c61371d7a8ec9eeb1c75c81ae2c78d78371d67422156c9fe2fb992d266e3962",
+  "eligible_for_configuration_comparison": true,
+  "energy_coverage_complete": true,
+  "exclusion": null,
+  "failures": {},
+  "historically_unused_multi_scenarios": {
+    "completed": 0,
+    "success": 0
+  },
+  "j_per_success_undefined_reason": null,
+  "latency_s": {
+    "mean": 4.374482154846191,
+    "median": 4.374482154846191,
+    "n": 1,
+    "p90": 4.374482154846191
+  },
+  "load_segment_count": 1,
+  "memory_note": "acquisition-level process physical-footprint peak, not an independent per-task distribution",
+  "missing": [],
+  "raw_j_per_success": 78.70302157725791,
+  "raw_task_energy_j": {
+    "mean": 78.70302157725791,
+    "median": 78.70302157725791,
+    "n": 1,
+    "p90": 78.70302157725791
+  },
+  "scheduled": 1,
+  "split": "dev_single_turn_20",
+  "success": 1,
+  "success_rate_completed": 1.0,
+  "success_rate_scheduled": 1.0,
+  "thermal_protocol": "no stability gate; early tasks may include thermal settling",
+  "valid_energy_tasks": 1,
+  "wilson95_completed": [
+    0.20654329147389294,
+    1.0
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "all_equal": true,
+  "decoded_output_equal": {
+    "edge1-dst-003": true,
+    "edge1-dst-008": true
+  },
+  "purpose": "Development-only speculative mechanism/equivalence check; no evaluation task scores",
+  "runs": {
+    "ngram-simple": {
+      "edge1-dst-003": {
+        "normalized_output": {
+          "calls": [
+            {
+              "arguments": "{\"user_id\":\"U123456\",\"status\":\"active\"}",
+              "name": "user_mandates"
+            }
+          ],
+          "content": "",
+          "reasoning": "The user wants to get the list of active mandates for a user with ID U123456. I need to use the user_mandates function, which requires the user_id parameter and has an optional status parameter. Since they specifically want \"active\" mandates, I should set the status to \"active\". The user_id is U123456 as provided.\n\nLet me call the user_mandates function with:\n- user_id: \"U123456\"\n- status: \"active\" (to filter for active mandates only)"
+        },
+        "speculation": {
+          "counter_after": {
+            "accepted_tokens": 12.0,
+            "proposed_tokens": 40.0,
+            "verification_steps": 10.0
+          },
+          "counter_before": {
+            "accepted_tokens": 0.0,
+            "proposed_tokens": 0.0,
+            "verification_steps": 0.0
+          },
+          "counter_delta": {
+            "accepted_tokens": 12.0,
+            "proposed_tokens": 40.0,
+            "verification_steps": 10.0
+          },
+          "method": "ngram-simple",
+          "server_timing_draft_n": 40,
+          "server_timing_draft_n_accepted": 12,
+          "valid": true
+        },
+        "timings": {
+          "cache_n": 0,
+          "draft_n": 40,
+          "draft_n_accepted": 12,
+          "predicted_ms": 3204.13,
+          "predicted_n": 129,
+          "predicted_per_second": 39.948441542634036,
+          "predicted_per_token_ms": 25.032265625,
+          "prompt_ms": 511.606,
+          "prompt_n": 211,
+          "prompt_per_second": 412.42675027267074,
+          "prompt_per_token_ms": 2.4246729857819904
+        },
+        "usage": {
+          "completion_tokens": 129,
+          "prompt_tokens": 211,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 340
+        }
+      },
+      "edge1-dst-008": {
+        "normalized_output": {
+          "calls": [
+            {
+              "arguments": "{\"equal_variance\":true,\"group1\":[3, 4, 5, 6, 4],\"group2\":[7, 8, 9, 8, 7]}",
+              "name": "run_two_sample_ttest"
+            }
+          ],
+          "content": "",
+          "reasoning": "The user wants me to run a two sample t-test comparing Group A [3, 4, 5, 6, 4] and Group B [7, 8, 9, 8, 7] with the assumption of equal variance.\n\nI have access to the `run_two_sample_ttest` function which takes:\n- `group1`: first group of data points (array of integers)\n- `group2`: second group of data points (array of integers)\n- `equal_variance`: boolean (default true)\n\nThe user has provided:\n- Group A: [3, 4, 5, 6, 4]\n- Group B: [7, 8, 9, 8, 7]\n- equal_variance: true (as specified)\n\nI need to call this function with these parameters."
+        },
+        "speculation": {
+          "counter_after": {
+            "accepted_tokens": 83.0,
+            "proposed_tokens": 164.0,
+            "verification_steps": 41.0
+          },
+          "counter_before": {
+            "accepted_tokens": 12.0,
+            "proposed_tokens": 40.0,
+            "verification_steps": 10.0
+          },
+          "counter_delta": {
+            "accepted_tokens": 71.0,
+            "proposed_tokens": 124.0,
+            "verification_steps": 31.0
+          },
+          "method": "ngram-simple",
+          "server_timing_draft_n": 124,
+          "server_timing_draft_n_accepted": 71,
+          "valid": true
+        },
+        "timings": {
+          "cache_n": 0,
+          "draft_n": 124,
+          "draft_n_accepted": 71,
+          "predicted_ms": 5624.649,
+          "predicted_n": 228,
+          "predicted_per_second": 40.35807389936687,
+          "predicted_per_token_ms": 24.77818942731278,
+          "prompt_ms": 1074.263,
+          "prompt_n": 498,
+          "prompt_per_second": 463.5736314105578,
+          "prompt_per_token_ms": 2.1571546184738954
+        },
+        "usage": {
+          "completion_tokens": 228,
+          "prompt_tokens": 498,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 726
+        }
+      }
+    },
+    "none": {
+      "edge1-dst-003": {
+        "normalized_output": {
+          "calls": [
+            {
+              "arguments": "{\"user_id\":\"U123456\",\"status\":\"active\"}",
+              "name": "user_mandates"
+            }
+          ],
+          "content": "",
+          "reasoning": "The user wants to get the list of active mandates for a user with ID U123456. I need to use the user_mandates function, which requires the user_id parameter and has an optional status parameter. Since they specifically want \"active\" mandates, I should set the status to \"active\". The user_id is U123456 as provided.\n\nLet me call the user_mandates function with:\n- user_id: \"U123456\"\n- status: \"active\" (to filter for active mandates only)"
+        },
+        "speculation": null,
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 2276.977,
+          "predicted_n": 129,
+          "predicted_per_second": 56.21488491100262,
+          "predicted_per_token_ms": 17.7888828125,
+          "prompt_ms": 504.817,
+          "prompt_n": 211,
+          "prompt_per_second": 417.97324575044024,
+          "prompt_per_token_ms": 2.3924976303317536
+        },
+        "usage": {
+          "completion_tokens": 129,
+          "prompt_tokens": 211,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 340
+        }
+      },
+      "edge1-dst-008": {
+        "normalized_output": {
+          "calls": [
+            {
+              "arguments": "{\"equal_variance\":true,\"group1\":[3, 4, 5, 6, 4],\"group2\":[7, 8, 9, 8, 7]}",
+              "name": "run_two_sample_ttest"
+            }
+          ],
+          "content": "",
+          "reasoning": "The user wants me to run a two sample t-test comparing Group A [3, 4, 5, 6, 4] and Group B [7, 8, 9, 8, 7] with the assumption of equal variance.\n\nI have access to the `run_two_sample_ttest` function which takes:\n- `group1`: first group of data points (array of integers)\n- `group2`: second group of data points (array of integers)\n- `equal_variance`: boolean (default true)\n\nThe user has provided:\n- Group A: [3, 4, 5, 6, 4]\n- Group B: [7, 8, 9, 8, 7]\n- equal_variance: true (as specified)\n\nI need to call this function with these parameters."
+        },
+        "speculation": null,
+        "timings": {
+          "cache_n": 0,
+          "predicted_ms": 4119.387,
+          "predicted_n": 228,
+          "predicted_per_second": 55.10528629623777,
+          "predicted_per_token_ms": 18.147079295154185,
+          "prompt_ms": 1075.435,
+          "prompt_n": 498,
+          "prompt_per_second": 463.06843277371485,
+          "prompt_per_token_ms": 2.159508032128514
+        },
+        "usage": {
+          "completion_tokens": 228,
+          "prompt_tokens": 498,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 726
+        }
+      }
+    }
+  },
+  "state": "complete"
+}

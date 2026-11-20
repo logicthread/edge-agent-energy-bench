@@ -1,13 +1,23 @@
 # Edge BFCL configuration-study collector
 
-This is a new, development-only Apple collector. It explicitly loads the new
+This is a new Apple collector with separate development and frozen evaluation
+admission. It explicitly loads the new
 Edge BFCL development splits. The historical Phase 1 runner and its measurements
 are preserved. Final evaluation is blocked until development selection and the
 configuration matrix are frozen. The active campaign is Mac-only; NVIDIA
 benchmarking is complete and has no pending validation or booking dependency
 here. Speculation and the unspecified S5 transformation are not implemented.
-The operator must be asked before the final evaluation (currently 250 tasks) starts. Development
-authorization does not authorize that launch.
+The operator explicitly authorized benchmarking on 20 November 2026 with
+"start benchmarking now". Each evaluation recipe still requires a completed
+development admission and immutable selection manifest. Do not ask for the same
+launch approval again or silently admit unsupported settings.
+
+Operator alerts use local Notification Center banners plus three Glass chimes:
+`python3 -m harness.config_study.notifications --message "Input needed: ..."`.
+The `run` command alerts on a failed/paused acquisition or setup exception,
+after the energy probe exits. Agents also use it for decisions that block work.
+Keep audio/notification activity outside measured windows. Output mute, audio
+routing and notification preferences affect delivery; settings are not changed.
 
 ## Separate workloads and reports
 
@@ -70,8 +80,10 @@ Omit `--task-ids` for all 20+20 development items. A two-task admission pilot is
 not a full development comparison or an evaluation result. Use a fresh output
 directory for each independent load/acquisition. Source, artifact, runtime,
 template, dataset and checker hashes are locked before inference; changes
-require a new acquisition. The initial adapter verifies the pinned Nemotron
-template's native thinking controls; other models require their own admission.
+require a new acquisition. The adapter verifies native thinking controls for
+Nemotron, and LFM's reasoning-only capability with S3 explicitly unsupported.
+Other models require their own admission. LFM tied embeddings use the existing
+D-065 Metal override; debug startup evidence must prove actual tensor placement.
 
 Conditions require AC power, 100% battery and verified brightness zero. The
 recorder runs under `caffeinate -dis`. Effective
@@ -121,8 +133,8 @@ for single-turn and 150 seconds for a complete multi-turn scenario. The original
 300-task dataset and v1/900-second and v2/uniform-100-second configs are historical.
 Use `m4b-nemotron-q4-dev-250.json`, study `edge-bfcl-250-v1`, for new development.
 The old config files are not admitted by the current collector. Timeouts are
-failures and may reduce accuracy. Bounded cleanup is outside the deadline. No
-final evaluation launch is authorized yet.
+failures and may reduce accuracy. Bounded cleanup is outside the deadline. The
+operator's launch authorization is recorded; each recipe still needs its freeze.
 
 A scheduling-only calculation can use the previous admitted development timings:
 
@@ -135,3 +147,25 @@ python3 -m harness.config_study.runner project-timeout \
 This caps each observed duration before averaging separately within each split.
 It writes a new file exclusively, preserves input/source hashes, and does not
 change past outcomes or energy. A tiny selected pilot is not representative.
+
+## Freeze an admitted reference before evaluation
+
+The `freeze` command requires a completed development acquisition, actual
+effective-setting verification, stable warmup, complete task/energy coverage in
+both dev splits, matching artifact hashes and recorded launch authorization.
+Task mistakes/limits remain recorded; infrastructure failures cannot be admitted.
+It copies compact admission evidence and writes new immutable config/selection
+files. Evaluation rejects modified configs, changed evidence or dataset hashes.
+Only this exact recipe is frozen; other interventions require their own
+development selection. A small runtime pilot does not establish accuracy or
+guarantee that all evaluation trajectories fit context/time limits.
+
+```sh
+python3 -m harness.config_study.runner freeze \
+  --config configs/config-study/m4b-lfm25-qad-q4-dev-250.json \
+  --source-acquisition work/config-study-dev/<completed-lfm-admission> \
+  --out configs/config-study/m4b-lfm25-qad-q4-eval-250.json \
+  --selection-out configs/config-study/selections/lfm25-s0-v1.json \
+  --evidence-out results/config-study-dev-20261120/m4b/<new-lfm-evidence> \
+  --operator-authorization '2026-11-20: start benchmarking now'
+```

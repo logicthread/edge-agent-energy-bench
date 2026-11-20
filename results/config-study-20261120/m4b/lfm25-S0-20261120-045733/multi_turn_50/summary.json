@@ -1,0 +1,100 @@
+{
+  "acquisition_state": "run_error",
+  "analysis_source_sha256": {
+    "energy.py": "20da959f291970860d1bee7a61e56267e39a8702fa6ecdcdc8cd3a2a1df83384",
+    "reporting.py": "ce60d947952638c0b0c694e93d3869a28e47358bbf909a2f7a63adbf71f584f4",
+    "runner.py": "6d036d9675b16602a7aa37f1f236b5b176c5adb5231bfb129a1f1112e5776e28"
+  },
+  "categories": {
+    "base": {
+      "completed": 8,
+      "success": 2
+    },
+    "miss_func": {
+      "completed": 6,
+      "success": 0
+    },
+    "miss_param": {
+      "completed": 9,
+      "success": 2
+    }
+  },
+  "complete": false,
+  "complete_independent_acquisition": false,
+  "completed": 23,
+  "config_id": "lfm25-qad-q4-s0-nowarm-eval-v1-250-st100-mt150",
+  "configuration_memory": {
+    "current_bytes": 2089240712,
+    "lifetime_peak_bytes": 2244610256,
+    "scope": "process phys_footprint"
+  },
+  "dataset_manifest_sha256": "5c61371d7a8ec9eeb1c75c81ae2c78d78371d67422156c9fe2fb992d266e3962",
+  "eligible_for_configuration_comparison": true,
+  "energy_coverage_complete": false,
+  "exclusion": null,
+  "failures": {
+    "runtime_error": 1,
+    "timeout": 14,
+    "wrong_state_or_response": 4
+  },
+  "historically_unused_multi_scenarios": {
+    "completed": 10,
+    "success": 3
+  },
+  "j_per_success_undefined_reason": "Incomplete or multiple load segments; never pooled into an independent acquisition",
+  "latency_s": {
+    "mean": 133.2264955976735,
+    "median": 150.3558292388916,
+    "n": 23,
+    "p90": 150.38702244758605
+  },
+  "load_segment_count": 1,
+  "memory_note": "acquisition-level process physical-footprint peak, not an independent per-task distribution",
+  "missing": [
+    "edge1-mt-041",
+    "edge1-mt-042",
+    "edge1-mt-051",
+    "edge1-mt-053",
+    "edge1-mt-056",
+    "edge1-mt-060",
+    "edge1-mt-062",
+    "edge1-mt-063",
+    "edge1-mt-069",
+    "edge1-mt-070",
+    "edge1-mt-071",
+    "edge1-mt-073",
+    "edge1-mt-074",
+    "edge1-mt-075",
+    "edge1-mt-077",
+    "edge1-mt-078",
+    "edge1-mt-079",
+    "edge1-mt-080",
+    "edge1-mt-081",
+    "edge1-mt-082",
+    "edge1-mt-084",
+    "edge1-mt-087",
+    "edge1-mt-089",
+    "edge1-mt-090",
+    "edge1-mt-092",
+    "edge1-mt-094",
+    "edge1-mt-098"
+  ],
+  "raw_j_per_success": null,
+  "raw_task_energy_j": {
+    "mean": null,
+    "median": null,
+    "n": 0,
+    "p90": null
+  },
+  "scheduled": 50,
+  "split": "multi_turn_50",
+  "success": 4,
+  "success_rate_completed": 0.17391304347826086,
+  "success_rate_scheduled": null,
+  "thermal_protocol": "no stability gate; early tasks may include thermal settling",
+  "valid_energy_tasks": 0,
+  "wilson95_completed": [
+    0.06978540350612772,
+    0.3713805478529566
+  ]
+}

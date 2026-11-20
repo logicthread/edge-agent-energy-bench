@@ -634,3 +634,80 @@ just focus on that."
   component only for a relevant change or explicit future NVIDIA work.
 - Keep D-094's physical 200+50 tasks, separate reporting, ST 100 s / complete MT
   150 s deadlines and operator approval before final evaluation unchanged.
+
+**D-096 · ACCEPTED (user, 2026-11-20). Audible local operator alerts.**
+The operator requested local Mac notifications with sound for blockers while
+brightness is zero, and confirmed the banner/three-chime live test works.
+Use `harness.config_study.notifications` for blocked work/input requests; keep
+the conversation explanation as well. Runner failures/pauses alert after probe
+exit. No sounds/banners during measured task windows, no automatic volume/Focus
+changes, and no external messaging. Preserve the live-test receipt and the
+operator's confirmation in the implementation handoff.
+
+**D-097 · ACCEPTED (user, 2026-11-20). Skip the stability gate and run the Mac queue until manual interruption.**
+The operator said "leave the full stability check ... start running. It'll get
+stable with time", requested as many configurations as possible, and clarified
+that 10 AM is a tentative waking time, **not a stop time**. The earlier proposed
+9:45 AM stop is withdrawn. Do not schedule a clock-based stop.
+
+- No stability wait or cooldown before scored tasks. Continue recording actual
+  thermal state/temperature and throughput. Explicitly label this protocol as
+  having no stability admission; early task windows may include thermal settling.
+  Do not claim these runs were collected in a verified thermal steady state.
+- Current LFM runtime settings were verified on-device during the stopped
+  warmup, including tied embeddings on Metal; the operator's waiver allows
+  immediate reference evaluation from that runtime-only admission. It does not
+  establish development accuracy. Original stopped/failed admissions remain
+  separate; no old task score or thermal value is rewritten.
+- Run serially, keeping a model's feasible recipes together. Current predeclared
+  LFM recipes: S0, FA on, q8_0 K/f16 V at 16K, that K policy + FA, and f16 KV at
+  8K. These are reference/cache/attention recipes, not a claim that all five basic
+  interventions are implemented. LFM native thinking-off is unsupported; exact
+  speculation is not yet admitted and S5 has no specified transformation recipe.
+- Follow with Qwen then Nemotron: reference, native thinking off, FA on, q8_0
+  K/f16 V at 16K, and that K policy + FA. Parameters/hypotheses are predeclared;
+  runtime admission and frozen manifests precede each evaluation. Do not select
+  recipes using evaluation outcomes or silently substitute unsupported settings.
+- AC/100% battery/brightness zero, mmap disabled, fixed task data/scoring,
+  ST 100 s / complete MT 150 s and 200+50 separate reporting remain in force.
+  Pause only through `work/config-study/PAUSE`, finish the current task, preserve
+  partial data, then report/export. Stop and send the audible alert for a blocker.
+- Completed/paused run summaries and compact raw-hash receipts are saved before
+  advancing. The queue has no Git transfers, installs or downloads. Repeat the
+  operator's manual-stop instruction to future agents so no 10 AM cutoff returns.
+
+
+**D-098 · ACCEPTED (user, 2026-11-20). Single-shot first; KV means both key and value.**
+The operator requested single-shot tasks for each configuration, multi-turn later,
+and corrected the key-only recipe to KV. Future locks schedule ST200 only with
+100-second deadlines; preserve the 50 deferred scenarios and all old records.
+Reuse the completed LFM S0/S4 single-turn controls without pooling acquisitions.
+Screen q8_0/q8_0 and q4_0/q4_0 K/V at fixed 16K, FA on as explicitly required by
+the pinned runtime. Compare against S4's f16/f16 FA-on control. Do not claim an
+independent FA-off KV contrast or duplicate the same KV+FA recipe under another
+label. Context-only screening stays separate. Finish an active task via PAUSE,
+then use new configs/locks for the scope change. ST-only development admission
+must not schedule multi-turn items. No clock cutoff is introduced.
+
+
+**D-099 · PROPOSED (agent implementation under operator autonomy, 2026-11-20). Prompt/history lookup as the S1 speculative mechanism.**
+The operator asked about speculative decoding and delegated routine implementation
+choices. The available pinned runtime supports `ngram-simple` with target-model
+verification and no additional checkpoint. Use lookup length 3, draft length 4,
+minimum hits 1, fixed before evaluation; no neural draft model or download.
+This specific mechanism remains proposed for operator methodology review; the
+agent has executed feasible checks/runs under the instruction to proceed autonomously.
+
+- Require independent per-model runtime activation and paired development decoded
+  output checks before evaluation. Compare content, reasoning and structured calls,
+  ignoring random call IDs. Two matching prompts are a finite check, not proof
+  of universal bitwise equality. Preserve actual counters and any mismatch/failure.
+- LFM and Qwen separately passed dev prompts 003/008. Evidence is archived under
+  `results/config-study-20261120/m4b/admissions/`; model/runtime hashes bind it to
+  the admitted recipe. Nemotron remains pending at its model boundary.
+- LFM S1 completed ST200. Report its actual accuracy, latency, memory and energy,
+  including overhead; do not assume speculative decoding saves energy. No
+  evaluation score chose the parameters or subsequent task selection.
+- Do not label this neural draft-model speculation. S5 remains deferred because
+  its weight-transform/calibration recipe is unspecified. Original data/checkers,
+  templates, greedy decoding and task deadlines remain unchanged.

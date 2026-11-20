@@ -27,15 +27,18 @@ from benchmarks.edge_bfcl_250.dataset import prompt_for_turn
 from harness.config_study.backend import ConfigServer
 from harness.config_study.energy import load_samples, task_energy
 from harness.config_study.execution import TaskEnd, Trajectory, Worker, absolute_deadline
+from harness.config_study.notifications import notify_operator
 from harness.config_study.records import (
     ROOT,
     append_jsonl,
     digest,
     file_hash,
+    freeze_evaluation,
     lock_inputs,
     read_jsonl,
     selected_tasks,
     task_runtime,
+    template_kwargs,
     validate_config,
     verify_lock,
     write_json,
@@ -61,6 +64,27 @@ def brightness():
     value = ctypes.c_float()
     rc = fn(cg.CGMainDisplayID(), ctypes.byref(value))
     return value.value if rc == 0 else None
+
+
+def reset_measurement_brightness():
+    before = brightness()
+    cg = ctypes.CDLL("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")
+    cg.CGMainDisplayID.restype = ctypes.c_uint32
+    ds = ctypes.CDLL("/System/Library/PrivateFrameworks/DisplayServices.framework/DisplayServices")
+    fn = ds.DisplayServicesSetBrightness
+    fn.argtypes = [ctypes.c_uint32, ctypes.c_float]
+    fn.restype = ctypes.c_int
+    rc = fn(cg.CGMainDisplayID(), 0)
+    after = brightness()
+    if rc or after != 0:
+        raise RuntimeError("Cannot restore required brightness zero")
+    return {
+        "before": before,
+        "after": after,
+        "returncode": rc,
+        "epoch": time.time(),
+        "reason": "Operator-required brightness zero; reset immediately before acquisition",
+    }
 
 
 def thermal():
@@ -129,6 +153,17 @@ def enforce_memory(server, config):
 def warmup(server, worker, config, output, event):
     """Shared gate, each config's own sustained development workload; no cooldown."""
     warm = config["warmup"]
+    if warm.get("mode") == "operator_waived":
+        result = {
+            "stable": False,
+            "gate_waived": True,
+            "waiver": warm["operator_waiver"],
+            "blocks": [],
+            "criteria": warm,
+        }
+        write_json(output / "warmup.json", result)
+        event({"type": "stability_gate_waived", "waiver": warm["operator_waiver"]})
+        return result
     dev = selected_tasks("dev")
     cases = [r for pairs in dev.values() for r, _ in pairs]
     cases = [r for r in cases if r["task_id"] == warm["task_id"]]
@@ -149,7 +184,7 @@ def warmup(server, worker, config, output, event):
                 r = server.chat(
                     prompt["messages"],
                     offered["tools"],
-                    {"enable_thinking": config["runtime"]["thinking"]},
+                    template_kwargs(config["runtime"]),
                     timeout=max(1, remaining),
                     max_tokens=128,
                 )
@@ -227,6 +262,7 @@ def collect(output):
     signal.signal(signal.SIGTERM, lambda *_: globals().update(STOP=True))
     server, warm_worker = ConfigServer(config, lock, output), None
     try:
+        write_json(output / "display_setup_before_load.json", reset_measurement_brightness())
         write_json(output / "conditions_before.json", conditions())
         event({"type": "load_start"})
         load_s = server.start()
@@ -257,6 +293,7 @@ def collect(output):
             [tid for ids in lock["scheduled"].values() for tid in ids]
             if lock["mode"] == "dev"
             else (),
+            config.get("workload", "both"),
         )
         if {s: [r["task_id"] for r, _ in pairs] for s, pairs in tasks.items()} != lock["scheduled"]:
             raise ValueError("Loaded task order differs from frozen schedule")
@@ -391,6 +428,15 @@ def collect(output):
     except Exception as exc:
         metadata.update(state="failed", detail=f"{type(exc).__name__}: {exc}")
     finally:
+        if (
+            config["runtime"]["speculation"] == "ngram-simple"
+            and server.proc
+            and server.proc.poll() is None
+        ):
+            try:
+                metadata["speculation_totals"] = server.speculation_counters()
+            except Exception as exc:
+                metadata["speculation_totals_error"] = str(exc)
         metadata.update(
             stopped_epoch=time.time(),
             configuration_memory=footprint(server.pid()),
@@ -445,9 +491,14 @@ def report(output, analysis_tag=None):
                 max_clipped_fraction=lock["energy"].get("maximum_clipped_fraction", 0.001),
             )
             segment = segments.get(row["segment_id"], {})
+            admitted = segment.get("warmup", {}).get("stable") or (
+                segment.get("warmup", {}).get("gate_waived")
+                and lock["config"]["warmup"].get("mode") == "operator_waived"
+                and lock["config"]["warmup"].get("operator_waiver")
+            )
             if (
                 segment.get("state") not in ("complete", "paused")
-                or not segment.get("warmup", {}).get("stable")
+                or not admitted
                 or (exclusion and exclusion.get("excluded"))
             ):
                 energy.update(
@@ -472,6 +523,17 @@ def report(output, analysis_tag=None):
             split=split,
             config_id=lock["config"]["config_id"],
             acquisition_state=metadata["state"],
+            speculation={
+                "method": lock["config"]["runtime"]["speculation"],
+                "runtime_reported_totals": metadata.get("speculation_totals"),
+                "counter_error": metadata.get("speculation_totals_error"),
+                "scope": "acquisition counters include failed attempts; complete-call deltas retained in task steps",
+            }
+            if lock["config"]["runtime"]["speculation"] != "none"
+            else None,
+            thermal_protocol="no stability gate; early tasks may include thermal settling"
+            if lock["config"]["warmup"].get("mode") == "operator_waived"
+            else "logged stability gate",
             dataset_manifest_sha256=lock["files"]["dataset_manifest"]["sha256"],
             eligible_for_configuration_comparison=not bool(exclusion and exclusion.get("excluded")),
             exclusion=exclusion,
@@ -538,6 +600,11 @@ def run(args):
     if PAUSE.exists():
         raise ValueError("Study PAUSE file is present")
     try:
+        write_json(
+            output / f"display_setup_{int(time.time())}.json",
+            reset_measurement_brightness(),
+            exclusive=True,
+        )
         before = conditions()
     except Exception as exc:
         write_json(
@@ -574,6 +641,13 @@ def run(args):
         {"returncode": rc, "raw_trace_sha256": file_hash(trace)},
     )
     summaries = report(output)
+    state = json.loads((output / "run.json").read_text())["state"]
+    if state != "complete":
+        write_json(
+            output / f"operator_alert_{int(time.time())}.json",
+            notify_operator(f"{output.name}: {state}. Please check the benchmark conversation."),
+            exclusive=True,
+        )
     print(
         json.dumps(
             {
@@ -588,12 +662,18 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("plan", "run", "collect", "report", "project-timeout"))
+    parser.add_argument(
+        "command", choices=("plan", "run", "collect", "report", "project-timeout", "freeze")
+    )
     parser.add_argument("--config")
     parser.add_argument("--mode", choices=("dev", "evaluation"))
     parser.add_argument("--task-ids", help="Development-only selection")
     parser.add_argument("--out")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--source-acquisition", help="Completed development admission to freeze")
+    parser.add_argument("--selection-out", help="New immutable selection manifest")
+    parser.add_argument("--evidence-out", help="New compact development-evidence directory")
+    parser.add_argument("--operator-authorization", help="Exact recorded launch instruction")
     parser.add_argument(
         "--source-analysis", help="Existing admitted development analysis directory"
     )
@@ -609,6 +689,33 @@ def main():
         parser.error("Explicit --config and --mode are required")
     if args.command != "plan" and not args.out:
         parser.error("--out is required")
+    if args.command == "freeze":
+        if not all(
+            (
+                args.config,
+                args.source_acquisition,
+                args.selection_out,
+                args.evidence_out,
+                args.operator_authorization,
+            )
+        ):
+            parser.error(
+                "freeze needs config, source acquisition, selection/evidence paths and authorization"
+            )
+        print(
+            json.dumps(
+                freeze_evaluation(
+                    args.config,
+                    args.source_acquisition,
+                    args.out,
+                    args.selection_out,
+                    args.evidence_out,
+                    args.operator_authorization,
+                ),
+                indent=2,
+            )
+        )
+        return 0
     if args.command == "project-timeout":
         if not args.source_analysis or args.task_timeout_s is None:
             parser.error("--source-analysis and --task-timeout-s are required")
@@ -648,7 +755,11 @@ def main():
     if args.command == "plan":
         config = json.loads(Path(args.config).read_text())
         validate_config(config)
-        tasks = selected_tasks(args.mode, args.task_ids.split(",") if args.task_ids else ())
+        tasks = selected_tasks(
+            args.mode,
+            args.task_ids.split(",") if args.task_ids else (),
+            config.get("workload", "both"),
+        )
         print(
             json.dumps(
                 {
@@ -667,7 +778,14 @@ def main():
         )
         return 0
     if args.command == "run":
-        return run(args)
+        try:
+            return run(args)
+        except Exception as exc:
+            alert = notify_operator(
+                f"Benchmark stopped: {str(exc)[:180]}. Please check the conversation."
+            )
+            print(json.dumps({"operator_alert": alert}), file=sys.stderr)
+            raise
     if args.command == "collect":
         return collect(args.out)
     print(json.dumps(report(args.out, args.analysis_tag), indent=2))

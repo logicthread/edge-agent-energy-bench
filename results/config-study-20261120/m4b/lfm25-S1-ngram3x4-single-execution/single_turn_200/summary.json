@@ -1,0 +1,109 @@
+{
+  "acquisition_state": "complete",
+  "analysis_source_sha256": {
+    "energy.py": "20da959f291970860d1bee7a61e56267e39a8702fa6ecdcdc8cd3a2a1df83384",
+    "reporting.py": "ce60d947952638c0b0c694e93d3869a28e47358bbf909a2f7a63adbf71f584f4",
+    "runner.py": "5c732db1b869d3d7f13004036b2028ebb71460ee4a6c89ea17f7241d814e6ace"
+  },
+  "categories": {
+    "irrelevance": {
+      "completed": 12,
+      "success": 3
+    },
+    "live_irrelevance": {
+      "completed": 18,
+      "success": 11
+    },
+    "live_multiple": {
+      "completed": 35,
+      "success": 23
+    },
+    "live_parallel": {
+      "completed": 5,
+      "success": 2
+    },
+    "live_parallel_multiple": {
+      "completed": 5,
+      "success": 4
+    },
+    "live_simple": {
+      "completed": 30,
+      "success": 23
+    },
+    "multiple": {
+      "completed": 25,
+      "success": 22
+    },
+    "parallel": {
+      "completed": 20,
+      "success": 18
+    },
+    "parallel_multiple": {
+      "completed": 20,
+      "success": 17
+    },
+    "simple_python": {
+      "completed": 30,
+      "success": 29
+    }
+  },
+  "complete": true,
+  "complete_independent_acquisition": true,
+  "completed": 200,
+  "config_id": "lfm25-s1-ngram3x4-single-eval-v1-st200-t100",
+  "configuration_memory": {
+    "current_bytes": 2095810696,
+    "lifetime_peak_bytes": 2249410768,
+    "scope": "process phys_footprint"
+  },
+  "dataset_manifest_sha256": "5c61371d7a8ec9eeb1c75c81ae2c78d78371d67422156c9fe2fb992d266e3962",
+  "eligible_for_configuration_comparison": true,
+  "energy_coverage_complete": true,
+  "exclusion": null,
+  "failures": {
+    "spurious_call": 16,
+    "wrong_call": 32
+  },
+  "historically_unused_multi_scenarios": {
+    "completed": 0,
+    "success": 0
+  },
+  "j_per_success_undefined_reason": null,
+  "latency_s": {
+    "mean": 9.949853165149689,
+    "median": 7.854088544845581,
+    "n": 200,
+    "p90": 18.135467052459713
+  },
+  "load_segment_count": 1,
+  "memory_note": "acquisition-level process physical-footprint peak, not an independent per-task distribution",
+  "missing": [],
+  "raw_j_per_success": 203.88999131898265,
+  "raw_task_energy_j": {
+    "mean": 154.9563934024268,
+    "median": 120.14597035406189,
+    "n": 200,
+    "p90": 275.5621444531222
+  },
+  "scheduled": 200,
+  "speculation": {
+    "counter_error": null,
+    "method": "ngram-simple",
+    "runtime_reported_totals": {
+      "accepted_tokens": 7939.0,
+      "proposed_tokens": 20847.0,
+      "verification_steps": 5214.0
+    },
+    "scope": "acquisition counters include failed attempts; complete-call deltas retained in task steps"
+  },
+  "split": "single_turn_200",
+  "success": 152,
+  "success_rate_completed": 0.76,
+  "success_rate_scheduled": 0.76,
+  "thermal_protocol": "no stability gate; early tasks may include thermal settling",
+  "valid_energy_tasks": 200,
+  "wilson95_completed": [
+    0.6962653454427199,
+    0.8139347314797533
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "acquisition_state": "complete",
+  "analysis_source_sha256": {
+    "energy.py": "20da959f291970860d1bee7a61e56267e39a8702fa6ecdcdc8cd3a2a1df83384",
+    "reporting.py": "ce60d947952638c0b0c694e93d3869a28e47358bbf909a2f7a63adbf71f584f4",
+    "runner.py": "ad88811d5d27b5ef4782cf68e3af8989cd6a78b721a206d224c4dca2f0062644"
+  },
+  "categories": {
+    "irrelevance": {
+      "completed": 12,
+      "success": 4
+    },
+    "live_irrelevance": {
+      "completed": 18,
+      "success": 12
+    },
+    "live_multiple": {
+      "completed": 35,
+      "success": 25
+    },
+    "live_parallel": {
+      "completed": 5,
+      "success": 5
+    },
+    "live_parallel_multiple": {
+      "completed": 5,
+      "success": 3
+    },
+    "live_simple": {
+      "completed": 30,
+      "success": 23
+    },
+    "multiple": {
+      "completed": 25,
+      "success": 22
+    },
+    "parallel": {
+      "completed": 20,
+      "success": 16
+    },
+    "parallel_multiple": {
+      "completed": 20,
+      "success": 17
+    },
+    "simple_python": {
+      "completed": 30,
+      "success": 28
+    }
+  },
+  "complete": true,
+  "complete_independent_acquisition": true,
+  "completed": 200,
+  "config_id": "lfm25-s2-kvq4-fa-single-eval-v1-st200-t100",
+  "configuration_memory": {
+    "current_bytes": 1879918536,
+    "lifetime_peak_bytes": 2050213952,
+    "scope": "process phys_footprint"
+  },
+  "dataset_manifest_sha256": "5c61371d7a8ec9eeb1c75c81ae2c78d78371d67422156c9fe2fb992d266e3962",
+  "eligible_for_configuration_comparison": true,
+  "energy_coverage_complete": true,
+  "exclusion": null,
+  "failures": {
+    "spurious_call": 14,
+    "wrong_call": 31
+  },
+  "historically_unused_multi_scenarios": {
+    "completed": 0,
+    "success": 0
+  },
+  "j_per_success_undefined_reason": null,
+  "latency_s": {
+    "mean": 7.679384243488312,
+    "median": 6.515209078788757,
+    "n": 200,
+    "p90": 12.538051152229308
+  },
+  "load_segment_count": 1,
+  "memory_note": "acquisition-level process physical-footprint peak, not an independent per-task distribution",
+  "missing": [],
+  "raw_j_per_success": 153.20608268098835,
+  "raw_task_energy_j": {
+    "mean": 118.73471407776597,
+    "median": 97.38824876484898,
+    "n": 200,
+    "p90": 199.25410110555245
+  },
+  "scheduled": 200,
+  "split": "single_turn_200",
+  "success": 155,
+  "success_rate_completed": 0.775,
+  "success_rate_scheduled": 0.775,
+  "thermal_protocol": "no stability gate; early tasks may include thermal settling",
+  "valid_energy_tasks": 200,
+  "wilson95_completed": [
+    0.7122575346140797,
+    0.8273771621308439
+  ]
+}

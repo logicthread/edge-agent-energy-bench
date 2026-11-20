@@ -1,0 +1,46 @@
+{
+  "study_id": "edge-bfcl-250-v1",
+  "stage": "development",
+  "config_id": "qwen3-8b-q4-s0-dev-v1-250-st100-mt150",
+  "setting": "S0 development control, physical 200+50 task set; single-turn 100 s and complete multi-turn scenario 150 s",
+  "hypothesis": "Reference for independently measured single-turn and multi-turn workloads; no performance improvement is claimed.",
+  "model": {
+    "name": "qwen3-8b",
+    "repo": "Qwen/Qwen3-8B-GGUF",
+    "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "artifact_manifest": "models/m4-gguf-qwen3-8b-q4_k_m/STAGED.json",
+    "file": "models/m4-gguf-qwen3-8b-q4_k_m/Qwen3-8B-Q4_K_M.gguf",
+    "template": "configs/chat_templates/qwen3-8b.jinja"
+  },
+  "runtime": {
+    "executable": "third_party/llama-b11146/llama-b11146/llama-server",
+    "context": 16384,
+    "kv_k": "f16",
+    "kv_v": "f16",
+    "thinking": true,
+    "flash_attention": "off",
+    "load_mode": "none",
+    "speculation": "none",
+    "max_output_tokens": 4096,
+    "max_tool_steps_per_turn": 20,
+    "task_timeout_s": 100,
+    "memory_budget_gib": 12,
+    "commit": "7fe450e19305b828c199d602c23a8337aaa1f03b",
+    "task_timeout_s_by_kind": {
+      "single_turn": 100,
+      "multi_turn": 150
+    }
+  },
+  "hesitation_transform": null,
+  "grading_python": ".venv-bfcl/bin/python",
+  "warmup": {
+    "min_s": 180,
+    "max_s": 900,
+    "block_s": 60,
+    "throughput_drift_fraction": 0.02,
+    "temperature_range_c": 1.0,
+    "power_drift_fraction": 0.05,
+    "status": "initial development gate; not yet validated or frozen for evaluation",
+    "task_id": "edge1-dmt-002"
+  }
+}

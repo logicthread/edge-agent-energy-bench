@@ -1,0 +1,58 @@
+{
+  "capability_notes": {
+    "S1": "not yet admitted",
+    "S3": "unsupported: pinned reasoning-only template has no native thinking-off switch",
+    "S5": "undefined transformation recipe"
+  },
+  "config_id": "lfm25-qad-q4-s0-nowarm-eval-v1-250-st100-mt150",
+  "grading_python": ".venv-bfcl/bin/python",
+  "hesitation_transform": null,
+  "hypothesis": "Reference for independently measured single-turn and multi-turn workloads; no performance improvement is claimed.",
+  "model": {
+    "artifact_manifest": "configs/model-artifacts/lfm25-qad-q4-local.json",
+    "file": "models/LFM2.5-2.6B-QAD-Q4_0.gguf",
+    "name": "lfm25-2.6b",
+    "repo": "LiquidAI/LFM2.5-2.6B-GGUF",
+    "revision": "e7caca5d835a3901a8e0d63e94009429bafafdfc",
+    "template": "configs/chat_templates/lfm25-2.6b.jinja",
+    "tied_embeddings": true
+  },
+  "runtime": {
+    "commit": "7fe450e19305b828c199d602c23a8337aaa1f03b",
+    "context": 16384,
+    "executable": "third_party/llama-b11146/llama-b11146/llama-server",
+    "flash_attention": "off",
+    "kv_k": "f16",
+    "kv_v": "f16",
+    "load_mode": "none",
+    "log_note": "Debug startup evidence required for tied embedding placement; fixed within this LFM comparison block",
+    "log_verbosity": 5,
+    "max_output_tokens": 4096,
+    "max_tool_steps_per_turn": 20,
+    "memory_budget_gib": 12,
+    "speculation": "none",
+    "task_timeout_s": 100,
+    "task_timeout_s_by_kind": {
+      "multi_turn": 150,
+      "single_turn": 100
+    },
+    "thinking": true,
+    "thinking_control": "always_on"
+  },
+  "selection_manifest": "configs/config-study/selections/lfm25-s0-nowarm-v1.json",
+  "setting": "S0 LFM2.5 native thinking-on development admission, no native S3 switch",
+  "stage": "evaluation",
+  "study_id": "edge-bfcl-250-v1",
+  "warmup": {
+    "block_s": 60,
+    "max_s": 900,
+    "min_s": 180,
+    "mode": "operator_waived",
+    "operator_waiver": "2026-11-20 operator: leave the full stability check; start running; it will get stable with time",
+    "power_drift_fraction": 0.05,
+    "status": "No stability gate; thermal settling retained and reported",
+    "task_id": "edge1-dmt-002",
+    "temperature_range_c": 1.0,
+    "throughput_drift_fraction": 0.02
+  }
+}

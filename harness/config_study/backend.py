@@ -9,7 +9,30 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from harness.config_study.records import template_kwargs
 from harness.phase1.backends import ContextOverflow, Server, free_port
+
+
+def thinking_evidence(prompts, model_name, control="switch"):
+    if control == "always_on":
+        return {
+            "verified": prompts["True"] == prompts["False"]
+            and prompts["True"].rstrip().endswith("<think>"),
+            "capability": "always_on; native S3 unsupported",
+            "rendered_control_prompts": prompts,
+        }
+    if model_name == "qwen3-8b":
+        on = prompts["True"].rstrip().endswith("<|im_start|>assistant")
+        off = re.search(r"<think>\s*</think>\s*$", prompts["False"]) is not None
+    elif model_name == "nemotron3-nano-4b":
+        on = prompts["True"].rstrip().endswith("<think>")
+        off = prompts["False"].rstrip().endswith("<think></think>")
+    else:
+        on = off = False
+    return {
+        "verified": on and off and prompts["True"] != prompts["False"],
+        "rendered_control_prompts": prompts,
+    }
 
 
 class ConfigServer(Server):
@@ -50,7 +73,7 @@ class ConfigServer(Server):
             "--chat-template-file",
             self.lock["files"]["template"]["path"],
             "--chat-template-kwargs",
-            json.dumps({"enable_thinking": r["thinking"]}),
+            json.dumps(template_kwargs(r)),
             "--reasoning-format",
             "auto",
             "--no-reasoning-preserve",
@@ -70,15 +93,42 @@ class ConfigServer(Server):
             "-ctv",
             r["kv_v"],
             "--spec-type",
-            "none",
+            r["speculation"],
             "--cache-reuse",
             "0",
             "--metrics",
             "--offline",
             "-lv",
-            "4",
+            str(r.get("log_verbosity", 4)),
         ]
+        if self.config["model"].get("tied_embeddings"):
+            cmd += ["-ot", r"^token_embd\.weight=MTL0"]
+        if r["speculation"] == "ngram-simple":
+            p = r["speculation_parameters"]
+            cmd += [
+                "--spec-ngram-simple-size-n",
+                str(p["size_n"]),
+                "--spec-ngram-simple-size-m",
+                str(p["size_m"]),
+                "--spec-ngram-simple-min-hits",
+                str(p["min_hits"]),
+            ]
         return self._launch(cmd)
+
+    def speculation_counters(self):
+        with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/metrics", timeout=5) as response:
+            lines = response.read().decode().splitlines()
+        names = {
+            "proposed_tokens": "spec_decode_num_draft_tokens_total",
+            "accepted_tokens": "spec_decode_num_accepted_tokens_total",
+            "verification_steps": "spec_decode_num_drafts_total",
+        }
+        counters = {
+            line.split()[0]: float(line.split()[1])
+            for line in lines
+            if line.startswith("llamacpp:") and "{" not in line
+        }
+        return {key: counters["llamacpp:" + name] for key, name in names.items()}
 
     def properties(self):
         with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/props", timeout=10) as response:
@@ -98,10 +148,9 @@ class ConfigServer(Server):
             )
             with urllib.request.urlopen(request, timeout=10) as response:
                 prompts[str(enabled)] = json.load(response)["prompt"]
-        # This initial model-specific adapter admits the pinned Nemotron template.
-        on = prompts["True"].rstrip().endswith("<think>")
-        off = prompts["False"].rstrip().endswith("<think></think>")
-        return {"verified": on and off, "rendered_control_prompts": prompts}
+        return thinking_evidence(
+            prompts, self.config["model"]["name"], self.runtime.get("thinking_control", "switch")
+        )
 
     def evidence(self):
         text = Path(self.log_path).read_text(errors="replace")
@@ -124,6 +173,32 @@ class ConfigServer(Server):
             "metal_offload": re.search(r"offloaded\s+(\d+)/(\1)\s+layers to GPU", text) is not None,
             "native_thinking_control": thinking["verified"],
         }
+        if self.config["model"].get("tied_embeddings"):
+            checks["tied_embedding_metal"] = (
+                re.search(
+                    r"tensor token_embd\.weight \([^\n]*\) buffer type overridden to (?:MTL0|Metal)\b",
+                    text,
+                )
+                is not None
+            )
+        spec = {
+            "method": self.runtime["speculation"],
+            "parameters": self.runtime.get("speculation_parameters"),
+            "draft_artifact": None,
+        }
+        if self.runtime["speculation"] == "ngram-simple":
+            with urllib.request.urlopen(
+                f"http://127.0.0.1:{self.port}/slots", timeout=10
+            ) as response:
+                slots = json.load(response)
+            checks["speculation_active"] = bool(slots) and all(
+                slot.get("speculative") is True for slot in slots
+            )
+            spec.update(
+                slot_evidence=slots,
+                counters=self.speculation_counters(),
+                draft_source="prompt/history lookup; target-model verification, no synthetic acceptance",
+            )
         # Startup logs are evidence, not accepted flags alone. Fail closed if a
         # runtime changes its reporting format; retain /props for investigation.
         return {
@@ -131,10 +206,13 @@ class ConfigServer(Server):
             "all_verified": all(checks.values()),
             "props": self.properties(),
             "thinking_verification": thinking,
-            "speculation": "none; no draft artifact or speculative options admitted",
+            "speculation": spec,
         }
 
     def chat(self, messages, tools, template_kwargs, timeout=3600, max_tokens=None):
+        spec_before = (
+            self.speculation_counters() if self.runtime["speculation"] == "ngram-simple" else None
+        )
         cap = max_tokens if max_tokens is not None else self.runtime["max_output_tokens"]
         body = {
             "messages": messages,
@@ -216,7 +294,25 @@ class ConfigServer(Server):
                             kinds.append(kind)
         if not finish:
             raise RuntimeError("Stream ended without a finish reason")
+        spec = None
+        if spec_before is not None:
+            after = self.speculation_counters()
+            delta = {key: after[key] - spec_before[key] for key in after}
+            valid = (
+                all(value >= 0 for value in delta.values())
+                and delta["accepted_tokens"] <= delta["proposed_tokens"]
+            )
+            spec = {
+                "method": "ngram-simple",
+                "valid": valid,
+                "counter_before": spec_before,
+                "counter_after": after,
+                "counter_delta": delta,
+                "server_timing_draft_n": timings.get("draft_n"),
+                "server_timing_draft_n_accepted": timings.get("draft_n_accepted"),
+            }
         return {
+            "speculation": spec,
             "content": "".join(content),
             "reasoning": "".join(reasoning),
             "server_calls": [calls[k] for k in sorted(calls)],

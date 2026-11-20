@@ -1,0 +1,70 @@
+{
+  "purpose": "Explicit canonical single-turn acquisitions; do not pool independent loads or use quarantined archives",
+  "boundary": "PSTR raw system energy; no idle subtraction",
+  "thermal_protocol": "No full stability gate; thermal settling retained",
+  "canonical_single_turn": [
+    {
+      "directory": "lfm25-S0-20261120-061726",
+      "setting": "S0 reference",
+      "split": "single_turn_200",
+      "summary_sha256": "8f1521ab1038f070d2a4b2d2fef5d4a195cbb385425860e9368ff3da81e7d7fa",
+      "success": 152,
+      "scheduled": 200
+    },
+    {
+      "directory": "lfm25-S4-execution",
+      "setting": "S4 FA on, f16 KV",
+      "split": "single_turn_200",
+      "summary_sha256": "f69b5284f226345fc6f0b8ccacd5423297faecc28926d6cd02dc47372228a1fc",
+      "success": 152,
+      "scheduled": 200
+    },
+    {
+      "directory": "lfm25-S2-KVq8-FA-single-execution",
+      "setting": "S2 full q8 K/V, FA on",
+      "split": "single_turn_200",
+      "summary_sha256": "86a030b5dc0a9412a5565113cfe9d31e39842c3b82fd3372bdf4495d07d6e6cb",
+      "success": 157,
+      "scheduled": 200
+    },
+    {
+      "directory": "lfm25-S2-KVq4-FA-single-execution",
+      "setting": "S2 full q4 K/V, FA on",
+      "split": "single_turn_200",
+      "summary_sha256": "73aeb76c135ee07749e31c882d445d2b349609cdfe58f1e168d639f95e24eeec",
+      "success": 155,
+      "scheduled": 200
+    },
+    {
+      "directory": "lfm25-S1-ngram3x4-single-execution",
+      "setting": "S1 prompt/history lookup, f16 KV, FA off",
+      "split": "single_turn_200",
+      "summary_sha256": "4a4a05f5cecd9e15af4da4ae740db0fe76b874080843bdce52d587957843b7a8",
+      "success": 152,
+      "scheduled": 200
+    },
+    {
+      "directory": "lfm25-S2-ctx8K-single-execution",
+      "setting": "Extra context8K screen, f16 KV, FA off",
+      "split": "single_turn_200",
+      "summary_sha256": "644e76d002a66b94e43ad089c35975b47787a0af2c6e513c8b1d45d4a0a1e9cb",
+      "success": 152,
+      "scheduled": 200
+    }
+  ],
+  "excluded_archives": [
+    {
+      "directory": "lfm25-S0-20261120-045733",
+      "reason": "Whole acquisition failed streamed-deadline classification; raw archive marked FAILED_deadline_classification. Do not use even though this frozen early ST summary says eligible=true. Later full S0 is the independent replacement."
+    },
+    {
+      "directory": "lfm25-S4-execution_FAILED_export_path",
+      "reason": "Incomplete duplicate compact export of the same valid S4 acquisition; canonical export is lfm25-S4-execution. Never count it twice."
+    },
+    {
+      "directory": "development",
+      "reason": "Development-only records, never evaluation scores."
+    }
+  ],
+  "note": "Original summaries are preserved unchanged; explicit exclusions take precedence over historical summary flags. S0/S4 MT50 records remain separate and are deferred from current scope."
+}
