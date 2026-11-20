@@ -962,3 +962,51 @@ Preserve raw folder as `evaluation_FAILED_AC_power` and compact export as
 changing raw attempts, results or receipt contents. Fresh identical ST200 Qwen
 reference retries under restored AC; six completed LFM controls and four LFM
 additions remain untouched. Do not promote this excluded partial acquisition.
+
+
+## Fresh Qwen AC retry active; frequent power watchdog
+
+After verified charger reconnection, launched the identical frozen Qwen queue
+in `work/config-study-queues/qwen-ac-retry-1795195399/execution/`. The active
+queue receipt is authoritative. Development admission passed; evaluation starts
+from ST001 as a fresh independent acquisition. No excluded71 or old47 record
+is pooled into this run. External helper `watch_ac_power.py` records real pmset
+readings every15 seconds and touches PAUSE on AC loss; it never kills a task.
+Its receipt is `work/config-study-preflight/active-ac-watchdog.json`. The helper
+exits on any PAUSE and must be relaunched after an authorized resume/checkpoint.
+It complements, rather than replaces, active-agent health checks. No frozen
+collector source was changed to add this watchdog.
+
+
+## Operator reduces model usage: background polling instead of chat loop
+
+Operator requested polling to reduce conversation-limit usage. Stop foreground
+model/tool polling and minute-by-minute messages. Detached Python health checks
+now run every5 minutes, logging `background-health-latest.json` and
+`background-health-polls.jsonl` under work/config-study-preflight. They use no
+model/API calls. AC watchdog remains at15 seconds for physical admission safety;
+serial benchmark supervisor continues. Existing runner/queue alerts cover stops
+and completion after probe exit. Poller requests only task-safe PAUSE on stale
+heartbeat/task/probe; it does not kill or fix measurements. Human/agent input
+is needed to diagnose a blocker; no automatic model turn is promised.
+
+
+## Operator requests five-minute chat polling
+
+Supersedes background-only polling: keep the chat turn open, wait interruptibly
+for5 minutes between model check-ins, then inspect progress/health and report
+briefly. Stop the detached5-minute health poller only. Benchmark supervisor and
+15-second AC safety watchdog remain active. No minute-by-minute chat loop.
+
+
+## Operator pauses current Qwen at101; same-lock resume supported
+
+Explicit temporary pause requested. PAUSE finished current task and stopped
+model/probe/supervisor. Current clean-AC Qwen S0 has101 recorded tasks,82 passed,
+next ST102 (99 remaining). Same configuration, source and power policy remain
+locked, so use the timestamp-normalizing resume adapter after a new operator go;
+no completed task needs repeating. Resume records a separate load segment and
+reports must retain that distinction. Handoff:
+`work/config-study-preflight/operator-pause-current.json`, copied under results/.
+AC watchdog exits on PAUSE; restart it after an authorized resume. Keep five-minute
+chat check-ins when active. No automatic restart based on elapsed time.

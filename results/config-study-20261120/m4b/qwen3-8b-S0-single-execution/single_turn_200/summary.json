@@ -1,0 +1,202 @@
+{
+  "acquisition_state": "paused",
+  "analysis_source_sha256": {
+    "energy.py": "20da959f291970860d1bee7a61e56267e39a8702fa6ecdcdc8cd3a2a1df83384",
+    "reporting.py": "ce60d947952638c0b0c694e93d3869a28e47358bbf909a2f7a63adbf71f584f4",
+    "runner.py": "eb36cdadb1056eeffb815e3e95f890947d1f76867f5db03947ee3ca838393205"
+  },
+  "categories": {
+    "irrelevance": {
+      "completed": 4,
+      "success": 3
+    },
+    "live_irrelevance": {
+      "completed": 8,
+      "success": 5
+    },
+    "live_multiple": {
+      "completed": 16,
+      "success": 10
+    },
+    "live_parallel": {
+      "completed": 1,
+      "success": 0
+    },
+    "live_parallel_multiple": {
+      "completed": 2,
+      "success": 1
+    },
+    "live_simple": {
+      "completed": 17,
+      "success": 14
+    },
+    "multiple": {
+      "completed": 15,
+      "success": 13
+    },
+    "parallel": {
+      "completed": 11,
+      "success": 10
+    },
+    "parallel_multiple": {
+      "completed": 9,
+      "success": 8
+    },
+    "simple_python": {
+      "completed": 18,
+      "success": 18
+    }
+  },
+  "complete": false,
+  "complete_independent_acquisition": false,
+  "completed": 101,
+  "config_id": "qwen3-8b-s0-single-eval-v1-st200-t100-charging",
+  "configuration_memory": {
+    "current_bytes": 8231475632,
+    "lifetime_peak_bytes": 8233359792,
+    "scope": "process phys_footprint"
+  },
+  "dataset_manifest_sha256": "5c61371d7a8ec9eeb1c75c81ae2c78d78371d67422156c9fe2fb992d266e3962",
+  "eligible_for_configuration_comparison": true,
+  "energy_coverage_complete": false,
+  "exclusion": null,
+  "failures": {
+    "spurious_call": 3,
+    "timeout": 5,
+    "wrong_call": 11
+  },
+  "historically_unused_multi_scenarios": {
+    "completed": 0,
+    "success": 0
+  },
+  "j_per_success_undefined_reason": "Incomplete or multiple load segments; never pooled into an independent acquisition",
+  "latency_s": {
+    "mean": 35.934744003975744,
+    "median": 29.122283935546875,
+    "n": 101,
+    "p90": 73.24412631988525
+  },
+  "load_segment_count": 1,
+  "memory_note": "acquisition-level process physical-footprint peak, not an independent per-task distribution",
+  "missing": [
+    "edge1-st-102",
+    "edge1-st-103",
+    "edge1-st-104",
+    "edge1-st-105",
+    "edge1-st-106",
+    "edge1-st-107",
+    "edge1-st-108",
+    "edge1-st-109",
+    "edge1-st-110",
+    "edge1-st-111",
+    "edge1-st-112",
+    "edge1-st-113",
+    "edge1-st-114",
+    "edge1-st-115",
+    "edge1-st-116",
+    "edge1-st-117",
+    "edge1-st-118",
+    "edge1-st-119",
+    "edge1-st-120",
+    "edge1-st-121",
+    "edge1-st-122",
+    "edge1-st-123",
+    "edge1-st-124",
+    "edge1-st-125",
+    "edge1-st-126",
+    "edge1-st-127",
+    "edge1-st-128",
+    "edge1-st-129",
+    "edge1-st-130",
+    "edge1-st-131",
+    "edge1-st-132",
+    "edge1-st-133",
+    "edge1-st-134",
+    "edge1-st-135",
+    "edge1-st-136",
+    "edge1-st-137",
+    "edge1-st-138",
+    "edge1-st-139",
+    "edge1-st-140",
+    "edge1-st-141",
+    "edge1-st-142",
+    "edge1-st-143",
+    "edge1-st-144",
+    "edge1-st-145",
+    "edge1-st-146",
+    "edge1-st-147",
+    "edge1-st-148",
+    "edge1-st-149",
+    "edge1-st-150",
+    "edge1-st-151",
+    "edge1-st-152",
+    "edge1-st-153",
+    "edge1-st-154",
+    "edge1-st-155",
+    "edge1-st-156",
+    "edge1-st-157",
+    "edge1-st-158",
+    "edge1-st-159",
+    "edge1-st-160",
+    "edge1-st-161",
+    "edge1-st-162",
+    "edge1-st-163",
+    "edge1-st-164",
+    "edge1-st-165",
+    "edge1-st-166",
+    "edge1-st-167",
+    "edge1-st-168",
+    "edge1-st-169",
+    "edge1-st-170",
+    "edge1-st-171",
+    "edge1-st-172",
+    "edge1-st-173",
+    "edge1-st-174",
+    "edge1-st-175",
+    "edge1-st-176",
+    "edge1-st-177",
+    "edge1-st-178",
+    "edge1-st-179",
+    "edge1-st-180",
+    "edge1-st-181",
+    "edge1-st-182",
+    "edge1-st-183",
+    "edge1-st-184",
+    "edge1-st-185",
+    "edge1-st-186",
+    "edge1-st-187",
+    "edge1-st-188",
+    "edge1-st-189",
+    "edge1-st-190",
+    "edge1-st-191",
+    "edge1-st-192",
+    "edge1-st-193",
+    "edge1-st-194",
+    "edge1-st-195",
+    "edge1-st-196",
+    "edge1-st-197",
+    "edge1-st-198",
+    "edge1-st-199",
+    "edge1-st-200"
+  ],
+  "power_protocol": "ac_charging_allowed",
+  "raw_j_per_success": null,
+  "raw_task_energy_j": {
+    "mean": 541.270731322407,
+    "median": 449.97065157056363,
+    "n": 101,
+    "p90": 1073.0476682122085
+  },
+  "scheduled": 200,
+  "speculation": null,
+  "split": "single_turn_200",
+  "success": 82,
+  "success_rate_completed": 0.8118811881188119,
+  "success_rate_scheduled": null,
+  "thermal_protocol": "no stability gate; early tasks may include thermal settling",
+  "valid_energy_tasks": 101,
+  "wilson95_completed": [
+    0.7247767973823279,
+    0.8761297130104932
+  ]
+}

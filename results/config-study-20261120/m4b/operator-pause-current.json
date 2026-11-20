@@ -1,0 +1,35 @@
+{
+  "state": "operator_paused_wait_for_go",
+  "raw_directory": "work/config-study-queues/qwen-ac-retry-1795195399/execution/01-qwen3-8b-S0-single/evaluation",
+  "configuration": "qwen3-8b-S0-single",
+  "completed": 101,
+  "passed": 82,
+  "next_task": "edge1-st-102",
+  "remaining": 99,
+  "resume_check_command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/resume_mac_config_run.py",
+    "--config",
+    "work/config-study-queues/qwen-ac-retry-1795195399/execution/01-qwen3-8b-S0-single/evaluation-config.json",
+    "--out",
+    "work/config-study-queues/qwen-ac-retry-1795195399/execution/01-qwen3-8b-S0-single/evaluation"
+  ],
+  "resume_command_after_go": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/resume_mac_config_run.py",
+    "--config",
+    "work/config-study-queues/qwen-ac-retry-1795195399/execution/01-qwen3-8b-S0-single/evaluation-config.json",
+    "--out",
+    "work/config-study-queues/qwen-ac-retry-1795195399/execution/01-qwen3-8b-S0-single/evaluation",
+    "--execute"
+  ],
+  "remaining_plan": "configs/config-study/qwen-charging-20261120-215450/plan.json",
+  "paused_export": "results/config-study-20261120/m4b/qwen3-8b-S0-single-execution",
+  "notes": [
+    "Keep PAUSE until explicit operator resume.",
+    "Same config/source/power protocol; resume skips completed IDs and records another load segment.",
+    "Preserve paused compact snapshot; export resumed results under distinct name.",
+    "Start next supervisor with resumed PID as initial run and remaining recipes excluding S0.",
+    "Restart AC watchdog after PAUSE is cleared; five-minute chat check-ins, no continuous loop."
+  ]
+}

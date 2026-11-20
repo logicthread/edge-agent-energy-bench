@@ -1,5 +1,13 @@
 # Continue the Edge Model Configuration Study
 
+## Operator paused — await a new go
+
+Clean-AC Qwen reference is paused after101 tasks,82 passed; next ST102.
+Read `work/config-study-preflight/operator-pause-current.json` for exact same-lock
+resume commands and queue continuation. Do not restart until asked. All model/
+probe processes stopped. Five-minute chat polling is preferred when active.
+
+
 ## Current campaign state — read this before older protocol history
 
 The operator explicitly resumed the campaign. Continue serial single-shot runs
@@ -18,9 +26,10 @@ are in `work/config-study-preflight/active-queue-plan.json`; inspect that output
 `status.json` before doing anything. Current plan:
 `configs/config-study/qwen-charging-20261120-215450/plan.json`.
 Order: reference, prompt-lookup speculation, native thinking-off, Flash Attention,
-full KVq8+FA, full KVq4+FA. Each gets dev admission then ST200 evaluation. Keep the
-agent in the loop with periodic health checks; do not leave only a background
-supervisor. Do not mutate collector source, run tests, push Git, download or do
+full KVq8+FA, full KVq4+FA. Each gets dev admission then ST200 evaluation. The operator requests a chat check-in every5 minutes, with interruptible waits
+and no minute-by-minute messages. Keep the chat open and inspect progress/health
+on each check-in. The detached5-minute health poller is stopped; the15-second AC
+guard and serial benchmark supervisor remain active. Do not mutate collector source, run tests, push Git, download or do
 other heavy work while the probe is active.
 
 The operator explicitly authorized AC operation while charging (D-101). New
