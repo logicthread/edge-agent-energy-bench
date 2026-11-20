@@ -1,5 +1,15 @@
 # Continue the Edge Model Configuration Study
 
+## STOPPED by operator — analysis handoff takes precedence
+
+Do not run remaining tasks or configurations. Qwen S1 paused189/200,147passed;
+all model/probe/queue processes stopped, PAUSE present. Latest explicit stop
+supersedes earlier finish-current-config or continuous-monitor instructions.
+Read `BENCHMARK_HANDOFF.md` for complete/partial/excluded data and exact paths.
+Eleven full configurations completed (10LFM+Qwen reference); five independent
+LFM knobs were NOT all implemented. Await a new go before any resume.
+
+
 ## Latest operator stop: finish current Qwen S1, then notify and stop
 
 Complete all200 tasks for Qwen S1 ngram3x4. Boundary PAUSE helper is armed;

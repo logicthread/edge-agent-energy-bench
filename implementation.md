@@ -1055,3 +1055,15 @@ all failures; no pooling with retry. Plan receipt: pending-spec-retry.json.
 ## Requested progress commit during Qwen S1
 
 Status-only checkpoint `results/config-study-20261120/m4b/progress-checkpoints/qwen-spec-1795212483.json` records 162/200 attempts, 123 successes at its timestamp. No live trace integration or final energy claim. Original raw acquisition and collector remain untouched. The queue contains S1 only; complete it, notify audibly after probe exit, save final report and stop. Eleven other configurations are complete. Excluded42-task S1 power-deviation export is preserved separately. Local Git checkpoint authorized by operator; do not push while measurements are active.
+
+
+## Final operator stop and analysis handoff
+
+Operator stopped remaining configs and requested a new Markdown for another
+agent. PAUSE completed current task; S1 stopped at189/200,147passed, all189
+energy-valid.11 tasks missing. All models/probes/queues stopped. Do not continue
+S1 or launch any remaining recipe without a new go. The earlier finish-S1-only
+request is superseded. `BENCHMARK_HANDOFF.md` inventories11 complete configs,
+all partial snapshots and excluded runs, exact raw/compact paths, independent
+knob coverage gaps and analysis limitations. Current partial export hashes
+verified; complete and partial results remain separate. No results altered.

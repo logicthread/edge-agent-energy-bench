@@ -1,0 +1,123 @@
+{
+  "acquisition_state": "paused",
+  "analysis_source_sha256": {
+    "energy.py": "20da959f291970860d1bee7a61e56267e39a8702fa6ecdcdc8cd3a2a1df83384",
+    "reporting.py": "ce60d947952638c0b0c694e93d3869a28e47358bbf909a2f7a63adbf71f584f4",
+    "runner.py": "eb36cdadb1056eeffb815e3e95f890947d1f76867f5db03947ee3ca838393205"
+  },
+  "categories": {
+    "irrelevance": {
+      "completed": 11,
+      "success": 8
+    },
+    "live_irrelevance": {
+      "completed": 16,
+      "success": 9
+    },
+    "live_multiple": {
+      "completed": 32,
+      "success": 20
+    },
+    "live_parallel": {
+      "completed": 5,
+      "success": 3
+    },
+    "live_parallel_multiple": {
+      "completed": 5,
+      "success": 4
+    },
+    "live_simple": {
+      "completed": 28,
+      "success": 20
+    },
+    "multiple": {
+      "completed": 25,
+      "success": 23
+    },
+    "parallel": {
+      "completed": 18,
+      "success": 14
+    },
+    "parallel_multiple": {
+      "completed": 19,
+      "success": 16
+    },
+    "simple_python": {
+      "completed": 30,
+      "success": 30
+    }
+  },
+  "complete": false,
+  "complete_independent_acquisition": false,
+  "completed": 189,
+  "config_id": "qwen3-8b-s1-ngram3x4-single-eval-v1-st200-t100-charging",
+  "configuration_memory": {
+    "current_bytes": 8240257408,
+    "lifetime_peak_bytes": 8242846080,
+    "scope": "process phys_footprint"
+  },
+  "dataset_manifest_sha256": "5c61371d7a8ec9eeb1c75c81ae2c78d78371d67422156c9fe2fb992d266e3962",
+  "eligible_for_configuration_comparison": true,
+  "energy_coverage_complete": false,
+  "exclusion": null,
+  "failures": {
+    "spurious_call": 8,
+    "timeout": 17,
+    "wrong_call": 17
+  },
+  "historically_unused_multi_scenarios": {
+    "completed": 0,
+    "success": 0
+  },
+  "j_per_success_undefined_reason": "Incomplete or multiple load segments; never pooled into an independent acquisition",
+  "latency_s": {
+    "mean": 43.1211218896997,
+    "median": 34.839433908462524,
+    "n": 189,
+    "p90": 96.68384022712706
+  },
+  "load_segment_count": 1,
+  "memory_note": "acquisition-level process physical-footprint peak, not an independent per-task distribution",
+  "missing": [
+    "edge1-st-190",
+    "edge1-st-191",
+    "edge1-st-192",
+    "edge1-st-193",
+    "edge1-st-194",
+    "edge1-st-195",
+    "edge1-st-196",
+    "edge1-st-197",
+    "edge1-st-198",
+    "edge1-st-199",
+    "edge1-st-200"
+  ],
+  "power_protocol": "ac_charging_allowed",
+  "raw_j_per_success": null,
+  "raw_task_energy_j": {
+    "mean": 608.7108350698979,
+    "median": 500.4122506128699,
+    "n": 189,
+    "p90": 1303.0792216159546
+  },
+  "scheduled": 200,
+  "speculation": {
+    "counter_error": null,
+    "method": "ngram-simple",
+    "runtime_reported_totals": {
+      "accepted_tokens": 12180.0,
+      "proposed_tokens": 37002.0,
+      "verification_steps": 9253.0
+    },
+    "scope": "acquisition counters include failed attempts; complete-call deltas retained in task steps"
+  },
+  "split": "single_turn_200",
+  "success": 147,
+  "success_rate_completed": 0.7777777777777778,
+  "success_rate_scheduled": null,
+  "thermal_protocol": "no stability gate; early tasks may include thermal settling",
+  "valid_energy_tasks": 189,
+  "wilson95_completed": [
+    0.7133055600940731,
+    0.8311827660762139
+  ]
+}
