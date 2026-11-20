@@ -1010,3 +1010,22 @@ reports must retain that distinction. Handoff:
 `work/config-study-preflight/operator-pause-current.json`, copied under results/.
 AC watchdog exits on PAUSE; restart it after an authorized resume. Keep five-minute
 chat check-ins when active. No automatic restart based on elapsed time.
+
+
+## 21 November: operator heat soak and same-lock Qwen continuation
+
+Explicit request to heat the machine briefly and continue. AC/full battery
+verified and resume admission passed. Unscored Qwen dev-only heat soak completed
+in187.51277017593384 s, thermal state1, mean74.55 C / max78.18 C; source
+`work/config-study-soaks/20261121-000129/soak.json`. All soak processes stopped
+before evaluation. Resumed exact frozen Qwen S0 at ST102; no task repeated.
+Second load segment remains identified separately; do not claim a single
+independent acquisition or pool energy/J per success across loads. Preserve
+paused101 compact archive; resumed export has a distinct name. The new active
+queue receipt identifies resume/supervisor PIDs and remaining Qwen-only plan.
+AC watchdog restarted, chat check-ins every5 minutes. No NVIDIA or MT work.
+
+
+## Qwen reference ST200 complete across two load segments
+
+Source `results/config-study-20261120/m4b/qwen3-8b-S0-single-resumed-qwen-resume-1795199746/single_turn_200/summary.json`:162/200 passed,7 timeouts,9 spurious calls,22 wrong calls; all200 energy-valid. Runner mean latency35.47382210969925s and mean raw energy515.9870741203927J are task observations across two loads; not a single independent acquisition. Combined raw J/success remains null. The resumed acquisition memory field covers the latest load, not a synthesized whole-study peak. Preserve the earlier101 snapshot and each segment. Receipt hashes verified. Eleven configurations have completed their scheduled tasks,10LFM plus1Qwen. Idle checkpoint then continue Qwen S1,S3,S4,fullKVq8+FA,fullKVq4+FA, no Nemotron orMT.

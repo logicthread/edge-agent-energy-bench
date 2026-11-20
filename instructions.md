@@ -1,12 +1,12 @@
 # Continue the Edge Model Configuration Study
 
-## Operator paused — await a new go
+## Qwen reference complete; continue remaining queue
 
-Clean-AC Qwen reference is paused after101 tasks,82 passed; next ST102.
-Read `work/config-study-preflight/operator-pause-current.json` for exact same-lock
-resume commands and queue continuation. Do not restart until asked. All model/
-probe processes stopped. Five-minute chat polling is preferred when active.
-
+Qwen S0 completed162/200 across two load segments. All task energy records valid,
+but combined independent-acquisition J/success remains undefined. Preserve the
+paused101 snapshot. Eleven completed configurations total (10LFM+1Qwen).
+Use active queue receipt for remaining S1,S3,S4,KVq8+FA,KVq4+FA.
+Five-minute interruptible chat check-ins and15-second AC guard remain required.
 
 ## Current campaign state — read this before older protocol history
 
