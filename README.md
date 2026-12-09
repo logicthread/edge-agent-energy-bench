@@ -136,7 +136,7 @@ zsh tools/energy_calib/run_calib.sh   # energy calibration + llama.cpp decode/pr
 `models/` (≈ 9 GB of GGUF) and `third_party/` (the llama.cpp build) are not in git. `scripts/setup_mac.sh` and `scripts/fetch_models.py` recreate them. Checkpoint provenance (repo, revision, sha256) is in `models/manifest.json`.
 
 ## Team rules
-- **Never fabricate or smooth results.** Every number must come from a logged run in `results/`. Failed runs are kept, e.g. `*_FAILED_*`.
+- **Keep results traceable and complete.** Every number must come from a logged run in `results/`. Keep failed runs in the record, e.g. `*_FAILED_*`.
 - **Write decisions down.** Propose a change in `DECISIONS.md` as PROPOSED; it becomes ACCEPTED once agreed.
 - **Don't change thresholds after seeing the data.**
 - **Use one folder per run** under `results/`, named `YYYY-MM-DD_<what>`, with conditions recorded (power source, brightness, background load).
