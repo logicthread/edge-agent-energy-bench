@@ -1,0 +1,49 @@
+model,setting,label,energy,latency,energySuccess,passes
+minicpm,reference,Reference,326.0,27.3,415.0,157
+granite,reference,Reference,339.0,23.2,429.0,158
+nemotron,reference,Reference,170.0,12.0,246.0,138
+qwen,reference,Reference,516.0,35.5,637.0,162
+minicpm,speculation,Speculation,404.0,33.6,528.0,153
+granite,speculation,Speculation,420.0,28.5,546.0,154
+nemotron,speculation,Speculation,221.0,15.1,325.0,136
+qwen,speculation,Speculation,601.0,42.7,771.0,156
+minicpm,thinking-off,Thinking off,73.0,5.8,113.0,129
+granite,thinking-off,Thinking off,99.0,6.8,138.0,144
+nemotron,thinking-off,Thinking off,61.0,4.3,99.0,124
+qwen,thinking-off,Thinking off,197.0,13.6,258.0,153
+minicpm,flash-attention,Flash Attention,309.0,26.4,393.0,157
+granite,flash-attention,Flash Attention,321.0,22.4,406.0,158
+nemotron,flash-attention,Flash Attention,161.0,11.6,233.0,138
+qwen,flash-attention,Flash Attention,489.0,34.3,604.0,162
+minicpm,kv-q8,KV q8 + FA,319.0,26.2,407.0,157
+granite,kv-q8,KV q8 + FA,332.0,22.3,421.0,158
+nemotron,kv-q8,KV q8 + FA,167.0,11.5,241.0,138
+qwen,kv-q8,KV q8 + FA,505.0,34.0,623.0,162
+minicpm,kv-q4,KV q4 + FA,319.0,26.5,420.0,152
+granite,kv-q4,KV q4 + FA,332.0,22.5,434.0,153
+nemotron,kv-q4,KV q4 + FA,167.0,11.6,247.0,135
+qwen,kv-q4,KV q4 + FA,505.0,34.5,643.0,157
+minicpm,context-8k,Context 8K + FA,323.0,26.8,411.0,157
+granite,context-8k,Context 8K + FA,336.0,22.7,425.0,158
+nemotron,context-8k,Context 8K + FA,168.0,11.8,244.0,138
+qwen,context-8k,Context 8K + FA,511.0,34.8,631.0,162
+minicpm,hesitation,Hesitation suppression,241.0,20.2,309.0,156
+granite,hesitation,Hesitation suppression,267.0,18.3,340.0,157
+nemotron,hesitation,Hesitation suppression,137.0,9.7,201.0,137
+qwen,hesitation,Hesitation suppression,420.0,28.9,522.0,161
+minicpm,spec-fa,Speculation + FA,404.0,32.8,528.0,
+granite,spec-fa,Speculation + FA,420.0,27.8,546.0,
+nemotron,spec-fa,Speculation + FA,211.0,14.4,310.0,
+qwen,spec-fa,Speculation + FA,600.0,41.0,769.0,
+minicpm,spec-kv,Speculation + KV q8 + FA,404.0,33.3,528.0,153
+granite,spec-kv,Speculation + KV q8 + FA,420.0,28.3,546.0,154
+nemotron,spec-kv,Speculation + KV q8 + FA,211.0,14.6,310.0,136
+qwen,spec-kv,Speculation + KV q8 + FA,600.0,42.0,769.0,156
+minicpm,off-spec,Thinking off + speculation,84.0,6.7,130.0,129
+granite,off-spec,Thinking off + speculation,114.0,7.8,158.0,144
+nemotron,off-spec,Thinking off + speculation,70.0,5.0,114.0,124
+qwen,off-spec,Thinking off + speculation,227.0,15.6,297.0,153
+minicpm,hesitation-off,Hesitation + thinking off,73.0,5.8,113.0,
+granite,hesitation-off,Hesitation + thinking off,99.0,6.8,138.0,
+nemotron,hesitation-off,Hesitation + thinking off,61.0,4.3,99.0,
+qwen,hesitation-off,Hesitation + thinking off,197.0,13.6,258.0,

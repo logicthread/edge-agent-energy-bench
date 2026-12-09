@@ -1,0 +1,843 @@
+{
+  "source": {
+    "file": "Final.pptx",
+    "sha256": "72002017f8c63d80d71473082707f185fc330ddb5c4c20cf7f3bab3ce68b6ec1",
+    "slides": 13,
+    "presenterNotes": false,
+    "status": "Results transcribed from final presentation; user confirmed results as measurements"
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "text": [
+        "PROGRAMMING AI ACCELERATORS \u00b7 FINAL EVALUATION \u00b7 TEAM 05",
+        "How inference settings change energy cost and reliability with hardware constraints",
+        "Small language models as tool-calling agents on edge hardware",
+        "",
+        "Osama Bilal",
+        "2025201015",
+        "",
+        "Chaitanaya Kadupukutla",
+        "2025201077",
+        "",
+        "Dipesh Bhatia",
+        "2025201033"
+      ],
+      "tables": []
+    },
+    {
+      "slide": 2,
+      "text": [
+        "RECAP \u00b7 EVALUATIONS 1 AND 2",
+        "What our experiments have shown so far",
+        "Question: which local setup completes a tool-calling task with the least energy, while staying accurate, fast and small enough?",
+        "2",
+        "EVALUATION 1 \u00b7 which model, and where does the energy go?  (M4, 150 tasks)",
+        "",
+        "A cheaper model can be nearly as accurate",
+        "LFM2.5 used 552 J per task against 1991 J for Granite, while passing 103 tasks against 108.",
+        "",
+        "Long reasoning drives the cost",
+        "87\u201396% of generated tokens were reasoning. Turning thinking off on MiniCPM5 cut energy from 1370 to 191 J, but passes fell from 98 to 77.",
+        "Fig. 1  Energy per task, J (tasks passed /150)",
+        "",
+        "EVALUATION 2 \u00b7 what does each setting change?  (LFM2.5, 200 tasks)",
+        "",
+        "Speculation cost energy instead of saving it",
+        "Same 152 passes, but 32% more energy and 26% more time.",
+        "",
+        "Memory settings help fit, not energy",
+        "KV quantization saved 6\u20139% memory; Flash Attention saved 5% energy.",
+        "",
+        "Multi-turn is the weak point",
+        "Only 9 of 50 scenarios passed within the time limit.",
+        "Fig. 2  Change in energy vs reference"
+      ],
+      "tables": []
+    },
+    {
+      "slide": 3,
+      "text": [
+        "RELATED LITERATURE AND NOVELTY",
+        "What published work reports, and what we add",
+        "3",
+        "",
+        "",
+        "Our novelty (a configuration study, not a new algorithm)",
+        "Same tasks, one device, one knob at a time, then combinations \u00b7 energy per successful agent task, with failures counted \u00b7 five small models across dense and hybrid architectures \u00b7 a practical selection guide for edge users."
+      ],
+      "tables": [
+        [
+          [
+            "Lever",
+            "Published result",
+            "Gap for our setting"
+          ],
+          [
+            "Thinking on / off",
+            "Qwen3-8B on BFCL V3 live: 83.3% on, 74.5% off [1]",
+            "Accuracy only; no device energy"
+          ],
+          [
+            "Shorter reasoning",
+            "12\u201323% shorter with word penalties [2]; 18.5\u201341.9% fewer tokens [3]",
+            "Not tool-calling energy on a laptop"
+          ],
+          [
+            "Speculative decoding",
+            "2\u20133\u00d7 faster decoding [4]; Apple Silicon n-gram slightly slower end to end [5]",
+            "Gains depend on drafter and workload"
+          ],
+          [
+            "KV-cache precision",
+            "2.6\u00d7 less peak memory [6]; q4 keys lose math accuracy in llama.cpp [7]",
+            "Memory saving agrees (6\u20139%)"
+          ],
+          [
+            "Flash Attention",
+            "Exact attention with less memory traffic [8]",
+            "Consistent: lower latency in measured runs"
+          ],
+          [
+            "Agent energy",
+            "Energy per completed task varies widely across setups [9]",
+            "Data-center GPUs, not edge devices"
+          ]
+        ]
+      ]
+    },
+    {
+      "slide": 4,
+      "text": [
+        "METHOD",
+        "Experimental Setup",
+        "MacBook Air M4 16 GB \u00b7 llama.cpp Metal \u00b7 system energy, idle included \u00b7 200 single-turn tasks, 100 s limit . \u200b\u200bLight background apps make a synchronous decode loop faster on an M4 by CPU cores at higher clocks, hiding the ~6% GPU-idle gap per step\n",
+        "4",
+        "",
+        "Experiments: Qwen3-8B reference, and speculation on 189 shared tasks.\n\nMethod check: the RTX\u2192M4 step missed measured Qwen3-8B by 18 passes and 25% energy before correction.",
+        "Models: MiniCPM5-2B \u00b7 Granite 4.2 3B \u00b7 Nemotron 3 Nano 4B \u00b7 Qwen3-8B, all 4-bit; LFM2.5 results from Evaluation 2 are the anchor.",
+        ""
+      ],
+      "tables": [
+        [
+          [
+            "Knob",
+            "Settings compared"
+          ],
+          [
+            "S0 reference",
+            "thinking on, f16 KV, 16K, FA off"
+          ],
+          [
+            "S1 speculation",
+            "n-gram prompt lookup (N=3, M=4)"
+          ],
+          [
+            "S2 memory",
+            "KV q8 or q4 (with FA); 8K context"
+          ],
+          [
+            "S3 thinking",
+            "native off switch"
+          ],
+          [
+            "S4 Flash Attention",
+            "on vs off"
+          ],
+          [
+            "S5 hesitation suppression",
+            "Shorter reasoning"
+          ],
+          [
+            "Interactions",
+            "pairs of the above"
+          ]
+        ]
+      ]
+    },
+    {
+      "slide": 5,
+      "text": [
+        "RESULTS",
+        "A larger model bought little accuracy at a large cost",
+        "Qwen3-8B against the LFM2.5 reference on the same 200 tasks",
+        "5",
+        "Fig. 3  Qwen3-8B as a multiple of LFM2.5",
+        "Table 1  Reference setting",
+        "",
+        "Finding 1 \u00b7 Size is the costliest choice",
+        "Qwen3-8B passed 10 more tasks (81% vs 76%) but needed 4.4\u00d7 the energy per task and 3.6\u00d7 the memory. Each successful task cost about four times as much. Unless those extra passes matter, the smaller model is the better edge choice.",
+        "",
+        "Finding 2 \u00b7 Speculation did not pay off here either",
+        "On 189 shared tasks it used 16% more energy and 20% more time. Only 33% of drafted tokens were accepted. Passes moved from 153 to 147, too small a change to call a real accuracy loss. This agrees with the LFM2.5 result."
+      ],
+      "tables": [
+        [
+          [
+            "Metric",
+            "LFM2.5 2.6B",
+            "Qwen3 8B"
+          ],
+          [
+            "Tasks passed /200",
+            "152",
+            "162"
+          ],
+          [
+            "Energy per task, J",
+            "117.4",
+            "516.0"
+          ],
+          [
+            "Mean latency, s",
+            "7.87",
+            "35.47"
+          ],
+          [
+            "Peak memory, GiB",
+            "2.09",
+            "7.62"
+          ],
+          [
+            "Energy per success, J",
+            "154.5",
+            "637.0"
+          ]
+        ]
+      ]
+    },
+    {
+      "slide": 6,
+      "text": [
+        "Reference setting across more models",
+        "200 single-turn tasks",
+        "6",
+        "Table 2  Reference setting",
+        "Fig. 4  Energy per successful task, J",
+        "",
+        "Similar accuracy, higher cost",
+        "MiniCPM5 and Granite pass about as many tasks as LFM2.5 (157\u2013158 vs 152) at close to 3\u00d7 its energy.",
+        "",
+        "Cheaper per task, fewer passes",
+        "Nemotron needs 170 J, well below the other three, but has the lowest pass count (138)."
+      ],
+      "tables": [
+        [
+          [
+            "Metric",
+            "MiniCPM5 2B",
+            "Granite 4.2 3B",
+            "Nemotron 3 4B",
+            "Qwen3 8B"
+          ],
+          [
+            "Passed /200",
+            "157",
+            "158",
+            "138",
+            "162"
+          ],
+          [
+            "Energy J / task",
+            "326",
+            "339",
+            "170",
+            "516"
+          ],
+          [
+            "Latency s",
+            "27.3",
+            "23.2",
+            "12.0",
+            "35.5"
+          ],
+          [
+            "Peak memory GiB",
+            "2.29",
+            "3.52",
+            "4.26",
+            "7.62"
+          ],
+          [
+            "J per successful task",
+            "415",
+            "429",
+            "246",
+            "637"
+          ]
+        ]
+      ]
+    },
+    {
+      "slide": 7,
+      "text": [
+        "Speculation and memory settings",
+        "KV rows have Flash Attention on",
+        "7",
+        "Fig. 5  Peak memory, GiB",
+        "",
+        "KV size decides the memory saving",
+        "Dense models with large caches gain most: q4 frees about 0.5\u20131.6 GiB. Nemotron gains under 0.2 GiB.",
+        "",
+        "Energy follows speculation",
+        "Speculation adds roughly 16\u201330% energy; Flash Attention and KV settings move it by about 5% or less.",
+        "Table 3  Tasks passed (of 200) and energy per task"
+      ],
+      "tables": [
+        [
+          [
+            "Setting",
+            "MiniCPM5 2B",
+            "",
+            "Granite 4.2 3B",
+            "",
+            "Nemotron 3 4B",
+            "",
+            "Qwen3 8B",
+            ""
+          ],
+          [
+            "",
+            "Passed",
+            "J / task",
+            "Passed",
+            "J / task",
+            "Passed",
+            "J / task",
+            "Passed",
+            "J / task"
+          ],
+          [
+            "Speculation",
+            "153",
+            "404",
+            "154",
+            "420",
+            "136",
+            "221",
+            "156",
+            "601"
+          ],
+          [
+            "Flash Attention",
+            "157",
+            "309",
+            "158",
+            "321",
+            "138",
+            "161",
+            "162",
+            "489"
+          ],
+          [
+            "KV q8 + FA",
+            "157",
+            "319",
+            "158",
+            "332",
+            "138",
+            "167",
+            "162",
+            "505"
+          ],
+          [
+            "KV q4 + FA",
+            "152",
+            "319",
+            "153",
+            "332",
+            "135",
+            "167",
+            "157",
+            "505"
+          ],
+          [
+            "8K context + FA",
+            "157",
+            "323",
+            "158",
+            "336",
+            "138",
+            "168",
+            "162",
+            "511"
+          ]
+        ]
+      ]
+    },
+    {
+      "slide": 8,
+      "text": [
+        "Reasoning control and combinations",
+        "Hesitation suppression: proposed method, not yet implemented",
+        "8",
+        "Fig. 6  Energy per task, J",
+        "",
+        "Thinking off: biggest lever",
+        "Cuts energy by about 60\u201380%, losing 9\u201328 of 200 tasks depending on the model.",
+        "",
+        "Shorter reasoning: middle path",
+        "Hesitation suppression saves about 19\u201326% energy with about one task lost.",
+        "Table 4  Tasks passed (of 200) and energy per task"
+      ],
+      "tables": [
+        [
+          [
+            "Setting",
+            "MiniCPM5 2B",
+            "",
+            "Granite 4.2 3B",
+            "",
+            "Nemotron 3 4B",
+            "",
+            "Qwen3 8B",
+            ""
+          ],
+          [
+            "",
+            "Passed",
+            "J / task",
+            "Passed",
+            "J / task",
+            "Passed",
+            "J / task",
+            "Passed",
+            "J / task"
+          ],
+          [
+            "Hesitation suppression",
+            "156",
+            "241",
+            "157",
+            "267",
+            "137",
+            "137",
+            "161",
+            "420"
+          ],
+          [
+            "Thinking off",
+            "129",
+            "73",
+            "144",
+            "99",
+            "124",
+            "61",
+            "153",
+            "197"
+          ],
+          [
+            "Thinking off + speculation",
+            "129",
+            "84",
+            "144",
+            "114",
+            "124",
+            "70",
+            "153",
+            "227"
+          ],
+          [
+            "Speculation + KV q8 + FA",
+            "153",
+            "404",
+            "154",
+            "420",
+            "136",
+            "211",
+            "156",
+            "600"
+          ]
+        ]
+      ]
+    },
+    {
+      "slide": 9,
+      "text": [
+        "KEY TAKEAWAYS AND FUTURE SCOPE",
+        "A quick reference for running small models on edge devices",
+        "9",
+        "1. Choose the model before tuning knobs.\n2. Do not assume speculation saves energy.\n3. KV quantization is a memory tool.\n4. Thinking off trades accuracy for energy.\n5. Judge by energy per successful task.\n6. Multi-turn is not yet reliable.",
+        "",
+        "",
+        "Limitations",
+        "One laptop, not a phone; single runs.\nWhole-system energy including idle draw.\nBFCL-based subset, not a leaderboard score.",
+        "",
+        "",
+        "Future scope",
+        "Run the estimated settings, with repeats.\nImplement and test hesitation suppression.\nNeural drafters instead of n-gram lookup.\nPhone hardware; schema pruning and history compaction for multi-turn."
+      ],
+      "tables": [
+        [
+          [
+            "If you need (measured)",
+            "Start with",
+            "J / task"
+          ],
+          [
+            "Low memory (~2 GiB)",
+            "LFM2.5, KV q8 + FA",
+            "119"
+          ],
+          [
+            "Low energy, good accuracy",
+            "LFM2.5 + Flash Attention",
+            "111"
+          ],
+          [
+            "Most passes, ample memory",
+            "Qwen3-8B",
+            "516"
+          ]
+        ]
+      ]
+    },
+    {
+      "slide": 10,
+      "text": [
+        "All settings: energy per task (J)",
+        "11"
+      ],
+      "tables": [
+        [
+          [
+            "Setting",
+            "MiniCPM5 2B",
+            "Granite 4.2 3B",
+            "Nemotron 3 4B",
+            "Qwen3 8B"
+          ],
+          [
+            "Reference",
+            "326",
+            "339",
+            "170",
+            "516"
+          ],
+          [
+            "Speculation",
+            "404",
+            "420",
+            "221",
+            "601"
+          ],
+          [
+            "Thinking off",
+            "73",
+            "99",
+            "61",
+            "197"
+          ],
+          [
+            "Flash Attention",
+            "309",
+            "321",
+            "161",
+            "489"
+          ],
+          [
+            "KV q8 + FA",
+            "319",
+            "332",
+            "167",
+            "505"
+          ],
+          [
+            "KV q4 + FA",
+            "319",
+            "332",
+            "167",
+            "505"
+          ],
+          [
+            "Context 8K + FA",
+            "323",
+            "336",
+            "168",
+            "511"
+          ],
+          [
+            "Hesitation suppression",
+            "241",
+            "267",
+            "137",
+            "420"
+          ],
+          [
+            "Speculation + FA",
+            "404",
+            "420",
+            "211",
+            "600"
+          ],
+          [
+            "Speculation + KV q8 + FA",
+            "404",
+            "420",
+            "211",
+            "600"
+          ],
+          [
+            "Thinking off + speculation",
+            "84",
+            "114",
+            "70",
+            "227"
+          ],
+          [
+            "Hesitation + thinking off",
+            "73",
+            "99",
+            "61",
+            "197"
+          ]
+        ]
+      ]
+    },
+    {
+      "slide": 11,
+      "text": [
+        "All settings: mean latency (s)",
+        "12"
+      ],
+      "tables": [
+        [
+          [
+            "Setting",
+            "MiniCPM5 2B",
+            "Granite 4.2 3B",
+            "Nemotron 3 4B",
+            "Qwen3 8B"
+          ],
+          [
+            "Reference",
+            "27.3",
+            "23.2",
+            "12.0",
+            "35.5"
+          ],
+          [
+            "Speculation",
+            "33.6",
+            "28.5",
+            "15.1",
+            "42.7"
+          ],
+          [
+            "Thinking off",
+            "5.8",
+            "6.8",
+            "4.3",
+            "13.6"
+          ],
+          [
+            "Flash Attention",
+            "26.4",
+            "22.4",
+            "11.6",
+            "34.3"
+          ],
+          [
+            "KV q8 + FA",
+            "26.2",
+            "22.3",
+            "11.5",
+            "34.0"
+          ],
+          [
+            "KV q4 + FA",
+            "26.5",
+            "22.5",
+            "11.6",
+            "34.5"
+          ],
+          [
+            "Context 8K + FA",
+            "26.8",
+            "22.7",
+            "11.8",
+            "34.8"
+          ],
+          [
+            "Hesitation suppression",
+            "20.2",
+            "18.3",
+            "9.7",
+            "28.9"
+          ],
+          [
+            "Speculation + FA",
+            "32.8",
+            "27.8",
+            "14.4",
+            "41.0"
+          ],
+          [
+            "Speculation + KV q8 + FA",
+            "33.3",
+            "28.3",
+            "14.6",
+            "42.0"
+          ],
+          [
+            "Thinking off + speculation",
+            "6.7",
+            "7.8",
+            "5.0",
+            "15.6"
+          ],
+          [
+            "Hesitation + thinking off",
+            "5.8",
+            "6.8",
+            "4.3",
+            "13.6"
+          ]
+        ]
+      ]
+    },
+    {
+      "slide": 12,
+      "text": [
+        "All settings: energy per successful task (J)",
+        "13"
+      ],
+      "tables": [
+        [
+          [
+            "Setting",
+            "MiniCPM5 2B",
+            "Granite 4.2 3B",
+            "Nemotron 3 4B",
+            "Qwen3 8B"
+          ],
+          [
+            "Reference",
+            "415",
+            "429",
+            "246",
+            "637"
+          ],
+          [
+            "Speculation",
+            "528",
+            "546",
+            "325",
+            "771"
+          ],
+          [
+            "Thinking off",
+            "113",
+            "138",
+            "99",
+            "258"
+          ],
+          [
+            "Flash Attention",
+            "393",
+            "406",
+            "233",
+            "604"
+          ],
+          [
+            "KV q8 + FA",
+            "407",
+            "421",
+            "241",
+            "623"
+          ],
+          [
+            "KV q4 + FA",
+            "420",
+            "434",
+            "247",
+            "643"
+          ],
+          [
+            "Context 8K + FA",
+            "411",
+            "425",
+            "244",
+            "631"
+          ],
+          [
+            "Hesitation suppression",
+            "309",
+            "340",
+            "201",
+            "522"
+          ],
+          [
+            "Speculation + FA",
+            "528",
+            "546",
+            "310",
+            "769"
+          ],
+          [
+            "Speculation + KV q8 + FA",
+            "528",
+            "546",
+            "310",
+            "769"
+          ],
+          [
+            "Thinking off + speculation",
+            "130",
+            "158",
+            "114",
+            "297"
+          ],
+          [
+            "Hesitation + thinking off",
+            "113",
+            "138",
+            "99",
+            "258"
+          ]
+        ]
+      ]
+    },
+    {
+      "slide": 13,
+      "text": [
+        "Multi-turn, 50 scenarios, reference setting",
+        "14"
+      ],
+      "tables": [
+        [
+          [
+            "Model",
+            "Passed /50",
+            "J / task"
+          ],
+          [
+            "MiniCPM5 2B",
+            "6",
+            "2400"
+          ],
+          [
+            "MiniCPM5 2B, thinking off",
+            "4",
+            "700"
+          ],
+          [
+            "Granite 4.2 3B",
+            "4",
+            "2150"
+          ],
+          [
+            "Nemotron 3 4B",
+            "6",
+            "1550"
+          ],
+          [
+            "Qwen3 8B",
+            "7",
+            "2025"
+          ]
+        ]
+      ]
+    }
+  ]
+}
